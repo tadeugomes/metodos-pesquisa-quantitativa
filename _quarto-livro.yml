@@ -1,0 +1,70 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - "/midia/**"
+
+book:
+  title: "Métodos de pesquisa quantitativa"
+  author: "Tadeu Gomes Teixeira"
+  chapters:
+    - index.qmd
+    - part: "Descrever o que se tem"
+      chapters:
+        - capitulos/o-que-e-pesquisa.qmd
+        - capitulos/porcentagem.qmd
+        - capitulos/variaveis.qmd
+        - capitulos/problema.qmd
+        - capitulos/centro.qmd
+        - capitulos/fontes.qmd
+        - capitulos/dispersao.qmd
+        - capitulos/projeto.qmd
+        - capitulos/forma.qmd
+        - capitulos/delineamentos.qmd
+    - part: "Da amostra à população"
+      chapters:
+        - capitulos/questionario.qmd
+        - capitulos/acaso.qmd
+        - capitulos/amostra.qmd
+        - capitulos/margem.qmd
+        - capitulos/hipotese.qmd
+    - part: "Comparar, relacionar e comunicar"
+      chapters:
+        - capitulos/comparar.qmd
+        - capitulos/categorias.qmd
+        - capitulos/relacao.qmd
+        - capitulos/comunicar.qmd
+    - part: "Para ir além"
+      chapters:
+        - capitulos/outros-delineamentos.qmd
+        - capitulos/escolher-teste.qmd
+        - capitulos/varias-explicacoes.qmd
+        - capitulos/prever-saida.qmd
+        - capitulos/medir-bem.qmd
+  appendices:
+    - capitulos/atividade-01.qmd
+    - capitulos/atividade-02.qmd
+    - capitulos/atividade-03.qmd
+    - capitulos/atividade-04.qmd
+    - capitulos/atividade-05.qmd
+    - capitulos/atividade-06.qmd
+    - capitulos/atividade-07.qmd
+    - capitulos/atividade-08.qmd
+    - capitulos/atividade-09.qmd
+    - capitulos/atividade-11.qmd
+    - capitulos/atividade-12.qmd
+    - capitulos/atividade-13.qmd
+  search: true
+  repo-url: https://github.com/tadeugomes/metodos-pesquisa-quantitativa
+
+number-sections: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, tema/comum.scss, tema/claro.scss]
+      dark: [cosmo, tema/comum.scss, tema/escuro.scss]
+    toc: true
+    link-external-newwindow: true
+    include-in-header: [tema/fontes.html, tema/sim.html]
+    include-after-body: tema/video.html

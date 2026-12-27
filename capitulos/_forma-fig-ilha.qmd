@@ -1,0 +1,39 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 258" role="img" aria-label="Histograma dos 236 postos: um morro perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente." style="width:100%;height:auto;display:block" fill="currentColor">
+<rect x="61.0" y="216.2" width="53.6" height="3.8" fill="var(--maquina)" rx="2"/>
+<rect x="172.1" y="140.2" width="53.6" height="79.8" fill="var(--maquina)" rx="2"/>
+<rect x="227.7" y="30.0" width="53.6" height="190.0" fill="var(--maquina)" rx="2"/>
+<rect x="283.2" y="71.8" width="53.6" height="148.2" fill="var(--maquina)" rx="2"/>
+<rect x="338.8" y="155.4" width="53.6" height="64.6" fill="var(--maquina)" rx="2"/>
+<rect x="394.3" y="216.2" width="53.6" height="3.8" fill="var(--maquina)" rx="2"/>
+<rect x="505.4" y="216.2" width="53.6" height="3.8" fill="var(--maquina)" rx="2"/>
+<rect x="616.6" y="216.2" width="53.6" height="3.8" fill="var(--maquina)" rx="2"/>
+<rect x="283.2" y="56.6" width="53.6" height="15.2" fill="var(--pessoa)" rx="2"/>
+<rect x="338.8" y="144.0" width="53.6" height="11.4" fill="var(--pessoa)" rx="2"/>
+<rect x="394.3" y="182.0" width="53.6" height="34.2" fill="var(--pessoa)" rx="2"/>
+<rect x="449.9" y="189.6" width="53.6" height="30.4" fill="var(--pessoa)" rx="2"/>
+<rect x="505.4" y="163.0" width="53.6" height="53.2" fill="var(--pessoa)" rx="2"/>
+<rect x="561.0" y="132.6" width="53.6" height="87.4" fill="var(--pessoa)" rx="2"/>
+<rect x="616.6" y="182.0" width="53.6" height="34.2" fill="var(--pessoa)" rx="2"/>
+<rect x="672.1" y="201.0" width="53.6" height="19.0" fill="var(--pessoa)" rx="2"/>
+<rect x="727.7" y="182.0" width="53.6" height="38.0" fill="var(--pessoa)" rx="2"/>
+<rect x="783.2" y="197.2" width="53.6" height="22.8" fill="var(--pessoa)" rx="2"/>
+<rect x="838.8" y="185.8" width="53.6" height="34.2" fill="var(--pessoa)" rx="2"/>
+<rect x="949.9" y="204.8" width="53.6" height="15.2" fill="var(--pessoa)" rx="2"/>
+<rect x="1005.4" y="216.2" width="53.6" height="3.8" fill="var(--pessoa)" rx="2"/>
+<line x1="60.0" y1="222.0" x2="1060.0" y2="222.0" stroke="var(--linha)" stroke-width="3" />
+<text x="115.6" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">5,40</text>
+<text x="226.7" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">5,60</text>
+<text x="337.8" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">5,80</text>
+<text x="448.9" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,00</text>
+<text x="560.0" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,20</text>
+<text x="671.1" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,40</text>
+<text x="782.2" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,60</text>
+<text x="893.3" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,80</text>
+<text x="1004.4" y="250.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">7,00</text>
+<line x1="434.7" y1="60.0" x2="434.7" y2="220.0" stroke="var(--ok)" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="442.7" y="78.0" font-size="24" text-anchor="start" font-weight="800" fill="var(--ok)">média 5,97</text>
+<text x="330.0" y="40.0" font-size="25" text-anchor="start" font-weight="800" fill="var(--maquina)">Ilha: 131 postos, média 5,70</text>
+<text x="620.0" y="130.0" font-size="25" text-anchor="start" font-weight="800" fill="var(--pessoa)">Continente: 105 postos, média 6,31</text>
+</svg></div>
+```

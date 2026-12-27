@@ -1,0 +1,13 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 198" role="img" aria-label="As mesmas 69.518 empresas em três denominadores: 41,4% do Maranhão, 2,4% do comércio do Brasil e 0,7% do Brasil." style="width:100%;height:auto;display:block" fill="currentColor">
+<text x="326.0" y="44.0" font-size="23" text-anchor="end" font-weight="400">das empresas do Maranhão</text>
+<rect x="340.0" y="12.0" width="437.4" height="48.0" fill="var(--maquina)" rx="4"/>
+<text x="787.4" y="45.2" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">41,4%  de 168.098</text>
+<text x="326.0" y="106.0" font-size="23" text-anchor="end" font-weight="400">do comércio do Brasil</text>
+<rect x="340.0" y="74.0" width="25.3" height="48.0" fill="var(--distancia)" rx="4"/>
+<text x="375.3" y="107.2" font-size="23" text-anchor="start" font-weight="700" fill="var(--distancia)">2,4%  de 2.908.372</text>
+<text x="326.0" y="168.0" font-size="23" text-anchor="end" font-weight="400">de todas as empresas do Brasil</text>
+<rect x="340.0" y="136.0" width="6.9" height="48.0" fill="var(--pessoa)" rx="4"/>
+<text x="356.9" y="169.2" font-size="23" text-anchor="start" font-weight="700" fill="var(--pessoa)">0,7%  de 10.607.110</text>
+</svg></div>
+```

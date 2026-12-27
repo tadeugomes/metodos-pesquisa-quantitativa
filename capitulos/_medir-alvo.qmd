@@ -1,0 +1,32 @@
+```{=html}
+<div class="sim" id="alvo-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Desvio do alvo: <input type="range" id="alvo-v" min="0" max="100" step="5" value="0"></label>
+    <label>Espalhamento: <input type="range" id="alvo-c" min="5" max="60" step="5" value="10"></label>
+    <button type="button" class="pessoa-b" id="alvo-nova">Medir de novo</button>
+  </div>
+  <div class="rolo"><svg id="alvo-svg" viewBox="0 0 1100 310" role="img" aria-label="Alvo com vinte medições"></svg></div>
+  <p class="sim-fala" id="alvo-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Cada ponto é uma medição da mesma pessoa. O centro é o que se queria medir. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("alvo-sim"), $ = s => raiz.querySelector(s), svg = $("#alvo-svg"), { cria, limpar } = Sim;
+  let pontos;
+  const normal = () => { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / .707; };
+  const medir = () => { pontos = Array.from({ length: 20 }, () => [normal(), normal()]); desenhar(); };
+  function desenhar() {
+    const v = +$("#alvo-v").value, c = +$("#alvo-c").value, valida = v <= 25, firme = c <= 25; limpar(svg);
+    [145, 105, 65, 25].forEach((r, k) => cria(svg, "circle", { cx: 330, cy: 155, r, fill: k === 3 ? "var(--ok)" : "none", opacity: k === 3 ? .35 : 1, stroke: "var(--linha)", "stroke-width": 4 }));
+    pontos.forEach(([a, b]) => cria(svg, "circle", { cx: 330 + v + a * c, cy: Math.max(8, Math.min(302, 155 - v * .5 + b * c)), r: 8, fill: "var(--maquina)" }));
+    [["Válida", valida, "mede o que promete", 110], ["Confiável", firme, "repete o mesmo resultado", 200]].forEach(([nome, ok, diz, y]) => {
+      cria(svg, "text", { x: 620, y, "font-size": 34, "font-weight": 800, fill: ok ? "var(--ok)" : "var(--risco)" }, (ok ? "✓ " : "✕ ") + nome); cria(svg, "text", { x: 660, y: y + 30, "font-size": 23, fill: "var(--fraco)" }, diz);
+    });
+    $("#alvo-fala").textContent = valida && firme ? "A medida que se quer: no centro e firme." : firme ? "Firme e errada: a balança que sempre marca 2 kg a mais. Repetir não revela o defeito." : valida ? "Certa na média, mas cada medição sai diferente. Um caso sozinho não diz nada." : "Nem uma coisa nem outra.";
+  }
+  raiz.querySelectorAll("input").forEach(x => x.addEventListener("input", desenhar));
+  $("#alvo-nova").addEventListener("click", medir);
+  medir();
+})();
+</script>
+```

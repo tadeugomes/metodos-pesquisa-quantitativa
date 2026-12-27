@@ -1,0 +1,55 @@
+```{=html}
+<style>
+#clas-sim .clas-frase { font-size: 1.25em; font-weight: 700; line-height: 1.3; min-height: 3.9em; margin: .2em 0 .5em; }
+#clas-sim button.certo { background: var(--ok); border-color: var(--ok); color: #fff; }
+#clas-sim button.errado { background: var(--risco); border-color: var(--risco); color: #fff; }
+</style>
+<div class="sim" id="clas-sim" data-prevent-swipe>
+  <p style="margin:0"><strong id="clas-n"></strong> <span id="clas-placar" style="float:right"></span></p>
+  <p class="clas-frase" id="clas-frase" aria-live="polite"></p>
+  <div class="sim-acoes" id="clas-op"></div>
+  <p class="sim-fala" id="clas-fala" aria-live="polite" style="min-height:3em"></p>
+  <div class="sim-acoes"><button type="button" class="pessoa-b" id="clas-prox">Próxima</button><button type="button" id="clas-volta">Recomeçar</button></div>
+</div>
+<p class="fonte">Pesquisas fictícias. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("clas-sim"), $ = s => raiz.querySelector(s);
+  const T = { d: "Descritiva", c: "Correlacional", q: "Quase-experimental", e: "Experimental" };
+  const Q = [
+    ["Que parte das empresas de São Luís é do comércio?", "d", "Só conta. Nada é comparado para explicar."],
+    ["O site sorteia qual de dois botões cada visitante vê e compara as compras.", "e", "Houve intervenção, e o sorteio formou os grupos: é um teste A/B."],
+    ["Compara-se o salário de quem tem e de quem não tem curso superior, com dados do IBGE.", "c", "Compara, mas ninguém interveio."],
+    ["Uma filial recebe a nova vitrine, e outra, escolhida pela gerência, fica como estava. Medem-se as vendas antes e depois.", "q", "Houve intervenção, mas a gerência escolheu os grupos."],
+    ["Qual é a nota média de satisfação dos clientes da rede?", "d", "É uma medida só, sem comparação."],
+    ["Sorteiam-se 100 funcionários: 50 começam o trabalho remoto agora e 50, em seis meses.", "e", "O sorteio decidiu quem começa. Os outros 50 são o grupo de controle."],
+    ["Municípios com mais agências bancárias têm renda maior?", "c", "Observa se duas características andam juntas."],
+    ["Um estado baixa o imposto da gasolina. Comparam-se os preços ali e no estado vizinho, antes e depois.", "q", "A intervenção foi da lei, e ninguém sorteou os estados."],
+    ["Vendedores que se inscreveram por vontade própria no curso vendem mais que os outros?", "c", "Quem se inscreve já é diferente. O pesquisador não formou os grupos nem mediu o antes."],
+    ["Quantas empresas nasceram por ano no Maranhão?", "d", "Conta ao longo do tempo, sem explicar."]
+  ];
+  let i, acertos, respondida;
+  function mostrar() {
+    respondida = false;
+    $("#clas-n").textContent = "Pesquisa " + (i + 1) + " de " + Q.length; $("#clas-placar").textContent = acertos + " certas de primeira";
+    $("#clas-frase").textContent = Q[i][0]; $("#clas-fala").textContent = ""; $("#clas-op").innerHTML = "";
+    $("#clas-prox").disabled = i === Q.length - 1;
+    Object.entries(T).forEach(([k, nome]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = nome;
+      b.addEventListener("click", () => {
+        const ok = k === Q[i][1];
+        b.className = ok ? "certo" : "errado";
+        if (ok && !respondida) acertos++;
+        respondida = true;
+        $("#clas-placar").textContent = acertos + " certas de primeira";
+        $("#clas-fala").innerHTML = ok ? "<strong class='ok'>Certo.</strong> " + Q[i][2] : "<strong class='risco'>Pense de novo.</strong> Alguém interveio? O sorteio formou os grupos?";
+      });
+      $("#clas-op").appendChild(b);
+    });
+  }
+  $("#clas-prox").addEventListener("click", () => { i++; mostrar(); });
+  $("#clas-volta").addEventListener("click", () => { i = 0; acertos = 0; mostrar(); });
+  i = 0; acertos = 0; mostrar();
+})();
+</script>
+```

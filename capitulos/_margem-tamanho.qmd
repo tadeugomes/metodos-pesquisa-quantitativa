@@ -1,0 +1,30 @@
+```{=html}
+<div class="sim" id="tama-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Margem que aceito: <input type="range" id="tama-e" min="2" max="10" step="1" value="5"> <b id="tama-ev"></b></label>
+    <label>Tamanho da população: <select id="tama-g"><option value="236">236 postos</option><option value="5000">5 mil</option><option value="168098">168.098 empresas do MA</option><option value="1000000" selected>1 milhão</option><option value="10000000">10 milhões</option></select></label>
+  </div>
+  <div class="rolo"><svg id="tama-svg" viewBox="0 0 1100 230" role="img" aria-label="Tamanho da amostra para cada margem de erro"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">pessoas a sortear<b id="tama-n"></b></div><div>parte da população<b id="tama-p"></b></div><div class="n-risco">custo a R$ 15 por entrevista<b id="tama-c"></b></div></div>
+</div>
+<p class="fonte">Para estimar uma porcentagem, com 95% de confiança e no pior caso, 50% (z = 1,96), com correção para o tamanho da população. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("tama-sim"), $ = s => raiz.querySelector(s), svg = $("#tama-svg"), { br, cria, limpar } = Sim;
+  const conta = (e, N) => { const n0 = (1.96 * 100 / e) ** 2 * .25; return Math.ceil(n0 / (1 + (n0 - 1) / N) - 1e-9); };
+  function desenhar() {
+    const e = +$("#tama-e").value, N = +$("#tama-g").value, n = conta(e, N), topo = conta(2, N);
+    limpar(svg);
+    for (let m = 2; m <= 10; m++) {
+      const v = conta(m, N), h = v / topo * 160, x = 60 + (m - 2) * 112;
+      cria(svg, "rect", { x, y: 195 - h, width: 92, height: h, rx: 6, fill: m === e ? "var(--pessoa)" : "var(--maquina)", opacity: m === e ? 1 : .55 });
+      cria(svg, "text", { x: x + 46, y: 186 - h, "text-anchor": "middle", "font-size": 23, "font-weight": m === e ? 800 : 400, fill: m === e ? "var(--pessoa)" : "currentColor" }, br(v));
+      cria(svg, "text", { x: x + 46, y: 222, "text-anchor": "middle", "font-size": 22, fill: m === e ? "var(--pessoa)" : "var(--fraco)" }, "± " + m);
+    }
+    $("#tama-ev").textContent = e + " pontos"; $("#tama-n").textContent = br(n); const p = 100 * n / N; $("#tama-p").textContent = br(p, p < .1 ? 3 : 1) + "%"; $("#tama-c").textContent = "R$ " + br(n * 15);
+  }
+  raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
+  desenhar();
+})();
+</script>
+```

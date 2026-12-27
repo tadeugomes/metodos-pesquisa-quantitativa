@@ -1,0 +1,13 @@
+loja,regiao,porte,funcionarios,faturamento_mil,anuncios_mil
+L01,Capital,pequena,4,40,2
+L02,Capital,pequena,7,70,5
+L03,Capital,média,9,90,4
+L04,Capital,média,11,110,7
+L05,Capital,grande,13,130,8
+L06,Capital,grande,16,160,10
+L07,Interior,média,9,90,6
+L08,Interior,média,9,95,4
+L09,Interior,média,10,100,5
+L10,Interior,média,10,100,7
+L11,Interior,média,11,105,7
+L12,Interior,média,11,110,7

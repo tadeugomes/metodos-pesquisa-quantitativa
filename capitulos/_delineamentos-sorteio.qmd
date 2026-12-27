@@ -1,0 +1,46 @@
+```{=html}
+<div class="sim" id="deli-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" id="deli-chefe">O chefe escolhe os melhores</button>
+    <button type="button" class="pessoa-b" id="deli-sorteio">Sortear os grupos</button>
+    <button type="button" class="pessoa-b" id="deli-vinte">Sortear 20 vezes</button>
+    <button type="button" id="deli-volta">Recomeçar</button>
+  </div>
+  <div class="rolo"><svg id="deli-svg" viewBox="0 0 1100 250" role="img" aria-label="Quarenta vendedores divididos em treinados e não treinados"></svg></div>
+  <div class="sim-nums" aria-live="polite">
+    <div class="n-maquina">treinados<b id="deli-a"></b></div>
+    <div class="n-pessoa">não treinados<b id="deli-b"></b></div>
+    <div class="n-risco">diferença<b id="deli-d"></b></div>
+    <div style="flex: 2 1 14em">diferenças dos sorteios<b id="deli-h" style="font-size:1.1em; font-weight:600"></b></div>
+  </div>
+</div>
+<p class="fonte">Cada bolinha é um vendedor; a altura é a sua venda, em mil reais. Traço: a média do grupo. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("deli-sim"), $ = s => raiz.querySelector(s), svg = $("#deli-svg"), { br, cria, limpar, media, embaralhar } = Sim;
+  const VENDAS = Array.from({ length: 40 }, (_, i) => 24 + i * .75), Y = v => 225 - (v - 22) * 6.2;
+  let grupo, hist;
+  function desenhar() {
+    limpar(svg);
+    [["Treinados", grupo.slice(0, 20), 40, "maquina", "a"], ["Não treinados", grupo.slice(20), 590, "pessoa", "b"]].forEach(([nome, v, x0, cor, k]) => {
+      cria(svg, "rect", { x: x0, y: 4, width: 470, height: 238, rx: 14, fill: "none", stroke: "var(--linha)", "stroke-width": 3 });
+      v.forEach((x, i) => cria(svg, "circle", { cx: x0 + 24 + i * 22.2, cy: Y(x), r: 9, fill: "var(--" + cor + ")" }));
+      const m = media(v);
+      cria(svg, "line", { x1: x0 + 6, x2: x0 + 464, y1: Y(m), y2: Y(m), stroke: "var(--ok)", "stroke-width": 4 });
+      cria(svg, "text", { x: x0 + 14, y: 30, "font-size": 24, "font-weight": 800, fill: "var(--" + cor + ")" }, nome);
+      $("#deli-" + k).textContent = "R$ " + br(m, 1) + " mil";
+    });
+    const d = media(grupo.slice(0, 20)) - media(grupo.slice(20));
+    $("#deli-d").textContent = (d > .05 ? "+" : "") + br(d, 1) + " mil";
+    $("#deli-h").textContent = hist.length ? hist.slice(-10).map(x => (x > .05 ? "+" : "") + br(x, 1)).join("  ") + (hist.length > 10 ? " (últimas 10)" : "") : "nenhuma ainda";
+  }
+  function sortear() { grupo = embaralhar(VENDAS); hist.push(media(grupo.slice(0, 20)) - media(grupo.slice(20))); }
+  function chefe() { grupo = VENDAS.slice(20).concat(VENDAS.slice(0, 20)); }
+  $("#deli-chefe").addEventListener("click", () => { chefe(); desenhar(); });
+  $("#deli-sorteio").addEventListener("click", () => { sortear(); desenhar(); });
+  $("#deli-vinte").addEventListener("click", () => { for (let i = 0; i < 20; i++) sortear(); desenhar(); });
+  $("#deli-volta").addEventListener("click", () => { hist = []; chefe(); desenhar(); });
+  hist = []; chefe(); desenhar();
+})();
+</script>
+```

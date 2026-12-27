@@ -4,51 +4,48 @@ Material didático da disciplina **Métodos e Técnicas de Pesquisa Quantitativa
 Administração (Bacharelado) da Universidade Federal do Maranhão (UFMA).
 
 - **Docente:** Prof. Dr. Tadeu Gomes Teixeira
-- **Carga horária:** 60 horas (15 encontros de 4 horas)
+- **Carga horária:** 60 horas (15 aulas de 4 horas)
 - **Local:** laboratório de informática, com uso do Google Colab
-- **Slides publicados:** <https://tadeugomes.github.io/metodos-pesquisa-quantitativa/>
+- **O livro da disciplina:** <https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/>
 - **Programa da disciplina:** [`Programa_Metodos_Tecnicas_Pesquisa_Quantitativa.docx`](Programa_Metodos_Tecnicas_Pesquisa_Quantitativa.docx)
 - **Template do projeto:** [`Template_Projeto_Pesquisa_Quantitativa.docx`](Template_Projeto_Pesquisa_Quantitativa.docx)
 
-## Os quatro módulos
+## O livro, aula a aula
 
-| Módulo | Encontros | O que o estudante aprende |
-|---|---|---|
-| **I. Pesquisa quantitativa, dados e estatística descritiva** | 1 a 5 | Ler um dado, descrever um conjunto, escolher a medida certa, baixar dados oficiais por API |
-| **II. População, amostra e mensuração** | 6 a 9 | Delineamento, amostragem, distribuição amostral, tamanho da amostra, instrumentos |
-| **III. Inferência estatística** | 10 a 12 | Intervalo de confiança, testes de hipóteses, escolha do teste, testes não paramétricos |
-| **IV. Associação, modelagem e comunicação** | 13 a 15 | Correlação, regressão linear e logística, comunicação dos resultados, projeto final |
+Cada capítulo é lido como livro e projetado como apresentação (botão "Apresentar este capítulo").
+Todos têm uma atividade prática, com previsão antes de ver o resultado.
 
-Duas regras valem para todo o material. O estudante **não escreve código**: executa células
-prontas, troca um ou dois valores declarados no topo do notebook e escreve frases. E **não há
-cálculo à mão** em nenhum encontro: a fórmula é explicada para que se entenda de onde vem o
-número, e o número sai de uma célula executada e conferida.
+| Aula | Capítulos | Ao sair, o estudante responde | Caderno |
+|---|---|---|---|
+| 1 | [O que é pesquisa quantitativa](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/o-que-e-pesquisa.html); [Porcentagem](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/porcentagem.html) | "30% de quê?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-01/capitulo01.ipynb) |
+| 2 | [Do conceito à variável](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/variaveis.html) | "Que tabela esta variável permite?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-02/capitulo02.ipynb) |
+| 3 | [Problema e objetivos](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/problema.html); [Média e mediana](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/centro.html) | "Qual das duas representa o grupo?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb) |
+| 4 | [Fontes e qualidade do dado](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/fontes.html); [Dispersão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/dispersao.html) | "Os casos são parecidos entre si?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-04/capitulo04.ipynb) |
+| 5 | [Hipóteses e matriz de amarração](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/projeto.html); [Forma da distribuição](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/forma.html) | "Onde este caso está no conjunto?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb) |
+| 6 | [Delineamentos](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/delineamentos.html) | "Este desenho autoriza falar em causa?" | **[AV1](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb)**, na primeira metade |
+| 7 | [Questionário e ética](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/questionario.html); [Probabilidade, curva normal e escore z](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/acaso.html) | "Isto é comum ou raro?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb) |
+| 8 | [Amostra e sorteio](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/amostra.html) | "Por que duas amostras dão números diferentes?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb) |
+| 9 | [Margem de erro e tamanho da amostra](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/margem.html) | "Qual é a margem deste número?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-09/capitulo09.ipynb) |
+| 10 | [A lógica do teste](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/hipotese.html) | "O que eu veria se não houvesse diferença?" | **[AV2](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb)**, na primeira metade |
+| 11 | [Valor-p e teste t](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/comparar.html) | "O acaso explicaria esta diferença?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-11/capitulo11.ipynb) |
+| 12 | [Qui-quadrado, erros I e II e mapa de escolha](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/categorias.html) | "Que teste responde à minha pergunta?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb) |
+| 13 | [Correlação e reta de regressão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/relacao.html) | "Quanto y muda quando x aumenta 1?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb) |
+| 14 | [Do número à decisão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/comunicar.html) | "O que o meu dado autoriza dizer?" | **[AV3](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/av3.ipynb)** |
+| 15 | Prova final | | [Parte B](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/prova-final.ipynb) |
 
-## Encontros
+**Para ir além**, quando o projeto pedir: [coorte e caso-controle](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/outros-delineamentos.html),
+[ANOVA, teste pareado e testes de posição](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/escolher-teste.html), [regressão múltipla](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/varias-explicacoes.html),
+[regressão logística](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/prever-saida.html) e [validade e alfa de Cronbach](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/medir-bem.html). As avaliações
+cobram só os capítulos 1 a 14.
 
-| # | Módulo | Tema | Estatística do encontro | Slides | Notebook |
-|---|---|---|---|---|---|
-| 0 | | Aula inaugural: o que é um projeto de pesquisa quantitativo | O vocabulário: população, amostra, variável, parâmetro | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-00.html) | sem notebook |
-| 1 | I | O que é pesquisa quantitativa; ambientação ao Colab | Ler um conjunto de dados: frequência e o denominador | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-01.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-01/encontro01.ipynb) |
-| 2 | I | Variáveis, tipos de dado e níveis de mensuração | A regra da medida: o nível decide o que calcular | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-02.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-02/encontro02.ipynb) |
-| 3 | I | Problema, objetivos e hipóteses | Tendência central: média, mediana e moda | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-03.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-03/encontro03.ipynb) |
-| 4 | I | O projeto, as fontes de dados e a ética | Dispersão e forma da distribuição | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-04.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-04/encontro04.ipynb) |
-| 5 | I | **AV1**: conceitual, prática e 1ª entrega do projeto | Dia de avaliação | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-05.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-05/encontro05.ipynb) |
-| 6 | II | Delineamentos; população, amostra e amostragem sem sorteio | O bloco de estatística volta no encontro 7 | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-06.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-06/encontro06.ipynb) |
-| 7 | II | As quatro técnicas probabilísticas de sorteio | Distribuição amostral e teorema central do limite | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-07.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-07/encontro07.ipynb) |
-| 8 | II | Erro de amostragem, instrumentos, escalas e ética da coleta primária | Margem de erro e o tamanho da amostra derivado do intervalo | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-08.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-08/encontro08.ipynb) |
-| 9 | II | **AV2**: Módulos I e II e entrega do relatório de sorteio | Dia de avaliação | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-09.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-09/encontro09.ipynb) |
-| 10 | III | Do intervalo de confiança à lógica do teste | Hipóteses, nível de significância e valor-p | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-10.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-10/encontro10.ipynb) |
-| 11 | III | Erros tipo I e II, poder e a tabela de decisão | Testes t e qui-quadrado; o fluxograma de escolha | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-11.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-11/encontro11.ipynb) |
-| 12 | III | ANOVA e quando o paramétrico não cabe; revisão do módulo | Testes de postos: Mann-Whitney, Wilcoxon, Kruskal-Wallis | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-12.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-12/encontro12.ipynb) |
-| 13 | IV | Correlação, R² e o que eles não dizem sobre causa | Regressão linear simples e múltipla e regressão logística | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-13.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-13/encontro13.ipynb) |
-| 14 | IV | Comunicação dos resultados; **AV3**: relatório e apresentação | Dia de avaliação | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-14.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-14/encontro14.ipynb) |
-| 15 | IV | Prova final | Dia de avaliação | [abrir](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/slides/encontro-15.html) | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/encontro-15/encontro15.ipynb) |
+## As regras da progressão
 
-**O guia do Módulo I.** O notebook
-[`notebooks/modulo-I/guia_descritiva.ipynb`](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/modulo-I/guia_descritiva.ipynb)
-reúne, em um arquivo só, os itens de estatística descritiva dos encontros 1 a 4, cada um com a
-fórmula comentada, o código mínimo e a conferência. É a referência rápida para as avaliações.
+1. No máximo **três ideias novas** por capítulo.
+2. **Nada é usado antes de ser ensinado.** Um programa confere isso a cada geração do livro.
+3. **Primeiro ver, depois nomear, por último a fórmula.** A animação mostra o mecanismo, o simulador
+   deixa testar, e só então vêm o nome, a conta aberta e a notação.
+4. **Primeiro a base pequena** (doze lojas de uma rede fictícia), **depois a real** (ANP, CVM, IBGE).
+5. O estudante **não escreve código** e não faz conta à mão: preenche campos, executa e escreve frases.
 
 ## Estudo de caso — People Analytics
 
@@ -56,7 +53,7 @@ fórmula comentada, o código mínimo e a conferência. É a referência rápida
 |---|---|---|---|
 | **People Analytics: rotatividade voluntária** | Por que as pessoas pedem demissão, e o que a gestão pode fazer a respeito? | Regressão logística, árvore de decisão, avaliação fora da amostra | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/people-analytics/people_analytics_rotatividade.ipynb) |
 
-Aplicação completa do Módulo IV a uma base de recursos humanos com 23.058 registros e 30
+Aplicação completa da regressão logística a uma base de recursos humanos com 23.058 registros e 30
 variáveis, em 106 células com explicação item a item: do conceito de People Analytics ao
 dicionário das variáveis, da limpeza e da engenharia de atributos à regressão logística com
 razões de chances, e desta à decisão de RH, com o custo da rotatividade e os limites éticos e de
@@ -65,60 +62,15 @@ a base tem 64,5% de linhas repetidas, e o notebook mostra o que isso faz com cad
 A pasta tem [README próprio](notebooks/people-analytics/README.md), com a estrutura das 13 partes
 e os 11 exercícios.
 
-## Como o material funciona
-
-### Os slides têm duas camadas
-
-Cada arquivo `slides/encontro-NN.html` é ao mesmo tempo o deck e o plano de aula:
-
-- **Projeção:** as telas, uma por página. Navegue com as setas; `Ctrl+P` exporta para PDF, uma
-  página por tela.
-- **Condução:** a minutagem, o que falar, o que evitar, as perguntas para a turma, o gabarito
-  dos números e a tarefa. Abra com a tecla **D**, ou imprima: o PDF sai em duas partes,
-  primeiro as telas e depois a condução. Com `?so_deck` na URL, o PDF sai só com o deck.
-
-### O bloco de estatística tem dez elementos
-
-Todo bloco de estatística segue a mesma estrutura, na mesma ordem, para que a turma reconheça o
-padrão:
-
-| # | Elemento |
-|---|---|
-| 1 | A pergunta que a estatística do dia responde |
-| 2 | O conceito em linguagem corrente, **com quando usar e quando não usar** |
-| 3 | A fórmula em notação, com cada símbolo nomeado |
-| 4 | A mesma fórmula dita como receita |
-| 5 | Um exemplo **resolvido passo a passo**, com dado real |
-| 6 | A leitura do exemplo: a frase |
-| 7 | O código no Colab, com o argumento nomeado |
-| 8 | A frase de leitura e **o que ela não diz** |
-| 9 | O erro comum, com o caso errado e o caso certo lado a lado |
-| 10 | A ficha de revisão |
-
-### Os notebooks são pré-executados
-
-Todo notebook é publicado **com as saídas salvas**: o estudante abre e lê o resultado esperado
-antes de executar. A exceção são as células de contingência, que dependem de um upload feito em
-aula. Cada notebook tem:
-
-- **Painel do encontro** no topo: fonte, recorte, período, número de observações e o
-  significado de cada coluna;
-- **Bloco de configuração** com os dois ou três valores que se pode mudar;
-- **`conferir`** em cada questão prática, que compara o resultado com o número do slide e
-  devolve `[ok]` ou `[X]`;
-- **Cartão de contexto**, que imprime o que o estudante deve colar no assistente de IA;
-- **Nenhum diagnóstico pedido ao estudante**: toda análise funciona, e todo caminho alternativo
-  já está escrito ao lado.
-
-### Avaliação
+## Avaliação
 
 Três atividades individuais, todas no Colab, e a prova final para quem não alcançar a média:
 
-| Encontro | Atividade |
+| Aula | Atividade |
 |---|---|
-| 5 | **AV1**: estatística descritiva no Colab, em uma parte conceitual e uma prática, e a 1ª entrega do projeto: tema, questão de pesquisa, objetivo geral, fontes de dados, a base carregando (por arquivo publicado ou por API), os seis critérios da fonte e como a estatística descritiva entra no projeto |
-| 9 | **AV2**: Módulos I e II, com a descrição completa de uma base, o plano de amostragem justificado pelo cadastro e o tamanho de amostra calculado |
-| 14 | **AV3**: relatório final, notebook reprodutível e apresentação sintética do projeto |
+| 6 | **AV1** (capítulos 1 a 5): conceitos (35), análise descritiva do lucro das companhias abertas (35) e 1ª entrega do projeto (30) |
+| 10 | **AV2** (capítulos 1 a 9): descrever uma base (40), planejar a amostra (35), sortear e dar a margem (25) |
+| 14 | **AV3**: relatório final, caderno reprodutível e apresentação do projeto |
 | 15 | **Prova final**: Parte A conceitual, sem consulta; Parte B prática, com consulta |
 
 ### Uso de IA generativa
@@ -160,8 +112,8 @@ entra ali, um exemplo preenchido com dado real das bases da disciplina e o campo
 
 ## Fontes de dados
 
-As práticas usam dados empresariais e econômicos de fontes oficiais brasileiras, acessados por
-API ou por arquivo aberto diretamente nos notebooks. O mapa completo, com separador,
+As práticas usam dados empresariais e econômicos de fontes oficiais brasileiras. O livro usa IBGE, Banco
+Central, CVM e ANP; as demais servem aos projetos e ao material anterior. O mapa completo, com separador,
 codificação, tamanho e data de validação de cada chamada, está em
 [`dados/FONTES.md`](dados/FONTES.md).
 
@@ -175,44 +127,41 @@ codificação, tamanho e data de validação de cada chamada, está em
 | ANTT e DNIT | Catálogos abertos CKAN | API pública, sem chave |
 | Receita Federal | Base CNPJ: municípios e CNAEs | WebDAV com token público |
 
-Quando uma API está indisponível em aula, os notebooks têm células de contingência que carregam
-os CSVs equivalentes do diretório [`dados/`](dados/).
+Os cadernos do livro leem as cópias guardadas em [`dados/`](dados/), para que a aula não dependa de um
+serviço externo. O caderno do capítulo 4 mostra uma consulta à API do Banco Central.
 
 ## Organização do repositório
 
 ```
-├── Programa_Metodos_...docx   # o programa da disciplina
-├── Template_Projeto_...docx   # o formulário do projeto, 18 etapas e 4 anexos
-├── TUTORIAL_MARKDOWN.md       # Markdown para as células de texto do Colab
-├── slides/
-│   ├── encontro-NN.html       # o deck e o plano de aula (duas camadas, tecla D)
-│   ├── ufma-slides.css        # identidade visual UFMA das telas
-│   ├── ufma-conducao.css      # estilo da camada de condução
-│   ├── ufma-slides.js         # navegação e modo condução
-│   └── assets/                # logotipo
+├── capitulos/                 # as fontes do livro (.qmd), as atividades e os simuladores (_*.qmd)
+├── docs/                      # o livro e a apresentação gerados
+├── cenas/                     # animações e capas em Blender
+├── midia/                     # vídeos, figuras e capas
+├── tema/                      # visual do livro e peças comuns dos simuladores
+├── ferramentas/               # figuras e conferências (escrita, números, telas e simuladores)
 ├── notebooks/
-│   ├── encontro-NN/           # notebook do encontro, pré-executado
-│   ├── modulo-I/              # o guia da estatística descritiva
+│   ├── capitulo-NN/           # cadernos do livro e avaliações, pré-executados
 │   ├── people-analytics/      # o estudo de caso de rotatividade, com README próprio
-│   └── geradores/             # scripts Python que geram notebooks, condução e template
-└── dados/                     # CSVs de contingência e o FONTES.md
+│   ├── geradores/             # scripts Python que geram os cadernos e o template
+│   └── encontro-NN/, modulo-I/   # material anterior
+├── slides/                    # material anterior: os decks por encontro
+├── dados/                     # bases, o FONTES.md e o gerador das bases do livro
+└── TUTORIAL_MARKDOWN.md       # Markdown para as células de texto do Colab
 ```
 
-Os notebooks, a condução dos slides e o template têm geradores. Edite o gerador e rode-o, em vez
-de editar o arquivo gerado:
+Edite a fonte e gere de novo, em vez de editar o arquivo gerado:
 
-- `gera_encontroNN.py`: o notebook do encontro. Rodar regera o `.ipynb` e o reexecuta, com as
-  saídas salvas.
-- `gera_slide_NN.py`: a camada de condução do deck. As telas se editam no HTML, à mão; o gerador
-  preserva as telas e só refaz a condução.
-- `gera_guia_descritiva.py`: o guia do Módulo I, regerado e reexecutado como os notebooks.
-- `figuras_encontroNN.py` (encontros 1 a 4): as figuras da parte de estatística de cada deck,
-  calculadas a partir dos CSVs de `dados/` e inseridas nas telas. Rodar de novo substitui as
-  figuras, sem duplicar. As funções comuns ficam em `figuras_base.py`.
-- `gera_template_projeto.py`: o template do projeto em `.docx`. Rode da raiz do repositório e o
-  arquivo é regerado no lugar.
-- `slide_builder.py`: a montagem das duas camadas, usada pelos `gera_slide_NN.py`. Rodar duas
-  vezes produz o mesmo arquivo.
+- `python renderizar.py`: confere a escrita e os números e gera o livro e a apresentação em `docs/`.
+- `python notebooks/geradores/gera_capitulos.py [n]`, `gera_capitulo04.py` e `gera_avaliacoes.py [av1 av2 av3 prova]`:
+  geram e executam os cadernos (rode de dentro de `notebooks/geradores`).
+- `python notebooks/geradores/confere_saidas.py arquivos`: mostra se algum caderno saiu com erro.
+- `python cenas/renderizar.py <cena>` ou `capas <nome>`: animações e capas (exige Blender e ffmpeg).
+- `python dados/gerar_bases_do_livro.py`: as bases derivadas usadas no livro.
+
+### Material anterior
+
+Os decks (`slides/`) e os cadernos por encontro (`notebooks/encontro-NN/` e `notebooks/modulo-I/`)
+continuam no repositório e nos mesmos endereços. A numeração deles segue o programa antigo.
 
 ## Bibliografia
 
@@ -253,9 +202,6 @@ de editar o arquivo gerado:
 
 ## Como usar no Google Colab
 
-1. Clique no link **Colab** do encontro na tabela acima.
+1. Clique no link **Colab** da aula na tabela acima, ou na página da atividade no livro.
 2. Salve uma cópia no seu Drive (`Arquivo → Salvar uma cópia no Drive`) antes de começar.
-3. Execute as células na ordem (`Shift+Enter`). Todo o código já vem preenchido e com a saída
-   salva.
-4. Se a API falhar, o professor indica a célula de contingência. Não tente corrigir o código:
-   pergunte.
+3. Escreva a sua previsão, execute a célula (`Shift+Enter`) e escreva o que viu. O código já vem pronto.

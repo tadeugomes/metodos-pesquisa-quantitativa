@@ -21,3 +21,10 @@ venv/
 # Saidas geradas pelo notebook de People Analytics (regeneraveis pela Parte 14)
 notebooks/people-analytics/*.html
 notebooks/people-analytics/relatorio_people_analytics.pdf
+
+# Quarto
+/.quarto/
+**/*.quarto_ipynb
+
+# Gabaritos e Parte A da prova final: o repositorio e publico
+/gabaritos/

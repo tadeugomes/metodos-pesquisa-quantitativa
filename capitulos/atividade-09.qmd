@@ -1,0 +1,102 @@
+---
+title: "Atividade 9: a margem da sua amostra"
+subtitle: "Prática do capítulo A margem de erro"
+title-slide-attributes:
+  data-background-image: ../midia/capas/margem.jpg
+  data-background-size: cover
+capitulo: 9
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/margem.jpg){.capa fig-alt="Oito intervalos horizontais cruzam uma linha verde; um deles não a alcança."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-09.html){.botao}
+[Ler o capítulo](margem.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| A conta do erro padrão | A amostra de 30 postos, passo a passo |
+| 95 de cada 100 | Mil amostras e os intervalos que erram |
+| O preço da raiz | O que se ganha ao quadruplicar a amostra |
+| Planejar | Uma pesquisa com orçamento |
+
+::: {.destaque}
+Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-09/capitulo09.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Teste 1: a conta
+
+Uma amostra sorteada de 30 postos tem média de R\$ 5,93 e desvio de R\$ 0,37.
+
+::: {.destaque .decisao}
+**Preveja:** o intervalo de confiança vai conter o valor verdadeiro, 5,97?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+O erro padrão é 0,07 e a margem, 0,14. O intervalo vai de **5,79 a 6,07** e contém 5,97.
+
+</details>
+
+## Teste 2: mil amostras
+
+::: {.destaque .decisao}
+**Preveja:** de mil intervalos de 95%, quantos não conterão 5,97?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Perto de **50**, ou um pouco menos: como 30 postos já são uma boa parte dos 236, a amostra erra menos do que a fórmula supõe.
+
+</details>
+
+## Teste 3: quatro vezes mais
+
+::: {.destaque .decisao}
+**Preveja:** ouvindo 400 pessoas em vez de 100, a margem de uma porcentagem cai de 10 pontos para quanto?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Para **5 pontos**: a metade. Para chegar a 2,5 seriam 1.600 pessoas.
+
+</details>
+
+## Teste 4: o seu orçamento
+
+Cada entrevista custa R\$ 15. Escolha a margem que quer e veja a amostra e o custo.
+
+::: {.destaque .decisao}
+**Preveja:** com R\$ 6 mil, que margem você consegue?
+:::
+
+Depois escreva a frase do plano: quantas pessoas, sorteadas de que lista, com que margem e a que custo.
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As quatro previsões e os quatro resultados preenchidos.
+2. A frase do teste 4.
+3. A **decisão**: vale a pena pagar quatro vezes mais por metade da margem? Em que caso?
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+:::
+:::
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+:::

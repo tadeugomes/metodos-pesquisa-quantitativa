@@ -1,0 +1,51 @@
+```{=html}
+<div class="sim" id="porc-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Contar as lojas: <select id="porc-cima"><option value="grande">grandes</option><option value="pequena">pequenas</option><option value="media">de porte médio na capital</option></select></label>
+    <span>entre as lojas</span>
+    <button type="button" data-base="rede">da rede</button>
+    <button type="button" data-base="capital">da capital</button>
+    <button type="button" data-base="porte">desse porte</button>
+  </div>
+  <div class="rolo"><svg id="porc-svg" viewBox="0 0 1100 200" role="img" aria-label="Doze lojas; as do grupo de comparação ficam com contorno e as contadas, preenchidas"></svg></div>
+  <div class="sim-nums" aria-live="polite">
+    <div class="n-pessoa">contadas<b id="porc-n"></b></div>
+    <div class="n-maquina">grupo de comparação<b id="porc-t"></b></div>
+    <div class="n-ok">porcentagem<b id="porc-p"></b></div>
+  </div>
+  <p class="sim-fala" id="porc-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Âmbar: as lojas contadas. Contorno azul: o grupo de comparação. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("porc-sim"), $ = s => raiz.querySelector(s), svg = $("#porc-svg");
+  const { br, cria, limpar } = Sim;
+  const LOJAS = "pequena pequena media media grande grande media media media media media media".split(" ")
+    .map((porte, i) => ({ nome: "L" + String(i + 1).padStart(2, "0"), porte, capital: i < 6 }));
+  const PORTE = { pequena: "pequenas", media: "de porte médio", grande: "grandes" };
+  let base = "rede";
+  function desenhar() {
+    const porte = $("#porc-cima").value;
+    const contada = l => l.porte === porte && l.capital;
+    const grupo = l => base === "rede" || (base === "capital" ? l.capital : l.porte === porte);
+    const n = LOJAS.filter(contada).length, t = LOJAS.filter(grupo).length;
+    limpar(svg);
+    cria(svg, "text", { x: 270, y: 24, "text-anchor": "middle", "font-size": 24, "font-weight": 700, fill: "currentColor" }, "Capital");
+    cria(svg, "text", { x: 830, y: 24, "text-anchor": "middle", "font-size": 24, "font-weight": 700, fill: "currentColor" }, "Interior");
+    LOJAS.forEach((l, i) => {
+      const x = 8 + i * 90 + (i > 5 ? 20 : 0), h = { pequena: 70, media: 100, grande: 130 }[l.porte], dentro = grupo(l);
+      cria(svg, "rect", { x, y: 170 - h, width: 74, height: h, rx: 8, "stroke-width": dentro ? 6 : 2, opacity: dentro ? 1 : .35,
+        fill: contada(l) ? "var(--pessoa)" : "var(--linha)", stroke: dentro ? "var(--maquina)" : "var(--linha)" });
+      cria(svg, "text", { x: x + 37, y: 195, "text-anchor": "middle", "font-size": 21, fill: "var(--fraco)" }, l.nome);
+    });
+    $("#porc-n").textContent = n; $("#porc-t").textContent = t; $("#porc-p").textContent = br(100 * n / t, 1) + "%";
+    $("#porc-fala").innerHTML = "<strong>" + n + " de " + t + "</strong> lojas " +
+      { rede: "da rede são " + PORTE[porte] + (porte === "media" ? " e ficam na capital" : ""), capital: "da capital são " + PORTE[porte], porte: PORTE[porte] + " ficam na capital" }[base] + ".";
+    raiz.querySelectorAll("[data-base]").forEach(b => b.setAttribute("aria-pressed", b.dataset.base === base));
+  }
+  raiz.querySelectorAll("[data-base]").forEach(b => b.addEventListener("click", () => { base = b.dataset.base; desenhar(); }));
+  $("#porc-cima").addEventListener("change", desenhar);
+  desenhar();
+})();
+</script>
+```

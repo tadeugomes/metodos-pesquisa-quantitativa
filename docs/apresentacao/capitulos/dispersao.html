@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.25">
+
+  <meta name="author" content="Tadeu Gomes Teixeira">
+  <title>Dispersão: o que a média esconde</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <script>
+  // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
+  window.Sim = (function () {
+    const NS = "http://www.w3.org/2000/svg";
+    const br = (n, c = 0) => {
+      if (Math.abs(n) < 0.5 * 10 ** -c) n = 0;
+      return n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }).replace("-", "−");
+    };
+    const cria = (pai, nome, attrs = {}, frase) => {
+      const e = document.createElementNS(NS, nome);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (frase !== undefined) e.textContent = frase;
+      return pai.appendChild(e);
+    };
+    const limpar = e => { while (e.firstChild) e.firstChild.remove(); };
+    // sorteio com semente: a mesma semente dá sempre a mesma sequência
+    const sorteio = semente => () => {
+      semente = (semente + 0x6D2B79F5) | 0;
+      let t = Math.imul(semente ^ (semente >>> 15), 1 | semente);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const embaralhar = (v, acaso = Math.random) => {
+      v = v.slice();
+      for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(acaso() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+      return v;
+    };
+    const soma = v => v.reduce((s, x) => s + x, 0);
+    const media = v => soma(v) / v.length;
+    // resto = 0 divide por n (grupo inteiro); resto = 1 divide por n - 1 (amostra)
+    const desvio = (v, resto = 0) => { const m = media(v); return Math.sqrt(soma(v.map(x => (x - m) ** 2)) / (v.length - resto)); };
+    const quantil = (v, p) => {
+      const o = v.slice().sort((a, b) => a - b), i = (o.length - 1) * p, k = Math.floor(i);
+      return o[k] + (i - k) * ((o[k + 1] ?? o[k]) - o[k]);
+    };
+    const mediana = v => quantil(v, .5);
+    // área da curva normal à esquerda de z (Zelen e Severo; erro menor que 0,0000001)
+    const area = z => {
+      const t = 1 / (1 + .2316419 * Math.abs(z)), d = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+      const c = d * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+      return z > 0 ? 1 - c : c;
+    };
+    // valor-p, para os dois lados, da distribuição t com gl graus de liberdade (regra de Simpson)
+    const valorT = (t, gl) => {
+      t = Math.abs(t); if (gl > 2000) return 2 * (1 - area(t));
+      const f = x => (1 + x * x / gl) ** (-(gl + 1) / 2);
+      const integral = (a, b, n = 400) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
+      // toda a metade direita, com x = tan(u), para fechar em infinito
+      const g = u => { const c = Math.cos(u); return c < 1e-9 ? 0 : f(Math.tan(u)) / (c * c); };
+      const n = 2000, h = Math.PI / 2 / n; let m = g(0); for (let i = 1; i < n; i++) m += (i % 2 ? 4 : 2) * g(i * h); m *= h / 3;
+      return Math.max(0, 1 - integral(0, t) / m);
+    };
+    const ponto = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    // arrastar com mouse ou toque, e mover pelas setas: aoMover({x, y}) e aoTecla(dx, dy)
+    const arrastar = (svg, alvo, aoMover, aoTecla) => {
+      alvo.style.touchAction = "none"; alvo.style.cursor = "grab";
+      alvo.addEventListener("pointerdown", e => { alvo.setPointerCapture(e.pointerId); if (alvo.focus) alvo.focus({ preventScroll: true }); e.preventDefault(); });
+      alvo.addEventListener("pointermove", e => { if (alvo.hasPointerCapture(e.pointerId)) aoMover(ponto(svg, e)); });
+      if (aoTecla) alvo.addEventListener("keydown", e => {
+        const p = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+        if (p) { e.preventDefault(); aoTecla(p[0], p[1]); }
+      });
+    };
+    // eixo horizontal com marcas
+    const eixo = (g, X, marcas, y, casas = 0, tam = 22) => {
+      cria(g, "line", { x1: X(marcas[0]), x2: X(marcas[marcas.length - 1]), y1: y, y2: y, stroke: "var(--linha)", "stroke-width": 3 });
+      marcas.forEach(m => cria(g, "text", { x: X(m), y: y + tam + 5, "text-anchor": "middle", "font-size": tam, fill: "var(--fraco)" }, br(m, casas)));
+    };
+    // na apresentação, setas e espaço usados num simulador não trocam de tela
+    document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".sim").forEach(s =>
+      s.addEventListener("keydown", e => { if (/^(Arrow|Page| $|Home|End)/.test(e.key)) e.stopPropagation(); })));
+    // preço médio da gasolina em 2025 nos 236 postos: {cidade: [preços]}, gravado por ferramentas/figuras.py
+    const POSTOS = {"São Luís":[5.741,5.716,5.662,5.84,5.516,5.791,5.724,5.659,5.617,5.705,5.672,5.752,5.667,5.652,5.732,5.693,5.753,5.685,5.818,5.639,5.733,5.717,5.748,5.648,5.689,5.646,5.704,5.655,5.519,6.133,5.615,5.738,5.56,5.598,5.71,5.765,5.755,5.83,5.751,5.694,5.61,5.762,5.837,5.697,5.698,5.642,5.767,5.53,5.77,5.39,5.608,5.527,5.895,5.614,5.62,6.367,5.739,5.8,5.65,5.707,5.78,5.657,5.797,5.68,5.89,5.793,5.64,5.77,5.89,5.69,5.857,5.69,5.692,5.95,5.807,5.69,5.813,5.55,5.774,5.64,5.777,5.642,5.785,5.775,5.84,5.727,5.767,5.55,5.66,5.68,5.65,5.668,5.89,5.65,5.678,5.64,5.59,5.79,5.807,5.842,5.68],"São José de Ribamar":[5.645,5.682,5.659,5.801,5.733,5.689,5.72,5.677,5.695,5.716,5.604,5.705,5.639,5.581,5.842,5.584,5.759,5.51,5.594,5.582,5.59,5.662,5.644,5.59,5.59,5.5,5.59,5.59,5.75,5.545],"Imperatriz":[6.366,6.315,6.979,7.008,6.969,6.798,6.384,5.934,5.934,6.241,6.124,6.314,6.234,6.71,6.35,6.19,6.007,6.119,6.282,6.182,6.217,5.99,6.254,5.99,6.23,6.39,6.99],"Presidente Dutra":[6.032,6.084,6.286,6.129,6.132,6.35,6.058,6.201,5.905,6.259,6.236,6.203,6.205,6.183,6.217,6.219,6.268,5.922,6.007],"Barra do Corda":[6.194,6.236,6.566,6.23,6.285,6.253,5.979,6.268,6.241,6.274,6.178,6.289],"Balsas":[6.714,6.671,6.786,6.717,6.761,6.669,6.978,6.67,6.79,6.794,6.786],"Açailândia":[6.484,6.511,6.492,6.644,6.522,6.535,6.514,6.465,6.014,6.39],"Bacabal":[5.747,5.753,6.35,5.771,5.899,5.831,5.834,5.931,5.738],"Codó":[6.548,6.546,6.605,6.61,6.564,6.577,6.546,6.496],"Pinheiro":[6.181,6.434,6.106,6.046,6.163,6.106,6.092,6.13],"Amarante do Maranhão":[5.99]}; /*postos*/
+    return { POSTOS, br, cria, limpar, sorteio, embaralhar, soma, media, desvio, quantil, mediana, area, valorT, ponto, arrastar, eixo };
+  })();
+  </script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="../midia/capas/dispersao.jpg" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title">Dispersão: o que a média esconde</h1>
+  <p class="subtitle">Os casos são parecidos entre si?</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Tadeu Gomes Teixeira 
+</div>
+</div>
+</div>
+
+</section>
+<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Antes de começar</h2>
+<p>Este capítulo usa uma ideia que você já tem: a <strong>média</strong>. Responda sem consultar.</p>
+<ol type="1">
+<li>Quatro lojas venderam 10, 20, 30 e 40. Qual é a média?</li>
+<li>Se a loja de 40 passar a vender 80, a média muda? E a mediana?</li>
+<li>A média de um grupo é 5. Isso garante que alguém do grupo tenha 5?</li>
+</ol>
+<details>
+<summary>
+Abrir as respostas
+</summary>
+<ol type="1">
+<li><strong>25</strong>: 100 dividido por 4.</li>
+<li>A média sobe para <strong>35</strong>. A mediana continua em <strong>25</strong>, porque o meio da lista não mudou.</li>
+<li><strong>Não.</strong> Metade pode ter 0 e metade, 10. É desse ponto que o capítulo parte.</li>
+</ol>
+</details>
+</section>
+<section id="dispersao-caso" class="slide level2">
+<h2>Duas turmas, a mesma média</h2>
+<p>Uma empresa treinou duas turmas de atendentes, com oito pessoas cada. Na prova final, as duas tiveram <strong>média 5</strong>.</p>
+<div class="numeros">
+<div class="c-ok">
+<p><strong>Turma A</strong></p>
+<p><span class="numerao">5,0</span></p>
+<p>notas 0, 2, 4, 5, 5, 6, 8 e 10</p>
+</div>
+<div class="c-ok">
+<p><strong>Turma B</strong></p>
+<p><span class="numerao">5,0</span></p>
+<p>notas 4, 4,5, 5, 5, 5, 5, 5,5 e 6</p>
+</div>
+</div>
+<div class="destaque decisao">
+<p>O relatório diz: “as turmas aprenderam igual; um reforço único serve para as duas”. <strong>Você assinaria?</strong></p>
+</div>
+<div class="fonte">
+<p>Fonte: notas fictícias, em escala de 0 a 10. Elaboração própria.</p>
+</div>
+</section>
+<section id="o-reforço-único-erra-mais-em-qual-turma" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>O reforço único erra mais em qual turma?</h2>
+<p>O reforço será preparado para quem tirou <strong>5</strong>. Aposte antes de seguir.</p>
+<div class="cartoes">
+<div>
+<p><img data-src="../midia/icones/pessoa.png" alt=""></p>
+<p><strong>Turma A</strong></p>
+</div>
+<div>
+<p><img data-src="../midia/icones/pessoa.png" alt=""></p>
+<p><strong>Turma B</strong></p>
+</div>
+<div class="c-ok">
+<p><img data-src="../midia/icones/balanca.png" alt=""></p>
+<p><strong>Igual nas duas</strong></p>
+<p>A média é a mesma</p>
+</div>
+</div>
+<details>
+<summary>
+Abrir a resposta
+</summary>
+<p><strong>Turma A.</strong> O reforço é difícil demais para quem tirou 0 e inútil para quem tirou 10. Na turma B, todos estão perto de 5. A média é igual; o que muda é <strong>quanto as pessoas se afastam dela</strong>.</p>
+</details>
+</section>
+<section id="veja-a-distância-virar-um-número" class="slide level2 palco" data-background-color="#101a33">
+<h2>Veja a distância virar um número</h2>
+<video class="cena" src="../midia/distancias-viram-quadrados.mp4" poster="../midia/distancias-viram-quadrados.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Oito notas se afastam da média 5. Cada distância vira um quadrado. O quadrado médio tem área 8,75 e lado 2,96."></video>
+<p>As oito notas da turma A se afastam da média. Cada distância vira um quadrado. O lado do <strong>quadrado médio</strong> é 2,96: uma distância típica.</p>
+<div class="fonte">
+<p>Régua e quadrados na mesma escala. Fonte: notas fictícias da turma A. Elaboração própria.</p>
+</div>
+</section>
+<section id="experimente-espalhe-as-notas" class="slide level2">
+<h2>Experimente: espalhe as notas</h2>
+<p>Arraste as notas. <strong>Qual é o maior espalhamento possível sem tirar a média do 5?</strong></p>
+<style>
+#dispe-sim .dispe-nota { cursor: grab; touch-action: none; }
+#dispe-sim .dispe-nota:focus { outline: none; }
+#dispe-sim .dispe-nota:focus-visible circle { stroke: var(--pessoa); stroke-width: 6; }
+#dispe-sim .dispe-nums { display: flex; flex-wrap: wrap; gap: .6em; margin-top: .4em; }
+#dispe-sim .dispe-nums div { flex: 1 1 9em; border-radius: 12px; border: 3px solid var(--linha); text-align: center; padding: .2em; line-height: 1.25; }
+#dispe-sim .dispe-nums b { display: block; font-size: 1.5em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+</style>
+<div class="sim" id="dispe-sim" data-prevent-swipe="">
+  <div class="sim-modos">
+    <button type="button" data-notas="a">Turma A</button>
+    <button type="button" data-notas="b">Turma B</button>
+    <button type="button" data-notas="iguais">Todas iguais</button>
+    <label><input type="checkbox" id="dispe-trava" checked=""> manter a média em 5</label>
+  </div>
+  <svg id="dispe-svg" viewbox="0 0 1100 216" role="group" aria-label="Oito notas numa régua de 0 a 10. Arraste uma nota ou use as setas do teclado."></svg>
+  <div class="dispe-nums" aria-live="polite">
+    <div style="border-color: var(--ok); color: var(--ok)">média<b id="dispe-media"></b></div>
+    <div style="border-color: var(--distancia); color: var(--distancia)">espalhamento<b id="dispe-esp"></b></div>
+    <div>a maior menos a menor<b id="dispe-amp"></b></div>
+  </div>
+</div>
+<p class="fonte">Com a média travada, mover uma nota move outra na direção contrária. Faixa violeta: um espalhamento para cada lado. Notas fictícias. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("dispe-sim"), svg = raiz.querySelector("#dispe-svg");
+  const trava = raiz.querySelector("#dispe-trava");
+  const GRUPOS = { a: [0, 2, 4, 5, 5, 6, 8, 10], b: [4, 4.5, 5, 5, 5, 5, 5.5, 6], iguais: [5, 5, 5, 5, 5, 5, 5, 5] };
+  const br = (n, c) => n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+  // no celular a régua usa uma escala menor, para números e bolinhas não encolherem
+  const estreito = matchMedia("(max-width: 600px)").matches;
+  const ESCALA = estreito ? 44 : 98, MARGEM = estreito ? 30 : 60, CHAO = 180;
+  const X = v => MARGEM + v * ESCALA;
+  if (estreito) svg.setAttribute("viewBox", "0 0 500 216");
+  const cria = (nome, attrs, pai) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", nome);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return (pai || svg).appendChild(e);
+  };
+  let notas = GRUPOS.a.slice();
+
+  const faixa = cria("rect", { y: 30, height: CHAO - 30, fill: "var(--distancia)", opacity: .2, rx: 8 });
+  cria("line", { x1: X(0) - 20, x2: X(10) + 20, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 4 });
+  for (let n = 0; n <= 10; n++) {
+    cria("text", { x: X(n), y: 209, "text-anchor": "middle", "font-size": 24, fill: "var(--fraco)" }).textContent = n;
+  }
+  const linhaMedia = cria("line", { y1: 28, y2: CHAO, stroke: "var(--ok)", "stroke-width": 5 });
+  const rotuloMedia = cria("text", { y: 20, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "var(--ok)" });
+  rotuloMedia.textContent = "média";
+  const pontos = notas.map((_, i) => {
+    const g = cria("g", { class: "dispe-nota", tabindex: 0, role: "slider", "aria-valuemin": 0, "aria-valuemax": 10, "aria-label": "Nota " + (i + 1) });
+    cria("circle", { r: 26, fill: "transparent" }, g);
+    cria("circle", { r: 17, fill: "var(--maquina)" }, g);
+    return g;
+  });
+
+  function desenhar() {
+    const n = notas.length, media = notas.reduce((s, v) => s + v, 0) / n;
+    const esp = Math.sqrt(notas.reduce((s, v) => s + (v - media) ** 2, 0) / n);
+    const pilha = {};
+    notas.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).forEach(([v, i]) => {
+      const k = pilha[v] = (pilha[v] || 0) + 1;
+      // com muitas notas iguais, a pilha aperta para caber na régua
+      const iguais = notas.filter(o => o === v).length, passo = Math.min(34, 130 / iguais);
+      pontos[i].setAttribute("transform", "translate(" + X(v) + "," + (CHAO - 20 - (k - 1) * passo) + ")");
+      pontos[i].setAttribute("aria-valuenow", v);
+      pontos[i].setAttribute("aria-valuetext", br(v, v % 1 ? 1 : 0));
+    });
+    linhaMedia.setAttribute("x1", X(media)); linhaMedia.setAttribute("x2", X(media));
+    rotuloMedia.setAttribute("x", X(media));
+    const e = Math.max(0, media - esp), d = Math.min(10, media + esp);
+    faixa.setAttribute("x", X(e)); faixa.setAttribute("width", X(d) - X(e));
+    raiz.querySelector("#dispe-media").textContent = br(media, 2);
+    raiz.querySelector("#dispe-esp").textContent = br(esp, 2);
+    raiz.querySelector("#dispe-amp").textContent = br(Math.max(...notas) - Math.min(...notas), 1);
+  }
+
+  function levar(i, alvo) {
+    alvo = Math.min(10, Math.max(0, Math.round(alvo * 2) / 2));
+    if (!trava.checked) { notas[i] = alvo; return desenhar(); }
+    const par = notas.length - 1 - i, soma = notas[i] + notas[par];
+    alvo = Math.min(10, Math.max(0, alvo, soma - 10), soma);
+    notas[i] = alvo; notas[par] = soma - alvo;
+    desenhar();
+  }
+
+  pontos.forEach((g, i) => {
+    g.addEventListener("pointerdown", e => { g.setPointerCapture(e.pointerId); g.focus({ preventScroll: true }); e.preventDefault(); });
+    g.addEventListener("pointermove", e => {
+      if (!g.hasPointerCapture(e.pointerId)) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      levar(i, (p.x - MARGEM) / ESCALA);
+    });
+    g.addEventListener("keydown", e => {
+      const passo = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5 }[e.key];
+      if (!passo) return;
+      e.preventDefault(); e.stopPropagation(); // na apresentação, as setas trocariam de tela
+      levar(i, notas[i] + passo);
+    });
+  });
+  raiz.querySelectorAll("[data-notas]").forEach(b => b.addEventListener("click", () => { notas = GRUPOS[b.dataset.notas].slice(); desenhar(); }));
+  trava.addEventListener("change", () => { if (trava.checked) { notas = GRUPOS.a.slice(); desenhar(); } });
+  desenhar();
+})();
+</script>
+<details>
+<summary>
+Abrir a resposta
+</summary>
+<p><strong>5,00</strong>, com quatro notas 0 e quatro notas 10. Todos ficam a 5 pontos da média. O menor é <strong>zero</strong>, quando todas as notas são iguais.</p>
+</details>
+</section>
+<section id="primeira-tentativa-a-maior-menos-a-menor" class="slide level2">
+<h2>Primeira tentativa: a maior menos a menor</h2>
+<div class="versus">
+<div>
+<p><strong>Turma A</strong></p>
+<p>10 − 0 = <strong>10 pontos</strong></p>
+</div>
+<div class="lado-violeta">
+<p><strong>Turma B</strong></p>
+<p>6 − 4 = <strong>2 pontos</strong></p>
+</div>
+</div>
+<p>Essa diferença se chama <strong>amplitude</strong>. Ela separa as duas turmas, e a conta é imediata.</p>
+<div class="destaque atencao">
+<p><strong>O defeito:</strong> ela olha só para duas pessoas. Se quem tirou 10 faltasse à prova, a amplitude da turma A cairia de 10 para 8, sem que nenhuma outra nota mudasse.</p>
+</div>
+<div class="destaque decisao">
+<p>Precisamos de uma medida que ouça <strong>todas</strong> as pessoas da turma.</p>
+</div>
+<div class="fonte">
+<p>Fonte: adaptado de Anderson, Sweeney e Williams (2013). Notas fictícias.</p>
+</div>
+</section>
+<section id="segunda-tentativa-a-distância-até-a-média" class="slide level2">
+<h2>Segunda tentativa: a distância até a média</h2>
+<p>A distância de cada nota até a média se chama <strong>desvio</strong>. Na turma A:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Nota</th>
+<th>0</th>
+<th>2</th>
+<th>4</th>
+<th>5</th>
+<th>5</th>
+<th>6</th>
+<th>8</th>
+<th>10</th>
+<th>Soma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Desvio</strong></td>
+<td>−5</td>
+<td>−3</td>
+<td>−1</td>
+<td>0</td>
+<td>0</td>
+<td>+1</td>
+<td>+3</td>
+<td>+5</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Sem o sinal</strong></td>
+<td>5</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td><strong>18</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="versus">
+<div class="lado-risco">
+<p><strong>Somar os desvios não serve</strong></p>
+<p>Dá zero em qualquer grupo: quem está abaixo cancela quem está acima.</p>
+</div>
+<div class="lado-violeta">
+<p><strong>Sem o sinal, funciona</strong></p>
+<p>18 ÷ 8 = <strong>2,25</strong>. Em média, cada pessoa está a 2,25 pontos da média. É o <strong>desvio médio</strong>.</p>
+</div>
+</div>
+<div class="destaque">
+<p>O desvio médio é fácil de entender e pouco usado. Há outro jeito de tirar o sinal, que combina melhor com as contas dos próximos capítulos: <strong>elevar ao quadrado</strong>.</p>
+</div>
+<div class="fonte">
+<p>Fonte: adaptado de Anderson, Sweeney e Williams (2013). Notas fictícias.</p>
+</div>
+</section>
+<section id="o-nome-desvio-padrão" class="slide level2">
+<h2>O nome: desvio padrão</h2>
+<div class="destaque">
+<p><strong>Desvio padrão</strong> é a raiz quadrada da média dos quadrados dos desvios. Ele diz, na unidade dos dados, quanto os casos costumam se afastar da média (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+</div>
+<div class="numeros">
+<div class="c-violeta">
+<p><strong>Turma A</strong></p>
+<p><span class="numerao">2,96</span></p>
+<p>pontos: notas espalhadas</p>
+</div>
+<div class="c-violeta">
+<p><strong>Turma B</strong></p>
+<p><span class="numerao">0,56</span></p>
+<p>ponto: notas parecidas</p>
+</div>
+</div>
+<p>É o “espalhamento” que você mexeu no experimento. <strong>Quanto menor, mais parecidos são os casos.</strong> Se todos forem iguais, ele é zero.</p>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> a turma B pode receber um reforço único. A turma A precisa ser dividida em níveis.</p>
+</div>
+<div class="fonte">
+<p>Fonte: notas fictícias. Elaboração própria.</p>
+</div>
+</section>
+<section id="a-conta-aberta-passo-a-passo" class="slide level2">
+<h2>A conta aberta, passo a passo</h2>
+<p>Avance um passo por vez. Depois troque de turma e veja a mesma conta dar outro resultado.</p>
+<style>
+#dispc-sim .dispc-rolo { overflow-x: auto; }
+#dispc-sim table { width: 100%; border-collapse: collapse; margin: 0; font-variant-numeric: tabular-nums; }
+#dispc-sim th, #dispc-sim td { padding: .2em .4em; text-align: center; border: 0; border-bottom: 2px solid var(--linha); white-space: nowrap; }
+#dispc-sim th[scope="row"] { text-align: left; font-weight: 700; }
+#dispc-sim td:last-child { font-weight: 800; border-left: 3px solid var(--linha); position: sticky; right: 0; background: var(--folha); }
+#dispc-sim tr.dispc-oculta > * { visibility: hidden; }
+#dispc-sim tr.dispc-atual > * { background: color-mix(in srgb, var(--distancia) 16%, var(--folha)); }
+#dispc-sim .dispc-fala { min-height: 2.8em; margin: .4em 0 0; font-size: 1.05em; }
+#dispc-sim button[aria-pressed="true"] { background: var(--maquina); color: #ffffff; }
+</style>
+<div class="sim" id="dispc-sim" data-prevent-swipe="">
+  <div class="sim-modos">
+    <button type="button" data-turma="A" aria-pressed="true">Turma A</button>
+    <button type="button" data-turma="B" aria-pressed="false">Turma B</button>
+    <button type="button" class="pessoa-b" id="dispc-volta">Voltar</button>
+    <button type="button" class="pessoa-b" id="dispc-passo">Próximo passo</button>
+  </div>
+  <div class="dispc-rolo" tabindex="0" role="region" aria-label="A conta, passo a passo"><table id="dispc-tab"></table></div>
+  <p class="dispc-fala" id="dispc-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Notas fictícias. A página faz a conta. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("dispc-sim"), $ = s => raiz.querySelector(s);
+  const TURMAS = { A: [0, 2, 4, 5, 5, 6, 8, 10], B: [4, 4.5, 5, 5, 5, 5, 5.5, 6] };
+  const br = (n, c) => n.toLocaleString("pt-BR", { maximumFractionDigits: c, minimumFractionDigits: 0 });
+  const dois = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const sinal = n => (n > 0 ? "+" : n < 0 ? "−" : "") + br(Math.abs(n), 1);
+  let turma = "A", passo = 0;
+
+  function desenhar() {
+    const v = TURMAS[turma], n = v.length, m = v.reduce((s, x) => s + x, 0) / n;
+    const d = v.map(x => x - m), q = d.map(x => x * x), soma = q.reduce((s, x) => s + x, 0);
+    const vari = soma / n, dp = Math.sqrt(vari);
+    const linhas = [
+      ["Notas", v.map(x => br(x, 1)), "média " + br(m, 2)],
+      ["1. Distância até a média", d.map(sinal), "soma 0"],
+      ["2. Distância ao quadrado", q.map(x => br(x, 2)), "soma " + br(soma, 2)],
+      ["3. Média dos quadrados", v.map(() => ""), dois(vari)],
+      ["4. Raiz quadrada", v.map(() => ""), dois(dp)]
+    ];
+    const falas = [
+      "Oito notas e a média " + br(m, 2) + ". Quanto elas se afastam da média?",
+      "Quem está abaixo fica negativo; quem está acima, positivo. A soma é sempre zero: uns cancelam os outros.",
+      "Ao quadrado, o sinal some e ninguém se cancela. Quem está longe passa a pesar mais.",
+      br(soma, 2) + " ÷ " + n + " = " + dois(vari) + ". Esse número está em pontos ao quadrado, e ninguém tira nota em pontos ao quadrado.",
+      "A raiz volta para pontos: " + dois(dp) + ". É o desvio padrão da turma " + turma + "."
+    ];
+    $("#dispc-tab").innerHTML = linhas.map((l, i) =>
+      '<tr class="' + (i > passo ? "dispc-oculta" : i === passo ? "dispc-atual" : "") + '"' + (i > passo ? ' aria-hidden="true"' : "") + '><th scope="row">' + l[0] + "</th>" +
+      l[1].map(c => "<td>" + c + "</td>").join("") + "<td>" + l[2] + "</td></tr>").join("");
+    $("#dispc-fala").textContent = falas[passo];
+    $("#dispc-passo").disabled = passo === 4;
+    $("#dispc-volta").disabled = passo === 0;
+    raiz.querySelectorAll("[data-turma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.turma === turma));
+  }
+  $("#dispc-passo").addEventListener("click", () => { passo = Math.min(4, passo + 1); desenhar(); });
+  $("#dispc-volta").addEventListener("click", () => { passo = Math.max(0, passo - 1); desenhar(); });
+  raiz.querySelectorAll("[data-turma]").forEach(b => b.addEventListener("click", () => { turma = b.dataset.turma; desenhar(); }));
+  desenhar();
+})();
+</script>
+<div class="destaque">
+<p>O passo 3 tem nome próprio: <strong>variância</strong>. É um degrau; no relatório, use o desvio padrão.</p>
+</div>
+</section>
+<section id="a-fórmula-resume-o-que-você-já-fez" class="slide level2">
+<h2>A fórmula resume o que você já fez</h2>
+<p><span class="math display">\[\sigma = \sqrt{\frac{\sum (x_i - \mu)^2}{N}}\]</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Passo</th>
+<th>Na turma A</th>
+<th>Na fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Distância de cada nota até a média</td>
+<td>0 − 5 = −5, e assim por diante</td>
+<td><span class="math inline">\(x_i - \mu\)</span></td>
+</tr>
+<tr class="even">
+<td>2. Elevar ao quadrado e somar</td>
+<td>25 + 9 + 1 + 0 + 0 + 1 + 9 + 25 = 70</td>
+<td><span class="math inline">\(\sum (\;\;)^2\)</span></td>
+</tr>
+<tr class="odd">
+<td>3. Dividir pelo número de casos</td>
+<td>70 ÷ 8 = 8,75</td>
+<td><span class="math inline">\(\div\, N\)</span></td>
+</tr>
+<tr class="even">
+<td>4. Tirar a raiz</td>
+<td>2,96</td>
+<td><span class="math inline">\(\sqrt{\;\;}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(x_i\)</span> é cada nota, <span class="math inline">\(\mu\)</span> (mi) é a média, <span class="math inline">\(N\)</span> é o número de casos, <span class="math inline">\(\sum\)</span> (sigma maiúsculo) manda somar e <span class="math inline">\(\sigma\)</span> (sigma) é o desvio padrão.</p>
+<div class="fonte">
+<p>Fonte: adaptado de Anderson, Sweeney e Williams (2013).</p>
+</div>
+</section>
+<section id="uma-meta-só-para-doze-lojas" class="slide level2">
+<h2>Uma meta só para doze lojas?</h2>
+<p>Uma rede tem seis lojas na capital e seis no interior. Média mensal das duas: <strong>R$ 100 mil</strong>.</p>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Gráfico">
+<svg viewbox="0 0 1100 296" role="img" aria-label="Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital estão mais espalhadas." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
+<rect x="399.5" y="10" width="481.1" height="104" rx="8" fill="var(--distancia)" opacity=".2"></rect>
+<line x1="210" x2="1070" y1="114" y2="114" stroke="var(--linha)" stroke-width="3"></line>
+<line x1="640.0" x2="640.0" y1="10" y2="114" stroke="var(--ok)" stroke-width="4"></line>
+<text x="0" y="42" font-size="27" font-weight="800">Capital</text>
+<text x="0" y="72" font-size="22" fill="var(--ok)" font-weight="700">média 100,0</text>
+<text x="0" y="100" font-size="22" fill="var(--distancia)" font-weight="700">desvio 39,2</text>
+<circle cx="271.4" cy="100.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="455.7" cy="100.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="578.6" cy="100.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="701.4" cy="100.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="824.3" cy="100.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="1008.6" cy="100.0" r="11" fill="var(--maquina)"></circle>
+<rect x="600.3" y="138" width="79.3" height="104" rx="8" fill="var(--distancia)" opacity=".2"></rect>
+<line x1="210" x2="1070" y1="242" y2="242" stroke="var(--linha)" stroke-width="3"></line>
+<line x1="640.0" x2="640.0" y1="138" y2="242" stroke="var(--ok)" stroke-width="4"></line>
+<text x="0" y="170" font-size="27" font-weight="800">Interior</text>
+<text x="0" y="200" font-size="22" fill="var(--ok)" font-weight="700">média 100,0</text>
+<text x="0" y="228" font-size="22" fill="var(--distancia)" font-weight="700">desvio 6,5</text>
+<circle cx="578.6" cy="228.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="609.3" cy="228.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="640.0" cy="228.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="640.0" cy="205.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="670.7" cy="228.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="701.4" cy="228.0" r="11" fill="var(--maquina)"></circle>
+<text x="271.4" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">40</text>
+<text x="394.3" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">60</text>
+<text x="517.1" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">80</text>
+<text x="640.0" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">100</text>
+<text x="762.9" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">120</text>
+<text x="885.7" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">140</text>
+<text x="1008.6" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">160</text>
+</svg></div>
+<div class="fonte">
+<p>Um ponto por loja, em mil reais. Traço verde: média. Faixa violeta: um desvio padrão para cada lado. Fonte: <a href="https://github.com/tadeugomes/metodos-pesquisa-quantitativa/blob/main/dados/rede_12_lojas.csv">rede fictícia de 12 lojas</a>.</p>
+</div>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> a meta única serve ao interior, onde o desvio é de R$ 6,5 mil. Na capital, com desvio de R$ 39,2 mil, ela não serve: a menor loja fatura R$ 40 mil e a maior, R$ 160 mil. Ali, a meta precisa ser por loja.</p>
+</div>
+</section>
+<section id="o-que-varia-mais" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>O que varia mais?</h2>
+<p>Nas mesmas doze lojas, considerando a rede inteira:</p>
+<div class="numeros">
+<div class="c-violeta">
+<p><strong>Faturamento</strong></p>
+<p><span class="numerao">28,1</span></p>
+<p>mil reais de desvio padrão<br>
+média de 100 mil reais</p>
+</div>
+<div class="c-violeta">
+<p><strong>Funcionários</strong></p>
+<p><span class="numerao">2,8</span></p>
+<p>pessoas de desvio padrão<br>
+média de 10 pessoas</p>
+</div>
+</div>
+<p>O faturamento varia dez vezes mais que o número de funcionários?</p>
+<details>
+<summary>
+Abrir a resposta
+</summary>
+<p><strong>Não.</strong> Um número está em mil reais e o outro, em pessoas: não se comparam. Em proporção da média, os dois variam quase o mesmo, cerca de <strong>28%</strong>.</p>
+</details>
+</section>
+<section id="coeficiente-de-variação-a-dispersão-em-proporção" class="slide level2">
+<h2>Coeficiente de variação: a dispersão em proporção</h2>
+<div class="destaque" style="font-size:.95em">
+<p><strong>Coeficiente de variação (CV)</strong> é o desvio padrão dividido pela média, em porcentagem. Ele compara a dispersão de grandezas com unidades ou médias diferentes (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+</div>
+<div class="versus">
+<div>
+<p><strong>Faturamento:</strong> 28,1 ÷ 100 = <strong>28,1%</strong></p>
+</div>
+<div class="lado-violeta">
+<p><strong>Funcionários:</strong> 2,8 ÷ 10 = <strong>28,3%</strong></p>
+</div>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Para comparar</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A mesma grandeza, com médias próximas</td>
+<td>Desvio padrão</td>
+</tr>
+<tr class="even">
+<td>Unidades diferentes, ou médias muito diferentes</td>
+<td>Coeficiente de variação</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque atencao">
+<p>O CV só vale quando zero quer dizer “nada”: reais, pessoas, quilos. Graus Celsius não servem, porque zero grau não é ausência de temperatura.</p>
+</div>
+<div class="fonte">
+<p>Funcionários: 2,83 ÷ 10, com o desvio sem arredondar. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="no-mundo-real-vale-a-pena-pesquisar-o-preço" class="slide level2">
+<h2>No mundo real: vale a pena pesquisar o preço?</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Gráfico">
+<svg viewbox="0 0 1100 296" role="img" aria-label="Preço médio da gasolina em cada posto, em São Luís e em Imperatriz. Em Imperatriz os preços estão mais espalhados." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
+<rect x="351.8" y="10" width="116.6" height="104" rx="8" fill="var(--distancia)" opacity=".2"></rect>
+<line x1="210" x2="1070" y1="114" y2="114" stroke="var(--linha)" stroke-width="3"></line>
+<line x1="410.1" x2="410.1" y1="10" y2="114" stroke="var(--ok)" stroke-width="4"></line>
+<text x="0" y="42" font-size="27" font-weight="800">São Luís</text>
+<text x="0" y="72" font-size="22" fill="var(--ok)" font-weight="700">média 5,72</text>
+<text x="0" y="100" font-size="22" fill="var(--distancia)" font-weight="700">desvio 0,12</text>
+<circle cx="248.2" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="315.1" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="315.1" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="315.1" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="324.7" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="324.7" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="324.7" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="334.2" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="353.3" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="353.3" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="353.3" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="362.9" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="362.9" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="362.9" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="362.9" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="362.9" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="51.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="372.4" cy="42.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="51.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="42.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="33.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="23.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="382.0" cy="14.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="391.6" cy="51.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="51.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="42.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="33.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="23.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="401.1" cy="14.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="410.7" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="410.7" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="410.7" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="410.7" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="410.7" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="420.2" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="420.2" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="420.2" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="420.2" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="420.2" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="420.2" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="51.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="42.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="33.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="429.8" cy="23.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="439.3" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="439.3" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="439.3" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="439.3" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="439.3" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="60.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="448.9" cy="51.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="458.4" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="458.4" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="468.0" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="468.0" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="468.0" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="468.0" cy="79.0" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="468.0" cy="69.8" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="477.6" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="487.1" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="487.1" cy="97.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="487.1" cy="88.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="496.7" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="525.3" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="611.3" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="716.4" cy="106.6" r="4.4" fill="var(--maquina)"></circle>
+<rect x="555.6" y="138" width="313.8" height="104" rx="8" fill="var(--distancia)" opacity=".2"></rect>
+<line x1="210" x2="1070" y1="242" y2="242" stroke="var(--linha)" stroke-width="3"></line>
+<line x1="712.5" x2="712.5" y1="138" y2="242" stroke="var(--ok)" stroke-width="4"></line>
+<text x="0" y="170" font-size="27" font-weight="800">Imperatriz</text>
+<text x="0" y="200" font-size="22" fill="var(--ok)" font-weight="700">média 6,35</text>
+<text x="0" y="228" font-size="22" fill="var(--distancia)" font-weight="700">desvio 0,33</text>
+<circle cx="515.8" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="515.8" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="544.4" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="544.4" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="544.4" cy="216.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="601.8" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="601.8" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="630.4" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="640.0" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="649.6" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="659.1" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="659.1" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="659.1" cy="216.2" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="668.7" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="678.2" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="697.3" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="697.3" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="706.9" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="716.4" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="726.0" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="726.0" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="878.9" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="926.7" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="1003.1" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="1012.7" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="1022.2" cy="234.6" r="4.4" fill="var(--maquina)"></circle>
+<circle cx="1022.2" cy="225.4" r="4.4" fill="var(--maquina)"></circle>
+<text x="257.8" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">5,40</text>
+<text x="353.3" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">5,60</text>
+<text x="448.9" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">5,80</text>
+<text x="544.4" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,00</text>
+<text x="640.0" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,20</text>
+<text x="735.6" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,40</text>
+<text x="831.1" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,60</text>
+<text x="926.7" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,80</text>
+<text x="1022.2" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">7,00</text>
+</svg></div>
+<div class="fonte">
+<p>Preço médio da gasolina comum em 2025, em reais por litro. Um ponto por posto: 101 postos em São Luís e 27 em Imperatriz. Fonte: ANP (2025).</p>
+</div>
+<p>As médias são diferentes, então o <strong>CV</strong> decide a comparação: <strong>2,1%</strong> em São Luís e <strong>5,2%</strong> em Imperatriz.</p>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> para uma frota em Imperatriz, escolher o posto faz mais diferença: ali os preços variam mais que o dobro, em proporção da média.</p>
+</div>
+</section>
+<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
+<h2>A frase que vai para o relatório</h2>
+<div class="versus">
+<div class="lado-risco">
+<p><strong>Não diz o bastante</strong></p>
+<p>“O preço médio da gasolina em Imperatriz foi de R$ 6,35.”</p>
+<p>Quem lê imagina que todos os postos cobram perto disso.</p>
+</div>
+<div class="lado-ok">
+<p><strong>Centro e dispersão juntos</strong></p>
+<p>“Em 2025, o preço médio da gasolina nos 27 postos pesquisados em Imperatriz foi de R$ 6,35, com desvio padrão de R$ 0,33 (ANP, 2025).”</p>
+</div>
+</div>
+<div class="destaque atencao">
+<p><strong>O que a frase não diz:</strong> que a gasolina está cara, nem por que os preços diferem. Desvio alto mostra que há diferença; a causa pede outra investigação.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
+</div>
+</section>
+<section id="atenção-desvio-alto-não-é-defeito" class="slide level2">
+<h2>Atenção: desvio alto não é defeito</h2>
+<div class="cartoes">
+<div class="c-risco">
+<p><img data-src="../midia/icones/balanca.png" alt=""></p>
+<p><strong>Peso do pacote de café</strong></p>
+<p>Desvio alto é problema: o cliente paga por 500 g e leva 470 g.</p>
+</div>
+<div class="c-ok">
+<p><img data-src="../midia/icones/moedas.png" alt=""></p>
+<p><strong>Preço entre postos</strong></p>
+<p>Desvio alto é oportunidade: pesquisar compensa.</p>
+</div>
+<div class="c-pessoa">
+<p><img data-src="../midia/icones/pessoa.png" alt=""></p>
+<p><strong>Salários da empresa</strong></p>
+<p>Desvio alto pede pergunta: são cargos diferentes ou pessoas no mesmo cargo?</p>
+</div>
+</div>
+<div class="destaque atencao">
+<p><strong>Mecanismo do erro:</strong> o desvio padrão mede diferença, e não qualidade. Quem decide se a diferença é boa ou ruim é a pergunta de gestão.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria.</p>
+</div>
+</section>
+<section id="atenção-a-planilha-tem-duas-funções" class="slide level2">
+<h2>Atenção: a planilha tem duas funções</h2>
+<p>No Excel, as notas da turma A dão dois resultados:</p>
+<div class="numeros">
+<div class="c-ok">
+<p><strong><code>DESVPAD.P</code></strong></p>
+<p><span class="numerao">2,96</span></p>
+<p>os dados são o <strong>grupo inteiro</strong><br>
+divide por 8</p>
+</div>
+<div class="c-pessoa">
+<p><strong><code>DESVPAD.A</code></strong></p>
+<p><span class="numerao">3,16</span></p>
+<p>os dados são <strong>uma parte</strong> do grupo<br>
+divide por 7</p>
+</div>
+</div>
+<p>As oito notas são a turma toda, então vale a primeira. O motivo da segunda aparece quando estudarmos o que uma parte diz sobre o todo.</p>
+<div class="destaque decisao">
+<p><strong>Antes de clicar, pergunte:</strong> tenho todos os casos ou só uma parte deles? Escreva no relatório qual função usou.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, com as notas fictícias da turma A.</p>
+</div>
+</section>
+<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Posso seguir?</h2>
+<ol type="1">
+<li>Dois fornecedores entregam em 10 dias, em média. O desvio do primeiro é de 1 dia; o do segundo, de 6. Qual você escolhe para um item que não pode faltar?</li>
+<li>Todos os vendedores bateram exatamente 50 vendas. Qual é o desvio padrão?</li>
+<li>O desvio do salário é de R$ 800 e o da idade, de 9 anos. O salário varia mais?</li>
+</ol>
+<details>
+<summary>
+Abrir as respostas
+</summary>
+<ol type="1">
+<li><strong>O primeiro.</strong> A média é igual, mas ele é previsível: os prazos ficam perto de 10 dias.</li>
+<li><strong>Zero.</strong> Ninguém se afasta da média.</li>
+<li><strong>Não dá para dizer.</strong> As unidades são diferentes. Divida cada desvio pela sua média e compare os CVs.</li>
+</ol>
+</details>
+<p>Errou alguma? Volte ao <a href="#/experimente-espalhe-as-notas">experimento</a> ou à <a href="#/a-conta-aberta-passo-a-passo">conta aberta</a> antes de seguir.</p>
+</section>
+<section id="agora-é-com-você" class="slide level2">
+<h2>Agora é com você</h2>
+<div class="lado">
+<div>
+<p>Na <a href="../capitulos/atividade-04.html">atividade prática</a>, você testa as três ideias no Colab, sem escrever código: prevê, executa e confere.</p>
+<p><strong>No seu projeto:</strong> escolha uma variável numérica da sua base, calcule a média e o desvio padrão e escreva a frase com os dois juntos.</p>
+<div class="destaque">
+<p><strong>Critério:</strong> a frase traz a média, o desvio padrão, a unidade, o número de casos e a fonte.</p>
+</div>
+</div>
+<div>
+<p><img data-src="../midia/icones/alvo.png" alt=""></p>
+</div>
+</div>
+<p><strong>A seguir:</strong> o desvio padrão diz <em>quanto</em> os casos se espalham. Falta ver <em>como</em>: juntos num lado, com uma ponta longa, em dois blocos. É a forma dos dados.</p>
+</section>
+<section id="palavras-deste-capítulo" class="slide level2">
+<h2>Palavras deste capítulo</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palavra</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dispersão</td>
+<td>Quanto os casos se afastam uns dos outros e do centro</td>
+</tr>
+<tr class="even">
+<td>Amplitude</td>
+<td>O maior valor menos o menor</td>
+</tr>
+<tr class="odd">
+<td>Desvio</td>
+<td>A distância de um caso até a média, com sinal</td>
+</tr>
+<tr class="even">
+<td>Desvio médio</td>
+<td>A média das distâncias, sem o sinal</td>
+</tr>
+<tr class="odd">
+<td>Variância</td>
+<td>A média dos quadrados dos desvios</td>
+</tr>
+<tr class="even">
+<td><strong>Desvio padrão</strong></td>
+<td>A raiz da variância; uma distância típica até a média, na unidade dos dados</td>
+</tr>
+<tr class="odd">
+<td><strong>Coeficiente de variação</strong></td>
+<td>O desvio padrão dividido pela média, em porcentagem</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="referências" class="slide level2">
+<h2>Referências</h2>
+<div class="referencias">
+<p>AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). <strong>Série histórica de preços de combustíveis</strong>. Brasília, DF: ANP, 2025. Disponível em: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis" class="uri">https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis</a>. Acesso em: 28 set. 2026.</p>
+<p>ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. <strong>Estatística aplicada à administração e economia</strong>. 3. ed.&nbsp;São Paulo: Cengage Learning, 2013.</p>
+</div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p><a href="../../index.html">Ler como livro</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 4.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+    (function () {
+      const videos = [...document.querySelectorAll("video.cena")];
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        videos.forEach(v => v.removeAttribute("data-autoplay"));
+        return;
+      }
+      if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+      const olho = new IntersectionObserver(itens => itens.forEach(i => {
+        if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+      }), { threshold: 0.5 });
+      videos.forEach(v => olho.observe(v));
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiada");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiada");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

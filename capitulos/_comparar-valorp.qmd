@@ -1,0 +1,38 @@
+```{=html}
+<div class="sim" id="valp-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Diferença observada: <input type="range" id="valp-d" min="0" max="6" step="1" value="2"> <b id="valp-dv"></b></label>
+    <label>Linha de corte: <select id="valp-a"><option value="10">10%</option><option value="5" selected>5%</option><option value="1">1%</option></select></label>
+  </div>
+  <div class="rolo"><svg id="valp-svg" viewBox="0 0 1100 250" role="img" aria-label="Diferenças que o acaso faz, com as tão grandes quanto a observada em vermelho"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-risco">sorteios tão extremos<b id="valp-c"></b></div><div class="n-risco">valor-p<b id="valp-p"></b></div><div class="n-pessoa">decisão<b id="valp-h"></b></div></div>
+</div>
+<p class="fonte">Os 924 modos de dividir as 12 lojas em dois grupos de 6. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("valp-sim"), $ = s => raiz.querySelector(s), svg = $("#valp-svg"), { br, cria, limpar } = Sim;
+  const V = [8, 12, 9, 15, 11, 11, 5, 7, 3, 9, 6, 6], TOTAL = 102, conta = {}, X = d => 550 + d * 78, CHAO = 212;
+  for (let m = 0; m < 4096; m++) {
+    let n = 0, s = 0; for (let i = 0; i < 12; i++) if (m >> i & 1) { n++; s += V[i]; }
+    if (n === 6) { const k = 2 * s - TOTAL; conta[k] = (conta[k] || 0) + 1; }
+  }
+  const topo = Math.max(...Object.values(conta));
+  function desenhar() {
+    const d = +$("#valp-d").value, a = +$("#valp-a").value; let extremos = 0;
+    limpar(svg);
+    Object.entries(conta).forEach(([k, c]) => {
+      const x = k / 6, h = c / topo * 175, fora = Math.abs(k) >= d * 6; if (fora) extremos += c;
+      cria(svg, "rect", { x: X(x) - 11, y: CHAO - h, width: 22, height: h, fill: fora ? "var(--risco)" : "var(--maquina)" });
+    });
+    cria(svg, "line", { x1: 60, x2: 1040, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 3 });
+    for (let i = -6; i <= 6; i++) cria(svg, "text", { x: X(i), y: CHAO + 28, "text-anchor": "middle", "font-size": 22, fill: "var(--fraco)" }, br(i));
+    [...new Set([-d, d])].forEach(v => cria(svg, "line", { x1: X(v), x2: X(v), y1: 10, y2: CHAO, stroke: "var(--pessoa)", "stroke-width": 4, "stroke-dasharray": "9 6" }));
+    const p = extremos / 924 * 100;
+    $("#valp-dv").textContent = br(d) + (d === 1 ? " venda" : " vendas"); $("#valp-c").textContent = br(extremos) + " de 924";
+    $("#valp-p").textContent = p === 0 ? "menos de 0,1%" : br(p, 1) + "%"; $("#valp-h").textContent = p < a ? "rejeite H0" : "não rejeite";
+  }
+  raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
+  desenhar();
+})();
+</script>
+```

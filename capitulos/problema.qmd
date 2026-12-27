@@ -1,0 +1,281 @@
+---
+title: "Do assunto ao problema de pesquisa"
+subtitle: "Que pergunta os dados podem responder?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/problema.jpg
+  data-background-size: cover
+capitulo: 3
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/problema.jpg){.capa fig-alt="Blocos passando por um funil até virar um só."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/problema.html){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a ideia de **variável**. Responda sem consultar.
+
+1. "Setor da empresa" é nominal, ordinal ou quantitativa?
+2. Como você mediria "porte da empresa"?
+3. "Empresa que deu certo" já é uma variável?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Nominal.** Os setores são nomes sem ordem.
+2. Pelo número de pessoas ocupadas, pela faixa de pessoal ou pela receita. **A escolha precisa ser escrita.**
+3. **Ainda não.** Falta dizer como se mede: sobreviver três anos? Dar lucro?
+
+</details>
+
+## "Quero pesquisar marketing digital" {#problema-caso}
+
+Um estudante apresenta a ideia ao chefe do estágio, dono de uma rede de lojas. O diálogo dura pouco:
+
+::: {.versus}
+::: {}
+**Estudante**
+
+"Vou pesquisar marketing digital."
+:::
+::: {.lado-pessoa}
+**Dono da rede**
+
+"Ótimo. E o que eu vou saber quando você terminar?"
+:::
+:::
+
+::: {.destaque .decisao}
+**O que o estudante deveria responder?** Marketing digital é um assunto. Ninguém consegue dizer quando ele foi respondido.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Qual destas já dá para pesquisar?  {.pergunta background-color="#101a33"}
+
+1. O marketing digital
+2. O marketing digital funciona?
+3. Como conscientizar os lojistas sobre marketing digital?
+4. Entre as lojas de roupa de São Luís, as que anunciam em rede social vendem mais que as que não anunciam?
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Só a 4.** A primeira é um assunto. A segunda não diz onde, para quem, nem o que é "funcionar". A terceira pede uma ação, e não uma descoberta. A quarta diz quem será observado, onde e o que será comparado.
+
+</details>
+
+## Assunto não é problema
+
+::: {.destaque}
+**Problema de pesquisa** é uma pergunta delimitada que pode ser respondida com dados (adaptado de GIL, 2022).
+:::
+
+O caminho entre os dois é um **funil**: a cada passo, perde-se amplitude e ganha-se precisão.
+
+::: {.fluxo}
+::: {}
+**Assunto**
+
+Abertura de empresas
+:::
+::: {}
+**Recorte**
+
+Sobrevivência de lojas no Maranhão
+:::
+::: {.c-pessoa}
+**Variáveis**
+
+Porte e tempo de vida
+:::
+::: {.c-ok}
+**Problema**
+
+No comércio do Maranhão, as empresas maiores duram mais que as menores?
+:::
+:::
+
+::: {.destaque .decisao}
+**Quatro perguntas para descer o funil:** quem ou o quê? Onde? Quando? Comparado com quê?
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2022).
+:::
+
+## Experimente: desça o funil
+
+Escolha uma opção em cada passo. **Veja a pergunta ficar respondível.**
+
+{{< include _problema-funil.qmd >}}
+
+## Três perguntas que parecem iguais
+
+| Tipo | Exemplo | Os dados respondem? |
+|---|---|---|
+| **De como fazer** | "Como aumentar a produtividade da equipe?" | Não sozinhos: pedem um plano de ação |
+| **De valor** | "A empresa deve adotar o trabalho remoto?" | Não: a resposta depende do que se considera bom |
+| **De pesquisa** | "Equipes remotas entregam no prazo com a mesma frequência que as presenciais?" | **Sim** |
+
+::: {.destaque}
+As duas primeiras são perguntas legítimas de gestão. A pesquisa responde à terceira, e a resposta **ajuda** a decidir as outras.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Gil (2022).
+:::
+
+## Seis perguntas para testar o seu problema
+
+| Regra | Pergunte |
+|---|---|
+| 1. É uma pergunta | Termina com ponto de interrogação? |
+| 2. É clara | Cada palavra tem um jeito de ser medida? |
+| 3. Trata de fatos | Está livre de "melhor", "deve", "ideal"? |
+| 4. Tem solução | Existe uma base que responderia? |
+| 5. Tem tamanho viável | Diz quem, onde e quando? |
+| 6. É ética | Alguém pode ser prejudicado pela pesquisa? |
+
+::: {.destaque .decisao}
+**O teste mais rápido é o 4:** se você não sabe que tabela responderia à pergunta, ela ainda não está pronta.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Gil (2022).
+:::
+
+## Diga o que cada palavra quer dizer
+
+**Definição operacional** é a que diz como o conceito é medido (GIL, 2022).
+
+| No problema | Definição operacional |
+|---|---|
+| "Empresa maior" | Tem 10 ou mais pessoas ocupadas assalariadas |
+| "Durou" | Estava ativa três anos depois de nascer |
+| "Anuncia em rede social" | Pagou ao menos um anúncio nos últimos 30 dias |
+| "Vende mais" | Tem faturamento mensal maior |
+
+::: {.destaque .atencao}
+**Alguém pode discordar da sua definição.** Isso é bom: quem discorda sabe exatamente de quê. Sem definição, cada leitor imagina uma pesquisa diferente.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2022).
+:::
+
+## Do problema aos objetivos
+
+::: {.destaque}
+O **objetivo geral** diz o que a pesquisa vai fazer para responder ao problema. Os **objetivos específicos** são os passos, e cada um vira uma análise (adaptado de GIL, 2022).
+:::
+
+| | No exemplo |
+|---|---|
+| **Problema** | No comércio do Maranhão, as empresas maiores duram mais que as menores? |
+| **Objetivo geral** | Analisar a relação entre porte e sobrevivência das empresas do comércio do Maranhão |
+| **Específico 1** | Descrever a sobrevivência em cada faixa de porte |
+| **Específico 2** | Comparar a sobrevivência entre as faixas |
+
+::: {.destaque .atencao}
+**Objetivo sem análise é promessa.** Para cada específico, diga que tabela ou gráfico ele vai gerar.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O verbo denuncia
+
+::: {.cartoes}
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Dá para conferir**
+
+descrever, comparar, medir, identificar, verificar
+:::
+::: {.c-pessoa}
+![](../midia/icones/bolha.png){alt=""}
+
+**Vago**
+
+entender, conhecer, estudar, refletir
+
+*Como saber se terminou?*
+:::
+::: {.c-risco}
+![](../midia/icones/ferramenta.png){alt=""}
+
+**É outra coisa**
+
+conscientizar, melhorar, propor
+
+*Isso é intervir, e não pesquisar*
+:::
+:::
+
+::: {.fonte}
+Fonte: adaptado de Gil (2022).
+:::
+
+## Assuntos que já têm dados
+
+| Assunto | Fonte | Pergunta de exemplo |
+|---|---|---|
+| Sobrevivência de empresas | IBGE, Demografia das Empresas | As maiores duram mais? |
+| Estrutura de negócios do estado | IBGE, CEMPRE | O comércio pesa mais no Maranhão que no país? |
+| Preço de combustíveis | ANP | O preço muda de cidade para cidade? |
+| Crédito e atraso de empresas | Banco Central | O atraso sobe quando o crédito encarece? |
+| Resultado de empresas abertas | CVM | O lucro acompanha a receita? |
+
+::: {.destaque}
+São sugestões. Vale qualquer pergunta de gestão que tenha base pública e aberta.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. "A liderança nas empresas" é problema de pesquisa?
+2. "As empresas deveriam contratar mais mulheres?" Por que os dados, sozinhos, não respondem?
+3. "Melhorar o clima da empresa" serve como objetivo específico?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não.** É um assunto. Falta a pergunta, com quem, onde e o que se compara.
+2. **Por causa do "deveriam".** É uma pergunta de valor. Os dados podem mostrar a diferença de contratação ou de salário.
+3. **Não.** É uma intervenção. "Comparar a nota de clima entre os setores" serve.
+
+</details>
+
+**No seu projeto:** escreva o problema numa única pergunta, o objetivo geral e dois específicos.
+
+::: {.destaque}
+**Critério:** a pergunta passa pelas seis regras, e cada objetivo específico diz que análise vai gerar.
+:::
+
+**A seguir:** muitas perguntas pedem comparar grupos. Para isso é preciso um número que represente cada grupo. [Qual?](centro.qmd)
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Assunto | A área de interesse, ainda sem pergunta |
+| **Problema de pesquisa** | A pergunta delimitada que se responde com dados |
+| Definição operacional | Como um conceito será medido |
+| Objetivo geral | O que a pesquisa fará para responder ao problema |
+| Objetivos específicos | Os passos; cada um gera uma análise |
+
+## Referências
+
+::: {.referencias}
+GIL, Antonio Carlos. **Como elaborar projetos de pesquisa**. 7. ed. Barueri: Atlas, 2022.
+:::

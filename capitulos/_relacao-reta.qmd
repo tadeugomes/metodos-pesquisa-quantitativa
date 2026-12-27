@@ -1,0 +1,46 @@
+```{=html}
+<div class="sim" id="reta-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" class="pessoa-b" id="reta-melhor">Ver a melhor reta</button>
+    <button type="button" id="reta-volta">Recomeçar</button>
+    <label><input type="checkbox" id="reta-q"> mostrar os quadrados</label>
+  </div>
+  <div class="rolo"><svg id="reta-svg" viewBox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças que se arrastam"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">a sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">a menor possível<b>1.638</b></div></div>
+</div>
+<p class="fonte">Arraste as alças âmbar, ou use as setas do teclado. Horizontal: anúncios, em mil reais. Vertical: faturamento, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("reta-sim"), $ = s => raiz.querySelector(s), svg = $("#reta-svg"), { br, cria, limpar, soma, arrastar } = Sim;
+  const P = [[2, 40], [5, 70], [4, 90], [7, 110], [8, 130], [10, 160], [6, 90], [4, 95], [5, 100], [7, 100], [7, 105], [7, 110]];
+  const X = v => 90 + v * 88, Y = v => 292 - v * 1.5, XA = 1, XB = 11;
+  let a = 100, b = 100;
+  for (let v = 0; v <= 180; v += 60) { cria(svg, "line", { x1: 90, x2: 1060, y1: Y(v), y2: Y(v), stroke: "var(--linha)", "stroke-width": 2 }); cria(svg, "text", { x: 78, y: Y(v) + 8, "text-anchor": "end", "font-size": 22, fill: "var(--fraco)" }, v); }
+  for (let v = 0; v <= 10; v += 2) cria(svg, "text", { x: X(v), y: 322, "text-anchor": "middle", "font-size": 22, fill: "var(--fraco)" }, v);
+  const camada = cria(svg, "g"), reta = cria(svg, "line", { stroke: "var(--ok)", "stroke-width": 5 });
+  P.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 10, fill: "var(--maquina)" }));
+  const alca = nome => cria(svg, "circle", { r: 16, fill: "var(--pessoa)", stroke: "var(--folha)", "stroke-width": 4, tabindex: 0, role: "slider", "aria-label": nome });
+  const A = alca("Altura da reta à esquerda"), B = alca("Altura da reta à direita"), lim = v => Math.max(0, Math.min(190, v));
+  function desenhar() {
+    const inc = (b - a) / (XB - XA), ini = a - inc * XA;
+    limpar(camada);
+    P.forEach(([x, y]) => {
+      const p = ini + inc * x, l = Math.abs(Y(y) - Y(p));
+      if ($("#reta-q").checked) cria(camada, "rect", { x: y > p ? X(x) : X(x) - l, y: Math.min(Y(y), Y(p)), width: l, height: l, fill: "var(--distancia)", opacity: .22 });
+      cria(camada, "line", { x1: X(x), x2: X(x), y1: Y(y), y2: Y(p), stroke: "var(--distancia)", "stroke-width": 4 });
+    });
+    for (const [k, v] of Object.entries({ x1: X(XA), y1: Y(a), x2: X(XB), y2: Y(b) })) reta.setAttribute(k, v);
+    A.setAttribute("cx", X(XA)); A.setAttribute("cy", Y(a)); B.setAttribute("cx", X(XB)); B.setAttribute("cy", Y(b));
+    A.setAttribute("aria-valuenow", Math.round(a)); B.setAttribute("aria-valuenow", Math.round(b));
+    $("#reta-eq").textContent = br(ini, 0) + (inc < 0 ? " − " : " + ") + br(Math.abs(inc), 1) + " × anúncios";
+    $("#reta-s").textContent = br(soma(P.map(([x, y]) => (y - ini - inc * x) ** 2)));
+  }
+  arrastar(svg, A, p => { a = lim((292 - p.y) / 1.5); desenhar(); }, (dx, dy) => { a = lim(a + (dy || dx) * 2); desenhar(); });
+  arrastar(svg, B, p => { b = lim((292 - p.y) / 1.5); desenhar(); }, (dx, dy) => { b = lim(b + (dy || dx) * 2); desenhar(); });
+  $("#reta-melhor").addEventListener("click", () => { a = 37.5; b = 162.5; desenhar(); });
+  $("#reta-volta").addEventListener("click", () => { a = b = 100; desenhar(); });
+  $("#reta-q").addEventListener("change", desenhar);
+  desenhar();
+})();
+</script>
+```

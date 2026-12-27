@@ -1,0 +1,62 @@
+---
+title: "Atividade 6: o que a pesquisa autoriza dizer"
+subtitle: "Prática do capítulo O desenho da pesquisa"
+title-slide-attributes:
+  data-background-image: ../midia/capas/delineamentos.jpg
+  data-background-size: cover
+capitulo: 6
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/delineamentos.jpg){.capa fig-alt="Uma escada de blocos, com uma pessoa em cada degrau."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-06.html){.botao}
+[Ler o capítulo](delineamentos.qmd){.botao}
+:::
+
+## O que você vai fazer
+
+Esta atividade é feita aqui mesmo, sem notebook.
+
+| Ideia do capítulo | O que você faz |
+|---|---|
+| Quatro desenhos | Classifica dez pesquisas |
+| O verbo segue o desenho | Corrige três manchetes |
+| O desenho do seu projeto | Escreve a frase mais forte permitida |
+
+## Parte 1: qual é o desenho?
+
+{{< include _delineamentos-classificar.qmd >}}
+
+## Parte 2: conserte a manchete
+
+Reescreva cada frase para que ela diga só o que o desenho permite.
+
+1. "Tomar café **aumenta** a produtividade, mostra pesquisa com 500 funcionários de um banco."
+2. "Loja com som ambiente **faz** o cliente gastar mais." *(as lojas com som ficam nos shoppings)*
+3. "E-mail com o nome do cliente **aumentou** as compras." *(o sistema sorteou quem recebeu cada versão)*
+
+<details>
+<summary>Abrir uma resposta possível</summary>
+
+1. "Funcionários que tomam mais café **relatam** maior produtividade." Ninguém sorteou o café.
+2. "Lojas com som ambiente **têm** gasto médio maior; elas também ficam nos shoppings."
+3. **Está correta.** Houve sorteio.
+
+</details>
+
+## Parte 3: o seu projeto
+
+Complete e guarde no arquivo do projeto:
+
+| Pergunta | A sua resposta |
+|---|---|
+| Há comparação entre grupos ou características? | |
+| Alguém interveio? O sorteio formou os grupos? | |
+| O desenho é... | |
+| A frase mais forte que ele autoriza é... | |
+| Uma terceira coisa que explicaria o mesmo resultado é... | |
+
+::: {.destaque .conferido}
+**Critério:** a frase não usa verbo de causa, a menos que tenha havido sorteio, e a terceira explicação é possível de verdade.
+:::

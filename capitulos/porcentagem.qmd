@@ -1,0 +1,335 @@
+---
+title: "Porcentagem: de quê?"
+subtitle: "O mesmo número, três respostas"
+title-slide-attributes:
+  data-background-image: ../midia/capas/porcentagem.jpg
+  data-background-size: cover
+capitulo: 1
+ideias:
+  - linha e coluna
+  - contagem
+  - porcentagem e seu denominador
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/porcentagem.jpg){.capa fig-alt="Blocos iguais dentro de caixas de tamanhos diferentes."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/porcentagem.html){.botao}
+[Atividade prática](atividade-01.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo parte do zero. Três perguntas para aquecer:
+
+1. Uma turma tem 40 alunos e 10 faltaram. Que parte faltou?
+2. Outra turma tem 20 alunos e também faltaram 10. O problema é do mesmo tamanho?
+3. "Metade dos clientes reclamou." O que falta saber?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Um quarto**, ou 25%.
+2. **Não.** Faltaram 10 nas duas, mas aqui é a metade. O mesmo número pesa mais.
+3. **Metade de quantos?** Se eram 2 clientes, foi uma pessoa.
+
+</details>
+
+## Duas lojas grandes {#porcentagem-caso}
+
+Uma rede tem 12 lojas. **Duas são grandes**, e as duas ficam na capital. Três gerentes escreveram:
+
+::: {.numeros}
+::: {}
+**Gerente 1**
+
+[16,7%]{.numerao}
+
+"das lojas são grandes"
+:::
+::: {}
+**Gerente 2**
+
+[33,3%]{.numerao}
+
+"das lojas são grandes"
+:::
+::: {}
+**Gerente 3**
+
+[100%]{.numerao}
+
+"das lojas são grandes"
+:::
+:::
+
+::: {.destaque .decisao}
+**Quem errou a conta?**
+:::
+
+::: {.fonte}
+Fonte: rede fictícia de 12 lojas. Elaboração própria.
+:::
+
+## Quem errou?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Os gerentes 2 e 3**
+
+Só 16,7% é 2 em 12
+:::
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Todos**
+
+A conta certa é outra
+:::
+::: {.c-ok}
+![](../midia/icones/balanca.png){alt=""}
+
+**Ninguém errou a conta**
+
+O problema é outro
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Ninguém errou a conta.** Duas em 12 lojas da rede são 16,7%. Duas em 6 lojas da capital são 33,3%. E as 2 lojas grandes, todas, ficam na capital: 100%. O que falta nas três frases é dizer **de quê**.
+
+</details>
+
+## Primeiro, saiba o que é uma linha
+
+As 12 lojas cabem inteiras numa tabela. Aqui estão quatro delas:
+
+| Loja | Região | Porte | Funcionários | Faturamento (mil R\$) |
+|---|---|---|---|---|
+| L01 | Capital | pequeno | 4 | 40 |
+| L05 | Capital | grande | 13 | 130 |
+| L06 | Capital | grande | 16 | 160 |
+| L09 | Interior | médio | 10 | 100 |
+
+::: {.versus}
+::: {}
+**Cada linha é um caso**
+
+Aqui, uma loja. Contar lojas é contar linhas.
+:::
+::: {.lado-violeta}
+**Cada coluna é uma característica**
+
+A mesma informação, para todos os casos.
+:::
+:::
+
+::: {.destaque .decisao}
+**Antes de qualquer conta, complete a frase:** "cada linha desta tabela é um(a) ____".
+:::
+
+::: {.fonte}
+Fonte: [rede fictícia de 12 lojas](https://github.com/tadeugomes/metodos-pesquisa-quantitativa/blob/main/dados/rede_12_lojas.csv).
+:::
+
+## Contar é o primeiro resultado
+
+Contar quantos casos há em cada categoria dá a **contagem**, ou frequência absoluta (ANDERSON; SWEENEY; WILLIAMS, 2013).
+
+| Região | Pequeno | Médio | Grande | **Total** |
+|---|---|---|---|---|
+| Capital | 2 | 2 | **2** | **6** |
+| Interior | 0 | 6 | 0 | **6** |
+| **Rede** | **2** | **8** | **2** | **12** |
+
+::: {.destaque}
+A tabela já mostra os três totais em disputa: **12** lojas na rede, **6** na capital, **2** grandes.
+:::
+
+::: {.destaque .atencao}
+**A contagem sozinha engana na comparação.** "Dez reclamações" é muito numa loja com 50 clientes e pouco numa com 5.000.
+:::
+
+::: {.fonte}
+Fonte: rede fictícia de 12 lojas. Elaboração própria.
+:::
+
+## Experimente: troque o "de quê"
+
+As lojas marcadas são sempre as mesmas. **Mude o grupo de comparação e veja só a porcentagem mudar.**
+
+{{< include _porcentagem-denominador.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+O número de cima não muda. Quando o grupo de baixo encolhe, a mesma contagem vira uma parte maior.
+
+</details>
+
+## O nome: porcentagem e denominador
+
+::: {.destaque}
+**Porcentagem** é a contagem de uma categoria dividida pelo total do grupo de comparação, vezes 100. Esse total é o **denominador** (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| Passo | Na rede | Na capital |
+|---|---|---|
+| 1. Conte os casos de interesse | 2 lojas grandes | 2 lojas grandes |
+| 2. Conte o grupo de comparação | 12 lojas da rede | 6 lojas da capital |
+| 3. Divida | 2 ÷ 12 = 0,167 | 2 ÷ 6 = 0,333 |
+| 4. Multiplique por 100 | **16,7%** | **33,3%** |
+
+$$\text{porcentagem} = \frac{n_i}{n} \times 100$$
+
+$n_i$ é a contagem da categoria e $n$ é o total do grupo.
+
+::: {.fonte}
+Fonte: rede fictícia de 12 lojas. Elaboração própria.
+:::
+
+## A pergunta que evita o erro
+
+::: {.frase}
+Antes de dividir, responda: entre quem?
+:::
+
+| A pergunta | O denominador | O resultado |
+|---|---|---|
+| Entre as lojas **da rede**, quantas são grandes? | 12 | 16,7% |
+| Entre as lojas **da capital**, quantas são grandes? | 6 | 33,3% |
+| Entre as lojas **grandes**, quantas são da capital? | 2 | 100% |
+
+::: {.destaque .atencao}
+**Repare na segunda e na terceira:** "das lojas da capital, 33,3% são grandes" e "das lojas grandes, 100% são da capital" usam as mesmas duas lojas e dizem coisas diferentes.
+:::
+
+::: {.fonte}
+Fonte: rede fictícia de 12 lojas. Elaboração própria.
+:::
+
+## No mundo real: o comércio no Maranhão
+
+O IBGE contou **69.518** empresas de comércio no Maranhão. Quanto isso representa?
+
+{{< include _porcentagem-fig-cempre.qmd >}}
+
+::: {.fonte}
+Fonte: IBGE, CEMPRE (2024).
+:::
+
+::: {.destaque}
+As três contas estão certas. A primeira fala da **economia do Maranhão**; as outras duas, do **peso do estado no país**.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** quem vai vender sistema para lojas no estado usa a primeira. Quem decide em que estado abrir a operação usa a segunda.
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Sem denominador**
+
+"41,4% das empresas são do comércio."
+
+Quais empresas? Onde? Quando?
+:::
+::: {.lado-ok}
+**Completa**
+
+"Em 2024, 69.518 das 168.098 empresas cadastradas no Maranhão (41,4%) eram do comércio (IBGE, 2024)."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** que o comércio é o setor mais importante do estado. Ela conta empresas. Faturamento e emprego são outras contagens.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados do IBGE (2024).
+:::
+
+## Atenção: porcentagem de grupo pequeno
+
+::: {.numeros}
+::: {.c-risco}
+**Loja nova**
+
+[100%]{.numerao}
+
+dos clientes aprovaram\
+eram 3 clientes
+:::
+::: {.c-ok}
+**Loja antiga**
+
+[84%]{.numerao}
+
+dos clientes aprovaram\
+eram 500 clientes
+:::
+:::
+
+::: {.destaque .atencao}
+**Mecanismo do erro:** com 3 clientes, cada pessoa vale 33 pontos. Uma única reprovação levaria a loja nova de 100% para 67%.
+:::
+
+::: {.destaque .decisao}
+Em grupo pequeno, escreva a contagem: "3 dos 3 clientes aprovaram".
+:::
+
+::: {.fonte}
+Fonte: números fictícios. Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Numa planilha de vendas, cada linha é um pedido. Um cliente fez 5 pedidos. Contar linhas dá o número de clientes?
+2. Das 50 reclamações do mês, 30 vieram da filial A. A filial A é a pior?
+3. "20% dos funcionários faltaram." O que você pergunta?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não.** Dá o número de pedidos. O caso é o pedido, e não o cliente.
+2. **Não dá para dizer.** Falta o denominador: quantos clientes cada filial atende?
+3. **Vinte por cento de quem, e em que período?** Da empresa, do setor, do turno?
+
+</details>
+
+Errou alguma? Volte ao [experimento](#experimente-troque-o-de-quê) antes de seguir.
+
+## Agora é com você
+
+Na [atividade prática](atividade-01.qmd), você abre o seu primeiro notebook e troca o denominador em dados do IBGE.
+
+**No seu projeto:** escreva um assunto de gestão que interessa a você e uma porcentagem que gostaria de conhecer sobre ele.
+
+::: {.destaque}
+**Critério:** a porcentagem está escrita com o seu "de quê". Exemplo: "das empresas de São Luís, quantas são do comércio?".
+:::
+
+**A seguir:** contamos lojas por porte e por região. Dá para contar qualquer característica assim? E somar? Depende do tipo de cada coluna.
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Caso | O que cada linha representa: uma loja, um cliente, um pedido |
+| **Contagem** | Quantos casos há em cada categoria; também se chama frequência absoluta |
+| **Porcentagem** | A contagem dividida pelo total do grupo de comparação, vezes 100 |
+| **Denominador** | O total que fica embaixo na divisão: responde "de quê?" |
+
+## Referências
+
+::: {.referencias}
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Cadastro Central de Empresas (CEMPRE)**: tabela 9582. Rio de Janeiro: IBGE, 2024. Disponível em: <https://sidra.ibge.gov.br/tabela/9582>. Acesso em: 28 set. 2026.
+:::

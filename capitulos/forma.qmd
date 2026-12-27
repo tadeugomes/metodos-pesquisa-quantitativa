@@ -1,0 +1,298 @@
+---
+title: "A forma: como os casos se distribuem"
+subtitle: "Onde este caso está no conjunto?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/forma.jpg
+  data-background-size: cover
+capitulo: 5
+ideias:
+  - histograma
+  - quartis e boxplot
+  - assimetria
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/forma.jpg){.capa fig-alt="Blocos empilhados em colunas de alturas diferentes."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/forma.html){.botao}
+[Atividade prática](atividade-05.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **mediana**, a **média** e o **desvio padrão**. Responda sem consultar.
+
+1. O que a mediana divide em duas partes iguais?
+2. Média muito maior que a mediana: o que isso sugere?
+3. Dois grupos têm a mesma média e o mesmo desvio padrão. São iguais?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **O grupo**, com os casos em ordem: metade antes, metade depois.
+2. **Poucos valores muito altos**, que puxam a média.
+3. **Não necessariamente.** O desvio diz *quanto* se espalham, e não *como*.
+
+</details>
+
+## R\$ 5,97 é o preço de quem? {#forma-caso}
+
+O preço médio da gasolina nos **236 postos** pesquisados no Maranhão em 2025 foi de **R\$ 5,97**, com desvio padrão de R\$ 0,37.
+
+Uma transportadora usa esse valor para calcular o custo de todas as suas rotas no estado.
+
+::: {.destaque .decisao}
+**Há muitos postos cobrando perto de R\$ 5,97?**
+:::
+
+::: {.fonte}
+Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Aposte no desenho  {.pergunta background-color="#101a33"}
+
+Se você empilhasse os 236 postos por preço, que desenho apareceria?
+
+{{< include _forma-fig-aposta.qmd >}}
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**O desenho 3: dois morros.** Um perto de R\$ 5,70 e outro perto de R\$ 6,25. O preço médio cai no **vale** entre os dois, onde há poucos postos. Você vai ver esse desenho nas próximas telas.
+
+</details>
+
+## Veja os blocos formarem o desenho  {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/blocos-formam-histograma.mp4" poster="../midia/blocos-formam-histograma.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Doze blocos, um por loja, caem em faixas de faturamento de 20 mil reais. As pilhas formam um histograma mais alto no centro."></video>
+```
+
+Cada bloco é uma loja e cai na faixa do seu faturamento. A altura da pilha mostra **quantas lojas** há em cada faixa.
+
+::: {.fonte}
+Faixas de R\$ 20 mil. Fonte: rede fictícia de 12 lojas. Elaboração própria.
+:::
+
+## O nome: histograma
+
+::: {.destaque}
+**Histograma** é o gráfico que divide uma variável quantitativa em faixas iguais e mostra quantos casos há em cada uma (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+::: {.versus}
+::: {}
+**Gráfico de barras**
+
+Para categorias: região, porte. As barras ficam separadas e podem trocar de lugar.
+:::
+::: {.lado-violeta}
+**Histograma**
+
+Para quantidades: preço, renda. As colunas se encostam, porque uma faixa começa onde a outra termina.
+:::
+:::
+
+**Leia nesta ordem:** onde está a parte mais alta? Quantos morros há? Alguma ponta se estica?
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Experimente: mude o tamanho das faixas
+
+São os 236 postos. **Com que largura de faixa os dois morros somem?**
+
+{{< include _forma-faixas.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Com faixas de 40 centavos, sobra um morro só: o vale desapareceu dentro de uma coluna. Com faixas de 2 centavos, o desenho vira uma serra de dentes. **Teste pelo menos três larguras** antes de descrever a forma.
+
+</details>
+
+## Dois morros costumam ser dois grupos
+
+{{< include _forma-fig-ilha.qmd >}}
+
+::: {.fonte}
+Postos por faixa de 10 centavos. Ilha: São Luís e São José de Ribamar. Fonte: ANP (2025). Elaboração própria.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** a transportadora precisa de **dois** valores: R\$ 5,70 para as rotas da Ilha de São Luís e R\$ 6,31 para as do continente. Usar R\$ 5,97 erra em quase todas.
+:::
+
+## Onde está cada caso? Corte a fila em quatro
+
+A mediana corta a fila ao meio. Corte cada metade ao meio outra vez: são os **quartis**. Nas 12 lojas, por faturamento:
+
+{{< include _forma-fig-quartis.qmd >}}
+
+| Corte | Valor | Leitura |
+|---|---|---|
+| **1º quartil** (Q1) | 90 | Um quarto das lojas fatura até 90 |
+| **2º quartil** | 100 | Metade fatura até 100: é a **mediana** |
+| **3º quartil** (Q3) | 110 | Três quartos faturam até 110 |
+
+::: {.destaque}
+A metade central das lojas está entre 90 e 110. Essa distância, **20**, é o **intervalo interquartil** (IQR).
+:::
+
+::: {.fonte}
+Em mil reais por mês. Fonte: rede fictícia de 12 lojas. Elaboração própria.
+:::
+
+## O boxplot: cinco números num desenho
+
+{{< include _forma-fig-boxplot.qmd >}}
+
+::: {.fonte}
+Mesmas 12 lojas, em mil reais. Fonte: rede fictícia. Elaboração própria.
+:::
+
+| Parte | O que mostra |
+|---|---|
+| **Caixa** | Do 1º ao 3º quartil: a metade central |
+| **Traço na caixa** | A mediana |
+| **Hastes** | Até o último caso a no máximo 1,5 caixa de distância |
+| **Pontos soltos** | Casos distantes: 40 e 160 |
+
+::: {.destaque .atencao}
+**Ponto solto não é erro.** É um caso para olhar de perto. L01 é uma loja pequena e L06, uma grande: nenhuma das duas deve ser apagada.
+:::
+
+## Experimente: estique a ponta
+
+Mova o controle. **Veja o histograma, a caixa, a média e a mediana mudarem juntos.**
+
+{{< include _forma-cauda.qmd >}}
+
+## Assimetria: para que lado o dado se estica
+
+::: {.cartoes}
+::: {.c-pessoa}
+**Ponta à esquerda**
+
+A média fica **abaixo** da mediana
+
+*Notas de uma prova fácil*
+:::
+::: {.c-ok}
+**Simétrica**
+
+As duas ficam **juntas**
+
+*Peso de pacotes da mesma máquina*
+:::
+::: {.c-risco}
+**Ponta à direita**
+
+A média fica **acima** da mediana
+
+*Renda, receita, tempo de espera*
+:::
+:::
+
+::: {.destaque}
+**Assimetria** é a falta de equilíbrio entre os dois lados da distribuição: uma ponta é mais longa que a outra (adaptado de FÁVERO; BELFIORE, 2017).
+:::
+
+::: {.destaque .atencao}
+O nome vem da **ponta**, e não do morro. "Assimetria à direita" tem o morro à esquerda.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## No mundo real: as companhias abertas
+
+{{< include _forma-fig-cvm.qmd >}}
+
+::: {.fonte}
+Receita de 2024 de 449 companhias, em bilhões de reais. A última coluna reúne as que passam de 50. Fonte: CVM (2025).
+:::
+
+::: {.destaque}
+Assimetria forte à direita: metade fatura até **2,1 bilhões**, e a média é de **12,3**. Pelo critério do boxplot, **55** companhias ficam soltas acima de 18,5 bilhões.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** para descrever este grupo, use a **mediana** e os **quartis**. Média e desvio padrão descrevem bem quando há um morro só, sem ponta longa.
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Esconde a forma**
+
+"O preço médio da gasolina no Maranhão foi de R\$ 5,97."
+:::
+::: {.lado-ok}
+**Conta o que o desenho mostrou**
+
+"Os preços formam dois grupos: na Ilha de São Luís, os 131 postos cobraram em média R\$ 5,70; nos 105 do continente, a média foi de R\$ 6,31 (ANP, 2025)."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** o motivo da diferença. Frete, imposto e concorrência são explicações possíveis, e nenhuma foi medida aqui.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Sua loja está no 3º quartil de vendas da rede. Isso é bom?
+2. O histograma dos tempos de entrega tem dois morros. O que investigar?
+3. O boxplot mostra um ponto solto. Você apaga esse caso?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Sim, se vender mais é o objetivo.** Três quartos das lojas vendem o mesmo ou menos.
+2. **Se há dois grupos misturados**: dois bairros, dois turnos, duas transportadoras.
+3. **Não.** Primeiro descubra se é erro de digitação ou um caso raro e verdadeiro.
+
+</details>
+
+Errou alguma? Volte aos [quartis](#onde-está-cada-caso-corte-a-fila-em-quatro) ou ao [experimento](#experimente-mude-o-tamanho-das-faixas).
+
+## Agora é com você
+
+Na [atividade prática](atividade-05.qmd), você separa os postos em grupos e lê o histograma de um setor. Depois, a [primeira avaliação](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb) reúne os capítulos 1 a 5 e recebe a primeira entrega do projeto.
+
+**No seu projeto:** faça o histograma da sua variável principal com três larguras de faixa e descreva a forma em uma frase.
+
+::: {.destaque}
+**Critério:** a frase diz quantos morros há, para que lado a ponta se estica e qual medida de centro você usará por causa disso.
+:::
+
+**A seguir:** você já sabe descrever. Mas quando se pode dizer que uma coisa **causa** a outra? Depende de como a pesquisa foi [desenhada](delineamentos.qmd).
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| **Histograma** | Colunas que mostram quantos casos há em cada faixa de uma quantidade |
+| **Quartis** | Os três valores que cortam a fila em quatro partes iguais |
+| Intervalo interquartil (IQR) | A distância do 1º ao 3º quartil; a largura da metade central |
+| **Boxplot** | O desenho dos quartis, com hastes e pontos soltos |
+| **Assimetria** | Uma ponta mais longa que a outra |
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+
+FÁVERO, Luiz Paulo; BELFIORE, Patrícia. **Manual de análise de dados**: estatística e modelagem multivariada com Excel, SPSS e Stata. Rio de Janeiro: Elsevier, 2017.
+:::

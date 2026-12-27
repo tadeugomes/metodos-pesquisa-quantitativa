@@ -1,0 +1,326 @@
+---
+title: "Fontes e qualidade do dado"
+subtitle: "Posso confiar neste número?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/fontes.jpg
+  data-background-size: cover
+capitulo: 4
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/fontes.jpg){.capa fig-alt="Uma base de dados com uma lupa e um escudo."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/fontes.html){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa o **problema de pesquisa** e a **mediana**. Responda sem consultar.
+
+1. Qual é o teste mais rápido para saber se um problema está pronto?
+2. Poucos valores muito altos puxam a média ou a mediana?
+3. O que é uma definição operacional?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. Dizer **que tabela responderia** à pergunta. É dela que este capítulo trata.
+2. **A média.**
+3. A que diz **como o conceito é medido**.
+
+</details>
+
+## A joalheria maior que a Petrobras {#fontes-caso}
+
+Um analista juntou os balanços de 2024 das companhias abertas e fez a lista das maiores receitas:
+
+| Posição | Companhia | Receita na planilha |
+|---|---|---|
+| **1ª** | Vivara, uma rede de joalherias | 2.577.113.000 |
+| 2ª | Pettenati, uma indústria têxtil | 746.450.300 |
+| 3ª | Metisa, uma metalúrgica | 506.964.300 |
+| 4ª | **Petrobras** | 490.829.000 |
+
+::: {.destaque .decisao}
+A planilha não deu erro nenhum. **O que está errado aqui?**
+:::
+
+::: {.fonte}
+Valores da tabela arredondados na centena. Fonte: CVM (2025).
+:::
+
+## Onde está o defeito?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/grafico.png){alt=""}
+
+**Na conta**
+
+A ordenação falhou
+:::
+::: {.c-ok}
+![](../midia/icones/balanca.png){alt=""}
+
+**Na unidade**
+
+Os números não estão na mesma medida
+:::
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**No balanço**
+
+As empresas informaram errado
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Na unidade.** Das 451 companhias, 444 publicam em **milhares** de reais e 7, em **reais**. A receita da Petrobras é de R\$ 491 **bilhões**; a da Vivara, de R\$ 2,6 bilhões. A informação está na própria base, numa coluna que o analista não leu.
+
+</details>
+
+## De onde vêm os dados
+
+::: {.versus}
+::: {}
+**Dado primário**
+
+Você coleta, para a sua pergunta: questionário, experimento, observação.
+
+**Ganha:** mede exatamente o que você quer.\
+**Paga:** tempo, dinheiro e acesso às pessoas.
+:::
+::: {.lado-violeta}
+**Dado secundário**
+
+Outra instituição coletou, para outro fim: IBGE, Banco Central, ANP, CVM.
+
+**Ganha:** cobre o país inteiro, de graça, e qualquer um confere.\
+**Paga:** aceita as definições dos outros.
+:::
+:::
+
+::: {.destaque}
+O projeto deste livro usa **dados secundários**. Você terá material suficiente sem depender de ninguém responder.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Hair Jr. *et al.* (2005).
+:::
+
+## A origem decide o que dá para concluir
+
+Uma rede de supermercados perde funcionários demais e quer saber o que fazer.
+
+| | Secundário: registro oficial de admissões e desligamentos | Primário: questionário com os funcionários |
+|---|---|---|
+| **Mede** | Quantos entram e saem no varejo da cidade | O que cada um pensa e se pretende sair |
+| **Custo** | Nenhum | Semanas de trabalho |
+| **Responde** | A rede perde **mais que as outras**? | **Por que** eles saem? |
+
+::: {.destaque .decisao}
+**Na gestão:** comece pelo secundário. Se a rede perde tanto quanto as outras, o problema é do mercado de trabalho. Se perde mais, o problema está nas lojas, e aí vale perguntar aos funcionários.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Quem publica o quê
+
+| Fonte | O que oferece | Cada linha é |
+|---|---|---|
+| **IBGE, CEMPRE** | Empresas por setor, porte e lugar | Um setor num lugar |
+| **IBGE, Demografia das Empresas** | Nascimento e sobrevivência | Um grupo de empresas num ano |
+| **Banco Central, SGS** | Juros, crédito, atraso, inflação | Um mês |
+| **ANP** | Preço de combustíveis | Uma coleta num posto |
+| **CVM** | Balanços das companhias abertas | Uma companhia num ano |
+
+::: {.destaque .atencao}
+**Leia a última coluna antes de contar.** Na ANP, um posto aparece até 53 vezes no ano. Contar linhas dá 4.816 coletas de gasolina, e não 4.816 postos: são **236**.
+:::
+
+::: {.fonte}
+Coletas e postos de gasolina comum no Maranhão, em 2025. Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## Seis perguntas para escolher uma fonte
+
+| Pergunte | No exemplo do preço da gasolina |
+|---|---|
+| 1. **Tempo:** de quanto em quanto é atualizada? | Toda semana |
+| 2. **Detalhe:** o que é cada linha? | Uma coleta num posto |
+| 3. **Cobertura:** que lugares e anos existem? | 11 cidades do Maranhão, e não as 217 |
+| 4. **Manual:** quem produz e como? | ANP, com o método publicado |
+| 5. **Uso:** posso publicar? Como cito? | Dado aberto, com citação da fonte |
+| 6. **Acesso:** como se baixa? | Arquivo aberto |
+
+::: {.destaque .atencao}
+**O mais esquecido é o 4.** Número sem origem não entra em relatório.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## Baixar o arquivo ou pedir a uma API
+
+::: {.versus}
+::: {}
+**Baixar o arquivo**
+
+Você entra no site, baixa e abre. O arquivo fica como estava **naquele dia**.
+:::
+::: {}
+**Pedir a uma API**
+
+O programa consulta um endereço e recebe os dados **na hora**, já em tabela.
+:::
+:::
+
+::: {.destaque}
+**API** é um endereço feito para programas: você diz o que quer (série, período, lugar) e ele devolve os dados. IBGE, Banco Central e IPEA têm APIs abertas, sem senha.
+:::
+
+::: {.destaque .atencao}
+**Guarde uma cópia com a data.** A API pode cair, e o órgão pode corrigir a série. Sem a cópia, ninguém repete a sua conta.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Quatro defeitos que não dão aviso
+
+::: {.cartoes .quatro}
+::: {.c-risco}
+**Vazio**
+
+35 das 451 companhias não têm setor
+
+*Conte e declare; não invente*
+:::
+::: {.c-risco}
+**Unidade misturada**
+
+444 em milhares, 7 em reais
+
+*Converta antes da conta*
+:::
+::: {.c-risco}
+**Repetição**
+
+O mesmo posto em várias linhas
+
+*Decida o que é um caso*
+:::
+::: {.c-risco}
+**Número que virou texto**
+
+"6,29" com vírgula onde se esperava ponto
+
+*Confira se a soma funciona*
+:::
+:::
+
+::: {.destaque .decisao}
+**O teste do absurdo:** o computador calcula com qualquer um deles. Antes de usar uma base, olhe o maior valor, o menor e a contagem de casos. Faz sentido?
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025) e da CVM (2025).
+:::
+
+## Experimente: ache o que está errado
+
+São seis linhas de uma planilha de lojas. **Clique nas que você investigaria antes de calcular a média.**
+
+{{< include _fontes-defeitos.qmd >}}
+
+## Defeito declarado não estraga a pesquisa
+
+::: {.versus}
+::: {.lado-risco}
+**Escondido**
+
+"Analisamos as companhias por setor."
+
+Quem refizer a conta não chega ao mesmo número e desconfia de tudo.
+:::
+::: {.lado-ok}
+**Declarado**
+
+"Das 451 companhias, 35 não informam o setor e ficaram fora desta tabela. Sete valores foram convertidos de reais para milhares."
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da CVM (2025).
+:::
+
+## Retirar o nome pode não bastar
+
+Uma tabela pública mostra: *cidade pequena, setor de hotelaria, 5 a 9 funcionários, salário de R\$ 3.200*.
+
+::: {.destaque .decisao}
+**Se só há um hotel na cidade, de quem é esse salário?**
+:::
+
+| O que fazer | Por quê |
+|---|---|
+| Juntar categorias quando a contagem é muito pequena | O caso raro se identifica sozinho |
+| Não cruzar bases para "completar" um registro | O cruzamento devolve o nome que foi tirado |
+| Guardar só o que a pergunta exige | O que não foi guardado não vaza |
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir da Lei nº 13.709 (BRASIL, 2018).
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Para saber **por que** os clientes deixaram a loja, o dado secundário basta?
+2. Numa base de vendas, a média de idade dos clientes deu 214 anos. O que você faz?
+3. Faltam 8 de 300 respostas. Você preenche com a média?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Em geral, não.** O registro mostra quem saiu e quando. O motivo pede uma pergunta à pessoa.
+2. **Procura o valor absurdo**: talvez um ano de nascimento digitado no lugar da idade.
+3. **Não, neste curso.** Calcule com as 292 e escreva que faltaram 8.
+
+</details>
+
+**No seu projeto:** escolha a base e responda às seis perguntas sobre ela.
+
+::: {.destaque}
+**Critério:** está escrito o que é cada linha, quantos casos há e que defeito você encontrou.
+:::
+
+**A seguir:** com um dado confiável e o seu centro, falta saber se os casos são [parecidos entre si](dispersao.qmd).
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Dado primário | O que você coleta para a sua pergunta |
+| Dado secundário | O que outra instituição coletou e publicou |
+| Manual da base | O documento que diz quem produziu o dado e como; também se chama metadado |
+| API | Endereço que um programa consulta para receber os dados na hora |
+| Valor ausente | Uma célula sem informação |
+| Reidentificar | Descobrir de quem é um registro sem nome |
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+
+HAIR JR., Joseph F. *et al.* **Fundamentos de métodos de pesquisa em administração**. Porto Alegre: Bookman, 2005.
+:::

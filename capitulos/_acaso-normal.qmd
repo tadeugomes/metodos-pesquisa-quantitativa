@@ -1,0 +1,40 @@
+```{=html}
+<div class="sim" id="norm-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Peso do pacote: <input type="range" id="norm-x" min="465" max="535" step="1" value="490"> <b id="norm-xv"></b></label>
+    <button type="button" data-x="470">O pacote do cliente</button>
+    <button type="button" data-x="500">A média</button>
+  </div>
+  <div class="rolo"><svg id="norm-svg" viewBox="0 0 1100 280" role="img" aria-label="Curva normal do peso dos pacotes, com a parte à esquerda do peso escolhido colorida"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade de pesar isso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
+</div>
+<p class="fonte">Média de 500 g e desvio padrão de 10 g. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("norm-sim"), $ = s => raiz.querySelector(s), svg = $("#norm-svg"), { br, cria, limpar, area } = Sim;
+  const X = g => 50 + (g - 463) / 74 * 1000, Y = z => 225 - Math.exp(-z * z / 2) * 200;
+  const curva = (a, b) => { let s = ""; for (let g = a; g <= b + .001; g += .5) s += (s ? "L" : "M") + X(g).toFixed(1) + " " + Y((g - 500) / 10).toFixed(1); return s; };
+  function desenhar() {
+    const g = +$("#norm-x").value, z = (g - 500) / 10, p = area(z);
+    limpar(svg);
+    cria(svg, "path", { d: curva(463, g) + "L" + X(g) + " 225L" + X(463) + " 225Z", fill: "var(--risco)", opacity: .75 });
+    cria(svg, "path", { d: curva(463, 537), fill: "none", stroke: "var(--maquina)", "stroke-width": 5 });
+    cria(svg, "line", { x1: 50, x2: 1050, y1: 225, y2: 225, stroke: "var(--linha)", "stroke-width": 3 });
+    [470, 480, 490, 500, 510, 520, 530].forEach(m => {
+      cria(svg, "line", { x1: X(m), x2: X(m), y1: 225, y2: 233, stroke: "var(--linha)", "stroke-width": 3 });
+      cria(svg, "text", { x: X(m), y: 257, "text-anchor": "middle", "font-size": 22, fill: m === 500 ? "var(--ok)" : "var(--fraco)", "font-weight": m === 500 ? 800 : 400 }, m + " g");
+    });
+    cria(svg, "line", { x1: X(500), x2: X(500), y1: 20, y2: 225, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "8 6" });
+    cria(svg, "line", { x1: X(g), x2: X(g), y1: 60, y2: 225, stroke: "var(--pessoa)", "stroke-width": 5 });
+    if (Math.abs(g - 500) > 2) {
+      cria(svg, "line", { x1: X(g), x2: X(500), y1: 60, y2: 60, stroke: "var(--distancia)", "stroke-width": 5 });
+      cria(svg, "text", { x: (X(g) + X(500)) / 2, y: 88, "text-anchor": "middle", "font-size": 23, "font-weight": 700, fill: "var(--distancia)" }, br(Math.abs(g - 500)) + " g");
+    }
+    $("#norm-xv").textContent = g + " g"; $("#norm-z").textContent = (z > 0 ? "+" : "") + br(z, 1); $("#norm-p").textContent = br(p * 100, p < .1 ? 2 : 1) + "%"; $("#norm-m").textContent = p * 1000 < 10 ? br(p * 1000, 1) : br(p * 1000);
+  }
+  $("#norm-x").addEventListener("input", desenhar);
+  raiz.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", () => { $("#norm-x").value = b.dataset.x; desenhar(); }));
+  desenhar();
+})();
+</script>
+```

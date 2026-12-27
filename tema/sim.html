@@ -1,0 +1,76 @@
+<script>
+// Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
+window.Sim = (function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const br = (n, c = 0) => {
+    if (Math.abs(n) < 0.5 * 10 ** -c) n = 0;
+    return n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }).replace("-", "−");
+  };
+  const cria = (pai, nome, attrs = {}, frase) => {
+    const e = document.createElementNS(NS, nome);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (frase !== undefined) e.textContent = frase;
+    return pai.appendChild(e);
+  };
+  const limpar = e => { while (e.firstChild) e.firstChild.remove(); };
+  // sorteio com semente: a mesma semente dá sempre a mesma sequência
+  const sorteio = semente => () => {
+    semente = (semente + 0x6D2B79F5) | 0;
+    let t = Math.imul(semente ^ (semente >>> 15), 1 | semente);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const embaralhar = (v, acaso = Math.random) => {
+    v = v.slice();
+    for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(acaso() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+    return v;
+  };
+  const soma = v => v.reduce((s, x) => s + x, 0);
+  const media = v => soma(v) / v.length;
+  // resto = 0 divide por n (grupo inteiro); resto = 1 divide por n - 1 (amostra)
+  const desvio = (v, resto = 0) => { const m = media(v); return Math.sqrt(soma(v.map(x => (x - m) ** 2)) / (v.length - resto)); };
+  const quantil = (v, p) => {
+    const o = v.slice().sort((a, b) => a - b), i = (o.length - 1) * p, k = Math.floor(i);
+    return o[k] + (i - k) * ((o[k + 1] ?? o[k]) - o[k]);
+  };
+  const mediana = v => quantil(v, .5);
+  // área da curva normal à esquerda de z (Zelen e Severo; erro menor que 0,0000001)
+  const area = z => {
+    const t = 1 / (1 + .2316419 * Math.abs(z)), d = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+    const c = d * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - c : c;
+  };
+  // valor-p, para os dois lados, da distribuição t com gl graus de liberdade (regra de Simpson)
+  const valorT = (t, gl) => {
+    t = Math.abs(t); if (gl > 2000) return 2 * (1 - area(t));
+    const f = x => (1 + x * x / gl) ** (-(gl + 1) / 2);
+    const integral = (a, b, n = 400) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
+    // toda a metade direita, com x = tan(u), para fechar em infinito
+    const g = u => { const c = Math.cos(u); return c < 1e-9 ? 0 : f(Math.tan(u)) / (c * c); };
+    const n = 2000, h = Math.PI / 2 / n; let m = g(0); for (let i = 1; i < n; i++) m += (i % 2 ? 4 : 2) * g(i * h); m *= h / 3;
+    return Math.max(0, 1 - integral(0, t) / m);
+  };
+  const ponto = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  // arrastar com mouse ou toque, e mover pelas setas: aoMover({x, y}) e aoTecla(dx, dy)
+  const arrastar = (svg, alvo, aoMover, aoTecla) => {
+    alvo.style.touchAction = "none"; alvo.style.cursor = "grab";
+    alvo.addEventListener("pointerdown", e => { alvo.setPointerCapture(e.pointerId); if (alvo.focus) alvo.focus({ preventScroll: true }); e.preventDefault(); });
+    alvo.addEventListener("pointermove", e => { if (alvo.hasPointerCapture(e.pointerId)) aoMover(ponto(svg, e)); });
+    if (aoTecla) alvo.addEventListener("keydown", e => {
+      const p = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (p) { e.preventDefault(); aoTecla(p[0], p[1]); }
+    });
+  };
+  // eixo horizontal com marcas
+  const eixo = (g, X, marcas, y, casas = 0, tam = 22) => {
+    cria(g, "line", { x1: X(marcas[0]), x2: X(marcas[marcas.length - 1]), y1: y, y2: y, stroke: "var(--linha)", "stroke-width": 3 });
+    marcas.forEach(m => cria(g, "text", { x: X(m), y: y + tam + 5, "text-anchor": "middle", "font-size": tam, fill: "var(--fraco)" }, br(m, casas)));
+  };
+  // na apresentação, setas e espaço usados num simulador não trocam de tela
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".sim").forEach(s =>
+    s.addEventListener("keydown", e => { if (/^(Arrow|Page| $|Home|End)/.test(e.key)) e.stopPropagation(); })));
+  // preço médio da gasolina em 2025 nos 236 postos: {cidade: [preços]}, gravado por ferramentas/figuras.py
+  const POSTOS = {"São Luís":[5.741,5.716,5.662,5.84,5.516,5.791,5.724,5.659,5.617,5.705,5.672,5.752,5.667,5.652,5.732,5.693,5.753,5.685,5.818,5.639,5.733,5.717,5.748,5.648,5.689,5.646,5.704,5.655,5.519,6.133,5.615,5.738,5.56,5.598,5.71,5.765,5.755,5.83,5.751,5.694,5.61,5.762,5.837,5.697,5.698,5.642,5.767,5.53,5.77,5.39,5.608,5.527,5.895,5.614,5.62,6.367,5.739,5.8,5.65,5.707,5.78,5.657,5.797,5.68,5.89,5.793,5.64,5.77,5.89,5.69,5.857,5.69,5.692,5.95,5.807,5.69,5.813,5.55,5.774,5.64,5.777,5.642,5.785,5.775,5.84,5.727,5.767,5.55,5.66,5.68,5.65,5.668,5.89,5.65,5.678,5.64,5.59,5.79,5.807,5.842,5.68],"São José de Ribamar":[5.645,5.682,5.659,5.801,5.733,5.689,5.72,5.677,5.695,5.716,5.604,5.705,5.639,5.581,5.842,5.584,5.759,5.51,5.594,5.582,5.59,5.662,5.644,5.59,5.59,5.5,5.59,5.59,5.75,5.545],"Imperatriz":[6.366,6.315,6.979,7.008,6.969,6.798,6.384,5.934,5.934,6.241,6.124,6.314,6.234,6.71,6.35,6.19,6.007,6.119,6.282,6.182,6.217,5.99,6.254,5.99,6.23,6.39,6.99],"Presidente Dutra":[6.032,6.084,6.286,6.129,6.132,6.35,6.058,6.201,5.905,6.259,6.236,6.203,6.205,6.183,6.217,6.219,6.268,5.922,6.007],"Barra do Corda":[6.194,6.236,6.566,6.23,6.285,6.253,5.979,6.268,6.241,6.274,6.178,6.289],"Balsas":[6.714,6.671,6.786,6.717,6.761,6.669,6.978,6.67,6.79,6.794,6.786],"Açailândia":[6.484,6.511,6.492,6.644,6.522,6.535,6.514,6.465,6.014,6.39],"Bacabal":[5.747,5.753,6.35,5.771,5.899,5.831,5.834,5.931,5.738],"Codó":[6.548,6.546,6.605,6.61,6.564,6.577,6.546,6.496],"Pinheiro":[6.181,6.434,6.106,6.046,6.163,6.106,6.092,6.13],"Amarante do Maranhão":[5.99]}; /*postos*/
+  return { POSTOS, br, cria, limpar, sorteio, embaralhar, soma, media, desvio, quantil, mediana, area, valorT, ponto, arrastar, eixo };
+})();
+</script>

@@ -1,0 +1,118 @@
+# Sobre este livro {.unnumbered}
+
+::: {.abertura}
+![](midia/icones/pessoa.png){alt=""}
+![](midia/icones/lupa.png){alt=""}
+![](midia/icones/grafico.png){alt=""}
+![](midia/icones/balanca.png){alt=""}
+:::
+
+::: {.frase}
+Pesquisa quantitativa e estatística para quem administra, um degrau de cada vez.
+:::
+
+O mesmo texto serve para ler e para apresentar: cada capítulo tem uma versão em telas, com o mesmo conteúdo.
+
+::: {.cartoes}
+::: {}
+![](midia/icones/lupa.png){alt=""}
+
+**Primeiro ver**
+
+Cada ideia começa por um caso, uma aposta e um experimento que você mexe.
+:::
+::: {.c-violeta}
+![](midia/icones/folha.png){alt=""}
+
+**Depois nomear**
+
+O nome e a fórmula chegam quando você já viu o que eles resumem.
+:::
+::: {.c-pessoa}
+![](midia/icones/alvo.png){alt=""}
+
+**Por fim decidir**
+
+Todo número termina numa frase e numa decisão de gestão.
+:::
+:::
+
+**Cores.** [Azul]{.maquina}: os dados. [Verde]{.ok}: o centro. [Violeta]{.distancia}: a distância até o centro. [Âmbar]{.pessoa}: a decisão. [Coral]{.risco}: o erro.
+
+## Por onde começar {.unnumbered}
+
+Siga a ordem: cada capítulo usa **só** o que já foi ensinado. Em cada um, responda ao "Antes de começar", faça a aposta, mexa no experimento e só então leia o nome e a conta. No fim, o "Posso seguir?" diz se vale voltar.
+
+Cada atividade prática abre um caderno no Colab. Você **não escreve código**: prevê, executa, confere e escreve a frase.
+
+## Descrever o que se tem {.unnumbered}
+
+*O que há nos dados?*
+
+::: {.capas}
+[![](midia/capas/o-que-e-pesquisa.jpg){alt=""} [1. O que é pesquisa quantitativa]{}](capitulos/o-que-e-pesquisa.qmd)
+
+[![](midia/capas/porcentagem.jpg){alt=""} [1. Porcentagem: de quê?]{}](capitulos/porcentagem.qmd)
+
+[![](midia/capas/variaveis.jpg){alt=""} [2. Variáveis: o que cada coluna permite]{}](capitulos/variaveis.qmd)
+
+[![](midia/capas/problema.jpg){alt=""} [3. Do assunto ao problema de pesquisa]{}](capitulos/problema.qmd)
+
+[![](midia/capas/centro.jpg){alt=""} [3. O centro: que número representa o grupo?]{}](capitulos/centro.qmd)
+
+[![](midia/capas/fontes.jpg){alt=""} [4. Fontes e qualidade do dado]{}](capitulos/fontes.qmd)
+
+[![](midia/capas/dispersao.jpg){alt=""} [4. Dispersão: o que a média esconde]{}](capitulos/dispersao.qmd)
+
+[![](midia/capas/projeto.jpg){alt=""} [5. A hipótese e o projeto amarrado]{}](capitulos/projeto.qmd)
+
+[![](midia/capas/forma.jpg){alt=""} [5. A forma: como os casos se distribuem]{}](capitulos/forma.qmd)
+
+[![](midia/capas/delineamentos.jpg){alt=""} [6. O desenho da pesquisa: quando se pode falar em causa]{}](capitulos/delineamentos.qmd)
+:::
+
+## Da amostra à população {.unnumbered}
+
+*Posso falar de todos tendo visto alguns?*
+
+::: {.capas}
+[![](midia/capas/questionario.jpg){alt=""} [7. O questionário: perguntar sem empurrar a resposta]{}](capitulos/questionario.qmd)
+
+[![](midia/capas/acaso.jpg){alt=""} [7. O acaso tem forma]{}](capitulos/acaso.qmd)
+
+[![](midia/capas/amostra.jpg){alt=""} [8. A amostra: ver uma parte e falar do todo]{}](capitulos/amostra.qmd)
+
+[![](midia/capas/margem.jpg){alt=""} [9. A margem de erro: quanto a amostra pode errar]{}](capitulos/margem.qmd)
+
+[![](midia/capas/hipotese.jpg){alt=""} [10. É real ou é acaso?]{}](capitulos/hipotese.qmd)
+:::
+
+## Comparar, relacionar e comunicar {.unnumbered}
+
+*Isso muda com aquilo?*
+
+::: {.capas}
+[![](midia/capas/comparar.jpg){alt=""} [11. Comparar dois grupos]{}](capitulos/comparar.qmd)
+
+[![](midia/capas/categorias.jpg){alt=""} [12. Comparar contagens e escolher o teste]{}](capitulos/categorias.qmd)
+
+[![](midia/capas/relacao.jpg){alt=""} [13. Duas quantidades: correlação e reta]{}](capitulos/relacao.qmd)
+
+[![](midia/capas/comunicar.jpg){alt=""} [14. Do número à decisão]{}](capitulos/comunicar.qmd)
+:::
+
+## Para ir além {.unnumbered}
+
+*Quando o seu projeto pedir.*
+
+::: {.capas}
+[![](midia/capas/outros-delineamentos.jpg){alt=""} [Outros delineamentos: coorte e caso-controle]{}](capitulos/outros-delineamentos.qmd)
+
+[![](midia/capas/escolher-teste.jpg){alt=""} [Mais testes: três grupos, pares e pontas longas]{}](capitulos/escolher-teste.qmd)
+
+[![](midia/capas/varias-explicacoes.jpg){alt=""} [Várias explicações: regressão múltipla]{}](capitulos/varias-explicacoes.qmd)
+
+[![](midia/capas/prever-saida.jpg){alt=""} [Prever um sim ou não]{}](capitulos/prever-saida.qmd)
+
+[![](midia/capas/medir-bem.jpg){alt=""} [Medir bem: validade e confiabilidade]{}](capitulos/medir-bem.qmd)
+:::

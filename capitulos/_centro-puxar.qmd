@@ -1,0 +1,48 @@
+```{=html}
+<div class="sim" id="cent-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" id="cent-volta">Voltar aos salários do exemplo</button>
+    <label>Contratar mais diretores iguais: <input type="range" id="cent-d" min="1" max="6" value="1" style="width:7em"> <b id="cent-dv"></b></label>
+  </div>
+  <div class="rolo"><svg id="cent-svg" viewBox="0 0 1100 230" role="group" aria-label="Salários numa régua de 0 a 30 mil reais, com a média e a mediana"></svg></div>
+  <div class="sim-nums" aria-live="polite">
+    <div class="n-ok">média<b id="cent-media"></b></div>
+    <div class="n-violeta">mediana<b id="cent-mediana"></b></div>
+    <div class="n-pessoa">ganham menos que a média<b id="cent-abaixo"></b></div>
+  </div>
+</div>
+<p class="fonte">Arraste o ponto âmbar, ou use as setas do teclado. Em mil reais. Fonte: salários fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("cent-sim"), $ = s => raiz.querySelector(s), svg = $("#cent-svg");
+  const { br, cria, limpar, media, mediana, arrastar, eixo } = Sim;
+  const EQUIPE = [2, 2, 2.2, 2.5, 2.5, 2.6, 2.8, 3.4], CHAO = 170, X = v => 40 + v * 34;
+  let diretor = 25;
+  const fundo = cria(svg, "g"), alvo = cria(svg, "g", { tabindex: 0, role: "slider", "aria-label": "Salário do diretor", "aria-valuemin": 2, "aria-valuemax": 30 });
+  function ponto(g, v, k, cor) { cria(g, "circle", { cx: X(v), cy: CHAO - 13 - k * 23, r: 11, fill: "var(--" + cor + ")" }); }
+  function desenhar() {
+    const n = +$("#cent-d").value, todos = EQUIPE.concat(Array(n).fill(diretor)), m = media(todos), md = mediana(todos);
+    limpar(fundo); limpar(alvo);
+    eixo(fundo, X, [0, 5, 10, 15, 20, 25, 30], CHAO);
+    const pilha = {};
+    EQUIPE.forEach(v => { const c = Math.round(v / .75) * .75; ponto(fundo, c, pilha[c] = (pilha[c] ?? -1) + 1, "maquina"); });
+    for (let i = 0; i < n; i++) { const c = Math.round(diretor / .75) * .75; ponto(alvo, diretor, i + (diretor < 4 ? (pilha[c] ?? -1) + 1 : 0), "pessoa"); }
+    cria(alvo, "circle", { cx: X(diretor), cy: CHAO - 20, r: 30, fill: "transparent" });
+    cria(fundo, "path", { d: "M" + X(m) + " " + (CHAO + 2) + " l-15 26 h30 z", fill: "var(--ok)" });
+    cria(fundo, "line", { x1: X(m), x2: X(m), y1: 34, y2: CHAO, stroke: "var(--ok)", "stroke-width": 4, "stroke-dasharray": "9 6" });
+    cria(fundo, "text", { x: X(m) + 8, y: 48, "font-size": 24, "font-weight": 800, fill: "var(--ok)" }, "média");
+    cria(fundo, "line", { x1: X(md), x2: X(md), y1: 12, y2: CHAO, stroke: "var(--distancia)", "stroke-width": 4 });
+    cria(fundo, "text", { x: X(md) + 8, y: 22, "font-size": 24, "font-weight": 800, fill: "var(--distancia)" }, "mediana");
+    alvo.setAttribute("aria-valuenow", diretor);
+    $("#cent-dv").textContent = n;
+    $("#cent-media").textContent = br(m, 1) + " mil"; $("#cent-mediana").textContent = br(md, 1) + " mil";
+    $("#cent-abaixo").textContent = todos.filter(v => v < m - 1e-9).length + " de " + todos.length;
+  }
+  const levar = v => { diretor = Math.min(30, Math.max(2, Math.round(v * 2) / 2)); desenhar(); };
+  arrastar(svg, alvo, p => levar((p.x - 40) / 34), dx => levar(diretor + dx * .5));
+  $("#cent-d").addEventListener("input", desenhar);
+  $("#cent-volta").addEventListener("click", () => { diretor = 25; $("#cent-d").value = 1; desenhar(); });
+  desenhar();
+})();
+</script>
+```

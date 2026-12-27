@@ -1,0 +1,39 @@
+```{=html}
+<div class="sim" id="tt-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Diferença: <input type="range" id="tt-d" min="0" max="10" step="1" value="5"> <b id="tt-dv"></b></label>
+    <label>Desvio padrão: <input type="range" id="tt-s" min="2" max="12" step="1" value="6"> <b id="tt-sv"></b></label>
+    <label>Lojas por grupo: <select id="tt-n"><option>6</option><option selected>12</option><option>25</option><option>50</option></select></label>
+  </div>
+  <div class="rolo"><svg id="tt-svg" viewBox="0 0 1100 200" role="img" aria-label="Dois grupos de lojas, cada bolinha uma loja, com a média de cada grupo"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">diferença<b id="tt-num"></b></div><div class="n-distancia">erro padrão<b id="tt-ep"></b></div><div class="n-maquina">t<b id="tt-t"></b></div><div class="n-risco">valor-p<b id="tt-p"></b></div></div>
+  <p class="sim-fala" id="tt-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Vendas por dia. Os dois grupos têm o mesmo desvio padrão. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("tt-sim"), $ = s => raiz.querySelector(s), svg = $("#tt-svg"), { br, cria, limpar, sorteio, media, desvio, valorT } = Sim;
+  const X = v => 90 + (v + 20) * 13;
+  // formas fixas, com média 0 e desvio 1 exatos: só mudam a posição e a largura
+  const forma = (n, semente) => {
+    const a = sorteio(semente), v = Array.from({ length: n }, () => { let s = 0; for (let i = 0; i < 6; i++) s += a(); return s - 3; }), m = media(v), s = desvio(v, 1);
+    return v.map(x => (x - m) / s);
+  };
+  function desenhar() {
+    const d = +$("#tt-d").value, s = +$("#tt-s").value, n = +$("#tt-n").value, ep = s * Math.sqrt(2 / n), t = d / ep, p = valorT(t, 2 * n - 2);
+    limpar(svg);
+    [["antiga", 20, "maquina", 7, 50], ["nova", 20 + d, "pessoa", 11, 140]].forEach(([nome, m, cor, semente, y]) => {
+      cria(svg, "text", { x: 20, y: y + 8, "font-size": 23, "font-weight": 800, fill: `var(--${cor})` }, nome);
+      forma(n, semente).forEach((z, i) => cria(svg, "circle", { cx: X(m + z * s), cy: y + (i % 5 - 2) * 8, r: 8, fill: `var(--${cor})`, opacity: .55 }));
+      cria(svg, "line", { x1: X(m), x2: X(m), y1: y - 38, y2: y + 38, stroke: "var(--ok)", "stroke-width": 5 });
+    });
+    cria(svg, "line", { x1: X(20), x2: X(20 + d), y1: 95, y2: 95, stroke: "var(--ok)", "stroke-width": 5 });
+    $("#tt-dv").textContent = br(d); $("#tt-sv").textContent = br(s); $("#tt-num").textContent = br(d); $("#tt-ep").textContent = br(ep, 1); $("#tt-t").textContent = br(t, 1);
+    $("#tt-p").textContent = p < .001 ? "< 0,001" : br(p, 3);
+    $("#tt-fala").innerHTML = p < .05 ? "<strong class='ok'>Rejeita-se H0 a 5%.</strong> A diferença é grande perto do que a amostra costuma errar." : "<strong>Não se rejeita H0 a 5%.</strong> Uma diferença assim cabe no erro da amostra.";
+  }
+  raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
+  desenhar();
+})();
+</script>
+```

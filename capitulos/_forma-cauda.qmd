@@ -1,0 +1,42 @@
+```{=html}
+<div class="sim" id="caud-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Ponta à esquerda <input type="range" id="caud-k" min="-10" max="10" value="0"> à direita</label>
+    <button type="button" id="caud-volta">Simétrica</button>
+  </div>
+  <div class="rolo"><svg id="caud-svg" viewBox="0 0 1100 300" role="img" aria-label="Histograma e boxplot de duzentos casos"></svg></div>
+  <div class="sim-nums" aria-live="polite">
+    <div class="n-ok">média<b id="caud-m"></b></div>
+    <div class="n-violeta">mediana<b id="caud-md"></b></div>
+    <div>média menos mediana<b id="caud-d"></b></div>
+  </div>
+</div>
+<p class="fonte">Duzentos valores fictícios, numa escala de 0 a 100. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("caud-sim"), $ = s => raiz.querySelector(s), svg = $("#caud-svg"), { br, cria, limpar, eixo, media, quantil, area } = Sim;
+  // duzentos pontos regulares da curva em sino, esticados para um dos lados
+  const Z = Array.from({ length: 200 }, (_, i) => { let a = -4, b = 4; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; area(m) < (i + .5) / 200 ? a = m : b = m; } return a; });
+  const X = v => 50 + v * 10, CHAO = 205;
+  function desenhar() {
+    const k = +$("#caud-k").value / 10, g = Math.abs(k) * .62;
+    const v = Z.map(z => { const e = g < .01 ? z : (Math.exp(g * z * Math.sign(k)) - 1) / g * Math.sign(k); return Math.max(0.1, Math.min(99.9, 50 - 24 * k + e * (12 - 2.5 * Math.abs(k)))); });
+    const n = Array(25).fill(0); v.forEach(x => n[Math.floor(x / 4)]++);
+    const topo = Math.max(...n), m = media(v), q = [.25, .5, .75].map(p => quantil(v, p)), i = q[2] - q[0];
+    const dentro = v.filter(x => x >= q[0] - 1.5 * i && x <= q[2] + 1.5 * i), fora = v.filter(x => x < q[0] - 1.5 * i || x > q[2] + 1.5 * i);
+    limpar(svg);
+    n.forEach((c, j) => c && cria(svg, "rect", { x: X(j * 4) + 1, y: CHAO - c / topo * 180, width: 38, height: c / topo * 180, fill: "var(--maquina)" }));
+    cria(svg, "line", { x1: 50, x2: 1050, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 3 });
+    cria(svg, "line", { x1: X(Math.min(...dentro)), x2: X(Math.max(...dentro)), y1: 245, y2: 245, stroke: "var(--distancia)", "stroke-width": 4 });
+    cria(svg, "rect", { x: X(q[0]), y: 222, width: X(q[2]) - X(q[0]), height: 46, rx: 5, fill: "var(--folha)", stroke: "var(--distancia)", "stroke-width": 5 });
+    fora.forEach(x => cria(svg, "circle", { cx: X(x), cy: 245, r: 6, fill: "var(--risco)" }));
+    cria(svg, "line", { x1: X(q[1]), x2: X(q[1]), y1: 14, y2: 268, stroke: "var(--distancia)", "stroke-width": 5 });
+    cria(svg, "line", { x1: X(m), x2: X(m), y1: 14, y2: 290, stroke: "var(--ok)", "stroke-width": 5, "stroke-dasharray": "9 6" });
+    $("#caud-m").textContent = br(m, 1); $("#caud-md").textContent = br(q[1], 1); $("#caud-d").textContent = (m - q[1] > .05 ? "+" : "") + br(m - q[1], 1);
+  }
+  $("#caud-k").addEventListener("input", desenhar);
+  $("#caud-volta").addEventListener("click", () => { $("#caud-k").value = 0; desenhar(); });
+  desenhar();
+})();
+</script>
+```

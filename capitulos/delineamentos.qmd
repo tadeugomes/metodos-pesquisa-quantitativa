@@ -1,0 +1,334 @@
+---
+title: "O desenho da pesquisa: quando se pode falar em causa"
+subtitle: "O que esta pesquisa autoriza a concluir?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/delineamentos.jpg
+  data-background-size: cover
+capitulo: 6
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/delineamentos.jpg){.capa fig-alt="Uma escada de blocos, com uma pessoa em cada degrau."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/delineamentos.html){.botao}
+[Atividade prática](atividade-06.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **hipótese** e as **variáveis independente e dependente**. Responda sem consultar.
+
+1. Em "quem faz o treinamento vende mais", qual é a variável independente?
+2. O que torna uma hipótese boa: estar certa ou poder dar errado?
+3. O que o dado secundário não costuma responder?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Fazer o treinamento.** A venda é a dependente.
+2. **Poder dar errado.** Se nada a contraria, ela não diz nada.
+3. **O porquê**, visto por quem viveu a situação.
+
+</details>
+
+## O treinamento funciona? {#delineamentos-caso}
+
+Uma empresa treinou 80 dos seus 160 vendedores. No trimestre seguinte:
+
+::: {.numeros}
+::: {}
+**Treinados**
+
+[R\$ 42 mil]{.numerao}
+
+venda média
+:::
+::: {.c-pessoa}
+**Não treinados**
+
+[R\$ 36 mil]{.numerao}
+
+venda média
+:::
+:::
+
+::: {.destaque .decisao}
+O diretor quer treinar todos: "o curso aumenta a venda em R\$ 6 mil". **Você assinaria?**
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Que pergunta você faria antes?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/moedas.png){alt=""}
+
+**Quanto custou o curso?**
+:::
+::: {.c-ok}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Quem escolheu os 80?**
+:::
+::: {}
+![](../midia/icones/grafico.png){alt=""}
+
+**O trimestre foi bom?**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Quem escolheu os 80.** Se foram os chefes, eles podem ter mandado os **melhores** vendedores, que já vendiam mais. A diferença de R\$ 6 mil existiria sem curso nenhum. As outras perguntas importam para decidir, mas esta diz se há efeito.
+
+</details>
+
+## O nome: delineamento
+
+::: {.destaque}
+**Delineamento** é o plano que define como os dados serão obtidos e comparados para responder à pergunta (adaptado de GIL, 2022).
+:::
+
+Duas perguntas separam os quatro tipos que você vai usar:
+
+::: {.fluxo}
+::: {}
+**1. Há comparação?**
+
+Não: é **descritiva**
+:::
+::: {.c-pessoa}
+**2. O pesquisador interveio?**
+
+Não: é **correlacional**
+:::
+::: {.c-ok}
+**3. O sorteio formou os grupos?**
+
+Não: é **quase-experimental**\
+Sim: é **experimental**
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2022).
+:::
+
+## O mesmo treinamento, quatro pesquisas
+
+| Desenho | O que se faz | O que se pode escrever |
+|---|---|---|
+| **Descritiva** | Mede a venda dos treinados | "Os treinados venderam em média R\$ 42 mil" |
+| **Correlacional** | Compara quem fez e quem não fez o curso, como já estavam | "Quem fez o curso vendeu mais" |
+| **Quase-experimental** | Treina uma filial e não outra; mede antes e depois | "A filial treinada cresceu mais que a outra" |
+| **Experimental** | **Sorteia** quem treina agora e quem treina depois | "O curso aumentou as vendas" |
+
+::: {.destaque .decisao}
+**O verbo muda a cada linha.** Só a última autoriza dizer que o curso **aumentou** a venda.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Experimente: quem formou os grupos?
+
+São 40 vendedores, e o curso **não faz efeito nenhum**. Forme os grupos de dois jeitos.
+
+{{< include _delineamentos-sorteio.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Quando o chefe escolhe os melhores, aparece uma diferença grande sem que o curso faça nada. Com o **sorteio**, os bons vendedores caem dos dois lados, e a diferença fica perto de zero, às vezes para mais, às vezes para menos.
+
+</details>
+
+## Por que o sorteio resolve
+
+O sorteio não olha para ninguém. Bons e maus vendedores, novos e antigos, motivados e cansados têm a mesma chance de cair em cada grupo.
+
+::: {.versus}
+::: {.lado-risco}
+**Sem sorteio**
+
+Os grupos já eram diferentes. Não se sabe se a diferença veio do curso ou das pessoas.
+:::
+::: {.lado-ok}
+**Com sorteio**
+
+Os grupos começam parecidos em tudo, até no que ninguém mediu. O que muda depois é o curso.
+:::
+:::
+
+::: {.destaque}
+O grupo que não recebe a intervenção se chama **grupo de controle**. Ele mostra o que teria acontecido sem ela.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2022).
+:::
+
+## Andar junto não é causar
+
+Lojas com mais vendedores vendem mais. Três explicações cabem no mesmo dado:
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**O que se imaginou**
+
+Mais vendedores geram mais vendas
+:::
+::: {.c-pessoa}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Ao contrário**
+
+Quem vende mais tem dinheiro para contratar
+:::
+::: {.c-risco}
+![](../midia/icones/rede.png){alt=""}
+
+**Uma terceira coisa**
+
+A loja fica num ponto movimentado: isso traz clientes **e** exige equipe
+:::
+:::
+
+::: {.destaque .atencao}
+**Mecanismo do erro:** a comparação simples não separa as três. Quem conclui a primeira sem descartar as outras duas contrata gente para a loja errada.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Nem sempre dá para sortear
+
+| Situação | Por que não se sorteia | O que se faz |
+|---|---|---|
+| Efeito do porte na sobrevivência | Ninguém sorteia o tamanho de uma empresa | Correlacional, com linguagem de associação |
+| Nova lei em um estado | A lei vale para todos ali | Quase-experimental: compara com um estado vizinho, antes e depois |
+| Preço novo no site | **Dá para sortear** quem vê cada preço | Experimental: é o **teste A/B** |
+
+::: {.destaque .decisao}
+**Na gestão:** o teste A/B é um experimento. Metade dos visitantes, sorteada, vê a página nova. É barato e autoriza falar em efeito.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## O levantamento
+
+::: {.destaque}
+**Levantamento**, ou *survey*, é a pesquisa que faz as mesmas perguntas a muitas pessoas, em geral por questionário (adaptado de GIL, 2022).
+:::
+
+Ele é uma forma de **coletar**. O desenho continua sendo um dos quatro:
+
+| O mesmo questionário | Desenho |
+|---|---|
+| Que nota os clientes dão ao atendimento? | Descritiva |
+| Quem dá nota maior volta mais? | Correlacional |
+| Quem foi sorteado para receber o cupom dá nota maior? | Experimental |
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2022).
+:::
+
+## Para reconhecer: seguir ou voltar no tempo
+
+Dois desenhos são comuns em saúde e em gestão de pessoas:
+
+::: {.versus}
+::: {}
+**Coorte**
+
+Parte de um grupo e o acompanha.
+
+"Das empresas nascidas em 2017, quantas seguem abertas?"
+:::
+::: {.lado-violeta}
+**Caso-controle**
+
+Parte do resultado e olha para trás.
+
+"Entre quem pediu demissão e quem ficou, quantos faziam hora extra?"
+:::
+:::
+
+::: {.destaque}
+Os dois observam sem intervir. As contas próprias deles estão no aprofundamento [Outros delineamentos](outros-delineamentos.qmd).
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2022).
+:::
+
+## Atenção: base grande não vira causa
+
+::: {.destaque .atencao}
+"Analisamos **um milhão** de clientes: quem usa o aplicativo gasta 40% mais. **Logo, o aplicativo faz gastar mais.**"
+:::
+
+**Mecanismo do erro:** quem já gastava mais tem mais motivo para instalar o aplicativo. Aumentar a base repete o mesmo problema um milhão de vezes.
+
+::: {.frase}
+A força da conclusão vem do desenho, e não do tamanho da base.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Um site mostra a página nova às mulheres e a antiga aos homens. É um experimento?
+2. "Funcionários que fazem ginástica faltam menos." O que mais explicaria isso?
+3. Sua pesquisa usa dados do IBGE sobre porte e sobrevivência. Você pode escrever "o porte faz a empresa durar"?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não.** O sorteio não formou os grupos. Uma diferença pode vir do público, e não da página.
+2. **Quem está doente não faz ginástica.** A saúde pode causar as duas coisas.
+3. **Não.** Escreva "as empresas maiores duram mais" ou "o porte está associado à sobrevivência".
+
+</details>
+
+## Agora é com você
+
+Na [atividade prática](atividade-06.qmd), você classifica dez pesquisas e corrige as frases que prometem demais.
+
+**No seu projeto:** diga qual é o desenho e escreva a frase mais forte que ele autoriza.
+
+::: {.destaque}
+**Critério:** se o desenho não tem sorteio, a frase usa "associado a", "maior que" ou "acompanha", e nunca "causa", "aumenta" ou "gera".
+:::
+
+**A seguir:** no simulador, o sorteio também produziu diferenças, só que pequenas. De que tamanho são as diferenças do [acaso](acaso.qmd)?
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Delineamento | O plano de como obter e comparar os dados |
+| Descritiva | Mede e conta, sem comparar para explicar |
+| Correlacional | Observa se duas características andam juntas |
+| Quase-experimental | Há intervenção, mas o sorteio não formou os grupos |
+| **Experimental** | Há intervenção e o sorteio formou os grupos |
+| Grupo de controle | O que não recebe a intervenção |
+| Levantamento | As mesmas perguntas feitas a muitas pessoas |
+
+## Referências
+
+::: {.referencias}
+GIL, Antonio Carlos. **Como elaborar projetos de pesquisa**. 7. ed. Barueri: Atlas, 2022.
+:::

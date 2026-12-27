@@ -1,0 +1,296 @@
+---
+title: "O acaso tem forma"
+subtitle: "Isto é estranho ou é comum?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/acaso.jpg
+  data-background-size: cover
+capitulo: 7
+ideias:
+  - probabilidade como frequência
+  - curva normal
+  - escore z
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/acaso.jpg){.capa fig-alt="Bolas caem por um tabuleiro de pinos e formam um morro."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/acaso.html){.botao}
+[Atividade prática](atividade-07.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa o **histograma**, a **média** e o **desvio padrão**. Responda sem consultar.
+
+1. O que a altura de cada coluna do histograma mostra?
+2. O que o desvio padrão mede?
+3. Num grupo com média 500 e desvio 10, o valor 505 está longe do centro?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Quantos casos** caíram naquela faixa.
+2. **Quanto os casos costumam se afastar da média.**
+3. **Não.** Está a 5 do centro, metade de uma distância típica.
+
+</details>
+
+## O pacote com 30 gramas a menos {#acaso-caso}
+
+Uma torrefação vende café em pacotes de 500 g. A máquina não é perfeita: a média é de **500 g**, com desvio padrão de **10 g**.
+
+Um cliente pesou o seu pacote: **470 g**. Ele diz que a máquina está desregulada. O encarregado responde que é azar.
+
+::: {.destaque .decisao}
+Parar a produção custa R\$ 20 mil. **Você para?**
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Quantos pacotes saem tão leves?  {.pergunta background-color="#101a33"}
+
+Com a máquina bem regulada, de cada **1.000** pacotes, quantos teriam 470 g ou menos?
+
+::: {.cartoes}
+::: {}
+**Uns 160**
+:::
+::: {}
+**Uns 20**
+:::
+::: {.c-ok}
+**Um ou dois**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Um ou dois.** É raro, mas não impossível. Este capítulo mostra de onde vem esse número e como ele ajuda a decidir.
+
+</details>
+
+## Experimente: o acaso no começo e no fim
+
+Uma transportadora atrasa **2 em cada 10** entregas, ao acaso. **A parte de atrasos se firma?**
+
+{{< include _acaso-frequencia.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Com 10 entregas, a parte de atrasos pula: pode dar 0%, 40%. Com 1.000, ela fica perto de **20%** toda vez. O próximo atraso continua imprevisível; o conjunto, não.
+
+</details>
+
+## O nome: probabilidade
+
+::: {.destaque}
+**Probabilidade** é a parte das vezes em que um resultado aparece quando a situação se repete muitas vezes. Vai de 0 (nunca) a 1 (sempre) (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| O que se diz | O que quer dizer |
+|---|---|
+| Probabilidade de atraso de **0,20** | Em muitas entregas, 20% atrasam |
+| Probabilidade **1/6** no dado | Em muitos lances, um sexto dá a face 4 |
+| Probabilidade **0,001** | Uma vez em mil |
+
+::: {.destaque .atencao}
+**O acaso não compensa.** Depois de cinco entregas no prazo, a sexta não está "devendo" um atraso: a chance continua 20%.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Veja o acaso formar um morro  {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/tabuleiro-do-acaso.mp4" poster="../midia/tabuleiro-do-acaso.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Bolas caem por dez fileiras de pinos e desviam ao acaso para a esquerda ou para a direita. Acumuladas, formam um morro simétrico, coberto pela curva normal."></video>
+```
+
+O peso de um pacote é assim: a vibração, a umidade, o tamanho do grão. Muitos empurrões pequenos, para um lado e para o outro. Quase todos se cancelam, e poucos casos vão longe.
+
+::: {.fonte}
+Dez fileiras e 160 bolas. Elaboração própria.
+:::
+
+## O nome: curva normal
+
+::: {.destaque}
+**Curva normal** é o desenho de um morro só, simétrico, em que os casos rareiam conforme se afastam da média (adaptado de FÁVERO; BELFIORE, 2017).
+:::
+
+{{< include _acaso-fig-regra.qmd >}}
+
+::: {.fonte}
+Pacotes de café: média 500 g e desvio padrão 10 g. Dados fictícios. Elaboração própria.
+:::
+
+## Três distâncias para guardar
+
+| Distância da média | Quantos pacotes ficam dentro | Quantos ficam fora |
+|---|---|---|
+| até **1** desvio (490 a 510 g) | 68% | 32 em 100 |
+| até **2** desvios (480 a 520 g) | 95% | 5 em 100 |
+| até **3** desvios (470 a 530 g) | 99,7% | 3 em 1.000 |
+
+::: {.destaque}
+As partes de fora se dividem entre os dois lados. Se 5 em cada 100 passam de dois desvios, cerca de 2,5 são leves demais e 2,5, pesados demais.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** muitas fábricas param para verificar a máquina quando um item passa de **três** desvios. Um alarme falso a cada 370 itens sai mais barato que um lote ruim.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Anderson, Sweeney e Williams (2013). Dados fictícios.
+:::
+
+## Experimente: onde começa o estranho?
+
+Mova o peso do pacote. **A parte colorida é a probabilidade de um pacote tão leve, ou mais.**
+
+{{< include _acaso-normal.qmd >}}
+
+## Escore z: quantos desvios de distância?
+
+::: {.destaque}
+**Escore z** é a distância entre um valor e a média, contada em desvios padrão (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| Passo | O pacote do cliente | Na fórmula |
+|---|---|---|
+| 1. Distância até a média | 470 − 500 = −30 g | $x - \mu$ |
+| 2. Divida pelo desvio padrão | −30 ÷ 10 = **−3** | $\div\, \sigma$ |
+
+$$z = \frac{x - \mu}{\sigma}$$
+
+$x$ é o valor, $\mu$ (mi), a média, e $\sigma$ (sigma), o desvio padrão. Tão leve assim, só **1 em cada 740**.
+
+::: {.destaque .decisao}
+**A decisão:** um assim pode acontecer. Pese mais dez; se aparecer outro, pare a máquina.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## No mundo real: R\$ 5,95 é caro?
+
+Dois postos cobram o **mesmo preço** pela gasolina. Um fica em São Luís e o outro, em Imperatriz.
+
+| | São Luís | Imperatriz |
+|---|---|---|
+| Média da cidade | R\$ 5,72 | R\$ 6,35 |
+| Desvio padrão | R\$ 0,12 | R\$ 0,33 |
+| **z de R\$ 5,95** | **+1,9** | **−1,2** |
+| **Leitura** | Dos mais caros da cidade | Abaixo do comum na cidade |
+
+::: {.destaque .decisao}
+**Na gestão:** o escore z compara cada caso **com o seu grupo**. Serve para vendedores de regiões diferentes e notas de provas diferentes.
+:::
+
+::: {.fonte}
+Média de 2025 em cada posto: 101 em São Luís e 27 em Imperatriz. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Atenção: nem tudo é normal
+
+::: {.versus}
+::: {}
+**O que sempre vale**
+
+O escore z diz a quantos desvios da média um caso está, em **qualquer** forma.
+:::
+::: {.lado-risco}
+**O que só vale na curva normal**
+
+As partes 68%, 95% e 99,7%. Elas dependem do morro único e simétrico.
+:::
+:::
+
+A receita das companhias abertas tem uma ponta longa à direita. O desvio (R\$ 41 bi) é maior que a média (R\$ 12 bi): "um desvio abaixo da média" daria uma receita **negativa**.
+
+::: {.destaque .decisao}
+**Olhe o histograma antes** de usar a regra dos 68% e 95%.
+:::
+
+::: {.fonte}
+Fonte: CVM (2025). Elaboração própria.
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Assusta sem medir**
+
+"Foi encontrado um pacote com peso muito abaixo do normal."
+:::
+::: {.lado-ok}
+**Mede o quanto é raro**
+
+"O pacote de 470 g está três desvios padrão abaixo da média. Com a máquina regulada, isso ocorre em cerca de 1 a cada 740 pacotes."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** que a máquina quebrou. O raro acontece: em 740 pacotes, espera-se um assim.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. A chance de um cliente comprar é 0,10. Depois de 20 clientes sem compra, a chance do próximo aumenta?
+2. O tempo de atendimento tem média 8 e desvio 2. Um atendimento de 12 está a quantos desvios?
+3. Uma vendedora tem z = +2 na região dela. O que isso diz?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não.** O acaso não compensa. Continua 0,10.
+2. **Dois acima**: (12 − 8) ÷ 2 = 2. Se a forma for normal, cerca de 2 em 100 passam disso.
+3. Ela vende **bem acima** do comum na região, dois desvios acima da média.
+
+</details>
+
+Errou alguma? Volte ao [experimento da curva](#experimente-onde-começa-o-estranho).
+
+## Agora é com você
+
+Na [atividade prática](atividade-07.qmd), você simula mil pacotes e procura os postos mais fora do comum.
+
+**No seu projeto:** calcule o escore z do caso que mais chama a atenção na sua base.
+
+::: {.destaque}
+**Critério:** a frase diz a que grupo o caso foi comparado, a quantos desvios está e se a forma do grupo permite usar a regra dos 95%.
+:::
+
+**A seguir:** até aqui você olhou todos os casos. E quando só dá para ver uma [parte deles](amostra.qmd)?
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| **Probabilidade** | A parte das vezes em que algo acontece, com muitas repetições |
+| **Curva normal** | O morro único e simétrico, formado por muitos empurrões pequenos |
+| **Escore z** | A distância até a média, contada em desvios padrão |
+| $\mu$ e $\sigma$ | A média e o desvio padrão do grupo inteiro |
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+
+FÁVERO, Luiz Paulo; BELFIORE, Patrícia. **Manual de análise de dados**: estatística e modelagem multivariada com Excel, SPSS e Stata. Rio de Janeiro: Elsevier, 2017.
+:::

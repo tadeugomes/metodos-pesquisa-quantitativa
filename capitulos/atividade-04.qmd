@@ -1,0 +1,148 @@
+---
+title: "Atividade 4: medir o que a média esconde"
+subtitle: "Prática do capítulo Dispersão"
+title-slide-attributes:
+  data-background-image: ../midia/capas/dispersao.jpg
+  data-background-size: cover
+capitulo: 4
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/dispersao.jpg){.capa fig-alt="Dois grupos de bolinhas presos ao mesmo centro: um espalhado, outro junto."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-04.html){.botao}
+[Ler o capítulo](dispersao.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| A distância até a média muda sem a média mudar | Duas notas extremas entram na turma B |
+| O desvio padrão orienta uma decisão | Quantas lojas ficam perto da meta única |
+| O CV compara grandezas de médias diferentes | Gasolina e etanol nos postos do Maranhão |
+| Centro e dispersão andam juntos | Duas cidades que você escolhe, numa frase |
+
+::: {.destaque}
+Você **não escreve código**. Em cada teste, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Preparar
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/computador.png){alt=""}
+
+**Abra**\
+[Notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-04/capitulo04.ipynb)
+:::
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**Salve a sua cópia**\
+Arquivo, Salvar uma cópia no Drive
+:::
+::: {.c-pessoa}
+![](../midia/icones/folha.png){alt=""}
+
+**Preveja**\
+Preencha "Previ" antes de executar
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Confira**\
+A célula responde `[ok]` ou diz o que rever
+:::
+:::
+
+::: {.destaque .atencao}
+O notebook já vem com os resultados salvos. Escreva a sua previsão **antes** de descer a página: depois de ver o número, todo palpite parece óbvio.
+:::
+
+## Teste 1: duas notas extremas
+
+Na turma B, quem tirou 4 passa a ter **0**, e quem tirou 6 passa a ter **10**.
+
+::: {.destaque .decisao}
+**Preveja:** a média muda? E o desvio padrão, que era 0,56?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+A média continua **5,00** e o desvio padrão sobe de **0,56** para **2,51**. Duas pessoas em oito bastaram: ao quadrado, quem está longe pesa mais.
+
+</details>
+
+## Teste 2: a meta única
+
+A rede quer uma meta de R\$ 100 mil para todas as lojas e aceita uma diferença de até R\$ 10 mil para mais ou para menos.
+
+::: {.destaque .decisao}
+**Preveja:** quantas das 6 lojas da capital ficam dentro dessa faixa? E das 6 do interior?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Na capital, **2 de 6**. No interior, **6 de 6**. As médias são iguais; o desvio padrão já avisava, com 39,2 contra 6,5 mil reais.
+
+</details>
+
+## Teste 3: gasolina ou etanol?
+
+São os preços médios de 2025 em cada posto do Maranhão. O etanol é mais barato que a gasolina.
+
+::: {.destaque .decisao}
+**Preveja:** em qual dos dois o preço varia mais de um posto para outro, em proporção da média?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+| Produto | Postos | Média | Desvio padrão | CV |
+|---|---|---|---|---|
+| Gasolina | 236 | R\$ 5,97 | R\$ 0,37 | 6,3% |
+| Etanol | 148 | R\$ 4,82 | R\$ 0,31 | 6,3% |
+
+Em reais, a gasolina varia um pouco mais. Em proporção, os dois variam **o mesmo**. Fonte: ANP (2025).
+
+</details>
+
+## Teste 4: duas cidades, uma frase
+
+Escolha duas cidades na lista do notebook. A célula mostra os postos, a média, o desvio padrão e o CV de cada uma.
+
+::: {.destaque .decisao}
+**Preveja:** em qual delas os postos cobram preços mais parecidos?
+:::
+
+Depois escreva a frase do relatório, com média, desvio padrão, unidade, número de postos e fonte.
+
+::: {.destaque .atencao}
+**Atenção ao número de postos.** Amarante do Maranhão tem um só. O desvio padrão dá zero, e não é porque o mercado seja igual: com um caso, não há com quem comparar.
+:::
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As quatro previsões e os quatro resultados preenchidos.
+2. A frase do teste 4.
+3. A **decisão**: em qual das duas cidades você mandaria pesquisar o preço antes de abastecer, e por quê.
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+:::
+:::
+
+## Referência
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+:::

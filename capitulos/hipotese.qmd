@@ -1,0 +1,309 @@
+---
+title: "É real ou é acaso?"
+subtitle: "O acaso, sozinho, faria isto?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/hipotese.jpg
+  data-background-size: cover
+capitulo: 10
+ideias:
+  - hipótese nula e hipótese alternativa
+  - o que o acaso faria
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/hipotese.jpg){.capa fig-alt="Cartas azuis e âmbar abertas em leque."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/hipotese.html){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **hipótese**, o **sorteio** e o **erro do acaso**. Responda sem consultar.
+
+1. O que faz de uma frase uma hipótese?
+2. Duas amostras da mesma população dão a mesma média?
+3. O que o sorteio garante num experimento?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. Ela **pode dar errado**: os dados podem contrariá-la.
+2. **Não.** Diferem um pouco, só pelo acaso.
+3. Que os grupos **começam parecidos**.
+
+</details>
+
+## A vitrine nova vende mais? {#hipotese-caso}
+
+Uma rede sorteou **6 lojas** para receber a vitrine nova. As outras 6 ficaram com a antiga. Vendas do dia:
+
+| Vitrine | Vendas de cada loja | Média |
+|---|---|---|
+| **Nova** | 8, 12, 9, 15, 11, 11 | **11** |
+| **Antiga** | 5, 7, 3, 9, 6, 6 | **6** |
+
+::: {.numeros}
+::: {.c-pessoa}
+**A diferença**
+
+[5]{.numerao}
+
+vendas a mais
+:::
+:::
+
+::: {.destaque .decisao}
+Trocar todas as vitrines custa caro. **A vitrine funciona, ou o sorteio pôs as lojas boas no mesmo grupo?**
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## O que faria você duvidar da vitrine?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+**A diferença ser pequena**
+
+11 contra 10,8
+:::
+::: {}
+**As lojas variarem muito**
+
+De 1 a 40 vendas em cada grupo
+:::
+::: {.c-ok}
+**As duas coisas**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**As duas coisas.** Uma diferença convence quando é grande **em comparação com a variação que já existe** entre as lojas. É essa comparação que um teste faz.
+
+</details>
+
+## Comece supondo que nada mudou
+
+No julgamento, o réu é inocente **até que as provas digam o contrário**. No teste, a vitrine não faz efeito até que os dados digam o contrário.
+
+::: {.versus}
+::: {}
+**Hipótese nula (H0)**
+
+Não há diferença. O que se vê é acaso.
+
+*"A vitrine não muda a venda média."*
+:::
+::: {.lado-pessoa}
+**Hipótese alternativa (H1)**
+
+Há diferença.
+
+*"A vitrine muda a venda média."*
+:::
+:::
+
+::: {.destaque}
+**Hipótese nula** é a afirmação de que não há efeito nem diferença. Ela é posta à prova; se os dados forem muito improváveis sob ela, é rejeitada (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Veja o que o acaso faria  {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/cartas-embaralhadas.mp4" poster="../midia/cartas-embaralhadas.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Doze cartas com as vendas são embaralhadas e distribuídas de novo entre os grupos nova e antiga. A diferença, que era 5, passa a 1,3, depois a −1,7 e a −0,3."></video>
+```
+
+Se a vitrine não importa, a loja teria vendido o mesmo com a outra. Então as etiquetas "nova" e "antiga" podem ser **trocadas ao acaso**, e a diferença que aparecer será só do acaso.
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Experimente: embaralhe mil vezes
+
+{{< include _hipotese-embaralhar.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+As diferenças do acaso se empilham em torno de **zero**. Quase todas ficam entre −4 e 4. Uma diferença de 5, para qualquer lado, aparece em **menos de 1 a cada 100** embaralhadas.
+
+</details>
+
+## Como se lê o resultado
+
+::: {.fluxo}
+::: {}
+**1. Suponha H0**
+
+A vitrine não muda nada
+:::
+::: {}
+**2. Veja o que o acaso faz**
+
+Embaralhe mil vezes
+:::
+::: {.c-pessoa}
+**3. Compare com o seu dado**
+
+5 é comum ou raro ali?
+:::
+::: {.c-ok}
+**4. Decida**
+
+Raro: rejeite H0. Comum: não rejeite
+:::
+:::
+
+::: {.destaque}
+Aqui, 5 é **raro**: o acaso quase nunca faria isso sozinho. **Rejeita-se a hipótese nula.** Como houve sorteio, dá para dizer que a vitrine aumentou as vendas.
+:::
+
+::: {.destaque .decisao}
+**A decisão:** 5 vendas a mais por dia pagam a troca da vitrine? O teste diz que o efeito existe. Se ele **compensa**, quem diz é a conta do negócio.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Só há duas conclusões possíveis
+
+| O que se escreve | O que **não** se escreve |
+|---|---|
+| "**Rejeitamos** a hipótese nula" | "Provamos a hipótese alternativa" |
+| "**Não rejeitamos** a hipótese nula" | "Provamos que não há diferença" |
+
+::: {.destaque .atencao}
+**Não rejeitar não é provar que é igual.** O júri que absolve por falta de provas não declara o réu santo. Talvez a amostra fosse pequena demais para mostrar a diferença.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).
+:::
+
+## No mundo real: a bandeira do posto
+
+Em São Luís, os postos com bandeira de rede cobram mais que os de bandeira branca?
+
+::: {.numeros}
+::: {}
+**De rede**
+
+[R\$ 5,74]{.numerao}
+
+56 postos
+:::
+::: {.c-pessoa}
+**Branca**
+
+[R\$ 5,69]{.numerao}
+
+45 postos
+:::
+::: {.c-risco}
+**Diferença**
+
+[5]{.numerao}
+
+centavos
+:::
+:::
+
+{{< include _hipotese-fig-bandeira.qmd >}}
+
+::: {.fonte}
+Diferenças de 10 mil embaralhadas entre os 101 postos. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## O que se conclui da bandeira
+
+O acaso faz uma diferença desse tamanho, para qualquer lado, em cerca de **2 a cada 100** embaralhadas. É raro: **rejeita-se H0**.
+
+::: {.destaque .atencao}
+**Ninguém sorteou a bandeira dos postos.** Os de rede podem estar em bairros mais caros. Escreva "os postos de rede **cobram** mais", e não "a bandeira **encarece** a gasolina".
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** são 5 centavos por litro. Para um tanque de 50 litros, R\$ 2,50. Para uma frota que consome 20 mil litros por mês, **R\$ 1 mil por mês**. A mesma diferença importa ou não, conforme quem decide.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Anuncia uma prova**
+
+"Está provado que a vitrine nova vende mais."
+:::
+::: {.lado-ok}
+**Diz o que foi testado**
+
+"As 6 lojas sorteadas para a vitrine nova venderam em média 11 unidades, contra 6 das demais. Uma diferença desse tamanho ocorreria por acaso em menos de 1 a cada 100 sorteios."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** que toda loja venderá 5 a mais. Foram 12 lojas, em um dia.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Qual é a hipótese nula de "clientes com cupom voltam mais"?
+2. A diferença observada apareceu em 40 de cada 100 embaralhadas. O que concluir?
+3. O teste não rejeitou H0. O gerente anuncia: "está provado que o cupom não funciona". Corrija.
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **O cupom não muda a volta**: a parte que volta é a mesma com e sem cupom.
+2. **Não rejeitar H0.** O acaso faz isso com frequência.
+3. "Com estes dados, **não encontramos** diferença." Pode haver uma, pequena demais para esta amostra.
+
+</details>
+
+Errou alguma? Volte ao [experimento](#experimente-embaralhe-mil-vezes).
+
+## Agora é com você
+
+Volte ao [experimento](#experimente-embaralhe-mil-vezes), embaralhe mais mil vezes e compare o seu resultado com o de um colega. **Os dois números são iguais? A decisão é a mesma?**
+
+**No seu projeto:** escreva H0 e H1 para a sua pergunta principal.
+
+::: {.destaque}
+**Critério:** H0 diz "não há diferença" ou "não há relação" e cita as mesmas variáveis da sua hipótese.
+:::
+
+**A seguir:** "raro" precisa de um número e de uma linha de corte. É o que o [próximo capítulo](comparar.qmd) dá.
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| **Hipótese nula (H0)** | Não há diferença; o que se vê é acaso |
+| **Hipótese alternativa (H1)** | Há diferença |
+| Embaralhar as etiquetas | Trocar os casos de grupo ao acaso, para ver o que ele faria sozinho |
+| Rejeitar H0 | Concluir que o acaso, sozinho, dificilmente explicaria o dado |
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+:::

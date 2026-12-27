@@ -1,0 +1,38 @@
+```{=html}
+<div class="sim" id="faix-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Largura da faixa: <input type="range" id="faix-l" min="0" max="5" value="3"> <b id="faix-lv"></b></label>
+    <label><input type="checkbox" id="faix-g"> colorir a Ilha de São Luís</label>
+    <button type="button" id="faix-volta">Voltar a 10 centavos</button>
+  </div>
+  <div class="rolo"><svg id="faix-svg" viewBox="0 0 1100 290" role="img" aria-label="Histograma do preço da gasolina nos 236 postos"></svg></div>
+  <p class="sim-fala" id="faix-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Preço médio de 2025 em cada posto, em reais por litro. Fonte: ANP (2025). Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("faix-sim"), $ = s => raiz.querySelector(s), svg = $("#faix-svg"), { br, cria, limpar, eixo, POSTOS } = Sim;
+  const LARGURAS = [80, 40, 20, 10, 5, 2], X = v => 50 + (v - 5.2) / 2.0 * 1000, CHAO = 250;
+  const TODOS = Object.entries(POSTOS).flatMap(([c, v]) => v.map(p => [p, c === "São Luís" || c === "São José de Ribamar"]));
+  function desenhar() {
+    const l = LARGURAS[+$("#faix-l").value], n = Math.ceil(200 / l), a = Array(n).fill(0), b = Array(n).fill(0);
+    TODOS.forEach(([p, ilha]) => { const i = Math.min(n - 1, Math.floor((p - 5.2) * 100 / l + 1e-9)); (ilha ? a : b)[i]++; });
+    const topo = Math.max(...a.map((v, i) => v + b[i])), cores = $("#faix-g").checked;
+    limpar(svg);
+    a.forEach((v, i) => {
+      const x = X(5.2 + i * l / 100), w = X(5.2 + (i + 1) * l / 100) - x, h = v / topo * 215, h2 = b[i] / topo * 215;
+      if (v) cria(svg, "rect", { x: x + 1, y: CHAO - h, width: w - 2, height: h, fill: "var(--maquina)" });
+      if (b[i]) cria(svg, "rect", { x: x + 1, y: CHAO - h - h2, width: w - 2, height: h2, fill: cores ? "var(--pessoa)" : "var(--maquina)" });
+    });
+    eixo(svg, X, [5.2, 5.4, 5.6, 5.8, 6, 6.2, 6.4, 6.6, 6.8, 7, 7.2], CHAO, 2);
+    cria(svg, "text", { x: 1050, y: 30, "text-anchor": "end", "font-size": 23, fill: "var(--fraco)" }, "coluna mais alta: " + topo + " postos");
+    $("#faix-lv").textContent = l + " centavos";
+    $("#faix-fala").innerHTML = (l >= 40 ? "Poucas faixas: <strong>um morro só</strong>. O vale ficou escondido dentro de uma coluna."
+      : l >= 10 ? "<strong>Dois morros</strong>, com um vale perto de 6,00." : "Muitas faixas: os dentes aparecem porque há poucos postos em cada coluna.") + (cores ? " <span class='maquina'>Azul: Ilha.</span> <span class='pessoa'>Âmbar: continente.</span>" : "");
+  }
+  raiz.querySelectorAll("input").forEach(e => e.addEventListener("input", desenhar));
+  $("#faix-volta").addEventListener("click", () => { $("#faix-l").value = 3; $("#faix-g").checked = false; desenhar(); });
+  desenhar();
+})();
+</script>
+```

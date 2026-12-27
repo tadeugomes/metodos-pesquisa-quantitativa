@@ -1,0 +1,164 @@
+---
+title: "Prever um sim ou não"
+subtitle: "Qual a chance de acontecer?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/prever-saida.jpg
+  data-background-size: cover
+capitulo: 18
+ideias:
+  - regressão logística
+  - razão de chances na regressão
+  - linha de decisão
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/prever-saida.jpg){.capa fig-alt="Uma curva em forma de S separa dois grupos de pessoas."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/prever-saida.html){.botao}
+:::
+
+## Para que serve este aprofundamento
+
+A [reta](relacao.qmd) prevê uma quantidade. Muitas perguntas de gestão são de **sim ou não**: o cliente vai pagar? O funcionário vai sair? A empresa vai ter prejuízo?
+
+::: {.destaque}
+Leia se o que você quer explicar tem **só duas respostas**.
+:::
+
+## Por que a reta não serve?  {.pergunta background-color="#101a33"}
+
+Um gerente usou uma reta para prever a chance de prejuízo pela receita. Para a maior companhia do país, a reta respondeu **−5%**. O que há de errado?
+
+<details>
+<summary>Abrir a resposta</summary>
+
+Probabilidade não passa de 0 nem de 1. A reta não sabe disso: ela sobe e desce sem parar. É preciso uma linha que **se dobre** perto dos limites.
+
+</details>
+
+## O nome: regressão logística
+
+::: {.destaque}
+**Regressão logística** prevê a probabilidade de um resultado de sim ou não, com uma curva que nunca passa de 0 nem de 1 (adaptado de FÁVERO; BELFIORE, 2017).
+:::
+
+{{< include _prever-fig-curva.qmd >}}
+
+| Receita no ano | R\$ 10 milhões | R\$ 1 bilhão | R\$ 10 bilhões |
+|---|---|---|---|
+| **Probabilidade de prejuízo** | 67% | 32% | 18% |
+
+::: {.fonte}
+449 companhias abertas, 2024. Fonte: CVM (2025). Elaboração própria.
+:::
+
+## Escala log: contar em vezes
+
+As receitas vão de R\$ 300 mil a R\$ 491 bilhões. Numa régua comum, 96% das companhias se espremem nos primeiros 50 bilhões. Na **escala log**, cada passo **multiplica por 10**:
+
+| Receita | Até 10 mi | 10 a 100 mi | 100 mi a 1 bi | 1 a 10 bi | 10 a 100 bi | Mais de 100 bi |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Companhias** | 9 | 21 | 115 | 214 | 79 | 11 |
+
+::: {.destaque}
+Use a escala log quando o que importa é **quantas vezes maior**, e não quantos reais a mais. A curva deste capítulo usa a receita assim.
+:::
+
+::: {.destaque .atencao}
+Zero e valores negativos **não existem** nessa escala. O lucro, que pode ser prejuízo, não cabe nela.
+:::
+
+::: {.fonte}
+449 companhias abertas, 2024. Fonte: CVM (2025). Elaboração própria.
+:::
+
+## Como se lê o resultado
+
+| O que o programa mostra | Valor | Leitura |
+|---|---|---|
+| **Razão de chances** | 0,48 | Com receita **10 vezes maior**, a chance de prejuízo cai a cerca de **metade** |
+| **Valor-p** | < 0,001 | Dificilmente é acaso |
+
+::: {.destaque .atencao}
+**Chance não é probabilidade.** Com receita de 100 milhões, a probabilidade é 50% e a chance, 50 para 50, ou 1. Com 1 bilhão, 32 para 68, ou 0,47. A **chance** caiu à metade; a **probabilidade**, de 50% para 32%.
+:::
+
+::: {.destaque .decisao}
+No relatório, prefira a **probabilidade prevista** para casos concretos. Todo mundo entende.
+:::
+
+::: {.fonte}
+Fonte: CVM (2025). Elaboração própria.
+:::
+
+## Da probabilidade à decisão
+
+O modelo diz 35%. Pedir mais garantias? Falta uma **linha de corte**, e a conta não a dá.
+
+{{< include _prever-limiar.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Com corte em 50%, o modelo avisa **16** dos 131 prejuízos. Com 30%, avisa 74, ao custo de 103 avisos à toa. São os [erros tipo I e tipo II](categorias.qmd#os-nomes-erro-tipo-i-e-erro-tipo-ii) com outros nomes.
+
+</details>
+
+## Quem vai pedir demissão?
+
+Numa base de exercício de recursos humanos, com 8.176 registros distintos:
+
+::: {.numeros}
+::: {.c-risco}
+**Fazem hora extra**
+
+[25%]{.numerao}
+
+saíram
+:::
+::: {}
+**Não fazem**
+
+[13%]{.numerao}
+
+saíram
+:::
+::: {.c-pessoa}
+**Razão de chances**
+
+[2,3]{.numerao}
+:::
+:::
+
+::: {.destaque .atencao}
+**Previsão sobre pessoas exige cuidado.** O modelo aprende o que já aconteceu, com as injustiças que houver. "Vai sair" não é motivo para negar promoção. Use para rever a **hora extra**, e não para marcar o **funcionário**.
+:::
+
+O estudo completo está no [notebook de People Analytics](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/people-analytics/people_analytics_rotatividade.ipynb).
+
+::: {.fonte}
+Fonte: base fictícia de People Analytics, sem as linhas repetidas. Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. A pergunta é "quanto o cliente vai gastar?". Reta ou logística?
+2. A razão de chances de "pagar em dia" para quem tem emprego fixo é 3. Quem tem emprego paga três vezes mais?
+3. Perder um cliente inadimplente custa dez vezes mais que recusar um bom. A linha de corte sobe ou desce?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Reta.** É quantidade.
+2. **Não.** A **chance** é três vezes maior; a probabilidade sobe menos.
+3. **Desce**: é melhor avisar mais, mesmo à toa.
+
+</details>
+
+## Referências
+
+::: {.referencias}
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+
+FÁVERO, Luiz Paulo; BELFIORE, Patrícia. **Manual de análise de dados**: estatística e modelagem multivariada com Excel, SPSS e Stata. Rio de Janeiro: Elsevier, 2017.
+:::

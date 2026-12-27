@@ -1,0 +1,48 @@
+```{=html}
+<div class="sim" id="cemi-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Postos por amostra: <select id="cemi-n"><option>10</option><option selected>30</option><option>90</option></select></label>
+    <button type="button" class="pessoa-b" id="cemi-1">Uma amostra</button>
+    <button type="button" class="pessoa-b" id="cemi-100">Cem amostras</button>
+    <button type="button" id="cemi-volta">Limpar</button>
+  </div>
+  <div class="rolo"><svg id="cemi-svg" viewBox="0 0 1100 330" role="img" aria-label="Intervalos de confiança de até cem amostras e a média verdadeira"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>amostras<b id="cemi-t"></b></div><div class="n-ok">contêm o valor verdadeiro<b id="cemi-a"></b></div><div class="n-risco">erram o alvo<b id="cemi-e"></b></div><div class="n-pessoa">margem típica<b id="cemi-m"></b></div></div>
+</div>
+<p class="fonte">Verde: média da população. O posto sorteado volta à urna. Fonte: ANP (2025). Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("cemi-sim"), $ = s => raiz.querySelector(s), svg = $("#cemi-svg"), { br, cria, limpar, media, desvio, soma, eixo, POSTOS } = Sim;
+  const TODOS = Object.values(POSTOS).flat(), MU = media(TODOS), T = { 10: 2.262, 30: 2.045, 90: 1.987 };
+  const X = v => 60 + (v - 5.45) / 1.05 * 980;
+  let v = [];
+  function desenhar() {
+    limpar(svg);
+    eixo(svg, X, [5.5, 5.6, 5.7, 5.8, 5.9, 6, 6.1, 6.2, 6.3, 6.4, 6.5], 298, 2, 20);
+    const passo = v.length <= 25 ? 11.4 : 285 / 100, erros = v.filter(i => i.a > MU || i.b < MU).length;
+    v.forEach((i, k) => {
+      const erra = i.a > MU || i.b < MU, y = 8 + k * passo + passo / 2;
+      cria(svg, "line", { x1: Math.max(50, X(i.a)), x2: Math.min(1050, X(i.b)), y1: y, y2: y, stroke: erra ? "var(--risco)" : "var(--maquina)", "stroke-width": erra ? Math.max(3.6, passo * .5) : Math.max(1.7, passo * .4) });
+      if (passo > 5) cria(svg, "circle", { cx: X(i.m), cy: y, r: 4.5, fill: "var(--pessoa)" });
+    });
+    cria(svg, "line", { x1: X(MU), x2: X(MU), y1: 0, y2: 298, stroke: "var(--ok)", "stroke-width": 4 });
+    $("#cemi-t").textContent = v.length; $("#cemi-a").textContent = v.length - erros; $("#cemi-e").textContent = erros;
+    $("#cemi-m").textContent = v.length ? "± " + br(media(v.map(i => (i.b - i.a) / 2)), 2) : "–";
+  }
+  function sortear(vezes) {
+    const n = +$("#cemi-n").value;
+    if (v.length + vezes > 100) v = [];
+    for (let k = 0; k < vezes; k++) {
+      const a = Array.from({ length: n }, () => TODOS[Math.floor(Math.random() * TODOS.length)]), m = media(a), g = T[n] * desvio(a, 1) / Math.sqrt(n);
+      v.push({ m, a: m - g, b: m + g });
+    }
+    desenhar();
+  }
+  $("#cemi-1").addEventListener("click", () => sortear(1));
+  $("#cemi-100").addEventListener("click", () => { v = []; sortear(100); });
+  $("#cemi-volta").addEventListener("click", () => { v = []; desenhar(); });
+  $("#cemi-n").addEventListener("change", () => { v = []; desenhar(); });
+  desenhar();
+})();
+</script>
+```

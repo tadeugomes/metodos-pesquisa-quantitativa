@@ -1,0 +1,107 @@
+```{=html}
+<style>
+#dispe-sim .dispe-nota { cursor: grab; touch-action: none; }
+#dispe-sim .dispe-nota:focus { outline: none; }
+#dispe-sim .dispe-nota:focus-visible circle { stroke: var(--pessoa); stroke-width: 6; }
+#dispe-sim .dispe-nums { display: flex; flex-wrap: wrap; gap: .6em; margin-top: .4em; }
+#dispe-sim .dispe-nums div { flex: 1 1 9em; border-radius: 12px; border: 3px solid var(--linha); text-align: center; padding: .2em; line-height: 1.25; }
+#dispe-sim .dispe-nums b { display: block; font-size: 1.5em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+</style>
+<div class="sim" id="dispe-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" data-notas="a">Turma A</button>
+    <button type="button" data-notas="b">Turma B</button>
+    <button type="button" data-notas="iguais">Todas iguais</button>
+    <label><input type="checkbox" id="dispe-trava" checked> manter a média em 5</label>
+  </div>
+  <svg id="dispe-svg" viewBox="0 0 1100 216" role="group" aria-label="Oito notas numa régua de 0 a 10. Arraste uma nota ou use as setas do teclado."></svg>
+  <div class="dispe-nums" aria-live="polite">
+    <div style="border-color: var(--ok); color: var(--ok)">média<b id="dispe-media"></b></div>
+    <div style="border-color: var(--distancia); color: var(--distancia)">espalhamento<b id="dispe-esp"></b></div>
+    <div>a maior menos a menor<b id="dispe-amp"></b></div>
+  </div>
+</div>
+<p class="fonte">Com a média travada, mover uma nota move outra na direção contrária. Faixa violeta: um espalhamento para cada lado. Notas fictícias. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("dispe-sim"), svg = raiz.querySelector("#dispe-svg");
+  const trava = raiz.querySelector("#dispe-trava");
+  const GRUPOS = { a: [0, 2, 4, 5, 5, 6, 8, 10], b: [4, 4.5, 5, 5, 5, 5, 5.5, 6], iguais: [5, 5, 5, 5, 5, 5, 5, 5] };
+  const br = (n, c) => n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+  // no celular a régua usa uma escala menor, para números e bolinhas não encolherem
+  const estreito = matchMedia("(max-width: 600px)").matches;
+  const ESCALA = estreito ? 44 : 98, MARGEM = estreito ? 30 : 60, CHAO = 180;
+  const X = v => MARGEM + v * ESCALA;
+  if (estreito) svg.setAttribute("viewBox", "0 0 500 216");
+  const cria = (nome, attrs, pai) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", nome);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return (pai || svg).appendChild(e);
+  };
+  let notas = GRUPOS.a.slice();
+
+  const faixa = cria("rect", { y: 30, height: CHAO - 30, fill: "var(--distancia)", opacity: .2, rx: 8 });
+  cria("line", { x1: X(0) - 20, x2: X(10) + 20, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 4 });
+  for (let n = 0; n <= 10; n++) {
+    cria("text", { x: X(n), y: 209, "text-anchor": "middle", "font-size": 24, fill: "var(--fraco)" }).textContent = n;
+  }
+  const linhaMedia = cria("line", { y1: 28, y2: CHAO, stroke: "var(--ok)", "stroke-width": 5 });
+  const rotuloMedia = cria("text", { y: 20, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "var(--ok)" });
+  rotuloMedia.textContent = "média";
+  const pontos = notas.map((_, i) => {
+    const g = cria("g", { class: "dispe-nota", tabindex: 0, role: "slider", "aria-valuemin": 0, "aria-valuemax": 10, "aria-label": "Nota " + (i + 1) });
+    cria("circle", { r: 26, fill: "transparent" }, g);
+    cria("circle", { r: 17, fill: "var(--maquina)" }, g);
+    return g;
+  });
+
+  function desenhar() {
+    const n = notas.length, media = notas.reduce((s, v) => s + v, 0) / n;
+    const esp = Math.sqrt(notas.reduce((s, v) => s + (v - media) ** 2, 0) / n);
+    const pilha = {};
+    notas.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).forEach(([v, i]) => {
+      const k = pilha[v] = (pilha[v] || 0) + 1;
+      // com muitas notas iguais, a pilha aperta para caber na régua
+      const iguais = notas.filter(o => o === v).length, passo = Math.min(34, 130 / iguais);
+      pontos[i].setAttribute("transform", "translate(" + X(v) + "," + (CHAO - 20 - (k - 1) * passo) + ")");
+      pontos[i].setAttribute("aria-valuenow", v);
+      pontos[i].setAttribute("aria-valuetext", br(v, v % 1 ? 1 : 0));
+    });
+    linhaMedia.setAttribute("x1", X(media)); linhaMedia.setAttribute("x2", X(media));
+    rotuloMedia.setAttribute("x", X(media));
+    const e = Math.max(0, media - esp), d = Math.min(10, media + esp);
+    faixa.setAttribute("x", X(e)); faixa.setAttribute("width", X(d) - X(e));
+    raiz.querySelector("#dispe-media").textContent = br(media, 2);
+    raiz.querySelector("#dispe-esp").textContent = br(esp, 2);
+    raiz.querySelector("#dispe-amp").textContent = br(Math.max(...notas) - Math.min(...notas), 1);
+  }
+
+  function levar(i, alvo) {
+    alvo = Math.min(10, Math.max(0, Math.round(alvo * 2) / 2));
+    if (!trava.checked) { notas[i] = alvo; return desenhar(); }
+    const par = notas.length - 1 - i, soma = notas[i] + notas[par];
+    alvo = Math.min(10, Math.max(0, alvo, soma - 10), soma);
+    notas[i] = alvo; notas[par] = soma - alvo;
+    desenhar();
+  }
+
+  pontos.forEach((g, i) => {
+    g.addEventListener("pointerdown", e => { g.setPointerCapture(e.pointerId); g.focus({ preventScroll: true }); e.preventDefault(); });
+    g.addEventListener("pointermove", e => {
+      if (!g.hasPointerCapture(e.pointerId)) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      levar(i, (p.x - MARGEM) / ESCALA);
+    });
+    g.addEventListener("keydown", e => {
+      const passo = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5 }[e.key];
+      if (!passo) return;
+      e.preventDefault(); e.stopPropagation(); // na apresentação, as setas trocariam de tela
+      levar(i, notas[i] + passo);
+    });
+  });
+  raiz.querySelectorAll("[data-notas]").forEach(b => b.addEventListener("click", () => { notas = GRUPOS[b.dataset.notas].slice(); desenhar(); }));
+  trava.addEventListener("change", () => { if (trava.checked) { notas = GRUPOS.a.slice(); desenhar(); } });
+  desenhar();
+})();
+</script>
+```

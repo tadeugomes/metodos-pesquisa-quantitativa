@@ -1,0 +1,38 @@
+```{=html}
+<div class="sim" id="frase-sim" data-prevent-swipe>
+  <div class="sim-modos"><b id="frase-n"></b><span id="frase-placar" style="margin-left:auto"></span></div>
+  <p id="frase-t" style="font-size:1.25em; font-weight:700; line-height:1.3; min-height:3.9em; margin:.3em 0"></p>
+  <p style="margin:.2em 0">O que falta nela?</p>
+  <div class="sim-modos" id="frase-op"></div>
+  <p class="sim-fala" id="frase-fala" aria-live="polite" style="min-height:2.6em"></p>
+  <div class="sim-modos"><button type="button" class="pessoa-b" id="frase-prox">Próxima</button><button type="button" id="frase-volta">Recomeçar</button></div>
+</div>
+<p class="fonte">Frases fictícias, exceto as da gasolina e das companhias abertas: ANP (2025) e CVM (2025). Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("frase-sim"), $ = s => raiz.querySelector(s);
+  const OP = ["Quanto", "Em quem", "Com que incerteza", "O que não autoriza", "Nada: está completa"];
+  const F = [
+    ["Os postos de rede cobram significativamente mais que os de bandeira branca em São Luís (56 e 45 postos, ANP, 2025; p = 0,02). Não houve sorteio da bandeira.", 0, "Quanto a mais? São 5 centavos por litro. Sem isso, ninguém decide."],
+    ["Voltaram 60% dos que receberam cupom e 40% dos que não receberam (p = 0,005). O teste não mede o lucro.", 1, "Quantos clientes, escolhidos como? Eram 100 em cada grupo, sorteados."],
+    ["A nota média de satisfação dos 80 clientes sorteados foi 7,2. Quem não usa e-mail ficou de fora.", 2, "Sem a margem de erro, 7,2 parece exato. Com outros 80 clientes, daria outro número."],
+    ["Nas 12 lojas, cada R$ 1 mil a mais em anúncios acompanha R$ 12,5 mil a mais de faturamento (R² = 0,83; p < 0,001).", 3, "Falta avisar: não é causa, e só vale de 2 a 10 mil em anúncios."],
+    ["Em 2024, tiveram lucro 80% das 224 maiores companhias abertas e 62% das 225 menores (p < 0,001). Os dados não separam o efeito do setor.", 4, "Quanto, em quem, com que incerteza e o que não autoriza. Pode ir para o relatório."]
+  ];
+  let i, certas, tentou;
+  const botoes = OP.map((o, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.addEventListener("click", () => escolher(k)); $("#frase-op").append(b); return b; });
+  function mostrar() {
+    tentou = false; $("#frase-n").textContent = "Frase " + (i + 1) + " de " + F.length; $("#frase-placar").textContent = certas + " certas de primeira"; $("#frase-t").textContent = "“" + F[i][0] + "”"; $("#frase-fala").textContent = "";
+    botoes.forEach(b => b.classList.remove("ativo")); $("#frase-prox").disabled = i === F.length - 1;
+  }
+  function escolher(k) {
+    const ok = k === F[i][1]; if (ok && !tentou) certas++; tentou = true;
+    botoes.forEach((b, j) => b.classList.toggle("ativo", j === k)); $("#frase-placar").textContent = certas + " certas de primeira";
+    $("#frase-fala").innerHTML = ok ? "<strong class='ok'>Isso.</strong> " + F[i][2] : "<strong class='risco'>Isso ela tem.</strong> Leia de novo e procure o que não está escrito.";
+  }
+  $("#frase-prox").addEventListener("click", () => { if (i < F.length - 1) { i++; mostrar(); } });
+  $("#frase-volta").addEventListener("click", () => { i = 0; certas = 0; mostrar(); });
+  i = 0; certas = 0; mostrar();
+})();
+</script>
+```

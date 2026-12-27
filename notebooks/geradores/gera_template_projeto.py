@@ -479,9 +479,9 @@ tabela(
     [5, 11], legenda="Quadro de identificação")
 
 para("Marque abaixo em que ponto do semestre você está:", size=10.5, after=4)
-check([[("1ª versão", True), (" — encontro 5 (AV1): etapas 0 a 5 e 7 preenchidas", False)],
-       [("2ª versão", True), (" — encontro 9 (AV2): etapas 6 a 10 preenchidas e as anteriores reescritas", False)],
-       [("Versão final", True), (" — encontro 14 (AV3): o documento inteiro, com resultados", False)]])
+check([[("1ª versão", True), (" — aula 6 (AV1): etapas 0 a 5 e 7 preenchidas", False)],
+       [("2ª versão", True), (" — aula 10 (AV2): etapas 6 a 10 preenchidas e as anteriores reescritas", False)],
+       [("Versão final", True), (" — aula 14 (AV3): o documento inteiro, com resultados", False)]])
 
 # ================================================================ COMO USAR
 h1("", "Como usar este template")
@@ -525,12 +525,12 @@ numbers([
 h2("", "O calendário das entregas")
 
 tabela(
-    ["Encontro", "Avaliação", "O que deste documento é cobrado", "Peso"],
-    [["5", "AV1",
+    ["Aula", "Avaliação", "O que deste documento é cobrado", "Peso"],
+    [["6", "AV1",
       "Etapas 0 a 5 e 7: tema, problema, justificativa, objetivos, hipóteses, variáveis e a "
       "base escolhida com a célula de carga funcionando. Mais a matriz de amarração (etapa 10) "
       "em versão preliminar", "1/3"],
-     ["9", "AV2",
+     ["10", "AV2",
       "Etapas 6 a 10 reescritas: delineamento, fonte conferida contra os seis critérios, "
       "população e amostra com o tamanho calculado, instrumento (se houver) e a matriz "
       "de amarração fechada", "1/3"],
@@ -546,7 +546,7 @@ tabela(
 caixa_info("Atenção ao prazo útil.", [
     "A etapa 7 (fonte de dados) é a que mais derruba projeto, e sempre pelo mesmo motivo: a "
     "base tem a variável desejada, mas para outro período ou outro território. Descobrir isso "
-    "no encontro 4 custa uma tarde; descobrir no encontro 13 custa o projeto. Preencha a "
+    "na aula 4 custa uma tarde; descobrir na aula 13 custa o projeto. Preencha a "
     "etapa 7 antes de se apaixonar pela pergunta."])
 
 h2("", "Antes de começar, três coisas")
@@ -556,7 +556,7 @@ bullets([
      (" (por exemplo, "
       "“Projeto_MariaSilva.docx”) e mantenha uma versão por entrega. Não apague as anteriores: "
       "a devolutiva do professor é feita sobre elas.", False)],
-    [("Abra o notebook do encontro ao lado.", True),
+    [("Abra o caderno da aula ao lado.", True),
      (" Quase todo campo numérico deste documento tem "
       "uma célula correspondente no Colab. O documento guarda a frase; o notebook guarda a "
       "conta.", False)],
@@ -569,7 +569,7 @@ bullets([
 
 # ================================================================ ETAPA 0
 h1("Etapa 0", "A escolha do tema")
-entrega("AV1 — encontro 5. Rascunho discutido na oficina do encontro 3.")
+entrega("AV1 — aula 6. Rascunho discutido na aula 3.")
 
 caixa_info("O que entra aqui.", [
     "Um tema, escolhido do cardápio da disciplina ou proposto por você. Tema não é problema: "
@@ -629,7 +629,7 @@ tabela(
 
 # ================================================================ ETAPA 1
 h1("Etapa 1", "Do tema ao problema de pesquisa")
-entrega("AV1 — encontro 5. Este é o campo mais importante do projeto.")
+entrega("AV1 — aula 6. Este é o campo mais importante do projeto.")
 
 caixa_info("O que entra aqui.", [
     "O problema, enunciado como pergunta, mais a prova de que ele passa pelas seis regras de "
@@ -755,7 +755,7 @@ tabela(
 
 # ================================================================ ETAPA 2
 h1("Etapa 2", "Justificativa e literatura")
-entrega("AV1 — encontro 5.")
+entrega("AV1 — aula 6.")
 
 caixa_info("O que entra aqui.", [
     "Por que a pergunta merece ser respondida, e o que já se sabe sobre ela. Não é preciso "
@@ -791,7 +791,7 @@ campo("O QUE AINDA FALTA, E QUE A MINHA PESQUISA FAZ", linhas=3,
 
 # ================================================================ ETAPA 3
 h1("Etapa 3", "Objetivos")
-entrega("AV1 — encontro 5.")
+entrega("AV1 — aula 6.")
 
 caixa_info("O que entra aqui.", [
     "Um objetivo geral, que é a sua pergunta transformada em ação de pesquisa, e de dois a "
@@ -847,7 +847,7 @@ check([
 
 # ================================================================ ETAPA 4
 h1("Etapa 4", "Hipóteses")
-entrega("AV1 — encontro 5, reescrita na AV2.")
+entrega("AV1 — aula 6, reescrita na AV2.")
 
 caixa_info("O que entra aqui.", [
     "A resposta provável à sua pergunta, enunciada antes de olhar o resultado. Uma hipótese "
@@ -880,7 +880,7 @@ check([
     [("Específica.", True),
      (" Diz quanto, em quem e em que direção, e não apenas “há relação”.", False)],
     [("Relacionada a técnicas disponíveis.", True),
-     (" Existe um teste, visto nos encontros 10 a 13, que a decide.", False)],
+     (" Existe um teste, visto nas aulas 11 a 13, que a decide.", False)],
     [("Relacionada a uma teoria.", True),
      (" Vem de uma leitura, de uma observação ou de uma experiência, e não do nada.", False)],
     [("Verificável com os dados que eu tenho.", True),
@@ -909,7 +909,7 @@ campo("MEU PROJETO É DESCRITIVO E NÃO TEM HIPÓTESE PORQUE…", linhas=3,
 
 h2("4.5", "Da hipótese à hipótese estatística")
 
-caixa_info("Isto você preenche depois do encontro 10.", [
+caixa_info("Isto você preenche depois da aula 10.", [
     "A hipótese da etapa 4.1 é a sua. A hipótese estatística é a forma em que o teste a "
     "escreve, e ela sempre vem em par: a nula, que afirma a ausência de diferença ou de "
     "associação, e a alternativa, que é a sua. O teste nunca prova a sua; ele só decide se "
@@ -924,7 +924,7 @@ tabela(
 
 # ================================================================ ETAPA 5
 h1("Etapa 5", "Variáveis e níveis de mensuração")
-entrega("AV1 — encontro 5.")
+entrega("AV1 — aula 6.")
 
 caixa_info("O que entra aqui.", [
     "Todas as variáveis do projeto, com o nível de mensuração de cada uma. Esta etapa é o "
@@ -975,7 +975,7 @@ check([
 
 # ================================================================ ETAPA 6
 h1("Etapa 6", "Delineamento da pesquisa")
-entrega("AV2 — encontro 9.")
+entrega("AV2 — aula 10.")
 
 caixa_info("O que entra aqui.", [
     "O tipo de pesquisa e a justificativa da escolha. O delineamento é a decisão que amarra "
@@ -991,8 +991,8 @@ check([
      (" Uso base já existente, produzida por outro (IBGE, BCB, CVM, ANP). É o caminho "
       "padrão da disciplina.", False)],
     [("Levantamento (survey).", True),
-     (" Coleto dado primário por questionário. Exige a etapa 9 inteira e o cuidado ético do "
-      "encontro 8.", False)],
+     (" Coleto dado primário por questionário. Exige a etapa 9 inteira e o cuidado ético da "
+      "aula 7.", False)],
     [("Pesquisa ex-post-facto.", True),
      (" Comparo grupos que já diferem por algo que não foi manipulado por mim.", False)],
     [("Estudo de caso com dado quantitativo.", True),
@@ -1034,8 +1034,8 @@ h1("Etapa 7", "A fonte de dados")
 entrega("AV1 (preliminar) e AV2 (completa). A célula de carga tem de funcionar na AV1.")
 
 caixa_info("O que entra aqui.", [
-    "A identificação completa da sua base e a conferência dela contra os seis critérios do "
-    "encontro 4. Uma fonte não é boa por ser grande: é boa por ", ("responder à pergunta", True),
+    "A identificação completa da sua base e a conferência dela contra os seis critérios da "
+    "aula 4. Uma fonte não é boa por ser grande: é boa por ", ("responder à pergunta", True),
     ". Esta etapa se preenche com o notebook aberto, e não de memória."])
 
 h2("7.1", "Identificação da base")
@@ -1143,7 +1143,7 @@ tabela(
 
 # ================================================================ ETAPA 8
 h1("Etapa 8", "População, amostra e amostragem")
-entrega("AV2 — encontro 9, com o relatório de sorteio.")
+entrega("AV2 — aula 10, com o relatório de sorteio.")
 
 caixa_info("O que entra aqui.", [
     "Quem são todos os casos possíveis (a população), quem efetivamente entra na análise (a "
@@ -1206,7 +1206,7 @@ h2("8.4", "O tamanho da amostra")
 
 caixa_info("Como se preenche.", [
     "O tamanho não se adivinha: ele sai do intervalo que você aceita. Declare a margem de erro "
-    "e o nível de confiança, rode a célula do encontro 8 e anote o que ela devolveu. ",
+    "e o nível de confiança, use a conta da aula 9 e anote o que ela devolveu. ",
     ("Não calcule à mão", True),
     " — e não copie um número de outro trabalho."])
 
@@ -1218,7 +1218,7 @@ tabela(
      ["Proporção esperada (se a variável é proporção)", "p", "", "Estudo anterior, ou 0,5"],
      ["Desvio padrão esperado (se é média)", "s", "", "Base-piloto ou literatura"],
      ["Tamanho da população, se finita", "N", "", "Quadro 20"],
-     ["Tamanho da amostra calculado", "n", "", "Saída da célula do encontro 8"],
+     ["Tamanho da amostra calculado", "n", "", "Saída da célula da aula 9"],
      ["Tamanho efetivamente obtido", "n obtido", "", "Contagem no notebook"],
      ["Perda ou não resposta", "—", "", "n calculado menos n obtido, e o motivo"]],
     [6.0, 2.0, 3.5, 4.5], legenda="Quadro 22 — O tamanho da amostra, parâmetro por parâmetro")
@@ -1233,7 +1233,7 @@ campo("GENERALIZAÇÃO POSSÍVEL", linhas=3,
 
 # ================================================================ ETAPA 9
 h1("Etapa 9", "Instrumento de coleta (só para dado primário)")
-entrega("AV2 — encontro 9.")
+entrega("AV2 — aula 10.")
 
 caixa_info("Esta etapa pode não se aplicar.", [
     "Se o seu projeto usa base secundária — o caminho padrão da disciplina —, marque “não se "
@@ -1316,9 +1316,9 @@ tabela(
       "Demografia das Empresas, SIDRA 9949",
       "Comparação de grupos"]],
     [3.4, 3.0, 2.2, 3.2, 2.4, 1.8], legenda="Quadro 27 — Matriz de amarração preenchida",
-    fonte="Na coluna “técnica”, até o encontro 9 basta o tipo: comparação de grupos, "
-          "associação entre variáveis, descrição. Os testes específicos entram depois dos "
-          "encontros 11 e 12.")
+    fonte="Na coluna “técnica”, até a aula 10 basta o tipo: comparação de grupos, "
+          "associação entre variáveis, descrição. Os testes específicos entram depois das "
+          "aulas 11 e 12.")
 
 h2("10.2", "A matriz do meu projeto")
 
@@ -1350,7 +1350,7 @@ tabela(
 
 # ================================================================ ETAPA 11
 h1("Etapa 11", "Plano de análise")
-entrega("AV3 — encontro 14, mas comece a preencher a partir do encontro 10.")
+entrega("AV3 — aula 14, mas comece a preencher a partir da aula 10.")
 
 caixa_info("O que entra aqui.", [
     "O que você vai calcular, nesta ordem, e por quê. O plano se escreve ", ("antes", True),
@@ -1364,7 +1364,7 @@ tabela(
     [["", "", "", "", "", ""], ["", "", "", "", "", ""], ["", "", "", "", "", ""],
      ["", "", "", "", "", ""], ["", "", "", "", "", ""]],
     [3.2, 1.6, 2.8, 2.8, 2.0, 3.6], legenda="Quadro 30 — O plano da descritiva",
-    fonte="Lembrete do encontro 4: em distribuição assimétrica, a média engana; use a mediana "
+    fonte="Lembrete da aula 5: em distribuição assimétrica, a média engana; use a mediana "
           "e diga que o fez. Para comparar dispersões de escalas diferentes, use o "
           "coeficiente de variação, não o desvio padrão.")
 
@@ -1382,7 +1382,7 @@ tabela(
 h2("11.3", "Inferência")
 
 caixa_info("Como se escolhe o teste.", [
-    "Pelo fluxograma dos encontros 11 e 12, e não pelo que deu significativo. A escolha "
+    "Pelo mapa de escolha da aula 12, e não pelo que deu significativo. A escolha "
     "depende de três coisas: o nível de mensuração da variável resposta, quantos grupos se "
     "comparam e se os pressupostos do teste paramétrico se sustentam. Quando não se "
     "sustentam, o equivalente de postos entra no lugar — e isso não é derrota, é a escolha "
@@ -1440,7 +1440,7 @@ check([
 
 # ================================================================ ETAPA 12
 h1("Etapa 12", "Resultados: as quatro peças")
-entrega("AV3 — encontro 14. Peso maior da nota do relatório.")
+entrega("AV3 — aula 14. Peso maior da nota do relatório.")
 
 caixa_info("O que entra aqui.", [
     "Os resultados, sempre nestas quatro peças e sempre nesta ordem. Cada peça vem com a sua "
@@ -1540,7 +1540,7 @@ check([
 
 # ================================================================ ETAPA 13
 h1("Etapa 13", "Discussão, limitações e implicação")
-entrega("AV3 — encontro 14.")
+entrega("AV3 — aula 14.")
 
 caixa_info("O que entra aqui.", [
     "A volta à pergunta. A discussão responde, em uma frase, o que a etapa 1.3 perguntou; "
@@ -1597,20 +1597,20 @@ campo("O QUE UM GESTOR FARIA COM ESTE RESULTADO", linhas=3,
 
 # ================================================================ ETAPA 14
 h1("Etapa 14", "Cronograma")
-entrega("AV1 — encontro 5, atualizado nas versões seguintes.")
+entrega("AV1 — aula 6, atualizado nas versões seguintes.")
 
 tabela(
-    ["Encontro", "O que eu faço no projeto", "Prazo", "Feito?"],
-    [["1 a 2", "Escolho o tema (etapa 0) e leio a base pela primeira vez", "", ""],
-     ["3", "Escrevo o problema, os objetivos e as hipóteses (etapas 1, 3 e 4)", "", ""],
-     ["4", "Confiro a fonte pelos seis critérios e monto a matriz (etapas 7 e 10)", "", ""],
-     ["5", "Entrego a AV1 com a carga funcionando", "", ""],
-     ["6 a 7", "Defino o delineamento e a população (etapas 6 e 8.1)", "", ""],
-     ["8", "Calculo o tamanho da amostra e fecho o instrumento (etapas 8.4 e 9)", "", ""],
-     ["9", "Entrego a AV2 com a matriz fechada", "", ""],
-     ["10 a 11", "Escolho os testes pelo fluxograma e rodo a inferência (etapa 11.3)", "", ""],
-     ["12", "Verifico pressupostos e, se preciso, troco pelo teste de postos", "", ""],
-     ["13", "Ajusto o modelo e monto a tabela de cinco colunas (etapas 11.4 e 12.4)", "", ""],
+    ["Aula", "O que eu faço no projeto", "Prazo", "Feito?"],
+    [["1 a 2", "Escolho o tema (etapa 0) e classifico as variáveis (etapa 5)", "", ""],
+     ["3", "Escrevo o problema e os objetivos (etapas 1 a 3)", "", ""],
+     ["4", "Confiro a fonte pelos seis critérios (etapa 7)", "", ""],
+     ["5", "Escrevo as hipóteses e monto a matriz (etapas 4 e 10)", "", ""],
+     ["6", "Entrego a AV1 com a carga funcionando e defino o delineamento (etapa 6)", "", ""],
+     ["7", "Fecho o instrumento, se houver (etapa 9)", "", ""],
+     ["8 a 9", "Defino a população, a técnica e o tamanho da amostra (etapa 8)", "", ""],
+     ["10", "Entrego a AV2 com a matriz fechada e escrevo a hipótese nula (etapa 4.5)", "", ""],
+     ["11 a 12", "Escolho o teste pelo mapa e rodo a inferência (etapa 11.3)", "", ""],
+     ["13", "Ajusto a reta e, se o projeto pedir, outro modelo (etapas 11.4 e 12.4)", "", ""],
      ["14", "Fecho o relatório, o notebook e apresento (AV3)", "", ""],
      ["15", "Prova final", "", ""]],
     [2.0, 9.0, 3.0, 2.0], legenda="Quadro 41 — O meu cronograma")
@@ -1635,7 +1635,7 @@ campo("REFERÊNCIAS", linhas=14)
 
 # ================================================================ ETAPA 16
 h1("Etapa 16", "Registro de uso de inteligência artificial")
-entrega("AV3 — encontro 14. A omissão é falta de honestidade acadêmica.")
+entrega("AV3 — aula 14. A omissão é falta de honestidade acadêmica.")
 
 caixa_info("A regra do semestre.", [
     ("A IA explica, o código calcula e o estudante confere e escreve.", True),
@@ -1668,7 +1668,7 @@ tabela(
 
 # ================================================================ ETAPA 17
 h1("Etapa 17", "A apresentação de 3 a 5 minutos")
-entrega("AV3 — encontro 14. Vale 25 pontos.")
+entrega("AV3 — aula 14. Vale 25 pontos.")
 
 caixa_info("O que entra aqui.", [
     "Um slide — no máximo dois, se o segundo for a Figura 1 — e cinco blocos de cerca de um "
@@ -1743,8 +1743,8 @@ check([
 h1("Anexo B", "Reprodutibilidade: a CONFIG do notebook")
 
 caixa_info("O que é.", [
-    "O notebook do encontro 14 já é um relatório pronto sobre os postos da ANP. Você troca ",
-    ("só os seis valores", True),
+    "O caderno da AV3 já é um relatório pronto sobre os postos da ANP. Você troca ",
+    ("só os sete valores", True),
     (" do bloco de configuração, executa tudo, e cada seção se refaz com a sua base. Anote "
      "aqui os valores que você usou: é isso que torna o seu resultado reproduzível por outra "
      "pessoa.", False)])
@@ -1752,24 +1752,25 @@ caixa_info("O que é.", [
 tabela(
     ["Parâmetro", "O que é", "No exemplo", "O meu valor"],
     [["ARQUIVO", "A base: “exemplo” ou o nome do seu CSV", "\"exemplo\"", ""],
-     ["FONTE", "A citação da sua fonte", "\"ANP, SHPC, 2025\"", ""],
-     ["RESPOSTA", "Numérica: o que se quer explicar", "\"preco_gasolina\"", ""],
-     ["GRUPO", "Categórica: os grupos do teste", "\"regiao\"", ""],
-     ["EXPLICATIVAS", "As que entram no modelo", "[\"com_marca\", \"ilha\"]", ""],
-     ["EVENTO", "0/1 para a logística, ou vazio", "\"vende_etanol\"", ""]],
+     ["SEPARADOR", "O que separa as colunas: vírgula ou ponto e vírgula", "\",\"", ""],
+     ["MEDIDA", "A quantidade que a sua pergunta quer explicar", "\"gasolina\"", ""],
+     ["GRUPO", "Categórica: os grupos que se comparam", "\"regiao\"", ""],
+     ["OUTRA", "Outra quantidade, para a reta; vazio se não houver", "\"etanol\"", ""],
+     ["UNIDADE", "A unidade da medida", "\"R$ por litro\"", ""],
+     ["FONTE", "A citação da sua fonte", "\"ANP (2025)\"", ""]],
     [2.8, 5.2, 4.0, 4.0], legenda="Quadro 45 — A CONFIG do meu notebook")
 
 caixa_info("A conferência muda de papel.", [
-    "Com a base de exemplo, cada número aparece com [ok], porque o gabarito é conhecido. Com "
-    "a sua base, aparece [--] e o seu número, para você anotar. A conferência que vale para "
-    "qualquer base — ", ("“os grupos somam o total”", True),
-    " — continua devolvendo [ok] ou [X]. Se ela der [X], há erro de filtro ou de agrupamento, "
-    "e nenhum número posterior vale."])
+    "Nos cadernos das aulas, cada número aparece com [ok], porque o resultado é conhecido. Com "
+    "a sua base não há resultado conhecido: ", ("quem confere é você", True),
+    ". Leia a linha que diz quantas linhas foram lidas, quantas estavam sem valor e quantos "
+    "casos ficaram no relatório. Se a conta não fechar com o que você sabe da base, pare e "
+    "procure o erro antes de escrever."])
 
 # ================================================================ ANEXO C
 h1("Anexo C", "Como o projeto é avaliado")
 
-para("A rubrica da AV3, encontro 14. Os pontos entre parênteses são os de cada item.",
+para("A rubrica da AV3, aula 14. Os pontos entre parênteses são os de cada item.",
      after=6)
 
 tabela(

@@ -1,0 +1,33 @@
+```{=html}
+<div class="sim" id="funil-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Quem: <select id="funil-quem"><option value="">escolha</option><option>as lojas de roupa</option><option>os postos de combustível</option><option>as empresas do comércio</option></select></label>
+    <label>Onde: <select id="funil-onde"><option value="">escolha</option><option>em São Luís</option><option>no Maranhão</option><option>no Brasil</option></select></label>
+    <label>Quando: <select id="funil-quando"><option value="">escolha</option><option>em 2025</option><option>entre 2018 e 2021</option></select></label>
+  </div>
+  <div class="sim-modos">
+    <label>Comparar: <select id="funil-x"><option value="">escolha</option><option>as que anunciam em rede social e as que não anunciam</option><option>as maiores e as menores</option><option>as da capital e as do interior</option></select></label>
+    <label>Em quê: <select id="funil-y"><option value="">escolha</option><option value="faturamento mensal">faturamento mensal</option><option value="preço de venda">preço de venda</option><option value="sobrevivência em três anos">sobrevivência em três anos</option><option value="!sucesso">sucesso</option></select></label>
+  </div>
+  <div class="sim-nums"><div class="n-maquina" style="flex-basis:14em">passos do funil<b id="funil-n"></b></div>
+  <div class="n-pessoa" style="flex: 4 1 20em; text-align:left; padding:.4em .8em" aria-live="polite">a sua pergunta<p id="funil-p" style="margin:.1em 0; font-weight:700; font-size:1.12em; line-height:1.25; color:var(--bs-body-color, inherit)"></p></div></div>
+  <p class="sim-fala" id="funil-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("funil-sim"), $ = s => raiz.querySelector(s), v = k => $("#funil-" + k).value;
+  function desenhar() {
+    const passos = ["quem", "onde", "quando", "x", "y"].map(v), feitos = passos.filter(Boolean).length;
+    const [quem, onde, quando, x, y] = passos, vago = y.startsWith("!"), b = "____";
+    $("#funil-n").textContent = feitos + " de 5";
+    $("#funil-p").textContent = "Entre " + (quem || b) + " " + (onde || b) + ", " + (quando || b) + ", há diferença de " + (y.replace("!", "") || b) + " entre " + (x || b) + "?";
+    $("#funil-fala").innerHTML = feitos < 5 ? "Enquanto houver um espaço em branco, cada leitor preenche do seu jeito."
+      : vago ? "<strong class='risco'>Falta um passo.</strong> Como se mede sucesso? Troque por algo que apareça numa tabela."
+      : "<strong class='ok'>Dá para pesquisar.</strong> Agora faça o teste mais rápido: que base traz " + y + " de cada empresa?";
+  }
+  raiz.querySelectorAll("select").forEach(s => s.addEventListener("change", desenhar));
+  desenhar();
+})();
+</script>
+```

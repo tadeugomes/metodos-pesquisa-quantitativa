@@ -1,0 +1,340 @@
+---
+title: "Comparar dois grupos"
+subtitle: "A diferença é grande para o acaso?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/comparar.jpg
+  data-background-size: cover
+capitulo: 11
+ideias:
+  - valor-p
+  - nível de significância
+  - teste t
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/comparar.jpg){.capa fig-alt="Dois conjuntos de blocos, um azul e um âmbar, separados por uma distância."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/comparar.html){.botao}
+[Atividade prática](atividade-11.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **hipótese nula** e o **erro padrão**. Responda sem consultar.
+
+1. O que a hipótese nula afirma?
+2. O que mede o erro padrão?
+3. O que acontece com ele quando a amostra cresce?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. Que **não há diferença**: o que se vê é acaso.
+2. Quanto a **média da amostra** costuma errar.
+3. Ele **diminui**. Com quatro vezes mais casos, cai pela metade.
+
+</details>
+
+## Raro para quem? {#comparar-caso}
+
+A vitrine nova vendeu 5 a mais, e o acaso raramente faz isso. Na reunião:
+
+::: {.versus}
+::: {}
+**Diretora de vendas**
+
+"Acontece em menos de 1 a cada 100. É raro. Troquem todas."
+:::
+::: {.lado-pessoa}
+**Diretor financeiro**
+
+"Para mim, raro é 1 a cada 1.000. Esperem."
+:::
+:::
+
+::: {.destaque .decisao}
+**Quem tem razão?** Se cada um escolhe o que é raro depois de ver o resultado, o teste não decide nada.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## O que quer dizer 0,6%?  {.pergunta background-color="#101a33"}
+
+O acaso faz uma diferença de 5 ou mais, para qualquer lado, em **0,6%** dos sorteios. Que frase está certa?
+
+::: {.cartoes}
+::: {}
+**A vitrine tem 0,6% de chance de não funcionar**
+:::
+::: {}
+**A vitrine vende 0,6% a mais**
+:::
+::: {.c-ok}
+**Se a vitrine não fizesse nada, só 0,6% dos sorteios dariam isso**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**A terceira.** O número parte de uma suposição, a de que a vitrine não faz nada, e conta quanto o dado combina com ela. Ele não dá a chance de a suposição ser verdadeira.
+
+</details>
+
+## O nome: valor-p
+
+::: {.destaque}
+**Valor-p** é a probabilidade de obter um resultado tão extremo quanto o observado, ou mais, se a hipótese nula for verdadeira (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| Na vitrine | Conta |
+|---|---|
+| Modos de dividir as 12 lojas em dois grupos de 6 | 924 |
+| Modos com diferença de 5 ou mais, para qualquer lado | 6 |
+| **Valor-p** | 6 ÷ 924 = **0,006** |
+
+**Leia assim:** *p* pequeno, o acaso sozinho dificilmente faria isto. *p* grande, o acaso faz isto com frequência.
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Experimente: até onde o acaso vai?
+
+Aumente a diferença. **Com quantas vendas a mais você passa a duvidar do acaso?**
+
+{{< include _comparar-valorp.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Com **3** vendas a mais, *p* = 15%: comum. Com **4**, 4,1%: rejeita-se a 5%, mas não a 1%. A mesma diferença muda de decisão conforme a linha. Por isso a linha vem **antes** do dado.
+
+</details>
+
+## O nome: nível de significância
+
+::: {.destaque}
+**Nível de significância** (α, alfa) é a linha de corte do valor-p, escolhida **antes** de olhar o resultado. Se *p* ficar abaixo dela, rejeita-se H0 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| α | Quando usar |
+|---|---|
+| **5%** | O costume em administração |
+| **1%** | Quando agir à toa custa caro: parar uma fábrica, demitir |
+| **10%** | Quando deixar passar custa mais: um primeiro teste, barato |
+
+::: {.destaque .atencao}
+**"Significativo" não quer dizer importante.** Quer dizer só que *p* ficou abaixo da linha.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).
+:::
+
+## O atalho: comparar com o erro padrão
+
+Embaralhar mil vezes funciona. Há um caminho mais curto, usado em todo programa de estatística:
+
+::: {.fluxo}
+::: {}
+**A diferença**
+
+5 vendas
+:::
+::: {}
+**O erro padrão dela**
+
+1,29 venda
+:::
+::: {.c-ok}
+**Quantas vezes cabe**
+
+5 ÷ 1,29 = **3,9**
+:::
+:::
+
+::: {.destaque}
+**Teste t** é o que compara a diferença entre duas médias com o erro padrão dessa diferença (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+A diferença é **3,9 vezes** o erro que se espera do sorteio. Acima de 2, em geral, *p* fica abaixo de 5%.
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## A conta do t
+
+| Passo | Nova | Antiga | Na fórmula |
+|---|---|---|---|
+| 1. Desvio ao quadrado (a variância) | 6 | 4 | $s_1^2,\ s_2^2$ |
+| 2. Divida pelo número de lojas | 6 ÷ 6 = 1 | 4 ÷ 6 = 0,67 | $\div\ n_1,\ \div\ n_2$ |
+| 3. Some e tire a raiz | √1,67 = **1,29** |  | erro padrão |
+| 4. Diferença ÷ erro padrão | 5 ÷ 1,29 = **3,9** |  | $t$ |
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## A fórmula do t
+
+$$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$$
+
+::: {.destaque}
+**Em cima:** a diferença entre as médias. **Embaixo:** quanto essa diferença costuma errar, somando a incerteza dos dois grupos.
+:::
+
+::: {.destaque .decisao}
+**Antes de calcular, estime:** a diferença é maior que o dobro do erro padrão? Se for, o resultado dificilmente é acaso.
+:::
+
+O programa transforma *t* em valor-p: aqui, **0,003**. Embaralhando deu 0,006. Os dois dizem o mesmo: raro.
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Experimente: o que faz o t crescer?
+
+{{< include _comparar-t.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Três coisas aumentam *t* e diminuem *p*: diferença **maior**, lojas **mais parecidas** entre si e **mais lojas**. Com desvio 12 e 6 lojas, nem 10 vendas a mais convencem.
+
+</details>
+
+## No mundo real: a bandeira, outra vez
+
+| Postos | De rede | Branca | Diferença | *t* | *p* |
+|---|---|---|---|---|---|
+| **São Luís** (101) | 5,74 | 5,69 | 5 centavos | 2,3 | **0,02** |
+| **Maranhão** (236) | 5,98 | 5,97 | 1 centavo | 0,2 | **0,86** |
+
+Com mais postos, a diferença **sumiu**. Por quê?
+
+<details>
+<summary>Pense e abra</summary>
+
+O estado mistura dois mercados. A Ilha é mais barata e tem mais postos de rede (69 de 131); o interior é mais caro e tem menos (48 de 105). A bandeira ficou misturada com o lugar. **Compare o comparável:** dentro da mesma cidade.
+
+</details>
+
+::: {.destaque .decisao}
+**Na gestão:** em São Luís, os postos de rede cobram 5 centavos a mais, e isso dificilmente é acaso. Não houve sorteio: o teste não diz que a bandeira é a causa.
+:::
+
+::: {.fonte}
+Preço médio de 2025, em reais por litro. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Atenção: p pequeno não é diferença grande
+
+Um site testa uma página nova. O gasto médio sobe **50 centavos**, com desvio de R\$ 10:
+
+| Visitantes em cada grupo | *t* | *p* | Decisão a 5% |
+|---|---|---|---|
+| 100 | 0,4 | 0,72 | Não rejeita |
+| 1.000 | 1,1 | 0,26 | Não rejeita |
+| **10.000** | 3,5 | **< 0,001** | **Rejeita** |
+
+::: {.destaque .atencao}
+**Mecanismo do erro:** a diferença é a mesma nas três linhas. Só a amostra cresceu. Com gente suficiente, até centavos dão *p* pequeno.
+:::
+
+::: {.destaque .decisao}
+O valor-p responde "**existe?**". A diferença, em reais, responde "**importa?**". Mostre sempre as duas.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Três leituras erradas do valor-p
+
+| Disseram | Por que está errado |
+|---|---|
+| "*p* = 0,02: há 2% de chance de H0 ser verdadeira" | O valor-p já **supõe** que H0 é verdadeira |
+| "*p* = 0,86: está provado que é igual" | Só não se achou diferença **com estes dados** |
+| "Testei 20 variáveis e achei uma com *p* < 0,05!" | Com 20 testes, uma sai por acaso |
+
+::: {.destaque .atencao}
+Quem testa tudo e conta só o que "deu certo" está publicando acaso. **Diga quantos testes fez.**
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Só o p**
+
+"A diferença entre as bandeiras é significativa (p < 0,05)."
+:::
+::: {.lado-ok}
+**Tamanho, casos, teste**
+
+"Em São Luís, os 56 postos de rede cobraram em média R\$ 5,74 e os 45 de bandeira branca, R\$ 5,69: 5 centavos a mais (t = 2,35; p = 0,02) (ANP, 2025)."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** que a bandeira é a causa, nem que os 5 centavos valem para outras cidades.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Um teste deu *p* = 0,30, com α = 5%. O que se decide?
+2. A diferença é de 8 e o erro padrão, de 2. Quanto vale *t*? O acaso explica?
+3. "Diferença significativa: p = 0,001." O que falta para decidir?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não rejeitar H0.** O acaso faz isso em 30 de cada 100 vezes.
+2. ***t* = 4.** Dificilmente: a diferença é quatro vezes o erro esperado.
+3. **O tamanho da diferença**, na unidade do problema, e o que ela custa.
+
+</details>
+
+Errou alguma? Volte ao [experimento do valor-p](#experimente-até-onde-o-acaso-vai).
+
+## Agora é com você
+
+Na [atividade prática](atividade-11.qmd), você testa a bandeira cidade por cidade e vê o que acontece quando se testa demais.
+
+**No seu projeto:** se a sua pergunta compara a média de dois grupos, faça o teste t.
+
+::: {.destaque}
+**Critério:** a frase traz as duas médias, a diferença na unidade certa, os casos de cada grupo, *t* e *p*. O α foi escrito antes.
+:::
+
+**A seguir:** e quando não há média, só "sim" e "não"? O teste [conta categorias](categorias.qmd).
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| **Valor-p** | A chance de um resultado tão extremo, se a hipótese nula for verdadeira |
+| **Nível de significância (α)** | A linha de corte do valor-p, escolhida antes |
+| **Teste t** | A diferença entre duas médias dividida pelo erro padrão dela |
+| Significativo | Com *p* abaixo de α; não quer dizer importante |
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+:::

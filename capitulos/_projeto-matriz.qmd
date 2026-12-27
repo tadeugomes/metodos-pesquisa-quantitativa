@@ -1,0 +1,47 @@
+```{=html}
+<style>
+#matz-sim .matz { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: .5em; }
+#matz-sim .matz button { border-radius: 12px; text-align: left; font-weight: 400; padding: .4em .8em; border-color: var(--linha); color: inherit; line-height: 1.25; }
+#matz-sim .matz button b { display: block; color: var(--maquina); font-size: .88em; }
+#matz-sim .matz button.certo { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, var(--folha)); }
+#matz-sim .matz button.errado { border-color: var(--risco); }
+</style>
+<div class="sim" id="matz-sim" data-prevent-swipe>
+  <div class="sim-modos" id="matz-abas"></div>
+  <div class="matz" id="matz-pecas"></div>
+  <p class="sim-fala" id="matz-fala" aria-live="polite" style="min-height:2.8em"></p>
+</div>
+<p class="fonte">Projetos fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("matz-sim"), $ = s => raiz.querySelector(s);
+  const NOMES = ["Problema", "Objetivo específico", "Hipótese", "Variáveis", "Base", "Análise"];
+  const P = [
+    { p: ["O preço da gasolina é diferente entre São Luís e Imperatriz?", "Comparar o preço médio dos postos das duas cidades", "Imperatriz tem preço maior", "Cidade (nominal); preço por litro (quantitativa)", "IBGE, CEMPRE", "Comparação das médias e dos desvios"],
+      e: 4, ok: "O CEMPRE conta empresas e não traz preço. A base certa é a da ANP.", nao: "Essa peça combina com as outras. Que base traz preço por litro?" },
+    { p: ["As companhias maiores têm lucro maior?", "Conscientizar gestores sobre a importância do lucro", "Quanto maior a receita, maior o lucro", "Receita e lucro, em reais (quantitativas)", "CVM, balanços de 2024", "Comparação do lucro entre faixas de receita"],
+      e: 1, ok: "Conscientizar é intervir. O objetivo que serve: comparar o lucro entre companhias de receitas diferentes.", nao: "Essa peça combina. Olhe os verbos." },
+    { p: ["O comércio pesa mais no Maranhão que no Brasil?", "Comparar a parte do comércio no total de empresas", "O comércio pesa mais no Maranhão", "Setor da empresa (nominal)", "IBGE, CEMPRE", "Média do código do setor em cada lugar"],
+      e: 5, ok: "Setor é nome: não tem média. A análise certa é a porcentagem de empresas do comércio em cada lugar.", nao: "Essa peça combina. A conta escolhida respeita o tipo da variável?" }
+  ];
+  let k = 0;
+  function montar() {
+    $("#matz-abas").innerHTML = ""; $("#matz-pecas").innerHTML = ""; $("#matz-fala").textContent = "Qual peça não combina?";
+    P.forEach((_, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "Projeto " + (i + 1);
+      b.setAttribute("aria-pressed", i === k); b.addEventListener("click", () => { k = i; montar(); }); $("#matz-abas").appendChild(b);
+    });
+    P[k].p.forEach((frase, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.innerHTML = "<b>" + NOMES[i] + "</b>" + frase;
+      b.addEventListener("click", () => {
+        const certo = i === P[k].e;
+        b.className = certo ? "certo" : "errado";
+        $("#matz-fala").innerHTML = certo ? "<strong class='ok'>É este o elo solto.</strong> " + P[k].ok : "<strong class='risco'>Ainda não.</strong> " + P[k].nao;
+      });
+      $("#matz-pecas").appendChild(b);
+    });
+  }
+  montar();
+})();
+</script>
+```

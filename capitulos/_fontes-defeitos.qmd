@@ -1,0 +1,51 @@
+```{=html}
+<style>
+#defe-sim table { width: 100%; border-collapse: collapse; margin: 0; }
+#defe-sim th, #defe-sim td { padding: .22em .5em; border: 0; border-bottom: 2px solid var(--linha); text-align: left; }
+#defe-sim tr.marcada td { background: color-mix(in srgb, var(--pessoa) 20%, var(--folha)); }
+#defe-sim tr.certa td { background: color-mix(in srgb, var(--ok) 20%, var(--folha)); }
+#defe-sim tr.falta td { background: color-mix(in srgb, var(--risco) 20%, var(--folha)); }
+#defe-sim .nota { font-size: .92em; color: var(--fraco); }
+</style>
+<div class="sim" id="defe-sim" data-prevent-swipe>
+  <div class="rolo"><table data-quarto-disable-processing="true"><thead><tr><th>Investigar?</th><th>Loja</th><th>Cidade</th><th>Funcionários</th><th>Faturamento (mil R$)</th><th></th></tr></thead><tbody id="defe-tab"></tbody></table></div>
+  <div class="sim-acoes"><button type="button" class="pessoa-b" id="defe-ver">Conferir</button><button type="button" id="defe-volta">Recomeçar</button><span id="defe-fala" aria-live="polite"></span></div>
+</div>
+<p class="fonte">Planilha fictícia. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("defe-sim"), $ = s => raiz.querySelector(s);
+  const L = [
+    ["M01", "São Luís", "9", "92", ""],
+    ["M02", "São Luís", "11", "108000", "Unidade: as outras estão em mil reais, e esta, em reais. São 108 mil."],
+    ["M03", "Imperatriz", "", "95", "Vazio: conte e declare. Não preencha por conta própria."],
+    ["M04", "Bacabal", "8", "81", ""],
+    ["M04", "Bacabal", "8", "81", "Repetição: a mesma loja digitada duas vezes."],
+    ["M05", "Imperatriz", "24", "240", "Alta, mas coerente: três vezes mais funcionários e três vezes mais vendas. É uma loja grande.", true]
+  ];
+  let marcadas;
+  function montar() {
+    marcadas = new Set(); $("#defe-fala").textContent = "Há três defeitos."; $("#defe-tab").innerHTML = "";
+    L.forEach((l, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = '<td><input type="checkbox" aria-label="Investigar a linha ' + (i + 1) + '"></td>' + l.slice(0, 4).map(c => "<td>" + (c || "&nbsp;") + "</td>").join("") + '<td class="nota"></td>';
+      tr.querySelector("input").addEventListener("change", e => { e.target.checked ? marcadas.add(i) : marcadas.delete(i); tr.className = e.target.checked ? "marcada" : ""; tr.lastElementChild.textContent = ""; });
+      $("#defe-tab").appendChild(tr);
+    });
+  }
+  $("#defe-ver").addEventListener("click", () => {
+    let achados = 0, amais = 0;
+    [...$("#defe-tab").children].forEach((tr, i) => {
+      const defeito = L[i][4] && !L[i][5], m = marcadas.has(i);
+      if (m && defeito) achados++;
+      if (m && !defeito) amais++;
+      tr.className = defeito ? (m ? "certa" : "falta") : (m ? "marcada" : "");
+      tr.lastElementChild.textContent = defeito || m ? L[i][4] || "Sem defeito aparente." : "";
+    });
+    $("#defe-fala").innerHTML = "<strong>" + achados + " de 3 defeitos.</strong> " + (amais ? "Investigar a mais custa pouco; apagar sem investigar custa caro." : achados === 3 ? "A média com os defeitos daria 18.098 mil. Sem eles, 123 mil." : "Os que faltam estão em coral.");
+  });
+  $("#defe-volta").addEventListener("click", montar);
+  montar();
+})();
+</script>
+```

@@ -81,17 +81,16 @@ def _num(valor, unidade="%"):
 CODIGO_UTILITARIOS = '''
 # =====================================================================
 #  UTILITARIOS DA DISCIPLINA - nao precisa alterar nada daqui para baixo
-#  estas duas funcoes sao usadas pelas celulas do encontro. Se voce nao
+#  estas duas funcoes sao usadas pelas celulas do notebook. Se voce nao
 #  sabe o que elas fazem, tudo bem: nao mexa. Voce so precisa executar.
 # =====================================================================
 
 def conferir(descricao, obtido, esperado, tolerancia=0.005, unidade="%"):
-    """Confere o resultado calculado contra o valor ja resolvido no slide.
+    """Confere o resultado calculado contra o valor publicado no material.
 
     Chame assim:  conferir("taxa de sobrevivencia do setor X", obtido, 0.412)
 
-    O 'esperado' e o numero que ja estava escrito no slide, resolvido a mao
-    pelo professor. Se aparecer [ok], o seu calculo esta certo. Se aparecer
+    O 'esperado' e o numero que esta no livro. Se aparecer [ok], o seu calculo esta certo. Se aparecer
     [X], confira a base, o filtro e a coluna que voce usou.
     """
     try:
@@ -190,8 +189,12 @@ def executa(nb, timeout=900):
 
 
 def gera_notebooks(numero, celulas, versao="autossuficiente", executa_notebook=True,
-                   timeout=900):
-    """Gera o notebook unico do encontro `numero` (int)."""
+                   timeout=900, destino=None):
+    """Gera o notebook unico do encontro `numero` (int).
+
+    `destino`: caminho relativo a raiz, para os notebooks do livro
+    (notebooks/capitulo-NN/capituloNN.ipynb). Sem ele, grava na pasta do encontro.
+    """
     nb = nbf.v4.new_notebook()
     nb.metadata["kernelspec"] = {
         "display_name": "Python 3", "language": "python", "name": "python3",
@@ -199,9 +202,10 @@ def gera_notebooks(numero, celulas, versao="autossuficiente", executa_notebook=T
     nb.metadata["language_info"] = {"name": "python"}
     nb.cells = [c for c in (_celula(cel, versao) for cel in celulas) if c is not None]
 
-    destino = os.path.join(
+    destino = os.path.join(RAIZ, destino) if destino else os.path.join(
         RAIZ, "notebooks", "encontro-%02d" % numero, "encontro%02d.ipynb" % numero,
     )
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
 
     rodou = None
     if executa_notebook:

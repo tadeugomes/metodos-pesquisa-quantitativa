@@ -1,0 +1,381 @@
+---
+title: "A amostra: ver uma parte e falar do todo"
+subtitle: "De quem estes dados falam?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/amostra.jpg
+  data-background-size: cover
+capitulo: 8
+ideias:
+  - população e amostra
+  - parâmetro e estimativa
+  - a estimativa muda a cada sorteio
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/amostra.jpg){.capa fig-alt="Um conjunto de bolas azuis, com algumas âmbar sorteadas para uma caixa."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/amostra.html){.botao}
+[Atividade prática](atividade-08.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **média** e a ideia de **probabilidade**. Responda sem consultar.
+
+1. O que é a probabilidade de um resultado?
+2. O que é viés?
+3. Por que o sorteio forma grupos parecidos?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **A parte das vezes** em que ele aparece, com muitas repetições.
+2. O erro que empurra **sempre para o mesmo lado**.
+3. Porque ele **não olha para ninguém**: todos têm a mesma chance de cair em cada grupo.
+
+</details>
+
+## 2,4 milhões de respostas e o resultado errado {#amostra-caso}
+
+Em 1936, a revista norte-americana *Literary Digest* quis prever a eleição presidencial. Enviou cerca de **10 milhões** de cédulas a pessoas tiradas de listas de assinantes, de donos de automóvel e de telefone. Recebeu **2,4 milhões** de volta e anunciou a vitória de Landon.
+
+::: {.numeros}
+::: {.c-risco}
+**A previsão**
+
+[Landon]{.numerao}
+
+com 2,4 milhões de respostas
+:::
+::: {.c-ok}
+**A eleição**
+
+[Roosevelt]{.numerao}
+
+com cerca de 61% dos votos
+:::
+:::
+
+::: {.destaque .decisao}
+Nunca se havia ouvido tanta gente. **O que deu errado?**
+:::
+
+::: {.fonte}
+Fonte: adaptado de Babbie (1999).
+:::
+
+## O que deu errado?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Faltou gente**
+
+Deviam ter ouvido mais
+:::
+::: {.c-ok}
+![](../midia/icones/pasta.png){alt=""}
+
+**A lista era torta**
+
+Só entrava quem tinha telefone ou carro
+:::
+::: {}
+![](../midia/icones/alerta.png){alt=""}
+
+**As pessoas mentiram**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**A lista.** Em 1936, telefone e automóvel eram coisa de quem tinha dinheiro, e o voto dos mais ricos era diferente. Além disso, só devolveu a cédula quem quis. Mais respostas da mesma lista repetiriam o mesmo erro.
+
+</details>
+
+## Veja uma parte falar pelo todo  {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/urna-dos-postos.mp4" poster="../midia/urna-dos-postos.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Trinta dos 236 postos são sorteados. A média de todos é 5,97. A primeira amostra dá 5,93 e a segunda, 6,01."></video>
+```
+
+A média dos 236 postos é uma só. A dos 30 sorteados chega perto e **muda a cada sorteio**.
+
+::: {.fonte}
+Preço médio da gasolina por posto. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Os nomes: população e amostra
+
+::: {.versus}
+::: {}
+**População**
+
+Todos os casos sobre os quais você quer falar.
+
+*Os 236 postos*
+
+A média dela se chama **parâmetro**. É fixa e, quase sempre, desconhecida.
+:::
+::: {.lado-pessoa}
+**Amostra**
+
+A parte que você observa.
+
+*Os 30 sorteados*
+
+A média dela se chama **estimativa**. Você a conhece, e ela muda de um sorteio para outro.
+:::
+:::
+
+::: {.destaque}
+Pesquisar por amostra é usar a **estimativa**, que se vê, para falar do **parâmetro**, que não se vê (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Uma letra para cada lado
+
+| | População | Amostra |
+|---|---|---|
+| Número de casos | $N$ | $n$ |
+| Média | $\mu$ (mi) | $\bar{x}$ (xis barra) |
+| Desvio padrão | $\sigma$ (sigma) | $s$ |
+| Quantas existem? | Uma | Muitas: uma por sorteio |
+
+::: {.destaque}
+Letra **grega** para o que é fixo e desconhecido; letra **comum** para o que você calculou. Ao ler uma fórmula, a letra diz de quem o número fala.
+:::
+
+::: {.destaque .atencao}
+Na amostra, o desvio padrão divide por **n − 1**, e não por n. A amostra raramente traz os casos mais distantes, e essa pequena correção compensa. O computador já faz isso.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Anderson, Sweeney e Williams (2013).
+:::
+
+## Atenção: a lista não é a população
+
+::: {.fluxo}
+::: {}
+**De quem quero falar**
+
+Todos os postos do Maranhão
+:::
+::: {.c-risco}
+**De quem tenho a lista**
+
+236 postos, em 11 cidades
+:::
+::: {.c-pessoa}
+**Quem foi sorteado**
+
+30 postos
+:::
+:::
+
+::: {.destaque .atencao}
+A lista de onde se sorteia se chama **cadastro**. O que fica fora dele nunca será sorteado. A ANP pesquisa 11 das 217 cidades: com esta base, você fala dos **postos dessas 11 cidades**.
+:::
+
+::: {.destaque .decisao}
+**Antes de sortear, pergunte:** quem está fora da lista? É diferente de quem está dentro?
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## Experimente: sorteie e compare
+
+Cada ponto âmbar é a média de uma amostra. **E se os postos forem só os da capital?**
+
+{{< include _amostra-sortear.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+1. **Com sorteio**, os pontos ficam dos dois lados da linha verde. Uns erram para mais, outros para menos.
+2. **Só na capital**, todos os pontos caem do mesmo lado. É viés, e aumentar a amostra não conserta.
+3. **Com amostras maiores**, os pontos se juntam mais perto da linha.
+
+</details>
+
+## Dois erros que não se parecem
+
+::: {.versus}
+::: {}
+**Erro do acaso**
+
+Vem do sorteio. Vai para os dois lados.
+
+**Diminui** quando a amostra cresce. Dá para medir, e é o assunto do próximo capítulo.
+:::
+::: {.lado-risco}
+**Viés**
+
+Vem da escolha errada, da lista ou da pergunta. Vai sempre para o mesmo lado.
+
+**Não diminui** com amostra maior. Só se evita antes da coleta.
+:::
+:::
+
+::: {.frase}
+Trezentas pessoas sorteadas valem mais que dois milhões que quiseram responder.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Babbie (1999).
+:::
+
+## Quatro jeitos de sortear
+
+| Técnica | Como se faz | Quando usar |
+|---|---|---|
+| **Aleatória simples** | Sorteia direto da lista | A lista é completa e numerada |
+| **Sistemática** | Sorteia o começo e pega um a cada tantos | Há uma fila ou linha de produção |
+| **Estratificada** | Sorteia dentro de cada grupo | Os grupos são diferentes entre si, e a lista diz o grupo de cada um |
+| **Por conglomerados** | Sorteia grupos inteiros | Viajar custa caro, ou só há a lista dos grupos |
+
+::: {.destaque}
+Nas quatro, **o sorteio decide**, e a chance de cada caso é conhecida. É isso que permite medir o erro.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Babbie (1999).
+:::
+
+## O mesmo cadastro, quatro sorteios
+
+Para escolher 48 dos 236 postos:
+
+::: {.cartoes .quatro}
+::: {}
+**Simples**
+
+Um programa sorteia 48 números de 1 a 236
+:::
+::: {}
+**Sistemática**
+
+236 ÷ 48 ≈ 5: sorteie o primeiro e siga de 5 em 5, até o fim da lista
+:::
+::: {.c-ok}
+**Estratificada**
+
+São Luís tem 43% dos postos: 43% dos sorteados saem de lá
+:::
+::: {}
+**Conglomerados**
+
+Sorteie 3 cidades e visite os postos delas
+:::
+:::
+
+::: {.destaque .decisao}
+**Qual escolher aqui?** O preço muda muito de uma cidade para outra, e a lista diz a cidade: a **estratificada** é a melhor. Sortear 3 cidades sairia barato e erraria mais, porque postos da mesma cidade cobram parecido.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## E quando não há sorteio?
+
+| Jeito | Exemplo | O que se pode concluir |
+|---|---|---|
+| **Conveniência** | Os colegas de sala | Só sobre quem respondeu |
+| **Por quotas** | 50 homens e 50 mulheres, os primeiros que passarem | Só sobre quem respondeu |
+| **Bola de neve** | Um entrevistado indica outro | Útil para grupos difíceis de achar |
+
+::: {.destaque .atencao}
+"Pesquisa com 300 consumidores de São Luís", feita por link em grupo de WhatsApp, fala dos **300 que responderam**. Não fala dos consumidores de São Luís.
+:::
+
+::: {.destaque .decisao}
+Conveniência serve para testar um questionário e levantar ideias. **Escreva no relatório** que foi por conveniência.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Hair Jr. *et al.* (2005).
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Fala por quem não ouviu**
+
+"O preço médio da gasolina no Maranhão é de R\$ 5,93."
+:::
+::: {.lado-ok}
+**Diz de onde veio o número**
+
+"Em uma amostra aleatória simples de 30 dos 236 postos pesquisados pela ANP em 11 cidades do Maranhão, o preço médio de 2025 foi de R\$ 5,93."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase ainda não diz:** quanto essa estimativa pode estar errada.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da ANP (2025).
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Uma empresa pesquisa o clima com todos os seus 80 funcionários, e todos respondem. Há amostra?
+2. Duas amostras de 100 clientes, da mesma lista, deram médias de 7,1 e 7,4. Alguém errou?
+3. Um banco pesquisa os clientes pelo aplicativo. Quem fica de fora?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não.** É um **censo**: a população inteira foi observada. O resultado é o parâmetro.
+2. **Não.** A estimativa muda a cada sorteio.
+3. **Quem não usa o aplicativo**, em geral mais velho ou com menos acesso à internet. É viés da lista.
+
+</details>
+
+Errou alguma? Volte ao [experimento](#experimente-sorteie-e-compare).
+
+## Agora é com você
+
+Na [atividade prática](atividade-08.qmd), você sorteia as suas próprias amostras e compara os jeitos de sortear.
+
+**No seu projeto:** diga qual é a população, de onde vem a lista e quem ficou fora dela.
+
+::: {.destaque}
+**Critério:** as três frases existem, mesmo que a sua base seja um censo. Nesse caso, diga que não houve amostra.
+:::
+
+**A seguir:** se cada sorteio dá um número, em qual acreditar? Dá para dizer [quanto ele pode errar](margem.qmd).
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| **População** | Todos os casos sobre os quais se quer falar |
+| **Amostra** | A parte observada |
+| **Parâmetro** | O número da população; em geral, desconhecido |
+| **Estimativa** | O número da amostra, usado para falar da população |
+| Cadastro | A lista de onde se sorteia |
+| Censo | A observação da população inteira |
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+BABBIE, Earl. **Métodos de pesquisas de survey**. Belo Horizonte: Editora UFMG, 1999.
+
+HAIR JR., Joseph F. *et al.* **Fundamentos de métodos de pesquisa em administração**. Porto Alegre: Bookman, 2005.
+:::

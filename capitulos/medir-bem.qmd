@@ -1,0 +1,172 @@
+---
+title: "Medir bem: validade e confiabilidade"
+subtitle: "A escala mede o que promete?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/medir-bem.jpg
+  data-background-size: cover
+capitulo: 19
+ideias:
+  - validade
+  - confiabilidade
+  - alfa de Cronbach
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/medir-bem.jpg){.capa fig-alt="Uma régua e um alvo com os pontos reunidos no centro."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/medir-bem.html){.botao}
+:::
+
+## Para que serve este aprofundamento
+
+Peso se mede com balança. Satisfação, liderança e clima não têm balança: usa-se um [questionário](questionario.qmd) com várias perguntas.
+
+::: {.destaque}
+Leia se o seu projeto usa uma **escala com vários itens**, ou se vai [sortear numa população pequena](#para-sortear-quando-a-população-é-pequena).
+:::
+
+## Duas qualidades diferentes
+
+::: {.versus}
+::: {}
+**Validade**
+
+A escala mede **o que promete**?
+
+*Uma prova de estatística com textos longos pode estar medindo leitura.*
+:::
+::: {.lado-pessoa}
+**Confiabilidade**
+
+Ela dá **o mesmo resultado** quando nada mudou?
+
+*A nota de clima não deveria mudar da manhã para a tarde.*
+:::
+:::
+
+::: {.destaque}
+**Validade** é o grau em que o instrumento mede o que se propõe a medir. **Confiabilidade** é a consistência dos resultados quando se repete a medida (adaptado de HAIR JR. *et al.*, 2005).
+:::
+
+::: {.fonte}
+Fonte: adaptado de Hair Jr. *et al.* (2005).
+:::
+
+## Experimente: o alvo
+
+{{< include _medir-alvo.qmd >}}
+
+## Como se verifica a validade
+
+| Tipo | A pergunta | Como se faz |
+|---|---|---|
+| **De conteúdo** | Os itens cobrem o assunto todo? | Pede-se a leitura de quem entende do tema |
+| **De critério** | Combina com um fato já conhecido? | A satisfação acompanha a recompra? |
+| **De construto** | Comporta-se como a teoria diz? | Correlação com escalas parecidas |
+
+::: {.destaque .decisao}
+**No seu projeto:** prefira uma escala já validada e publicada a inventar uma. Cite de onde ela veio e não troque as perguntas.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Hair Jr. *et al.* (2005).
+:::
+
+## O alfa de Cronbach
+
+Cinco clientes deram notas de 1 a 5 a três afirmações sobre o atendimento:
+
+| Cliente | Foi rápido | Foi gentil | Resolveu | Soma |
+|---|---|---|---|---|
+| A | 5 | 4 | 5 | 14 |
+| B | 4 | 4 | 4 | 12 |
+| C | 2 | 3 | 2 | 7 |
+| D | 1 | 2 | 1 | 4 |
+| E | 3 | 2 | 3 | 8 |
+| **Variância** | 2,5 | 1,0 | 2,5 | **16** |
+
+Quem dá nota alta num item dá nos outros: **os itens andam juntos**.
+
+::: {.destaque}
+**Alfa de Cronbach** mede se os itens de uma escala variam juntos. Em geral vai de 0 a 1 (adaptado de HAIR JR. *et al.*, 2005).
+:::
+
+::: {.fonte}
+Dados fictícios. Elaboração própria.
+:::
+
+## A conta do alfa
+
+| Passo | No exemplo | Na fórmula |
+|---|---|---|
+| 1. Some as variâncias dos itens | 2,5 + 1,0 + 2,5 = 6 | $\sum s_i^2$ |
+| 2. Divida pela variância da soma | 6 ÷ 16 = 0,375 | $\div\ s_T^2$ |
+| 3. Tire de 1 | 1 − 0,375 = 0,625 |  |
+| 4. Multiplique por *k* ÷ (*k* − 1) | 0,625 × 3 ÷ 2 = **0,94** | *k* = 3 itens |
+
+$$\alpha = \frac{k}{k - 1}\left(1 - \frac{\sum s_i^2}{s_T^2}\right)$$
+
+::: {.destaque}
+**A referência usual:** 0,70 ou mais. Aqui, 0,94: os três itens podem virar uma nota só.
+:::
+
+::: {.fonte}
+Dados fictícios. Referência de Hair Jr. *et al.* (2005). Elaboração própria.
+:::
+
+## Atenção: o alfa não mede tudo
+
+| Erro | Por que falha |
+|---|---|
+| "Alfa alto: a escala é válida" | Mostra que os itens andam juntos, e não que medem o assunto certo |
+| Alfa baixo por item ao contrário | Esqueceu-se de [inverter o item](questionario.qmd#a-escala-likert) antes da conta |
+| "Alfa 0,98: perfeito" | Pode ser a mesma pergunta feita dez vezes |
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Hair Jr. *et al.* (2005).
+:::
+
+## Para sortear: quando a população é pequena
+
+A conta da [margem](margem.qmd#quantas-pessoas-ouvir) dá 385 pessoas para 5 pontos. Se a população é pequena, bastam menos:
+
+$$n = \frac{n_0}{1 + \dfrac{n_0 - 1}{N}}$$
+
+$n_0$ é o tamanho sem correção; $N$, a população.
+
+| População (N) | 236 postos | 1.000 clientes | 10.000 | 100.000 |
+|---|---|---|---|---|
+| **Quantos ouvir (n)** | **147** | **278** | **370** | **383** |
+
+::: {.destaque .decisao}
+**Na gestão:** com poucas centenas de casos, a amostra já é mais da metade. Compare o custo com o de ouvir **todos**.
+:::
+
+::: {.fonte}
+Margem de 5 pontos, 95% de confiança. Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013) e da ANP (2025).
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Uma balança marca sempre 2 kg a mais. Falta validade ou confiabilidade?
+2. O alfa de uma escala deu 0,45. O que verificar primeiro?
+3. Uma pergunta só pode ter alfa?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Validade.** Ela é firme, e erra sempre igual.
+2. Se há **item invertido** sem inverter. Depois, se algum item trata de outro assunto.
+3. **Não.** O alfa compara itens: é preciso pelo menos dois.
+
+</details>
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+HAIR JR., Joseph F. *et al.* **Fundamentos de métodos de pesquisa em administração**. Porto Alegre: Bookman, 2005.
+:::

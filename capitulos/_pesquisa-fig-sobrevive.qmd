@@ -1,0 +1,22 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 288" role="img" aria-label="Empresas de 2017 ainda ativas a cada ano: 76,2% depois de um ano, menos da metade a partir do terceiro." style="width:100%;height:auto;display:block" fill="currentColor">
+<text x="316.0" y="34.7" font-size="23" text-anchor="end" font-weight="400">Nasceram</text>
+<rect x="330.0" y="12.0" width="560.0" height="32.0" fill="var(--maquina)" rx="4"/>
+<text x="900.0" y="35.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">100,0%</text>
+<text x="316.0" y="80.7" font-size="23" text-anchor="end" font-weight="400">Depois de 1 ano</text>
+<rect x="330.0" y="58.0" width="426.8" height="32.0" fill="var(--maquina)" rx="4"/>
+<text x="766.8" y="81.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">76,2%</text>
+<text x="316.0" y="126.7" font-size="23" text-anchor="end" font-weight="400">Depois de 2 anos</text>
+<rect x="330.0" y="104.0" width="333.9" height="32.0" fill="var(--maquina)" rx="4"/>
+<text x="673.9" y="127.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">59,6%</text>
+<text x="316.0" y="172.7" font-size="23" text-anchor="end" font-weight="400">Depois de 3 anos</text>
+<rect x="330.0" y="150.0" width="276.4" height="32.0" fill="var(--risco)" rx="4"/>
+<text x="616.4" y="173.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--risco)">49,4%</text>
+<text x="316.0" y="218.7" font-size="23" text-anchor="end" font-weight="400">Depois de 4 anos</text>
+<rect x="330.0" y="196.0" width="236.8" height="32.0" fill="var(--risco)" rx="4"/>
+<text x="576.8" y="219.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--risco)">42,3%</text>
+<text x="316.0" y="264.7" font-size="23" text-anchor="end" font-weight="400">Depois de 5 anos</text>
+<rect x="330.0" y="242.0" width="209.0" height="32.0" fill="var(--risco)" rx="4"/>
+<text x="549.0" y="265.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--risco)">37,3%</text>
+</svg></div>
+```

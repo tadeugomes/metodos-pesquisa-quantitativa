@@ -1,0 +1,65 @@
+```{=html}
+<style>
+#dispc-sim .dispc-rolo { overflow-x: auto; }
+#dispc-sim table { width: 100%; border-collapse: collapse; margin: 0; font-variant-numeric: tabular-nums; }
+#dispc-sim th, #dispc-sim td { padding: .2em .4em; text-align: center; border: 0; border-bottom: 2px solid var(--linha); white-space: nowrap; }
+#dispc-sim th[scope="row"] { text-align: left; font-weight: 700; }
+#dispc-sim td:last-child { font-weight: 800; border-left: 3px solid var(--linha); position: sticky; right: 0; background: var(--folha); }
+#dispc-sim tr.dispc-oculta > * { visibility: hidden; }
+#dispc-sim tr.dispc-atual > * { background: color-mix(in srgb, var(--distancia) 16%, var(--folha)); }
+#dispc-sim .dispc-fala { min-height: 2.8em; margin: .4em 0 0; font-size: 1.05em; }
+#dispc-sim button[aria-pressed="true"] { background: var(--maquina); color: #ffffff; }
+</style>
+<div class="sim" id="dispc-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" data-turma="A" aria-pressed="true">Turma A</button>
+    <button type="button" data-turma="B" aria-pressed="false">Turma B</button>
+    <button type="button" class="pessoa-b" id="dispc-volta">Voltar</button>
+    <button type="button" class="pessoa-b" id="dispc-passo">Próximo passo</button>
+  </div>
+  <div class="dispc-rolo" tabindex="0" role="region" aria-label="A conta, passo a passo"><table id="dispc-tab"></table></div>
+  <p class="dispc-fala" id="dispc-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Notas fictícias. A página faz a conta. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("dispc-sim"), $ = s => raiz.querySelector(s);
+  const TURMAS = { A: [0, 2, 4, 5, 5, 6, 8, 10], B: [4, 4.5, 5, 5, 5, 5, 5.5, 6] };
+  const br = (n, c) => n.toLocaleString("pt-BR", { maximumFractionDigits: c, minimumFractionDigits: 0 });
+  const dois = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const sinal = n => (n > 0 ? "+" : n < 0 ? "−" : "") + br(Math.abs(n), 1);
+  let turma = "A", passo = 0;
+
+  function desenhar() {
+    const v = TURMAS[turma], n = v.length, m = v.reduce((s, x) => s + x, 0) / n;
+    const d = v.map(x => x - m), q = d.map(x => x * x), soma = q.reduce((s, x) => s + x, 0);
+    const vari = soma / n, dp = Math.sqrt(vari);
+    const linhas = [
+      ["Notas", v.map(x => br(x, 1)), "média " + br(m, 2)],
+      ["1. Distância até a média", d.map(sinal), "soma 0"],
+      ["2. Distância ao quadrado", q.map(x => br(x, 2)), "soma " + br(soma, 2)],
+      ["3. Média dos quadrados", v.map(() => ""), dois(vari)],
+      ["4. Raiz quadrada", v.map(() => ""), dois(dp)]
+    ];
+    const falas = [
+      "Oito notas e a média " + br(m, 2) + ". Quanto elas se afastam da média?",
+      "Quem está abaixo fica negativo; quem está acima, positivo. A soma é sempre zero: uns cancelam os outros.",
+      "Ao quadrado, o sinal some e ninguém se cancela. Quem está longe passa a pesar mais.",
+      br(soma, 2) + " ÷ " + n + " = " + dois(vari) + ". Esse número está em pontos ao quadrado, e ninguém tira nota em pontos ao quadrado.",
+      "A raiz volta para pontos: " + dois(dp) + ". É o desvio padrão da turma " + turma + "."
+    ];
+    $("#dispc-tab").innerHTML = linhas.map((l, i) =>
+      '<tr class="' + (i > passo ? "dispc-oculta" : i === passo ? "dispc-atual" : "") + '"' + (i > passo ? ' aria-hidden="true"' : "") + '><th scope="row">' + l[0] + "</th>" +
+      l[1].map(c => "<td>" + c + "</td>").join("") + "<td>" + l[2] + "</td></tr>").join("");
+    $("#dispc-fala").textContent = falas[passo];
+    $("#dispc-passo").disabled = passo === 4;
+    $("#dispc-volta").disabled = passo === 0;
+    raiz.querySelectorAll("[data-turma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.turma === turma));
+  }
+  $("#dispc-passo").addEventListener("click", () => { passo = Math.min(4, passo + 1); desenhar(); });
+  $("#dispc-volta").addEventListener("click", () => { passo = Math.max(0, passo - 1); desenhar(); });
+  raiz.querySelectorAll("[data-turma]").forEach(b => b.addEventListener("click", () => { turma = b.dataset.turma; desenhar(); }));
+  desenhar();
+})();
+</script>
+```

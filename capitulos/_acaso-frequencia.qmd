@@ -1,0 +1,42 @@
+```{=html}
+<div class="sim" id="freq-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" id="freq-1">1 entrega</button>
+    <button type="button" id="freq-10">10 entregas</button>
+    <button type="button" class="pessoa-b" id="freq-1000">Ir até 1.000</button>
+    <button type="button" id="freq-volta">Outra transportadora igual</button>
+  </div>
+  <div class="rolo"><svg id="freq-svg" viewBox="0 0 1100 270" role="img" aria-label="Parte de entregas atrasadas, conforme as entregas se acumulam"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">parte de atrasos<b id="freq-p"></b></div></div>
+</div>
+<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas se abre no começo e se fecha no fim. Simulação. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("freq-sim"), $ = s => raiz.querySelector(s), svg = $("#freq-svg"), { br, cria, limpar } = Sim;
+  const FIM = 1000, X = n => 70 + Math.log10(n) / 3 * 1000, Y = p => 225 - p * 200;
+  let v = [], antigas = [];
+  function caminho(s) { let a = 0; return s.map((x, i) => { a += x; return (i ? "L" : "M") + X(i + 1).toFixed(1) + " " + Y(a / (i + 1)).toFixed(1); }).join(""); }
+  function desenhar() {
+    limpar(svg);
+    [0, .2, .5, 1].forEach(p => {
+      cria(svg, "line", { x1: 70, x2: 1070, y1: Y(p), y2: Y(p), stroke: p === .2 ? "var(--ok)" : "var(--linha)", "stroke-width": p === .2 ? 4 : 2 });
+      cria(svg, "text", { x: 60, y: Y(p) + 7, "text-anchor": "end", "font-size": 21, fill: p === .2 ? "var(--ok)" : "var(--fraco)" }, br(p * 100) + "%");
+    });
+    [1, 10, 100, 1000].forEach(n => cria(svg, "text", { x: X(n), y: 255, "text-anchor": "middle", "font-size": 21, fill: "var(--fraco)" }, br(n)));
+    antigas.forEach(c => cria(svg, "path", { d: c, fill: "none", stroke: "var(--fraco)", "stroke-width": 2, opacity: .45 }));
+    if (v.length) {
+      cria(svg, "path", { d: caminho(v), fill: "none", stroke: "var(--pessoa)", "stroke-width": 4, "stroke-linejoin": "round" });
+      cria(svg, "circle", { cx: X(v.length), cy: Y(Sim.media(v)), r: 8, fill: "var(--pessoa)" });
+    }
+    $("#freq-n").textContent = br(v.length); $("#freq-a").textContent = br(Sim.soma(v)); $("#freq-p").textContent = v.length ? br(100 * Sim.media(v), 1) + "%" : "–";
+    ["1", "10", "1000"].forEach(k => { $("#freq-" + k).disabled = v.length >= FIM; });
+  }
+  const mais = n => { for (let i = 0; i < n && v.length < FIM; i++) v.push(Math.random() < .2 ? 1 : 0); desenhar(); };
+  $("#freq-1").addEventListener("click", () => mais(1));
+  $("#freq-10").addEventListener("click", () => mais(10));
+  $("#freq-1000").addEventListener("click", () => mais(FIM));
+  $("#freq-volta").addEventListener("click", () => { if (v.length > 1) antigas = [...antigas, caminho(v)].slice(-6); v = []; desenhar(); });
+  desenhar();
+})();
+</script>
+```

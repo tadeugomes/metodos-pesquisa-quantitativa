@@ -1,0 +1,47 @@
+```{=html}
+<div class="sim" id="amos-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label><input type="radio" name="amos-t" value="s" checked> sortear entre todos</label>
+    <label><input type="radio" name="amos-t" value="c"> só na capital</label>
+    <label>Postos na amostra: <select id="amos-n"><option>10</option><option selected>30</option><option>90</option></select></label>
+  </div>
+  <div class="rolo"><svg id="amos-svg" viewBox="0 0 1100 275" role="img" aria-label="Médias das amostras sorteadas, comparadas com a média de todos os postos"></svg></div>
+  <div class="sim-acoes"><button type="button" class="pessoa-b" id="amos-1">Uma amostra</button><button type="button" class="pessoa-b" id="amos-50">Mais 50</button><button type="button" id="amos-volta">Limpar</button><span id="amos-fala" aria-live="polite"></span></div>
+</div>
+<p class="fonte">Preço médio da gasolina por posto, em reais por litro: 236 postos. Fonte: ANP (2025). Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("amos-sim"), $ = s => raiz.querySelector(s), svg = $("#amos-svg"), { br, cria, limpar, media, embaralhar, eixo, POSTOS } = Sim;
+  const TODOS = Object.values(POSTOS).flat(), MU = media(TODOS), X = v => 60 + (v - 5.55) / .85 * 980, CHAO = 245;
+  let medias = [];
+  function desenhar() {
+    limpar(svg);
+    eixo(svg, X, [5.6, 5.7, 5.8, 5.9, 6, 6.1, 6.2, 6.3, 6.4], CHAO, 2);
+    cria(svg, "line", { x1: X(MU), x2: X(MU), y1: 34, y2: CHAO, stroke: "var(--ok)", "stroke-width": 5 });
+    cria(svg, "text", { x: X(MU), y: 24, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "var(--ok)" }, "média de todos: " + br(MU, 2));
+    const alturas = {}, L = .02;
+    medias.forEach((m, k) => {
+      const i = Math.floor(m / L), a = alturas[i] = (alturas[i] || 0) + 1, ultima = k === medias.length - 1;
+      const passo = Math.min(19, 200 / Math.max(10, topo()));
+      cria(svg, "circle", { cx: X(Math.max(5.56, Math.min(6.39, (i + .5) * L))), cy: CHAO - 10 - (a - 1) * passo, r: Math.min(9, passo * .52 + 1), fill: "var(--pessoa)", stroke: ultima ? "currentColor" : "none", "stroke-width": 3 });
+    });
+    if (!medias.length) { $("#amos-fala").textContent = "Aposte antes: a primeira média cairá em cima da linha verde?"; return; }
+    const u = medias[medias.length - 1], d = media(medias) - MU;
+    $("#amos-fala").innerHTML = "Última média: <strong class='pessoa'>" + br(u, 2) + "</strong>. " + (medias.length < 20 ? "" : "As " + medias.length + " médias ficam, em geral, " + (Math.abs(d) < .03 ? "<strong class='ok'>em volta da linha verde</strong>." : "<strong class='risco'>" + br(Math.abs(d) * 100) + " centavos abaixo dela</strong>: é viés."));
+  }
+  const topo = () => { const c = {}; medias.forEach(m => { const i = Math.floor(m / .02); c[i] = (c[i] || 0) + 1; }); return Math.max(...Object.values(c)); };
+  function sortear(vezes) {
+    const base = raiz.querySelector("[name=amos-t]:checked").value === "s" ? TODOS : POSTOS["São Luís"], n = +$("#amos-n").value;
+    for (let i = 0; i < vezes; i++) medias.push(media(embaralhar(base).slice(0, n)));
+    if (medias.length > 400) medias = medias.slice(-400);
+    desenhar();
+  }
+  const zerar = () => { medias = []; desenhar(); };
+  $("#amos-1").addEventListener("click", () => sortear(1));
+  $("#amos-50").addEventListener("click", () => sortear(50));
+  $("#amos-volta").addEventListener("click", zerar);
+  raiz.querySelectorAll("[name=amos-t], #amos-n").forEach(e => e.addEventListener("change", zerar));
+  desenhar();
+})();
+</script>
+```

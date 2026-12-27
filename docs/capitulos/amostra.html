@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>A amostra: ver uma parte e falar do todo – Métodos de pesquisa quantitativa</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../capitulos/margem.html" rel="next">
+<link href="../capitulos/acaso.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5a871c0a305d0a562ca9801fbe3888d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e23864fdee80f27d3eb58638d4c90a9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5a871c0a305d0a562ca9801fbe3888d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<script>
+// Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
+window.Sim = (function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const br = (n, c = 0) => {
+    if (Math.abs(n) < 0.5 * 10 ** -c) n = 0;
+    return n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }).replace("-", "−");
+  };
+  const cria = (pai, nome, attrs = {}, frase) => {
+    const e = document.createElementNS(NS, nome);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (frase !== undefined) e.textContent = frase;
+    return pai.appendChild(e);
+  };
+  const limpar = e => { while (e.firstChild) e.firstChild.remove(); };
+  // sorteio com semente: a mesma semente dá sempre a mesma sequência
+  const sorteio = semente => () => {
+    semente = (semente + 0x6D2B79F5) | 0;
+    let t = Math.imul(semente ^ (semente >>> 15), 1 | semente);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const embaralhar = (v, acaso = Math.random) => {
+    v = v.slice();
+    for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(acaso() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+    return v;
+  };
+  const soma = v => v.reduce((s, x) => s + x, 0);
+  const media = v => soma(v) / v.length;
+  // resto = 0 divide por n (grupo inteiro); resto = 1 divide por n - 1 (amostra)
+  const desvio = (v, resto = 0) => { const m = media(v); return Math.sqrt(soma(v.map(x => (x - m) ** 2)) / (v.length - resto)); };
+  const quantil = (v, p) => {
+    const o = v.slice().sort((a, b) => a - b), i = (o.length - 1) * p, k = Math.floor(i);
+    return o[k] + (i - k) * ((o[k + 1] ?? o[k]) - o[k]);
+  };
+  const mediana = v => quantil(v, .5);
+  // área da curva normal à esquerda de z (Zelen e Severo; erro menor que 0,0000001)
+  const area = z => {
+    const t = 1 / (1 + .2316419 * Math.abs(z)), d = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+    const c = d * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - c : c;
+  };
+  // valor-p, para os dois lados, da distribuição t com gl graus de liberdade (regra de Simpson)
+  const valorT = (t, gl) => {
+    t = Math.abs(t); if (gl > 2000) return 2 * (1 - area(t));
+    const f = x => (1 + x * x / gl) ** (-(gl + 1) / 2);
+    const integral = (a, b, n = 400) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
+    // toda a metade direita, com x = tan(u), para fechar em infinito
+    const g = u => { const c = Math.cos(u); return c < 1e-9 ? 0 : f(Math.tan(u)) / (c * c); };
+    const n = 2000, h = Math.PI / 2 / n; let m = g(0); for (let i = 1; i < n; i++) m += (i % 2 ? 4 : 2) * g(i * h); m *= h / 3;
+    return Math.max(0, 1 - integral(0, t) / m);
+  };
+  const ponto = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  // arrastar com mouse ou toque, e mover pelas setas: aoMover({x, y}) e aoTecla(dx, dy)
+  const arrastar = (svg, alvo, aoMover, aoTecla) => {
+    alvo.style.touchAction = "none"; alvo.style.cursor = "grab";
+    alvo.addEventListener("pointerdown", e => { alvo.setPointerCapture(e.pointerId); if (alvo.focus) alvo.focus({ preventScroll: true }); e.preventDefault(); });
+    alvo.addEventListener("pointermove", e => { if (alvo.hasPointerCapture(e.pointerId)) aoMover(ponto(svg, e)); });
+    if (aoTecla) alvo.addEventListener("keydown", e => {
+      const p = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (p) { e.preventDefault(); aoTecla(p[0], p[1]); }
+    });
+  };
+  // eixo horizontal com marcas
+  const eixo = (g, X, marcas, y, casas = 0, tam = 22) => {
+    cria(g, "line", { x1: X(marcas[0]), x2: X(marcas[marcas.length - 1]), y1: y, y2: y, stroke: "var(--linha)", "stroke-width": 3 });
+    marcas.forEach(m => cria(g, "text", { x: X(m), y: y + tam + 5, "text-anchor": "middle", "font-size": tam, fill: "var(--fraco)" }, br(m, casas)));
+  };
+  // na apresentação, setas e espaço usados num simulador não trocam de tela
+  document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".sim").forEach(s =>
+    s.addEventListener("keydown", e => { if (/^(Arrow|Page| $|Home|End)/.test(e.key)) e.stopPropagation(); })));
+  // preço médio da gasolina em 2025 nos 236 postos: {cidade: [preços]}, gravado por ferramentas/figuras.py
+  const POSTOS = {"São Luís":[5.741,5.716,5.662,5.84,5.516,5.791,5.724,5.659,5.617,5.705,5.672,5.752,5.667,5.652,5.732,5.693,5.753,5.685,5.818,5.639,5.733,5.717,5.748,5.648,5.689,5.646,5.704,5.655,5.519,6.133,5.615,5.738,5.56,5.598,5.71,5.765,5.755,5.83,5.751,5.694,5.61,5.762,5.837,5.697,5.698,5.642,5.767,5.53,5.77,5.39,5.608,5.527,5.895,5.614,5.62,6.367,5.739,5.8,5.65,5.707,5.78,5.657,5.797,5.68,5.89,5.793,5.64,5.77,5.89,5.69,5.857,5.69,5.692,5.95,5.807,5.69,5.813,5.55,5.774,5.64,5.777,5.642,5.785,5.775,5.84,5.727,5.767,5.55,5.66,5.68,5.65,5.668,5.89,5.65,5.678,5.64,5.59,5.79,5.807,5.842,5.68],"São José de Ribamar":[5.645,5.682,5.659,5.801,5.733,5.689,5.72,5.677,5.695,5.716,5.604,5.705,5.639,5.581,5.842,5.584,5.759,5.51,5.594,5.582,5.59,5.662,5.644,5.59,5.59,5.5,5.59,5.59,5.75,5.545],"Imperatriz":[6.366,6.315,6.979,7.008,6.969,6.798,6.384,5.934,5.934,6.241,6.124,6.314,6.234,6.71,6.35,6.19,6.007,6.119,6.282,6.182,6.217,5.99,6.254,5.99,6.23,6.39,6.99],"Presidente Dutra":[6.032,6.084,6.286,6.129,6.132,6.35,6.058,6.201,5.905,6.259,6.236,6.203,6.205,6.183,6.217,6.219,6.268,5.922,6.007],"Barra do Corda":[6.194,6.236,6.566,6.23,6.285,6.253,5.979,6.268,6.241,6.274,6.178,6.289],"Balsas":[6.714,6.671,6.786,6.717,6.761,6.669,6.978,6.67,6.79,6.794,6.786],"Açailândia":[6.484,6.511,6.492,6.644,6.522,6.535,6.514,6.465,6.014,6.39],"Bacabal":[5.747,5.753,6.35,5.771,5.899,5.831,5.834,5.931,5.738],"Codó":[6.548,6.546,6.605,6.61,6.564,6.577,6.546,6.496],"Pinheiro":[6.181,6.434,6.106,6.046,6.163,6.106,6.092,6.13],"Amarante do Maranhão":[5.99]}; /*postos*/
+  return { POSTOS, br, cria, limpar, sorteio, embaralhar, soma, media, desvio, quantil, mediana, area, valorT, ponto, arrastar, eixo };
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/amostra.html"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Métodos de pesquisa quantitativa</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/tadeugomes/metodos-pesquisa-quantitativa" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sobre este livro</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Descrever o que se tem</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/o-que-e-pesquisa.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O que é pesquisa quantitativa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem: de quê?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis: o que cada coluna permite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/problema.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do assunto ao problema de pesquisa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O centro: que número representa o grupo?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade do dado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dispersão: o que a média esconde</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A hipótese e o projeto amarrado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A forma: como os casos se distribuem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O desenho da pesquisa: quando se pode falar em causa</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Da amostra à população</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O acaso tem forma</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">É real ou é acaso?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Comparar, relacionar e comunicar</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar dois grupos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar contagens e escolher o teste</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Duas quantidades: correlação e reta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do número à decisão</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Para ir além</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Outros delineamentos: coorte e caso-controle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mais testes: três grupos, pares e pontas longas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Várias explicações ao mesmo tempo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever um sim ou não</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medir bem: validade e confiabilidade</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: a porcentagem de quê?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: o tipo decide a conta</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: média ou mediana?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: ler a forma</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: raro ou comum?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sortear postos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: a margem da sua amostra</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: a bandeira do posto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: porte, lucro e cupom</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: gasolina, etanol e Petrobras</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#antes-de-começar" id="toc-antes-de-começar" class="nav-link active" data-scroll-target="#antes-de-começar">Antes de começar</a></li>
+  <li><a href="#amostra-caso" id="toc-amostra-caso" class="nav-link" data-scroll-target="#amostra-caso">2,4 milhões de respostas e o resultado errado</a></li>
+  <li><a href="#o-que-deu-errado" id="toc-o-que-deu-errado" class="nav-link" data-scroll-target="#o-que-deu-errado">O que deu errado?</a></li>
+  <li><a href="#veja-uma-parte-falar-pelo-todo" id="toc-veja-uma-parte-falar-pelo-todo" class="nav-link" data-scroll-target="#veja-uma-parte-falar-pelo-todo">Veja uma parte falar pelo todo</a></li>
+  <li><a href="#os-nomes-população-e-amostra" id="toc-os-nomes-população-e-amostra" class="nav-link" data-scroll-target="#os-nomes-população-e-amostra">Os nomes: população e amostra</a></li>
+  <li><a href="#uma-letra-para-cada-lado" id="toc-uma-letra-para-cada-lado" class="nav-link" data-scroll-target="#uma-letra-para-cada-lado">Uma letra para cada lado</a></li>
+  <li><a href="#atenção-a-lista-não-é-a-população" id="toc-atenção-a-lista-não-é-a-população" class="nav-link" data-scroll-target="#atenção-a-lista-não-é-a-população">Atenção: a lista não é a população</a></li>
+  <li><a href="#experimente-sorteie-e-compare" id="toc-experimente-sorteie-e-compare" class="nav-link" data-scroll-target="#experimente-sorteie-e-compare">Experimente: sorteie e compare</a></li>
+  <li><a href="#dois-erros-que-não-se-parecem" id="toc-dois-erros-que-não-se-parecem" class="nav-link" data-scroll-target="#dois-erros-que-não-se-parecem">Dois erros que não se parecem</a></li>
+  <li><a href="#quatro-jeitos-de-sortear" id="toc-quatro-jeitos-de-sortear" class="nav-link" data-scroll-target="#quatro-jeitos-de-sortear">Quatro jeitos de sortear</a></li>
+  <li><a href="#o-mesmo-cadastro-quatro-sorteios" id="toc-o-mesmo-cadastro-quatro-sorteios" class="nav-link" data-scroll-target="#o-mesmo-cadastro-quatro-sorteios">O mesmo cadastro, quatro sorteios</a></li>
+  <li><a href="#e-quando-não-há-sorteio" id="toc-e-quando-não-há-sorteio" class="nav-link" data-scroll-target="#e-quando-não-há-sorteio">E quando não há sorteio?</a></li>
+  <li><a href="#a-frase-que-vai-para-o-relatório" id="toc-a-frase-que-vai-para-o-relatório" class="nav-link" data-scroll-target="#a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</a></li>
+  <li><a href="#posso-seguir" id="toc-posso-seguir" class="nav-link" data-scroll-target="#posso-seguir">Posso seguir?</a></li>
+  <li><a href="#agora-é-com-você" id="toc-agora-é-com-você" class="nav-link" data-scroll-target="#agora-é-com-você">Agora é com você</a></li>
+  <li><a href="#palavras-deste-capítulo" id="toc-palavras-deste-capítulo" class="nav-link" data-scroll-target="#palavras-deste-capítulo">Palavras deste capítulo</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/amostra.html"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></h1>
+<p class="subtitle lead">De quem estes dados falam?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../midia/capas/amostra.jpg" class="capa img-fluid" alt="Um conjunto de bolas azuis, com algumas âmbar sorteadas para uma caixa."></p>
+<p><a href="../apresentacao/capitulos/amostra.html" class="botao">Apresentar este capítulo</a> <a href="../capitulos/atividade-08.html" class="botao">Atividade prática</a></p>
+<section id="antes-de-começar" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="antes-de-começar">Antes de começar</h2>
+<p>Este capítulo usa a <strong>média</strong> e a ideia de <strong>probabilidade</strong>. Responda sem consultar.</p>
+<ol type="1">
+<li>O que é a probabilidade de um resultado?</li>
+<li>O que é viés?</li>
+<li>Por que o sorteio forma grupos parecidos?</li>
+</ol>
+<details>
+<summary>
+Abrir as respostas
+</summary>
+<ol type="1">
+<li><strong>A parte das vezes</strong> em que ele aparece, com muitas repetições.</li>
+<li>O erro que empurra <strong>sempre para o mesmo lado</strong>.</li>
+<li>Porque ele <strong>não olha para ninguém</strong>: todos têm a mesma chance de cair em cada grupo.</li>
+</ol>
+</details>
+</section>
+<section id="amostra-caso" class="level2">
+<h2 class="anchored" data-anchor-id="amostra-caso">2,4 milhões de respostas e o resultado errado</h2>
+<p>Em 1936, a revista norte-americana <em>Literary Digest</em> quis prever a eleição presidencial. Enviou cerca de <strong>10 milhões</strong> de cédulas a pessoas tiradas de listas de assinantes, de donos de automóvel e de telefone. Recebeu <strong>2,4 milhões</strong> de volta e anunciou a vitória de Landon.</p>
+<div class="numeros">
+<div class="c-risco">
+<p><strong>A previsão</strong></p>
+<p><span class="numerao">Landon</span></p>
+<p>com 2,4 milhões de respostas</p>
+</div>
+<div class="c-ok">
+<p><strong>A eleição</strong></p>
+<p><span class="numerao">Roosevelt</span></p>
+<p>com cerca de 61% dos votos</p>
+</div>
+</div>
+<div class="destaque decisao">
+<p>Nunca se havia ouvido tanta gente. <strong>O que deu errado?</strong></p>
+</div>
+<div class="fonte">
+<p>Fonte: adaptado de Babbie (1999).</p>
+</div>
+</section>
+<section id="o-que-deu-errado" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="o-que-deu-errado">O que deu errado?</h2>
+<div class="cartoes">
+<div>
+<p><img src="../midia/icones/pessoa.png" class="img-fluid" alt=""></p>
+<p><strong>Faltou gente</strong></p>
+<p>Deviam ter ouvido mais</p>
+</div>
+<div class="c-ok">
+<p><img src="../midia/icones/pasta.png" class="img-fluid" alt=""></p>
+<p><strong>A lista era torta</strong></p>
+<p>Só entrava quem tinha telefone ou carro</p>
+</div>
+<div>
+<p><img src="../midia/icones/alerta.png" class="img-fluid" alt=""></p>
+<p><strong>As pessoas mentiram</strong></p>
+</div>
+</div>
+<details>
+<summary>
+Abrir a resposta
+</summary>
+<p><strong>A lista.</strong> Em 1936, telefone e automóvel eram coisa de quem tinha dinheiro, e o voto dos mais ricos era diferente. Além disso, só devolveu a cédula quem quis. Mais respostas da mesma lista repetiriam o mesmo erro.</p>
+</details>
+</section>
+<section id="veja-uma-parte-falar-pelo-todo" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="veja-uma-parte-falar-pelo-todo">Veja uma parte falar pelo todo</h2>
+<video class="cena" src="../midia/urna-dos-postos.mp4" poster="../midia/urna-dos-postos.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Trinta dos 236 postos são sorteados. A média de todos é 5,97. A primeira amostra dá 5,93 e a segunda, 6,01."></video>
+<p>A média dos 236 postos é uma só. A dos 30 sorteados chega perto e <strong>muda a cada sorteio</strong>.</p>
+<div class="fonte">
+<p>Preço médio da gasolina por posto. Fonte: ANP (2025). Elaboração própria.</p>
+</div>
+</section>
+<section id="os-nomes-população-e-amostra" class="level2">
+<h2 class="anchored" data-anchor-id="os-nomes-população-e-amostra">Os nomes: população e amostra</h2>
+<div class="versus">
+<div>
+<p><strong>População</strong></p>
+<p>Todos os casos sobre os quais você quer falar.</p>
+<p><em>Os 236 postos</em></p>
+<p>A média dela se chama <strong>parâmetro</strong>. É fixa e, quase sempre, desconhecida.</p>
+</div>
+<div class="lado-pessoa">
+<p><strong>Amostra</strong></p>
+<p>A parte que você observa.</p>
+<p><em>Os 30 sorteados</em></p>
+<p>A média dela se chama <strong>estimativa</strong>. Você a conhece, e ela muda de um sorteio para outro.</p>
+</div>
+</div>
+<div class="destaque">
+<p>Pesquisar por amostra é usar a <strong>estimativa</strong>, que se vê, para falar do <strong>parâmetro</strong>, que não se vê (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria.</p>
+</div>
+</section>
+<section id="uma-letra-para-cada-lado" class="level2">
+<h2 class="anchored" data-anchor-id="uma-letra-para-cada-lado">Uma letra para cada lado</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>População</th>
+<th>Amostra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Número de casos</td>
+<td><span class="math inline">\(N\)</span></td>
+<td><span class="math inline">\(n\)</span></td>
+</tr>
+<tr class="even">
+<td>Média</td>
+<td><span class="math inline">\(\mu\)</span> (mi)</td>
+<td><span class="math inline">\(\bar{x}\)</span> (xis barra)</td>
+</tr>
+<tr class="odd">
+<td>Desvio padrão</td>
+<td><span class="math inline">\(\sigma\)</span> (sigma)</td>
+<td><span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="even">
+<td>Quantas existem?</td>
+<td>Uma</td>
+<td>Muitas: uma por sorteio</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque">
+<p>Letra <strong>grega</strong> para o que é fixo e desconhecido; letra <strong>comum</strong> para o que você calculou. Ao ler uma fórmula, a letra diz de quem o número fala.</p>
+</div>
+<div class="destaque atencao">
+<p>Na amostra, o desvio padrão divide por <strong>n − 1</strong>, e não por n.&nbsp;A amostra raramente traz os casos mais distantes, e essa pequena correção compensa. O computador já faz isso.</p>
+</div>
+<div class="fonte">
+<p>Fonte: adaptado de Anderson, Sweeney e Williams (2013).</p>
+</div>
+</section>
+<section id="atenção-a-lista-não-é-a-população" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-a-lista-não-é-a-população">Atenção: a lista não é a população</h2>
+<div class="fluxo">
+<div>
+<p><strong>De quem quero falar</strong></p>
+<p>Todos os postos do Maranhão</p>
+</div>
+<div class="c-risco">
+<p><strong>De quem tenho a lista</strong></p>
+<p>236 postos, em 11 cidades</p>
+</div>
+<div class="c-pessoa">
+<p><strong>Quem foi sorteado</strong></p>
+<p>30 postos</p>
+</div>
+</div>
+<div class="destaque atencao">
+<p>A lista de onde se sorteia se chama <strong>cadastro</strong>. O que fica fora dele nunca será sorteado. A ANP pesquisa 11 das 217 cidades: com esta base, você fala dos <strong>postos dessas 11 cidades</strong>.</p>
+</div>
+<div class="destaque decisao">
+<p><strong>Antes de sortear, pergunte:</strong> quem está fora da lista? É diferente de quem está dentro?</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
+</div>
+</section>
+<section id="experimente-sorteie-e-compare" class="level2">
+<h2 class="anchored" data-anchor-id="experimente-sorteie-e-compare">Experimente: sorteie e compare</h2>
+<p>Cada ponto âmbar é a média de uma amostra. <strong>E se os postos forem só os da capital?</strong></p>
+<div class="sim" id="amos-sim" data-prevent-swipe="">
+  <div class="sim-modos">
+    <label><input type="radio" name="amos-t" value="s" checked=""> sortear entre todos</label>
+    <label><input type="radio" name="amos-t" value="c"> só na capital</label>
+    <label>Postos na amostra: <select id="amos-n"><option>10</option><option selected="">30</option><option>90</option></select></label>
+  </div>
+  <div class="rolo"><svg id="amos-svg" viewbox="0 0 1100 275" role="img" aria-label="Médias das amostras sorteadas, comparadas com a média de todos os postos"></svg></div>
+  <div class="sim-acoes"><button type="button" class="pessoa-b" id="amos-1">Uma amostra</button><button type="button" class="pessoa-b" id="amos-50">Mais 50</button><button type="button" id="amos-volta">Limpar</button><span id="amos-fala" aria-live="polite"></span></div>
+</div>
+<p class="fonte">Preço médio da gasolina por posto, em reais por litro: 236 postos. Fonte: ANP (2025). Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("amos-sim"), $ = s => raiz.querySelector(s), svg = $("#amos-svg"), { br, cria, limpar, media, embaralhar, eixo, POSTOS } = Sim;
+  const TODOS = Object.values(POSTOS).flat(), MU = media(TODOS), X = v => 60 + (v - 5.55) / .85 * 980, CHAO = 245;
+  let medias = [];
+  function desenhar() {
+    limpar(svg);
+    eixo(svg, X, [5.6, 5.7, 5.8, 5.9, 6, 6.1, 6.2, 6.3, 6.4], CHAO, 2);
+    cria(svg, "line", { x1: X(MU), x2: X(MU), y1: 34, y2: CHAO, stroke: "var(--ok)", "stroke-width": 5 });
+    cria(svg, "text", { x: X(MU), y: 24, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "var(--ok)" }, "média de todos: " + br(MU, 2));
+    const alturas = {}, L = .02;
+    medias.forEach((m, k) => {
+      const i = Math.floor(m / L), a = alturas[i] = (alturas[i] || 0) + 1, ultima = k === medias.length - 1;
+      const passo = Math.min(19, 200 / Math.max(10, topo()));
+      cria(svg, "circle", { cx: X(Math.max(5.56, Math.min(6.39, (i + .5) * L))), cy: CHAO - 10 - (a - 1) * passo, r: Math.min(9, passo * .52 + 1), fill: "var(--pessoa)", stroke: ultima ? "currentColor" : "none", "stroke-width": 3 });
+    });
+    if (!medias.length) { $("#amos-fala").textContent = "Aposte antes: a primeira média cairá em cima da linha verde?"; return; }
+    const u = medias[medias.length - 1], d = media(medias) - MU;
+    $("#amos-fala").innerHTML = "Última média: <strong class='pessoa'>" + br(u, 2) + "</strong>. " + (medias.length < 20 ? "" : "As " + medias.length + " médias ficam, em geral, " + (Math.abs(d) < .03 ? "<strong class='ok'>em volta da linha verde</strong>." : "<strong class='risco'>" + br(Math.abs(d) * 100) + " centavos abaixo dela</strong>: é viés."));
+  }
+  const topo = () => { const c = {}; medias.forEach(m => { const i = Math.floor(m / .02); c[i] = (c[i] || 0) + 1; }); return Math.max(...Object.values(c)); };
+  function sortear(vezes) {
+    const base = raiz.querySelector("[name=amos-t]:checked").value === "s" ? TODOS : POSTOS["São Luís"], n = +$("#amos-n").value;
+    for (let i = 0; i < vezes; i++) medias.push(media(embaralhar(base).slice(0, n)));
+    if (medias.length > 400) medias = medias.slice(-400);
+    desenhar();
+  }
+  const zerar = () => { medias = []; desenhar(); };
+  $("#amos-1").addEventListener("click", () => sortear(1));
+  $("#amos-50").addEventListener("click", () => sortear(50));
+  $("#amos-volta").addEventListener("click", zerar);
+  raiz.querySelectorAll("[name=amos-t], #amos-n").forEach(e => e.addEventListener("change", zerar));
+  desenhar();
+})();
+</script>
+<details>
+<summary>
+O que observar
+</summary>
+<ol type="1">
+<li><strong>Com sorteio</strong>, os pontos ficam dos dois lados da linha verde. Uns erram para mais, outros para menos.</li>
+<li><strong>Só na capital</strong>, todos os pontos caem do mesmo lado. É viés, e aumentar a amostra não conserta.</li>
+<li><strong>Com amostras maiores</strong>, os pontos se juntam mais perto da linha.</li>
+</ol>
+</details>
+</section>
+<section id="dois-erros-que-não-se-parecem" class="level2">
+<h2 class="anchored" data-anchor-id="dois-erros-que-não-se-parecem">Dois erros que não se parecem</h2>
+<div class="versus">
+<div>
+<p><strong>Erro do acaso</strong></p>
+<p>Vem do sorteio. Vai para os dois lados.</p>
+<p><strong>Diminui</strong> quando a amostra cresce. Dá para medir, e é o assunto do próximo capítulo.</p>
+</div>
+<div class="lado-risco">
+<p><strong>Viés</strong></p>
+<p>Vem da escolha errada, da lista ou da pergunta. Vai sempre para o mesmo lado.</p>
+<p><strong>Não diminui</strong> com amostra maior. Só se evita antes da coleta.</p>
+</div>
+</div>
+<div class="frase">
+<p>Trezentas pessoas sorteadas valem mais que dois milhões que quiseram responder.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, a partir de Babbie (1999).</p>
+</div>
+</section>
+<section id="quatro-jeitos-de-sortear" class="level2">
+<h2 class="anchored" data-anchor-id="quatro-jeitos-de-sortear">Quatro jeitos de sortear</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Técnica</th>
+<th>Como se faz</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Aleatória simples</strong></td>
+<td>Sorteia direto da lista</td>
+<td>A lista é completa e numerada</td>
+</tr>
+<tr class="even">
+<td><strong>Sistemática</strong></td>
+<td>Sorteia o começo e pega um a cada tantos</td>
+<td>Há uma fila ou linha de produção</td>
+</tr>
+<tr class="odd">
+<td><strong>Estratificada</strong></td>
+<td>Sorteia dentro de cada grupo</td>
+<td>Os grupos são diferentes entre si, e a lista diz o grupo de cada um</td>
+</tr>
+<tr class="even">
+<td><strong>Por conglomerados</strong></td>
+<td>Sorteia grupos inteiros</td>
+<td>Viajar custa caro, ou só há a lista dos grupos</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque">
+<p>Nas quatro, <strong>o sorteio decide</strong>, e a chance de cada caso é conhecida. É isso que permite medir o erro.</p>
+</div>
+<div class="fonte">
+<p>Fonte: adaptado de Babbie (1999).</p>
+</div>
+</section>
+<section id="o-mesmo-cadastro-quatro-sorteios" class="level2">
+<h2 class="anchored" data-anchor-id="o-mesmo-cadastro-quatro-sorteios">O mesmo cadastro, quatro sorteios</h2>
+<p>Para escolher 48 dos 236 postos:</p>
+<div class="cartoes quatro">
+<div>
+<p><strong>Simples</strong></p>
+<p>Um programa sorteia 48 números de 1 a 236</p>
+</div>
+<div>
+<p><strong>Sistemática</strong></p>
+<p>236 ÷ 48 ≈ 5: sorteie o primeiro e siga de 5 em 5, até o fim da lista</p>
+</div>
+<div class="c-ok">
+<p><strong>Estratificada</strong></p>
+<p>São Luís tem 43% dos postos: 43% dos sorteados saem de lá</p>
+</div>
+<div>
+<p><strong>Conglomerados</strong></p>
+<p>Sorteie 3 cidades e visite os postos delas</p>
+</div>
+</div>
+<div class="destaque decisao">
+<p><strong>Qual escolher aqui?</strong> O preço muda muito de uma cidade para outra, e a lista diz a cidade: a <strong>estratificada</strong> é a melhor. Sortear 3 cidades sairia barato e erraria mais, porque postos da mesma cidade cobram parecido.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
+</div>
+</section>
+<section id="e-quando-não-há-sorteio" class="level2">
+<h2 class="anchored" data-anchor-id="e-quando-não-há-sorteio">E quando não há sorteio?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Jeito</th>
+<th>Exemplo</th>
+<th>O que se pode concluir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Conveniência</strong></td>
+<td>Os colegas de sala</td>
+<td>Só sobre quem respondeu</td>
+</tr>
+<tr class="even">
+<td><strong>Por quotas</strong></td>
+<td>50 homens e 50 mulheres, os primeiros que passarem</td>
+<td>Só sobre quem respondeu</td>
+</tr>
+<tr class="odd">
+<td><strong>Bola de neve</strong></td>
+<td>Um entrevistado indica outro</td>
+<td>Útil para grupos difíceis de achar</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque atencao">
+<p>“Pesquisa com 300 consumidores de São Luís”, feita por link em grupo de WhatsApp, fala dos <strong>300 que responderam</strong>. Não fala dos consumidores de São Luís.</p>
+</div>
+<div class="destaque decisao">
+<p>Conveniência serve para testar um questionário e levantar ideias. <strong>Escreva no relatório</strong> que foi por conveniência.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, a partir de Hair Jr.&nbsp;<em>et al.</em> (2005).</p>
+</div>
+</section>
+<section id="a-frase-que-vai-para-o-relatório" class="level2">
+<h2 class="anchored" data-anchor-id="a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</h2>
+<div class="versus">
+<div class="lado-risco">
+<p><strong>Fala por quem não ouviu</strong></p>
+<p>“O preço médio da gasolina no Maranhão é de R$ 5,93.”</p>
+</div>
+<div class="lado-ok">
+<p><strong>Diz de onde veio o número</strong></p>
+<p>“Em uma amostra aleatória simples de 30 dos 236 postos pesquisados pela ANP em 11 cidades do Maranhão, o preço médio de 2025 foi de R$ 5,93.”</p>
+</div>
+</div>
+<div class="destaque atencao">
+<p><strong>O que a frase ainda não diz:</strong> quanto essa estimativa pode estar errada.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
+</div>
+</section>
+<section id="posso-seguir" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="posso-seguir">Posso seguir?</h2>
+<ol type="1">
+<li>Uma empresa pesquisa o clima com todos os seus 80 funcionários, e todos respondem. Há amostra?</li>
+<li>Duas amostras de 100 clientes, da mesma lista, deram médias de 7,1 e 7,4. Alguém errou?</li>
+<li>Um banco pesquisa os clientes pelo aplicativo. Quem fica de fora?</li>
+</ol>
+<details>
+<summary>
+Abrir as respostas
+</summary>
+<ol type="1">
+<li><strong>Não.</strong> É um <strong>censo</strong>: a população inteira foi observada. O resultado é o parâmetro.</li>
+<li><strong>Não.</strong> A estimativa muda a cada sorteio.</li>
+<li><strong>Quem não usa o aplicativo</strong>, em geral mais velho ou com menos acesso à internet. É viés da lista.</li>
+</ol>
+</details>
+<p>Errou alguma? Volte ao <a href="#experimente-sorteie-e-compare">experimento</a>.</p>
+</section>
+<section id="agora-é-com-você" class="level2">
+<h2 class="anchored" data-anchor-id="agora-é-com-você">Agora é com você</h2>
+<p>Na <a href="../capitulos/atividade-08.html">atividade prática</a>, você sorteia as suas próprias amostras e compara os jeitos de sortear.</p>
+<p><strong>No seu projeto:</strong> diga qual é a população, de onde vem a lista e quem ficou fora dela.</p>
+<div class="destaque">
+<p><strong>Critério:</strong> as três frases existem, mesmo que a sua base seja um censo. Nesse caso, diga que não houve amostra.</p>
+</div>
+<p><strong>A seguir:</strong> se cada sorteio dá um número, em qual acreditar? Dá para dizer <a href="../capitulos/margem.html">quanto ele pode errar</a>.</p>
+</section>
+<section id="palavras-deste-capítulo" class="level2">
+<h2 class="anchored" data-anchor-id="palavras-deste-capítulo">Palavras deste capítulo</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palavra</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>População</strong></td>
+<td>Todos os casos sobre os quais se quer falar</td>
+</tr>
+<tr class="even">
+<td><strong>Amostra</strong></td>
+<td>A parte observada</td>
+</tr>
+<tr class="odd">
+<td><strong>Parâmetro</strong></td>
+<td>O número da população; em geral, desconhecido</td>
+</tr>
+<tr class="even">
+<td><strong>Estimativa</strong></td>
+<td>O número da amostra, usado para falar da população</td>
+</tr>
+<tr class="odd">
+<td>Cadastro</td>
+<td>A lista de onde se sorteia</td>
+</tr>
+<tr class="even">
+<td>Censo</td>
+<td>A observação da população inteira</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="referências" class="level2">
+<h2 class="anchored" data-anchor-id="referências">Referências</h2>
+<div class="referencias">
+<p>AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). <strong>Série histórica de preços de combustíveis</strong>. Brasília, DF: ANP, 2025. Disponível em: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis" class="uri">https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis</a>. Acesso em: 28 set. 2026.</p>
+<p>ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. <strong>Estatística aplicada à administração e economia</strong>. 3. ed.&nbsp;São Paulo: Cengage Learning, 2013.</p>
+<p>BABBIE, Earl. <strong>Métodos de pesquisas de survey</strong>. Belo Horizonte: Editora UFMG, 1999.</p>
+<p>HAIR JR., Joseph F. <em>et al.</em> <strong>Fundamentos de métodos de pesquisa em administração</strong>. Porto Alegre: Bookman, 2005.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+(function () {
+  const videos = [...document.querySelectorAll("video.cena")];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    videos.forEach(v => v.removeAttribute("data-autoplay"));
+    return;
+  }
+  if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+  const olho = new IntersectionObserver(itens => itens.forEach(i => {
+    if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+  }), { threshold: 0.5 });
+  videos.forEach(v => olho.observe(v));
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../capitulos/acaso.html" class="pagination-link" aria-label="O acaso tem forma">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">O acaso tem forma</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../capitulos/margem.html" class="pagination-link" aria-label="A margem de erro: quanto a amostra pode errar">
+        <span class="nav-page-text"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

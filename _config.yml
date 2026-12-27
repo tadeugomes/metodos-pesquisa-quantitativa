@@ -1,0 +1,11 @@
+# GitHub Pages: a página inicial continua sendo o README; o livro fica em docs/.
+# As fontes do livro ficam de fora, porque o Jekyll tentaria interpretar os .qmd.
+exclude:
+  - capitulos
+  - cenas
+  - ferramentas
+  - tema
+  - index.qmd
+  - _quarto.yml
+  - _quarto-livro.yml
+  - _quarto-slides.yml

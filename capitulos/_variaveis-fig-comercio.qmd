@@ -1,0 +1,10 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 124" role="img" aria-label="Comércio no total de empresas: 41,4% no Maranhão e 27,4% no Brasil." style="width:100%;height:auto;display:block" fill="currentColor">
+<text x="146.0" y="40.5" font-size="23" text-anchor="end" font-weight="400">Maranhão</text>
+<rect x="160.0" y="12.0" width="503.2" height="42.0" fill="var(--maquina)" rx="4"/>
+<text x="673.2" y="41.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">41,4%</text>
+<text x="146.0" y="96.5" font-size="23" text-anchor="end" font-weight="400">Brasil</text>
+<rect x="160.0" y="68.0" width="333.6" height="42.0" fill="var(--distancia)" rx="4"/>
+<text x="503.6" y="97.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--distancia)">27,4%</text>
+</svg></div>
+```

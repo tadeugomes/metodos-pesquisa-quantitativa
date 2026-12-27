@@ -1,0 +1,175 @@
+---
+title: "Mais testes: três grupos, pares e pontas longas"
+subtitle: "E quando o teste t não serve?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/escolher-teste.jpg
+  data-background-size: cover
+capitulo: 16
+ideias:
+  - ANOVA
+  - teste t pareado
+  - testes que usam posições
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/escolher-teste.jpg){.capa fig-alt="Três formas diferentes, cada uma no seu encaixe."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/escolher-teste.html){.botao}
+:::
+
+## Para que serve este aprofundamento
+
+O [mapa do capítulo 12](categorias.qmd#que-teste-para-que-pergunta) resolve a maioria dos projetos. Três situações pedem outro teste, e uma quarta é quase o teste t que você já conhece: [um grupo contra um número](#um-grupo-contra-um-valor-de-referência).
+
+::: {.cartoes}
+::: {}
+**Três grupos ou mais**
+
+O preço em dez cidades
+:::
+::: {}
+**O mesmo caso, medido duas vezes**
+
+Antes e depois
+:::
+::: {}
+**Ponta longa e poucos casos**
+
+A média não representa
+:::
+:::
+
+## Por que não fazer vários testes t
+
+Dez cidades formam **45 pares**. Testar todos a 5%:
+
+::: {.numeros}
+::: {.c-risco}
+**Falsos achados esperados**
+
+[2]{.numerao}
+
+mesmo que nenhuma cidade seja diferente
+:::
+:::
+
+::: {.destaque}
+**ANOVA** faz um teste só: compara a variação **entre** os grupos com a variação **dentro** deles (adaptado de FÁVERO; BELFIORE, 2017). A hipótese nula é "todas as médias são iguais".
+:::
+
+$$F = \frac{\text{variação entre os grupos}}{\text{variação dentro dos grupos}}$$
+
+Perto de 1, nada a mais que a variação comum. Bem acima de 1, há diferença.
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Fávero e Belfiore (2017).
+:::
+
+## A ANOVA nos postos
+
+São 235 postos, nas dez cidades com pelo menos 8 postos: *F* = **117,7**; *p* < 0,001.
+
+::: {.versus}
+::: {.lado-ok}
+**O que se conclui**
+
+Pelo menos uma cidade tem preço médio diferente.
+:::
+::: {.lado-risco}
+**O que não se conclui**
+
+Que todas diferem, nem **quais** diferem. Para isso há testes de pares com correção, como o de Tukey.
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** a ANOVA diz se vale a pena olhar cidade por cidade. A tabela das médias diz onde abastecer.
+:::
+
+::: {.fonte}
+Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Um grupo contra um valor de referência
+
+O orçamento da frota supõe gasolina a **R\$ 6,10**. Nos 30 postos sorteados, a média foi R\$ 5,93. O orçamento está errado?
+
+::: {.destaque}
+O **teste t de uma amostra** compara a média de um grupo com um número fixo. A hipótese nula é "a média verdadeira é igual a esse número".
+:::
+
+*t* = **−2,5**; *p* = **0,02**. Se a média verdadeira fosse R\$ 6,10, uma amostra tão distante sairia em cerca de 2 a cada 100 sorteios.
+
+::: {.destaque .decisao}
+**Na gestão:** o orçamento parece folgado em uns 17 centavos por litro. O número de referência vem **antes** de olhar os dados.
+:::
+
+::: {.fonte}
+30 postos sorteados. Orçamento fictício. Fonte dos preços: ANP (2025). Elaboração própria.
+:::
+
+## Quando os casos vêm em pares
+
+Quanto a gasolina custa a mais que o etanol, **no mesmo posto**?
+
+::: {.destaque}
+O **teste t pareado** calcula a diferença **dentro de cada caso** e testa se a média dessas diferenças é zero.
+:::
+
+Nos 148 postos, a gasolina custa em média **R\$ 1,14 a mais**; o desvio das diferenças é de só R\$ 0,21.
+
+::: {.destaque .atencao}
+**Mecanismo do erro:** tratar antes e depois como grupos separados mistura a diferença que interessa com a que já existe entre as pessoas. O teste perde força, e um efeito real passa despercebido.
+:::
+
+::: {.fonte}
+Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Quando a média não representa
+
+Poucos casos e uma ponta longa: um só valor extremo muda a média e o *t*. A saída é usar a **posição na fila**, e não o valor.
+
+| Situação | Com a média | Com a posição |
+|---|---|---|
+| 2 grupos | Teste t | **Mann-Whitney** |
+| 3 grupos ou mais | ANOVA | **Kruskal-Wallis** |
+| Pares | Teste t pareado | **Wilcoxon** |
+| Duas quantidades | Correlação de Pearson | **Correlação de Spearman** |
+
+::: {.destaque}
+Entre receita e lucro das companhias abertas, Pearson dá 0,69 e muda para 0,57 sem a Petrobras. Spearman dá **0,51** e não depende dela.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Fávero e Belfiore (2017), com dados da CVM (2025).
+:::
+
+## Experimente: qual teste?
+
+{{< include _escolher-qual.qmd >}}
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. A ANOVA de quatro filiais deu *p* = 0,01. A filial 2 é diferente da 3?
+2. Pesou-se o mesmo pacote em duas balanças. Que teste usar?
+3. São 12 empresas, e uma fatura cem vezes mais que as outras. Média ou posição?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Não se sabe.** Só que alguma difere de alguma.
+2. **Teste t pareado.**
+3. **Posição**: Mann-Whitney ou Kruskal-Wallis.
+
+</details>
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+
+FÁVERO, Luiz Paulo; BELFIORE, Patrícia. **Manual de análise de dados**: estatística e modelagem multivariada com Excel, SPSS e Stata. Rio de Janeiro: Elsevier, 2017.
+:::

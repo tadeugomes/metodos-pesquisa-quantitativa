@@ -1,0 +1,173 @@
+---
+title: "Outros delineamentos: coorte e caso-controle"
+subtitle: "Quantas vezes mais arriscado?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/delineamentos.jpg
+  data-background-size: cover
+capitulo: 15
+ideias:
+  - coorte e caso-controle
+  - risco relativo
+  - razão de chances
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/delineamentos.jpg){.capa fig-alt="Dois caminhos: um parte do grupo para o futuro, outro do resultado para trás."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/outros-delineamentos.html){.botao}
+:::
+
+## Para que serve este aprofundamento
+
+Você já conhece os [quatro delineamentos](delineamentos.qmd). Dois outros aparecem muito em saúde, seguros e gestão de pessoas, e cada um tem a sua conta.
+
+::: {.destaque}
+Leia se o seu projeto **acompanha um grupo no tempo** ou **parte de quem já teve o problema**.
+:::
+
+## Seguir ou voltar
+
+::: {.versus}
+::: {}
+**Coorte**
+
+Escolhe o grupo antes e o segue até o resultado.
+
+*Empresas nascidas em 2018: quantas estavam ativas três anos depois?*
+:::
+::: {.lado-pessoa}
+**Caso-controle**
+
+Escolhe pelo resultado e olha para trás.
+
+*50 que pediram demissão e 50 que ficaram: quantos faziam hora extra?*
+:::
+:::
+
+| | Coorte | Caso-controle |
+|---|---|---|
+| Boa quando | O resultado é comum | O resultado é **raro** |
+| Custa | Esperar | Pouco: tudo já aconteceu |
+| Cuidado | Gente que some no caminho | Memória e registros incompletos |
+
+::: {.fonte}
+Fonte: adaptado de Gil (2022).
+:::
+
+## O risco relativo
+
+De 100 empresas **sem** apoio técnico, 20 fecharam. De 100 **com** apoio, 10.
+
+::: {.numeros}
+::: {.c-risco}
+**Sem apoio**
+
+[20%]{.numerao}
+:::
+::: {}
+**Com apoio**
+
+[10%]{.numerao}
+:::
+::: {.c-pessoa}
+**Risco relativo**
+
+[2]{.numerao}
+
+vezes
+:::
+:::
+
+::: {.destaque}
+**Risco relativo** é o risco de um grupo dividido pelo do outro: 20% ÷ 10% = 2. Igual a 1: mesmo risco.
+:::
+
+::: {.destaque .atencao}
+"O dobro do risco" pode ser de 20% contra 10%, ou de 0,2% contra 0,1%. **Mostre sempre os dois riscos**, e não só a divisão.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## A razão de chances
+
+**Chance** não é o mesmo que risco: é quantos fecham **para cada um que fica**.
+
+| | Fecharam | Ficaram | Chance |
+|---|---|---|---|
+| **Sem apoio** | 20 | 80 | 20 ÷ 80 = 0,25 |
+| **Com apoio** | 10 | 90 | 10 ÷ 90 = 0,11 |
+
+::: {.destaque}
+**Razão de chances** é a chance de um grupo dividida pela do outro: 0,25 ÷ 0,11 = **2,25**.
+:::
+
+**Por que ela existe?** No caso-controle, quem escolhe quantos casos entram é o pesquisador. O risco calculado ali não quer dizer nada, mas a razão de chances continua valendo.
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Experimente: quando as duas se separam
+
+{{< include _outros-riscos.qmd >}}
+
+## No mundo real: o porte e o fechamento
+
+No comércio brasileiro, das empresas nascidas em 2018, não estavam mais ativas três anos depois:
+
+::: {.numeros}
+::: {.c-risco}
+**De 1 a 9 pessoas**
+
+[50,9%]{.numerao}
+:::
+::: {}
+**De 10 a 49 pessoas**
+
+[26,8%]{.numerao}
+:::
+::: {.c-pessoa}
+**Risco relativo**
+
+[1,9]{.numerao}
+:::
+:::
+
+::: {.destaque .atencao}
+A razão de chances, com os mesmos dados, dá **2,8**. Quem escreve "as pequenas têm 2,8 vezes mais risco" exagera: o risco é **1,9** vezes. As duas contas estão certas; a frase, não.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** um banco que empresta às menores deve esperar perto do dobro de encerramentos, e cobrar ou apoiar por isso.
+:::
+
+::: {.fonte}
+Fonte: IBGE, Demografia das Empresas (2021). Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Um plano de saúde acompanha por cinco anos quem fuma e quem não fuma. Que delineamento é?
+2. O risco é de 30% num grupo e 10% no outro. Qual é o risco relativo?
+3. Num caso-controle com 50 casos e 50 controles, dá para dizer que "metade adoece"?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Coorte.**
+2. **3.**
+3. **Não.** A metade foi escolhida pelo pesquisador.
+
+</details>
+
+Volte aos [delineamentos](delineamentos.qmd) ou siga para [prever um sim ou não](prever-saida.qmd), que usa a razão de chances.
+
+## Referências
+
+::: {.referencias}
+GIL, Antonio Carlos. **Como elaborar projetos de pesquisa**. 7. ed. Barueri: Atlas, 2022.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Demografia das Empresas**: tabela 9949. Rio de Janeiro: IBGE, 2021. Disponível em: <https://sidra.ibge.gov.br/tabela/9949>. Acesso em: 28 set. 2026.
+:::

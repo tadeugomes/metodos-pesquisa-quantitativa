@@ -1,0 +1,51 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 228" role="img" aria-label="Diferenças feitas pelo acaso, de -8 a 8 centavos, com centro em zero. A diferença observada, 5,5 centavos, está na ponta." style="width:100%;height:auto;display:block" fill="currentColor">
+<rect x="109.0" y="189.8" width="24.0" height="0.2" fill="var(--risco)" rx="2"/>
+<rect x="135.0" y="189.2" width="24.0" height="0.8" fill="var(--risco)" rx="2"/>
+<rect x="161.0" y="188.8" width="24.0" height="1.2" fill="var(--risco)" rx="2"/>
+<rect x="187.0" y="186.6" width="24.0" height="3.4" fill="var(--risco)" rx="2"/>
+<rect x="213.0" y="183.6" width="24.0" height="6.4" fill="var(--risco)" rx="2"/>
+<rect x="239.0" y="177.9" width="24.0" height="12.1" fill="var(--risco)" rx="2"/>
+<rect x="265.0" y="174.5" width="24.0" height="15.5" fill="var(--risco)" rx="2"/>
+<rect x="291.0" y="166.5" width="24.0" height="23.5" fill="var(--maquina)" rx="2"/>
+<rect x="317.0" y="149.2" width="24.0" height="40.8" fill="var(--maquina)" rx="2"/>
+<rect x="343.0" y="132.7" width="24.0" height="57.3" fill="var(--maquina)" rx="2"/>
+<rect x="369.0" y="118.1" width="24.0" height="71.9" fill="var(--maquina)" rx="2"/>
+<rect x="395.0" y="105.6" width="24.0" height="84.4" fill="var(--maquina)" rx="2"/>
+<rect x="421.0" y="81.7" width="24.0" height="108.3" fill="var(--maquina)" rx="2"/>
+<rect x="447.0" y="73.0" width="24.0" height="117.0" fill="var(--maquina)" rx="2"/>
+<rect x="473.0" y="58.8" width="24.0" height="131.2" fill="var(--maquina)" rx="2"/>
+<rect x="499.0" y="38.3" width="24.0" height="151.7" fill="var(--maquina)" rx="2"/>
+<rect x="525.0" y="28.8" width="24.0" height="161.2" fill="var(--maquina)" rx="2"/>
+<rect x="551.0" y="20.0" width="24.0" height="170.0" fill="var(--maquina)" rx="2"/>
+<rect x="577.0" y="37.9" width="24.0" height="152.1" fill="var(--maquina)" rx="2"/>
+<rect x="603.0" y="40.5" width="24.0" height="149.5" fill="var(--maquina)" rx="2"/>
+<rect x="629.0" y="62.8" width="24.0" height="127.2" fill="var(--maquina)" rx="2"/>
+<rect x="655.0" y="81.3" width="24.0" height="108.7" fill="var(--maquina)" rx="2"/>
+<rect x="681.0" y="105.0" width="24.0" height="85.0" fill="var(--maquina)" rx="2"/>
+<rect x="707.0" y="119.7" width="24.0" height="70.3" fill="var(--maquina)" rx="2"/>
+<rect x="733.0" y="135.3" width="24.0" height="54.7" fill="var(--maquina)" rx="2"/>
+<rect x="759.0" y="151.2" width="24.0" height="38.8" fill="var(--maquina)" rx="2"/>
+<rect x="785.0" y="163.7" width="24.0" height="26.3" fill="var(--maquina)" rx="2"/>
+<rect x="811.0" y="172.5" width="24.0" height="17.5" fill="var(--risco)" rx="2"/>
+<rect x="837.0" y="180.8" width="24.0" height="9.2" fill="var(--risco)" rx="2"/>
+<rect x="863.0" y="182.0" width="24.0" height="8.0" fill="var(--risco)" rx="2"/>
+<rect x="889.0" y="186.4" width="24.0" height="3.6" fill="var(--risco)" rx="2"/>
+<rect x="915.0" y="189.2" width="24.0" height="0.8" fill="var(--risco)" rx="2"/>
+<rect x="941.0" y="189.6" width="24.0" height="0.4" fill="var(--risco)" rx="2"/>
+<rect x="967.0" y="189.8" width="24.0" height="0.2" fill="var(--risco)" rx="2"/>
+<line x1="70.0" y1="192.0" x2="1030.0" y2="192.0" stroke="var(--linha)" stroke-width="3" />
+<text x="134.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">−8</text>
+<text x="238.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">−6</text>
+<text x="342.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">−4</text>
+<text x="446.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">−2</text>
+<text x="550.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">0</text>
+<text x="654.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">2</text>
+<text x="758.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">4</text>
+<text x="862.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6</text>
+<text x="966.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">8</text>
+<line x1="833.6" y1="60.0" x2="833.6" y2="190.0" stroke="var(--pessoa)" stroke-width="5" />
+<text x="843.6" y="78.0" font-size="24" text-anchor="start" font-weight="800" fill="var(--pessoa)">o que se viu: 5</text>
+<text x="70.0" y="40.0" font-size="22" text-anchor="start" font-weight="400" fill="var(--fraco)">diferença entre as médias, em centavos</text>
+</svg></div>
+```

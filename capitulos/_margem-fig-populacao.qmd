@@ -1,0 +1,13 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 186" role="img" aria-label="Amostra necessária: 147 postos em 236; 384 empresas em 168.098; 385 empresas em 10.607.110." style="width:100%;height:auto;display:block" fill="currentColor">
+<text x="466.0" y="41.6" font-size="23" text-anchor="end" font-weight="400">Postos da ANP no Maranhão: 236</text>
+<rect x="480.0" y="12.0" width="150.7" height="44.0" fill="var(--pessoa)" rx="4"/>
+<text x="640.7" y="42.8" font-size="23" text-anchor="start" font-weight="700" fill="var(--pessoa)">147 na amostra</text>
+<text x="466.0" y="99.6" font-size="23" text-anchor="end" font-weight="400">Empresas do Maranhão: 168.098</text>
+<rect x="480.0" y="70.0" width="393.6" height="44.0" fill="var(--maquina)" rx="4"/>
+<text x="883.6" y="100.8" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">384 na amostra</text>
+<text x="466.0" y="157.6" font-size="23" text-anchor="end" font-weight="400">Empresas do Brasil: 10.607.110</text>
+<rect x="480.0" y="128.0" width="394.6" height="44.0" fill="var(--maquina)" rx="4"/>
+<text x="884.6" y="158.8" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">385 na amostra</text>
+</svg></div>
+```

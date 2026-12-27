@@ -1,0 +1,362 @@
+---
+title: "O centro: que número representa o grupo?"
+subtitle: "Média ou mediana?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/centro.jpg
+  data-background-size: cover
+capitulo: 3
+ideias:
+  - mediana
+  - média
+  - média ponderada
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/centro.jpg){.capa fig-alt="Uma gangorra em equilíbrio, com um peso distante numa das pontas."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/centro.html){.botao}
+[Atividade prática](atividade-03.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **tabela de frequência** e os **tipos de variável**. Responda sem consultar.
+
+1. Dá para somar os salários de uma equipe? E os cargos?
+2. Na rede de 12 lojas, qual porte aparece mais: 2 pequenas, 8 de porte médio ou 2 grandes?
+3. Ponha em ordem: 8, 3, 5. Qual fica no meio?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Os salários, sim. Os cargos, não**: são nomes.
+2. **O porte médio**, com 8 lojas. A categoria mais frequente se chama **moda**, e já estava na sua tabela.
+3. **3, 5, 8.** O do meio é o 5.
+
+</details>
+
+## "Aqui se ganha 5 mil, em média" {#centro-caso}
+
+Um escritório anuncia uma vaga: "salário médio da equipe: **R\$ 5 mil**". Estes são os nove salários, em mil reais:
+
+{{< include _centro-fig-salarios.qmd >}}
+
+::: {.fonte}
+Fonte: salários fictícios. Elaboração própria.
+:::
+
+::: {.destaque .decisao}
+A conta do anúncio está certa. **Você aceitaria a vaga esperando ganhar R\$ 5 mil?**
+:::
+
+## Quantos ganham R\$ 5 mil ou mais?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Metade**
+
+Quatro ou cinco pessoas
+:::
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Quase todos**
+
+É o que se ganha ali
+:::
+::: {.c-ok}
+![](../midia/icones/moedas.png){alt=""}
+
+**Uma pessoa**
+
+E é quem manda
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Uma pessoa.** Só o diretor, com R\$ 25 mil. O segundo maior salário é R\$ 3,4 mil. O anúncio não mentiu na conta; escolheu o número errado para representar a equipe.
+
+</details>
+
+## Veja a gangorra procurar o equilíbrio  {.palco background-color="#101a33"}
+
+```{=html}
+<video class="cena" src="../midia/gangorra-da-media.mp4" poster="../midia/gangorra-da-media.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Oito pesos iguais se equilibram no ponto 2,5. Chega um nono peso, em 25. A gangorra cai para o lado dele, e o apoio precisa ir até 5 para equilibrar de novo."></video>
+```
+
+Cada peso é um salário, no lugar do seu valor. A **média** é o ponto de apoio que equilibra a gangorra. Um peso distante puxa o apoio para longe do grupo.
+
+::: {.fonte}
+Pesos iguais; a régua está em mil reais. Fonte: salários fictícios. Elaboração própria.
+:::
+
+## Experimente: puxe o maior salário
+
+Arraste o ponto do diretor. **Qual dos dois números anda, e qual fica parado?**
+
+{{< include _centro-puxar.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+A **média** acompanha o diretor. A **mediana** não sai do 2,5, porque o meio da fila continua sendo a mesma pessoa. Ela só mudaria se o diretor passasse para a outra metade da fila.
+
+</details>
+
+## A mediana: o meio da fila
+
+::: {.destaque}
+**Mediana** é o valor que fica no meio quando os casos estão em ordem: metade está abaixo ou igual e metade, acima ou igual (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| Posição | 1ª | 2ª | 3ª | 4ª | **5ª** | 6ª | 7ª | 8ª | 9ª |
+|---|---|---|---|---|---|---|---|---|---|
+| Salário (mil R\$) | 2,0 | 2,0 | 2,2 | 2,5 | **2,5** | 2,6 | 2,8 | 3,4 | 25,0 |
+
+::: {.versus}
+::: {}
+**Número ímpar de casos**
+
+Pegue o do meio. Com 9 pessoas, é a 5ª.
+:::
+::: {.lado-violeta}
+**Número par de casos**
+
+Fique no ponto entre os dois do meio. Entre 90 e 110, é 100.
+:::
+:::
+
+::: {.destaque}
+Basta que haja **ordem**. Por isso a mediana também serve para variável ordinal.
+:::
+
+::: {.fonte}
+Fonte: salários fictícios. Elaboração própria.
+:::
+
+## A média: divide tudo por igual
+
+::: {.destaque}
+**Média** é a soma dos valores dividida pelo número de casos: quanto cada um teria se o total fosse repartido por igual (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| Passo | No escritório | Na fórmula |
+|---|---|---|
+| 1. Some todos os valores | 45,0 | $\sum x_i$ |
+| 2. Divida pelo número de casos | 45,0 ÷ 9 = **5,0** | $\div\, n$ |
+
+$$\bar{x} = \frac{\sum x_i}{n}$$
+
+$x_i$ é cada valor, $\sum$ manda somar, $n$ é o número de casos e $\bar{x}$ (xis barra) é a média.
+
+::: {.destaque}
+Como a média usa a soma, ela só vale para variável **quantitativa**.
+:::
+
+::: {.fonte}
+Fonte: salários fictícios. Elaboração própria.
+:::
+
+## Qual das duas representa o grupo?
+
+::: {.versus}
+::: {}
+**Média**
+
+Quando os casos se agrupam em volta do centro, ou quando o **total** importa.
+
+"Quanto a folha custa por pessoa?" R\$ 5 mil.
+:::
+::: {.lado-violeta}
+**Mediana**
+
+Quando poucos valores muito altos ou muito baixos puxam a média.
+
+"Quanto ganha quem está no meio?" R\$ 2,5 mil.
+:::
+:::
+
+::: {.destaque .decisao}
+**O sinal de alerta:** calcule as duas. Se ficarem perto, tanto faz. Se ficarem longe, há valores extremos: mostre as duas e explique.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## No mundo real: a receita das empresas abertas
+
+São **449** companhias que publicam o balanço na CVM. Receita de 2024, em bilhões de reais:
+
+::: {.numeros}
+::: {.c-ok}
+**Média**
+
+[12,3]{.numerao}
+
+bilhões
+:::
+::: {.c-violeta}
+**Mediana**
+
+[2,1]{.numerao}
+
+bilhões
+:::
+::: {}
+**Acima da média**
+
+[17%]{.numerao}
+
+das companhias: 77 de 449
+:::
+:::
+
+::: {.destaque}
+A Petrobras, sozinha, teve R\$ 491 bilhões. Poucas gigantes puxam a média para um valor que **83% das companhias não alcançam**.
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** para saber se a sua empresa é grande entre as listadas, compare com a mediana. Ficar "abaixo da média" é o comum.
+:::
+
+::: {.fonte}
+Fonte: CVM (2025). Elaboração própria.
+:::
+
+## Os casos pesam todos igual?  {.pergunta background-color="#101a33"}
+
+Uma frota abasteceu **900 litros** a R\$ 5,80 e **100 litros** a R\$ 6,80. Qual foi o preço médio do litro?
+
+::: {.cartoes}
+::: {}
+**R\$ 6,30**
+
+O meio entre os dois preços
+:::
+::: {.c-ok}
+**R\$ 5,90**
+
+Mais perto do preço de 900 litros
+:::
+::: {}
+**R\$ 6,80**
+
+O mais recente
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**R\$ 5,90.** Quase todo o combustível custou R\$ 5,80. O valor de 6,30 trataria os dois abastecimentos como se tivessem o mesmo tamanho.
+
+</details>
+
+## Média ponderada: cada valor com o seu peso
+
+::: {.destaque}
+**Média ponderada** é a média em que cada valor conta conforme o seu peso, como a quantidade comprada (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| Preço | Litros (o peso) | Gasto |
+|---|---|---|
+| R\$ 5,80 | 900 | R\$ 5.220 |
+| R\$ 6,80 | 100 | R\$ 680 |
+| **Total** | **1.000** | **R\$ 5.900** |
+
+Divida o gasto total pelo total de litros: 5.900 ÷ 1.000 = **R\$ 5,90**.
+
+$$\bar{x}_p = \frac{\sum p_i\, x_i}{\sum p_i}$$
+
+$x_i$ é cada preço e $p_i$ é o seu peso: aqui, os litros.
+
+::: {.fonte}
+Fonte: valores fictícios. Elaboração própria.
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Esconde o grupo**
+
+"As companhias abertas faturam, em média, R\$ 12,3 bilhões."
+:::
+::: {.lado-ok}
+**Mostra os dois centros**
+
+"Em 2024, metade das 449 companhias abertas teve receita de até R\$ 2,1 bilhões. A média foi de R\$ 12,3 bilhões, puxada por poucas empresas muito grandes (CVM, 2025)."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** que as grandes são mais lucrativas ou mais bem administradas. Receita mede tamanho.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, com dados da CVM (2025).
+:::
+
+## Atenção: três médias que enganam
+
+| Erro | Por que acontece | O conserto |
+|---|---|---|
+| **Média de código** | A planilha soma qualquer algarismo | Olhe o tipo da variável antes |
+| **Média de médias** | A loja de 10 clientes pesa igual à de 1.000 | Pondere pelo número de clientes |
+| **Média com casos misturados** | Diretor e atendentes no mesmo cálculo | Separe os grupos, ou use a mediana |
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Prazos de entrega, em dias: 2, 2, 3, 3, 30. Qual número você daria a um cliente que pergunta "quanto demora"?
+2. Um concorrente compra uma mansão no bairro. O preço médio das casas sobe. O mediano também?
+3. A filial A tem nota 9, com 10 avaliações. A B tem nota 7, com 990. A nota da empresa é 8?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **A mediana, 3 dias.** A média é 8 e não descreve entrega nenhuma. Avise também que há atraso raro e longo.
+2. **Quase não muda.** O meio da fila anda, no máximo, uma posição.
+3. **Não.** É perto de 7: a B tem 99% das avaliações. A média ponderada dá **7,02**.
+
+</details>
+
+Errou alguma? Volte ao [experimento](#experimente-puxe-o-maior-salário) antes de seguir.
+
+## Agora é com você
+
+Na [atividade prática](atividade-03.qmd), você tira a maior empresa da conta e vê o que acontece com cada medida.
+
+**No seu projeto:** calcule a média e a mediana da sua variável principal e diga qual representa melhor o grupo.
+
+::: {.destaque}
+**Critério:** a frase traz a medida, a unidade, o número de casos, a fonte e o motivo da escolha.
+:::
+
+**A seguir:** duas turmas podem ter a mesma média e realidades opostas. Mas, antes de medir mais, é preciso saber [de onde vem o dado](fontes.qmd).
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Moda | A categoria ou o valor que mais aparece |
+| **Mediana** | O valor do meio, com os casos em ordem |
+| **Média** | A soma dividida pelo número de casos; o ponto de equilíbrio |
+| **Média ponderada** | A média em que cada valor conta conforme o seu peso |
+| Valor extremo | Um valor muito distante dos demais |
+
+## Referências
+
+::: {.referencias}
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+:::

@@ -1,0 +1,296 @@
+---
+title: "O que é pesquisa quantitativa"
+subtitle: "Como você sabe o que acha que sabe?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/o-que-e-pesquisa.jpg
+  data-background-size: cover
+capitulo: 1
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/o-que-e-pesquisa.jpg){.capa fig-alt="Uma lupa sobre blocos, com um gráfico ao lado."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/o-que-e-pesquisa.html){.botao}
+:::
+
+## Três frases que todo mundo já ouviu {#pesquisa-caso}
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/alerta.png){alt=""}
+
+"A maioria das empresas **fecha no primeiro ano**."
+:::
+::: {.c-pessoa}
+![](../midia/icones/pessoa.png){alt=""}
+
+"Funcionário feliz **produz mais**."
+:::
+::: {.c-ok}
+![](../midia/icones/moedas.png){alt=""}
+
+"Propaganda em rede social **aumenta as vendas**."
+:::
+:::
+
+::: {.destaque .decisao}
+**Escolha uma delas.** Você acredita? O que precisaria ver para mudar de ideia?
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## De onde vem a sua resposta?  {.pergunta background-color="#101a33"}
+
+Marque de onde veio a sua certeza sobre a frase que escolheu.
+
+| Fonte | Como costuma aparecer | O ponto fraco |
+|---|---|---|
+| **Experiência** | "Conheço um caso..." | Só alcança o que aconteceu com você |
+| **Autoridade** | "Um especialista disse..." | Depende de quem fala, não da evidência |
+| **Repetição** | "Todo mundo sabe..." | O que se repete parece verdade |
+
+<details>
+<summary>O que as três têm em comum</summary>
+
+Ninguém precisou **definir** o que é fechar, ser feliz ou vender mais. E ninguém juntou os casos que contrariam a frase. Juntas, elas formam o **senso comum**: útil no dia a dia, arriscado para decidir por uma empresa inteira.
+
+</details>
+
+## O que os dados dizem da primeira frase
+
+O IBGE acompanhou **261.302 empresas** com empregados, nascidas no Brasil em 2017.
+
+{{< include _pesquisa-fig-sobrevive.qmd >}}
+
+::: {.fonte}
+Empresas ainda ativas, em porcentagem das nascidas em 2017. Fonte: IBGE, Demografia das Empresas (2021).
+:::
+
+::: {.destaque}
+No primeiro ano fechou **cerca de uma em cada quatro**. A maioria só tinha fechado no **terceiro** ano. A frase está errada como foi dita.
+:::
+
+## Por que o senso comum errou
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/pessoa.png){alt=""}
+
+**Poucos casos viram regra**
+
+"As lojas da minha rua fecharam"
+:::
+::: {.c-pessoa}
+![](../midia/icones/bolha.png){alt=""}
+
+**Lembramos o que confirma**
+
+A loja que segue aberta não vira conversa
+:::
+::: {.c-risco}
+![](../midia/icones/lupa.png){alt=""}
+
+**Falta definição**
+
+Mudar de dono é fechar? E mudar de endereço?
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** estoque, contratação e investimento decididos "pela experiência" repetem os três erros.
+:::
+
+::: {.fonte}
+Fonte: adaptado de Gil (2019).
+:::
+
+## O que torna um conhecimento científico
+
+::: {.destaque}
+**Conhecimento científico** é o que resulta de procedimentos sistemáticos e explícitos, que outra pessoa pode verificar e que podem ser corrigidos (adaptado de GIL, 2019).
+:::
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/folha.png){alt=""}
+
+**Define**
+
+"Fechar" é deixar de ter registro ativo e empregados
+:::
+::: {.c-pessoa}
+![](../midia/icones/engrenagem.png){alt=""}
+
+**Coleta por um plano**
+
+Todas as empresas nascidas em 2017, e não as da minha rua
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Deixa conferir**
+
+A tabela é pública: qualquer pessoa refaz a conta
+:::
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Gil (2019) e IBGE (2021).
+:::
+
+## A pesquisa quantitativa
+
+::: {.destaque}
+**Pesquisa quantitativa** transforma conceitos em características que se podem medir ou contar, coleta dados do mesmo jeito para todos os casos e os analisa com estatística (adaptado de HAIR JR. *et al.*, 2005).
+:::
+
+| O que ela faz | Exemplo numa rede de lojas |
+|---|---|
+| **Mede** | "Satisfação" vira uma nota de 1 a 5 |
+| **Padroniza** | Todos os clientes recebem a mesma pergunta |
+| **Generaliza** | Uma parte dos clientes, bem escolhida, informa sobre todos |
+| **Usa a estatística** | O resultado é um número, com o seu significado e o seu limite |
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Hair Jr. *et al.* (2005).
+:::
+
+## O que ela não faz
+
+::: {.versus}
+::: {}
+**A quantitativa responde**
+
+Quantos? Com que frequência? É diferente entre os grupos? Anda junto com o quê?
+
+"Que parcela dos funcionários pretende sair?"
+:::
+::: {.lado-violeta}
+**A qualitativa responde**
+
+Como? Por quê? O que isso significa para as pessoas?
+
+"Como os gerentes viveram a fusão das empresas?"
+:::
+:::
+
+::: {.destaque}
+As duas se completam. Uma entrevista sugere motivos; um questionário mostra quantas pessoas têm cada motivo. **Quem escolhe é a pergunta**, e não o gosto de quem pesquisa.
+:::
+
+::: {.destaque .atencao}
+**O limite:** um número nunca é melhor que o dado de onde saiu, e não se explica sozinho.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Cooper e Schindler (2016).
+:::
+
+## Quantitativa ou qualitativa?  {.pergunta background-color="#101a33"}
+
+1. A satisfação dos clientes é diferente entre as filiais?
+2. Como os feirantes percebem a concorrência dos aplicativos?
+3. Quantas empresas do Maranhão seguem abertas depois de cinco anos?
+4. Por que os clientes abandonam o carrinho de compras?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Quantitativa**: compara grupos com a mesma medida.
+2. **Qualitativa**: quer entender uma percepção.
+3. **Quantitativa**: pede uma contagem.
+4. **Depende.** Para descobrir motivos desconhecidos, qualitativa. Para medir a frequência de motivos já conhecidos, quantitativa.
+
+</details>
+
+## O caminho deste livro
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/grafico.png){alt=""}
+
+**1. Descrever**
+
+O que os casos que eu tenho mostram?
+:::
+::: {.c-pessoa}
+![](../midia/icones/lupa.png){alt=""}
+
+**2. Da parte ao todo**
+
+O que uma parte diz sobre todos?
+:::
+::: {.c-ok}
+![](../midia/icones/balanca.png){alt=""}
+
+**3. Comparar e relacionar**
+
+A diferença é real ou é acaso?
+:::
+:::
+
+**No caminho, um projeto seu:** uma pergunta de gestão, respondida com dados públicos. Cada capítulo acrescenta uma peça.
+
+::: {.destaque}
+**Você não vai escrever código nem fazer conta à mão.** O computador calcula. A você cabe escolher a conta certa, ler o resultado e decidir.
+:::
+
+## Usar inteligência artificial sem perder o trabalho
+
+| Quem | Faz o quê |
+|---|---|
+| **A IA** | Explica um termo, sugere um caminho, revisa o texto |
+| **O notebook** | Calcula |
+| **Você** | Confere, decide e escreve |
+
+::: {.destaque .atencao}
+**O risco:** um assistente pode inventar um número com a mesma segurança com que acerta. Nenhum número entra no relatório sem sair de uma célula executada e conferida.
+:::
+
+::: {.destaque .decisao}
+**O registro:** em cada atividade, anote o que você pediu e como conferiu. O registro não tira pontos; a omissão, sim.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. "Meu tio abriu uma loja e quebrou em seis meses; abrir empresa é furada." Que erro há aqui?
+2. O que diferencia a ciência do senso comum: o assunto ou o procedimento?
+3. "Quantos clientes voltaram a comprar?" pede qual tipo de pesquisa?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Um caso virou regra.** Além disso, faltam os casos que contrariam a frase.
+2. **O procedimento.** Qualquer assunto pode ser estudado cientificamente.
+3. **Quantitativa.** A resposta é uma contagem.
+
+</details>
+
+**A seguir:** contar é fácil. Difícil é responder à pergunta que vem depois de toda porcentagem: [de quê?](porcentagem.qmd)
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Senso comum | O que sabemos por experiência, autoridade ou repetição |
+| Conhecimento científico | O que resulta de um procedimento explícito e pode ser conferido |
+| **Pesquisa quantitativa** | A que mede ou conta, do mesmo jeito para todos os casos, e analisa com estatística |
+| Pesquisa qualitativa | A que busca compreender significados e processos |
+
+## Referências
+
+::: {.referencias}
+COOPER, Donald R.; SCHINDLER, Pamela S. **Métodos de pesquisa em administração**. 12. ed. Porto Alegre: AMGH, 2016.
+
+GIL, Antonio Carlos. **Métodos e técnicas de pesquisa social**. 7. ed. São Paulo: Atlas, 2019.
+
+HAIR JR., Joseph F. *et al.* **Fundamentos de métodos de pesquisa em administração**. Porto Alegre: Bookman, 2005.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Demografia das Empresas**: tabela 9949. Rio de Janeiro: IBGE, 2021. Disponível em: <https://sidra.ibge.gov.br/tabela/9949>. Acesso em: 28 set. 2026.
+:::

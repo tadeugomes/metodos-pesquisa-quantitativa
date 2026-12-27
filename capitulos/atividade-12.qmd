@@ -1,0 +1,114 @@
+---
+title: "Atividade 12: porte, lucro e cupom"
+subtitle: "Prática do capítulo Comparar contagens e escolher o teste"
+title-slide-attributes:
+  data-background-image: ../midia/capas/categorias.jpg
+  data-background-size: cover
+capitulo: 12
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/categorias.jpg){.capa fig-alt="Uma tabela de blocos coloridos com alturas diferentes."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-12.html){.botao}
+[Ler o capítulo](categorias.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| Contagem esperada | A tabela do cupom, célula por célula |
+| Qui-quadrado | Porte e lucro em 449 companhias |
+| Erros tipo I e II | Mil pesquisas com e sem efeito |
+| Que teste usar | Seis perguntas para classificar |
+
+::: {.destaque}
+Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Teste 1: a tabela do cupom
+
+::: {.destaque .decisao}
+**Preveja:** se 55 voltassem com cupom e 45 sem, o qui-quadrado cairia de 8 para quanto?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Para **2**, e não para 4. A distância caiu pela metade (de 10 para 5), mas ela entra **ao quadrado**. Com *p* = 0,16, não se rejeita H0.
+
+</details>
+
+## Teste 2: porte e lucro
+
+Agora as companhias estão em **quatro** faixas de receita, com cerca de 112 em cada.
+
+::: {.destaque .decisao}
+**Preveja:** a parte que teve lucro sobe a cada faixa?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+| Faixa de receita | Tiveram lucro |
+|---|---|
+| 1ª, a menor | 48% |
+| 2ª | 76% |
+| 3ª | 79% |
+| 4ª, a maior | 81% |
+
+O salto está na **primeira** faixa. Depois dela, quase não muda. χ² = 39,6; *p* < 0,001.
+
+</details>
+
+## Teste 3: quantas pesquisas erram?
+
+Na verdade, o cupom traz 10 pontos a mais.
+
+::: {.destaque .decisao}
+**Preveja:** de mil pesquisas com 100 clientes por grupo, quantas não percebem?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Perto de **700**. Com 400 clientes por grupo, cerca de 190. Uma pesquisa pequena pode enterrar uma boa ideia.
+
+</details>
+
+## Teste 4: escolha o teste
+
+::: {.destaque .decisao}
+**Preveja:** qual destas pede qui-quadrado? "O tempo de entrega difere entre duas transportadoras?" ou "A forma de pagamento difere entre duas lojas?"
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**A segunda.** Forma de pagamento é categoria. Tempo é quantidade: teste t.
+
+</details>
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As quatro previsões e os quatro resultados preenchidos.
+2. A **frase de resultado** do teste 2, com porcentagens, χ² e *p*.
+3. A **decisão**: a loja abandonou o cupom depois de uma pesquisa com 50 clientes por grupo. O que você diria ao gerente?
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/alvo.png){alt=""}
+:::
+:::
+
+## Referências
+
+::: {.referencias}
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+:::

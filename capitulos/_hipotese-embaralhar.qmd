@@ -1,0 +1,53 @@
+```{=html}
+<div class="sim" id="emba-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <button type="button" class="pessoa-b" id="emba-1">Embaralhar uma vez</button>
+    <button type="button" class="pessoa-b" id="emba-1000">Mais 1.000 vezes</button>
+    <button type="button" id="emba-volta">Recomeçar</button>
+  </div>
+  <div class="rolo"><svg id="emba-svg" viewBox="0 0 1100 360" role="img" aria-label="Cartas com as vendas e a distribuição das diferenças feitas pelo acaso"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>embaralhadas<b id="emba-n"></b></div><div class="n-maquina">diferença desta vez<b id="emba-d"></b></div><div class="n-risco">chegaram a 5, para qualquer lado<b id="emba-c"></b></div><div class="n-pessoa">parte do total<b id="emba-p"></b></div></div>
+</div>
+<p class="fonte">Âmbar: lojas que tinham a vitrine nova. Azul: as que tinham a antiga. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("emba-sim"), $ = s => raiz.querySelector(s), svg = $("#emba-svg"), { br, cria, limpar, media, embaralhar } = Sim;
+  const REAL = [8, 12, 9, 15, 11, 11, 5, 7, 3, 9, 6, 6], X = d => 550 + d * 78, CHAO = 325;
+  let ordem, conta, n, extremos;
+  const dif = o => { const v = o.map(i => REAL[i]); return media(v.slice(0, 6)) - media(v.slice(6)); };
+  const zerar = () => { ordem = REAL.map((_, i) => i); conta = {}; n = 0; extremos = 0; desenhar(); };
+  function desenhar() {
+    limpar(svg);
+    [["vitrine nova", 0, 20], ["vitrine antiga", 6, 570]].forEach(([nome, k, x0]) => {
+      cria(svg, "text", { x: x0, y: 24, "font-size": 23, "font-weight": 800, fill: "currentColor" }, nome + ": média " + br(media(ordem.slice(k, k + 6).map(i => REAL[i])), 1));
+      ordem.slice(k, k + 6).forEach((i, j) => {
+        cria(svg, "rect", { x: x0 + j * 84, y: 36, width: 74, height: 56, rx: 10, fill: i < 6 ? "var(--pessoa)" : "var(--maquina)" });
+        cria(svg, "text", { x: x0 + j * 84 + 37, y: 74, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "var(--folha)" }, REAL[i]);
+      });
+    });
+    const topo = Math.max(8, ...Object.values(conta));
+    Object.entries(conta).forEach(([k, c]) => {
+      const d = k / 3, h = c / topo * 195;
+      cria(svg, "rect", { x: X(d) - 11, y: CHAO - h, width: 22, height: h, fill: Math.abs(d) >= 4.99 ? "var(--risco)" : "var(--maquina)" });
+    });
+    cria(svg, "line", { x1: 50, x2: 1050, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 3 });
+    for (let d = -6; d <= 6; d++) cria(svg, "text", { x: X(d), y: 352, "text-anchor": "middle", "font-size": 22, fill: Math.abs(d) === 5 ? "var(--risco)" : "var(--fraco)", "font-weight": Math.abs(d) === 5 ? 800 : 400 }, br(d));
+    [-5, 5].forEach(d => cria(svg, "line", { x1: X(d), x2: X(d), y1: 125, y2: CHAO, stroke: "var(--risco)", "stroke-width": 3, "stroke-dasharray": "8 6" }));
+    cria(svg, "text", { x: X(5) + 8, y: 142, "font-size": 21, "font-weight": 700, fill: "var(--risco)" }, "o que se viu: 5");
+    const d = dif(ordem);
+    $("#emba-n").textContent = br(n); $("#emba-d").textContent = (d > 0 ? "+" : "") + br(d, 1); $("#emba-c").textContent = br(extremos); $("#emba-p").textContent = n ? br(100 * extremos / n, 1) + "%" : "–";
+  }
+  function embaralhadas(vezes) {
+    for (let i = 0; i < vezes; i++) {
+      ordem = embaralhar(ordem);
+      const k = Math.round(dif(ordem) * 3); conta[k] = (conta[k] || 0) + 1; n++; if (Math.abs(k) >= 15) extremos++;
+    }
+    desenhar();
+  }
+  $("#emba-1").addEventListener("click", () => embaralhadas(1));
+  $("#emba-1000").addEventListener("click", () => embaralhadas(1000));
+  $("#emba-volta").addEventListener("click", zerar);
+  zerar();
+})();
+</script>
+```

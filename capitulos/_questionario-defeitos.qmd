@@ -1,0 +1,50 @@
+```{=html}
+<style>
+#ques-sim .ques-frase { font-size: 1.3em; font-weight: 700; line-height: 1.25; min-height: 2.6em; margin: .2em 0 .5em; }
+#ques-sim button.certo { background: var(--ok); border-color: var(--ok); color: #fff; }
+#ques-sim button.errado { background: var(--risco); border-color: var(--risco); color: #fff; }
+</style>
+<div class="sim" id="ques-sim" data-prevent-swipe>
+  <p style="margin:0"><strong id="ques-n"></strong> <span id="ques-placar" style="float:right"></span></p>
+  <p class="ques-frase" id="ques-frase" aria-live="polite"></p>
+  <div class="sim-acoes" id="ques-op"></div>
+  <p class="sim-fala" id="ques-fala" aria-live="polite" style="min-height:4em"></p>
+  <div class="sim-acoes"><button type="button" class="pessoa-b" id="ques-prox">Próxima</button><button type="button" id="ques-volta">Recomeçar</button></div>
+</div>
+<p class="fonte">Perguntas fictícias. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("ques-sim"), $ = s => raiz.querySelector(s);
+  const T = { s: "Sugere a resposta", d: "Pergunta duas coisas", p: "Não diz o período", o: "Opções se repetem", j: "Usa jargão", n: "Nenhum defeito" };
+  const Q = [
+    ["“O nosso site é fácil e bonito?”", "d", "Duas perguntas: “É fácil achar o que procura no site?” e “O que acha da aparência do site?”"],
+    ["“Quanto você gasta com delivery?”", "p", "“Nos últimos 30 dias, quanto você gastou com delivery?” Sem o período, um responde por semana e outro, por ano."],
+    ["“Você não acha que merece um desconto?”", "s", "“Que desconto faria você antecipar a compra?” A versão original só aceita “sim”."],
+    ["“Sua idade: 18 a 25, 25 a 35, 35 ou mais.”", "o", "“18 a 24, 25 a 34, 35 ou mais.” Quem tem 25 anos cabia em duas opções."],
+    ["“Qual é o seu ticket médio no omnichannel?”", "j", "“Quanto você costuma gastar por compra, somando loja e internet?”"],
+    ["“Na última semana, quantas vezes você almoçou fora de casa?”", "n", "Diz o período, pergunta uma coisa só e não sugere nada."]
+  ];
+  let i, acertos, respondida;
+  function mostrar() {
+    respondida = false;
+    $("#ques-n").textContent = "Pergunta " + (i + 1) + " de " + Q.length; $("#ques-placar").textContent = acertos + " certas de primeira";
+    $("#ques-frase").textContent = Q[i][0]; $("#ques-fala").textContent = "Qual é o defeito?"; $("#ques-op").innerHTML = "";
+    $("#ques-prox").disabled = i === Q.length - 1;
+    Object.entries(T).forEach(([k, nome]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = nome;
+      b.addEventListener("click", () => {
+        const ok = k === Q[i][1];
+        b.className = ok ? "certo" : "errado";
+        if (ok && !respondida) acertos++;
+        respondida = true; $("#ques-placar").textContent = acertos + " certas de primeira";
+        $("#ques-fala").innerHTML = ok ? "<strong class='ok'>Certo.</strong> " + Q[i][2] : "<strong class='risco'>Ainda não.</strong> Tente responder à pergunta como se fosse um cliente. Onde você hesita?";
+      });
+      $("#ques-op").appendChild(b);
+    });
+  }
+  $("#ques-prox").addEventListener("click", () => { i++; mostrar(); });
+  $("#ques-volta").addEventListener("click", () => { i = 0; acertos = 0; mostrar(); });
+  i = 0; acertos = 0; mostrar();
+})();
+</script>
+```

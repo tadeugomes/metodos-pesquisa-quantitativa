@@ -1,0 +1,109 @@
+---
+title: "Atividade 13: gasolina, etanol e Petrobras"
+subtitle: "Prática do capítulo Duas quantidades"
+title-slide-attributes:
+  data-background-image: ../midia/capas/relacao.jpg
+  data-background-size: cover
+capitulo: 13
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/relacao.jpg){.capa fig-alt="Pontos ligados por molas a uma reta inclinada."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-13.html){.botao}
+[Ler o capítulo](relacao.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| A reta e a previsão | As 12 lojas, passo a passo |
+| Um caso puxa | Receita e lucro, com e sem a Petrobras |
+| R² | Prever o preço do etanol pelo da gasolina |
+| Sair da faixa | O que a reta diz onde não há dados |
+
+::: {.destaque}
+Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Teste 1: a previsão
+
+A reta é: faturamento = 25 + 12,5 × anúncios.
+
+::: {.destaque .decisao}
+**Preveja:** quanto fatura uma loja que anuncia R\$ 6 mil?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**R\$ 100 mil**, a média da rede. Não é coincidência: 6 mil é a média dos anúncios, e a reta sempre passa pelo ponto das duas médias.
+
+</details>
+
+## Teste 2: tire a Petrobras
+
+Entre receita e lucro de 449 companhias, *r* = 0,69.
+
+::: {.destaque .decisao}
+**Preveja:** sem a Petrobras, *r* sobe ou cai?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**Cai para 0,57.** Uma companhia em 449 carregava boa parte da relação. Mostre os dois números.
+
+</details>
+
+## Teste 3: o preço do etanol
+
+::: {.destaque .decisao}
+**Preveja:** num posto com gasolina a R\$ 6,00, quanto custa o etanol?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+0,84 + 0,67 × 6 = **R\$ 4,85**. Nos 148 postos, a reta erra em média **12 centavos**.
+
+</details>
+
+## Teste 4: fora da faixa
+
+::: {.destaque .decisao}
+**Preveja:** o que a reta diz de uma loja que anuncia R\$ 40 mil?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**R\$ 525 mil**, mais de três vezes a maior loja da rede. A conta sai sem aviso nenhum. Quem precisa avisar é você.
+
+</details>
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As quatro previsões e os quatro resultados preenchidos.
+2. A **frase de resultado** do teste 3, com inclinação, R² e casos.
+3. A **decisão**: o diretor quer dobrar os anúncios da maior loja, de 10 para 20 mil. O que você responde?
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/grafico.png){alt=""}
+:::
+:::
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+:::

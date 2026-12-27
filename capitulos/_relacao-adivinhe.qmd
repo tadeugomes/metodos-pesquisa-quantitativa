@@ -1,0 +1,41 @@
+```{=html}
+<div class="sim" id="adiv-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>O meu palpite: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
+    <button type="button" class="pessoa-b" id="adiv-ok">Conferir</button>
+    <button type="button" id="adiv-nova">Outra nuvem</button>
+  </div>
+  <div class="rolo"><svg id="adiv-svg" viewBox="0 0 1100 290" role="img" aria-label="Nuvem de quarenta pontos cortada pelas duas médias"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">o meu palpite<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>nuvens perto do alvo<b id="adiv-n"></b></div></div>
+  <p class="sim-fala" id="adiv-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Traços verdes: as duas médias. Azul: as duas quantidades do mesmo lado da média. Coral: em lados opostos. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("adiv-sim"), $ = s => raiz.querySelector(s), svg = $("#adiv-svg"), { br, cria, limpar, sorteio, soma, media, desvio } = Sim;
+  const ALVOS = [.9, -.6, 0, .5, -.9, .3, .7, -.3], N = 40;
+  let vez = 0, aberto = false, certas = 0, vistas = 0, pontos;
+  const padrao = v => { const m = media(v), s = desvio(v); return v.map(x => (x - m) / s); };
+  // nuvem com a correlação exata: mistura x com a parte de w que não acompanha x
+  function sortear() {
+    const a = sorteio(101 + vez * 7), normal = () => { let s = 0; for (let i = 0; i < 6; i++) s += a(); return (s - 3) / .707; };
+    const x = padrao(Array.from({ length: N }, normal)), w = padrao(Array.from({ length: N }, normal)), rw = soma(x.map((v, i) => v * w[i])) / N;
+    const e = padrao(w.map((v, i) => v - rw * x[i])), r = ALVOS[vez % ALVOS.length];
+    pontos = x.map((v, i) => [v, r * v + Math.sqrt(1 - r * r) * e[i]]);
+  }
+  function desenhar() {
+    const r = ALVOS[vez % ALVOS.length], g = +$("#adiv-g").value / 10, X = v => 550 + v * 150, Y = v => 145 - v * 50;
+    limpar(svg);
+    cria(svg, "line", { x1: 130, x2: 970, y1: 145, y2: 145, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
+    cria(svg, "line", { x1: 550, x2: 550, y1: 5, y2: 285, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
+    pontos.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 9, fill: x * y >= 0 ? "var(--maquina)" : "var(--risco)", opacity: .8 }));
+    $("#adiv-gv").textContent = $("#adiv-a").textContent = br(g, 1); $("#adiv-r").textContent = aberto ? br(r, 1) : "?"; $("#adiv-n").textContent = certas + " de " + vistas;
+    $("#adiv-fala").textContent = !aberto ? "Muito azul puxa para +1; muito coral, para −1; metade a metade, para 0." : Math.abs(g - r) <= .21 ? "Perto do alvo." : "Longe. Compare a quantidade de azul e de coral, e o quanto os pontos se afinam numa linha.";
+  }
+  $("#adiv-g").addEventListener("input", desenhar);
+  $("#adiv-ok").addEventListener("click", () => { if (!aberto) { aberto = true; vistas++; if (Math.abs(+$("#adiv-g").value / 10 - ALVOS[vez % ALVOS.length]) <= .21) certas++; } desenhar(); });
+  $("#adiv-nova").addEventListener("click", () => { vez++; aberto = false; $("#adiv-g").value = 0; sortear(); desenhar(); });
+  sortear(); desenhar();
+})();
+</script>
+```

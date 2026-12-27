@@ -1,0 +1,13 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 180" role="img" aria-label="Empresas nascidas em 2021 por faixa de pessoal: 93,0% de 1 a 9, 6,3% de 10 a 49 e 0,7% com 50 ou mais." style="width:100%;height:auto;display:block" fill="currentColor">
+<text x="266.0" y="40.5" font-size="23" text-anchor="end" font-weight="400">1 a 9 pessoas</text>
+<rect x="280.0" y="12.0" width="453.9" height="42.0" fill="var(--maquina)" rx="4"/>
+<text x="743.9" y="41.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">93,0%  313.749 empresas</text>
+<text x="266.0" y="96.5" font-size="23" text-anchor="end" font-weight="400">10 a 49 pessoas</text>
+<rect x="280.0" y="68.0" width="30.9" height="42.0" fill="var(--maquina)" rx="4"/>
+<text x="320.9" y="97.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">6,3%  21.374 empresas</text>
+<text x="266.0" y="152.5" font-size="23" text-anchor="end" font-weight="400">50 ou mais pessoas</text>
+<rect x="280.0" y="124.0" width="3.2" height="42.0" fill="var(--maquina)" rx="4"/>
+<text x="293.2" y="153.6" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">0,7%  2.207 empresas</text>
+</svg></div>
+```

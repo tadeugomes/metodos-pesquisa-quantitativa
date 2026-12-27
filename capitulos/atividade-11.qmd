@@ -1,0 +1,115 @@
+---
+title: "Atividade 11: a bandeira do posto"
+subtitle: "Prática do capítulo Comparar dois grupos"
+title-slide-attributes:
+  data-background-image: ../midia/capas/comparar.jpg
+  data-background-size: cover
+capitulo: 11
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/comparar.jpg){.capa fig-alt="Dois conjuntos de blocos, um azul e um âmbar, separados por uma distância."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-11.html){.botao}
+[Ler o capítulo](comparar.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| A conta do *t* | A vitrine nova, passo a passo |
+| Comparar o comparável | A bandeira dentro de cada cidade |
+| Significativo não é importante | A mesma diferença com amostras maiores |
+| Testar demais | Vinte testes em que nada acontece |
+
+::: {.destaque}
+Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-11/capitulo11.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Teste 1: a conta
+
+Vitrine nova: 8, 12, 9, 15, 11, 11. Vitrine antiga: 5, 7, 3, 9, 6, 6.
+
+::: {.destaque .decisao}
+**Preveja:** se a loja que vendeu 15 tivesse vendido 45, *t* subiria ou cairia?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**Cairia**, de 3,9 para 1,7. A diferença aumentou, mas a variação aumentou mais. O teste passou a desconfiar.
+
+</details>
+
+## Teste 2: cidade por cidade
+
+::: {.destaque .decisao}
+**Preveja:** a diferença entre as bandeiras aparece em São Luís, em Imperatriz e em São José de Ribamar?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+| Cidade | Diferença | *p* |
+|---|---|---|
+| São Luís | 5 centavos | **0,02** |
+| Imperatriz | **10 centavos** | 0,45 |
+| São José de Ribamar | 2 centavos | 0,55 |
+
+Só em São Luís. Em Imperatriz a diferença é o **dobro**, mas são poucos postos e com preços muito desiguais entre si.
+
+</details>
+
+## Teste 3: a amostra que transforma centavos em "significativo"
+
+A diferença é de 50 centavos e o desvio, de R\$ 10.
+
+::: {.destaque .decisao}
+**Preveja:** com quantos visitantes por grupo o valor-p fica abaixo de 5%?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Com cerca de **3.100** por grupo. A diferença não mudou: continua sendo de 50 centavos.
+
+</details>
+
+## Teste 4: vinte testes, nenhum efeito
+
+O computador cria 20 comparações em que **não há diferença nenhuma** e testa todas a 5%.
+
+::: {.destaque .decisao}
+**Preveja:** quantas sairão "significativas"?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**Uma**, em média. Repetindo mil vezes, em **64 de cada 100** aparece pelo menos um falso achado.
+
+</details>
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As quatro previsões e os quatro resultados preenchidos.
+2. A **frase de resultado** de uma cidade, com médias, diferença, casos, *t* e *p*.
+3. A **decisão**: um gestor de frota deve escolher o posto pela bandeira? E pela cidade?
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/moedas.png){alt=""}
+:::
+:::
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+:::

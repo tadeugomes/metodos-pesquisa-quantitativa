@@ -1,0 +1,134 @@
+---
+title: "Atividade 2: o tipo decide a conta"
+subtitle: "Prática do capítulo Variáveis"
+title-slide-attributes:
+  data-background-image: ../midia/capas/variaveis.jpg
+  data-background-size: cover
+capitulo: 2
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/variaveis.jpg){.capa fig-alt="Fichas de três cores caindo em caixas separadas."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-02.html){.botao}
+[Ler o capítulo](variaveis.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| O computador soma até o que não se soma | A coluna de região, em código |
+| A tabela de frequência | Os nascimentos de empresas por faixa de tamanho |
+| Ponto percentual e proporção | Um setor que você escolhe, no Maranhão e no Brasil |
+
+::: {.destaque}
+Você **não escreve código**. Em cada teste, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Preparar
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/computador.png){alt=""}
+
+**Abra**\
+[Notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-02/capitulo02.ipynb)
+:::
+::: {}
+![](../midia/icones/pasta.png){alt=""}
+
+**Salve a sua cópia**\
+Arquivo, Salvar uma cópia no Drive
+:::
+::: {.c-pessoa}
+![](../midia/icones/folha.png){alt=""}
+
+**Preveja**\
+Preencha "Previ" antes de executar
+:::
+::: {.c-ok}
+![](../midia/icones/escudo.png){alt=""}
+
+**Confira**\
+A célula responde `[ok]` ou diz o que rever
+:::
+:::
+
+::: {.destaque .atencao}
+O notebook já vem com os resultados salvos. Escreva a previsão **antes** de descer a página.
+:::
+
+## Teste 1: o computador soma tudo
+
+A região foi digitada como 1 (capital) e 2 (interior). Alguém troca os códigos para 10 e 20.
+
+::: {.destaque .decisao}
+**Preveja:** a soma da coluna muda? E o número de lojas em cada região?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+A soma vai de **18** para **180**, e as lojas continuam **6 e 6**. Um resultado que muda só porque trocamos o nome não mede nada.
+
+</details>
+
+## Teste 2: até que tamanho?
+
+::: {.destaque .decisao}
+**Preveja:** das empresas nascidas em 2021, que parte tinha até 49 pessoas?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+| Faixa | Empresas | Porcentagem | Acumulada |
+|---|---|---|---|
+| 1 a 9 pessoas | 313.749 | 93,0% | 93,0% |
+| 10 a 49 pessoas | 21.374 | 6,3% | **99,3%** |
+| 50 ou mais | 2.207 | 0,7% | 100,0% |
+
+Fonte: IBGE (2021).
+
+</details>
+
+## Teste 3: pontos ou proporção?
+
+Escolha um setor. A célula mostra a porcentagem dele no Maranhão e no Brasil, e as duas formas de comparar.
+
+::: {.destaque .decisao}
+**Preveja:** qual das duas formas dará o número que mais impressiona?
+:::
+
+<details>
+<summary>O que observar</summary>
+
+Em setor pequeno, a diferença em pontos quase some e a proporção assusta. Extrativas, por exemplo: 0,16% e 0,19%. São 0,03 ponto, ou 15% a menos.
+
+</details>
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As três previsões e os três resultados preenchidos.
+2. A frase do teste 3, com as duas porcentagens e a diferença em pontos percentuais.
+3. A **decisão**: qual das duas comparações você mostraria a um sócio, e por quê?
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+:::
+:::
+
+## Referências
+
+::: {.referencias}
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Cadastro Central de Empresas (CEMPRE)**: tabela 9582. Rio de Janeiro: IBGE, 2024. Disponível em: <https://sidra.ibge.gov.br/tabela/9582>. Acesso em: 28 set. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). **Demografia das Empresas**: tabela 9949. Rio de Janeiro: IBGE, 2021. Disponível em: <https://sidra.ibge.gov.br/tabela/9949>. Acesso em: 28 set. 2026.
+:::

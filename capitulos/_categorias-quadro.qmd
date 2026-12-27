@@ -1,0 +1,34 @@
+```{=html}
+<div class="sim" id="qui-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>Voltaram com cupom: <input type="range" id="qui-a" min="0" max="100" step="1" value="60"> <b id="qui-av"></b></label>
+    <label>Voltaram sem cupom: <input type="range" id="qui-b" min="0" max="100" step="1" value="40"> <b id="qui-bv"></b></label>
+  </div>
+  <div class="rolo"><svg id="qui-svg" viewBox="0 0 1100 240" role="img" aria-label="Clientes que voltaram em cada grupo e o traço do que se esperaria sem efeito"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">esperado em cada grupo<b id="qui-e"></b></div><div class="n-maquina">qui-quadrado<b id="qui-x"></b></div><div class="n-risco">valor-p<b id="qui-p"></b></div></div>
+  <p class="sim-fala" id="qui-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Cem clientes em cada grupo. Traço verde: o que se esperaria se o cupom não fizesse nada. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("qui-sim"), $ = s => raiz.querySelector(s), svg = $("#qui-svg"), { br, cria, limpar, area } = Sim;
+  function desenhar() {
+    const a = +$("#qui-a").value, b = +$("#qui-b").value, e = (a + b) / 2, L = 800, X0 = 230;
+    const x = e === 0 || e === 100 ? 0 : 2 * (a - e) ** 2 / e + 2 * (a - e) ** 2 / (100 - e), p = 2 * (1 - area(Math.sqrt(x)));
+    limpar(svg);
+    [["com cupom", a, 20], ["sem cupom", b, 130]].forEach(([nome, v, y]) => {
+      cria(svg, "text", { x: X0 - 16, y: y + 48, "text-anchor": "end", "font-size": 25, "font-weight": 700, fill: "currentColor" }, nome);
+      cria(svg, "rect", { x: X0, y, width: L * v / 100, height: 76, fill: "var(--pessoa)" });
+      cria(svg, "rect", { x: X0 + L * v / 100, y, width: L * (100 - v) / 100, height: 76, fill: "var(--linha)" });
+      if (v > 11) cria(svg, "text", { x: X0 + 14, y: y + 47, "font-size": 25, "font-weight": 800, fill: "var(--folha)" }, v + (v > 20 ? " voltaram" : ""));
+      if (v < 80) cria(svg, "text", { x: X0 + L - 14, y: y + 47, "text-anchor": "end", "font-size": 25, "font-weight": 700, fill: "currentColor" }, (100 - v) + " não");
+    });
+    cria(svg, "line", { x1: X0 + L * e / 100, x2: X0 + L * e / 100, y1: 8, y2: 218, stroke: "var(--ok)", "stroke-width": 6 });
+    $("#qui-av").textContent = a; $("#qui-bv").textContent = b; $("#qui-e").textContent = br(e, e % 1 ? 1 : 0) + " voltam"; $("#qui-x").textContent = br(x, 1); $("#qui-p").textContent = p < .001 ? "< 0,001" : br(p, 3);
+    $("#qui-fala").innerHTML = p < .05 ? "<strong class='ok'>Rejeita-se H0 a 5%.</strong> O observado está longe do esperado." : "<strong>Não se rejeita H0 a 5%.</strong> O observado está perto do que se esperaria sem efeito.";
+  }
+  raiz.querySelectorAll("input").forEach(x => x.addEventListener("input", desenhar));
+  desenhar();
+})();
+</script>
+```

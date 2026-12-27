@@ -1,0 +1,135 @@
+---
+title: "Várias explicações ao mesmo tempo"
+subtitle: "É a bandeira ou é o lugar?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/varias-explicacoes.jpg
+  data-background-size: cover
+capitulo: 17
+ideias:
+  - comparar dentro do mesmo grupo
+  - regressão múltipla
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/varias-explicacoes.jpg){.capa fig-alt="Três caminhos de cores diferentes chegam à mesma barra."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/varias-explicacoes.html){.botao}
+:::
+
+## Para que serve este aprofundamento
+
+A [reta](relacao.qmd) explica um resultado com **uma** variável. Mas o preço de um posto depende da bandeira, da cidade, da estrada...
+
+::: {.destaque}
+Leia se o seu projeto tem **mais de uma explicação possível** para o mesmo resultado.
+:::
+
+## Posto de rede cobra mais?  {.pergunta background-color="#101a33"}
+
+Nos 236 postos do Maranhão, os de rede cobram, em média, **1 centavo** a mais que os de bandeira branca. Então a marca não muda o preço?
+
+<details>
+<summary>Abrir a resposta</summary>
+
+Ainda não dá para dizer. Os dois tipos de posto não ficam nos **mesmos lugares**, e o lugar muda muito o preço.
+
+</details>
+
+## Compare dentro do mesmo lugar
+
+| Preço médio | Bandeira branca | De rede | Diferença |
+|---|---|---|---|
+| **Na Ilha** | R\$ 5,68 | R\$ 5,73 | **5 centavos** |
+| **No interior** | R\$ 6,29 | R\$ 6,34 | **5 centavos** |
+| **Tudo junto** | R\$ 5,97 | R\$ 5,98 | **1 centavo** |
+
+Em cada lugar, a rede cobra 5 centavos a mais. Ao juntar, quase tudo some: 59% dos postos de rede estão na Ilha, onde é mais barato, contra 52% dos de bandeira branca.
+
+::: {.fonte}
+236 postos, 2025. Ilha: São Luís e São José de Ribamar. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Experimente: mude só o lugar
+
+Dentro de cada lugar, a rede cobra **sempre 5 centavos a mais**. Mude apenas onde os postos de rede ficam.
+
+{{< include _varias-lugar.qmd >}}
+
+## O nome: regressão múltipla
+
+::: {.destaque}
+**Regressão múltipla** explica um resultado com duas ou mais variáveis. Cada número diz quanto o resultado muda com **aquela** variável, entre casos **iguais nas outras** (adaptado de FÁVERO; BELFIORE, 2017).
+:::
+
+$$\text{preço} = 5{,}68 + 0{,}05 \times \text{rede} + 0{,}61 \times \text{interior}$$
+
+"Rede" e "interior" valem 1 para sim e 0 para não. Um posto **de rede no interior**: 5,68 + 0,05 + 0,61 = **R\$ 6,34**.
+
+::: {.fonte}
+236 postos, 2025. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Como se lê o resultado
+
+| Variável | Quanto muda | Valor-p | Leitura |
+|---|---|---|---|
+| **Rede** | + 5 centavos | 0,08 | Entre postos do mesmo lugar, a diferença ainda pode ser acaso |
+| **Interior** | + 61 centavos | < 0,001 | Entre postos do mesmo tipo, o lugar pesa muito |
+
+**R² = 0,66:** as duas juntas explicam 66% da variação dos preços.
+
+::: {.destaque .decisao}
+**Na gestão:** para abastecer mais barato, escolha primeiro **onde**, e só depois a bandeira.
+:::
+
+::: {.fonte}
+Fonte: ANP (2025). Elaboração própria.
+:::
+
+## Atenção: "iguais nas outras" só vale para o que entrou
+
+::: {.versus}
+::: {.lado-ok}
+**O que se pode dizer**
+
+"Entre postos do mesmo lugar, os de rede cobram 5 centavos a mais (*p* = 0,08)."
+:::
+::: {.lado-risco}
+**O que não se pode dizer**
+
+"A marca **causa** 5 centavos." O aluguel do ponto e o movimento da avenida ficaram de fora da conta.
+:::
+:::
+
+::: {.destaque .atencao}
+**Não coloque tudo.** Variáveis demais em poucos casos acham padrão no acaso. Uma regra prática é ter ao menos 10 a 20 casos para cada variável, e escolher cada uma por um motivo.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. Quem faz hora extra ganha mais e também tem mais tempo de casa. Como separar as duas explicações?
+2. salário = 1.800 + 90 × anos de casa + 400 × chefia. Quanto ganha um chefe com 10 anos de casa?
+3. Com 30 empresas, cabem 12 variáveis no modelo?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. Compare pessoas com o **mesmo tempo de casa**. É o que a regressão múltipla faz.
+2. 1.800 + 900 + 400 = **R\$ 3.100**.
+3. **Não.** Com 30 casos, fique em duas ou três, escolhidas pelo seu problema.
+
+</details>
+
+Quando o resultado é de sim ou não, use a [regressão logística](prever-saida.qmd).
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+
+FÁVERO, Luiz Paulo; BELFIORE, Patrícia. **Manual de análise de dados**: estatística e modelagem multivariada com Excel, SPSS e Stata. Rio de Janeiro: Elsevier, 2017.
+:::

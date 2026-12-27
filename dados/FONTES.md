@@ -451,6 +451,23 @@ preparado.
 O notebook carrega o arquivo tentando, em ordem: caminho local, URL *raw* deste repositório e
 *upload* manual — de modo que roda no Colab sem nenhum preparo.
 
+### 3.10 Bases derivadas, usadas no livro
+
+São geradas por `python dados/gerar_bases_do_livro.py`, a partir dos arquivos oficiais acima. Não as
+edite à mão.
+
+| Arquivo | Linhas | O que é cada linha | Origem |
+|---|---|---|---|
+| `rede_12_lojas.csv` | 12 | Uma loja | **Fictícia.** Base pequena, criada para o livro |
+| `postos_gasolina_ma_2025.csv` | 236 | Um posto, com o preço médio da gasolina comum em 2025 | `anp_precos_revenda_ma_2025.csv` |
+| `amostra_30_postos.csv` | 30 | Um posto sorteado entre os 236, com semente fixa | `postos_gasolina_ma_2025.csv` |
+| `gasolina_etanol_148_postos.csv` | 148 | Um posto que vende os dois combustíveis, com o preço médio de cada um | `anp_precos_revenda_ma_2025.csv` |
+| `cvm_receita_2024.csv` | 449 | Uma companhia aberta, com receita e lucro em bilhões de reais | `cvm_dre_2024.csv` |
+
+**Coleta não é posto.** Na base da ANP, cada linha é uma coleta de preço, e o mesmo posto aparece várias
+vezes. O livro usa sempre o preço médio de cada posto. Por isso a gasolina custa em média R$ 5,97, e
+não os R$ 6,13 que se obtêm com a média das 4.816 coletas, usada no material anterior.
+
 ## 4. Fontes consultadas e não usadas, com o motivo
 
 Registrar o que não entrou é parte do material: mostra ao estudante que escolher fonte é um

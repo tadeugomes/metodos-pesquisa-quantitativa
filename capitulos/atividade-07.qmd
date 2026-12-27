@@ -1,0 +1,104 @@
+---
+title: "Atividade 7: raro ou comum?"
+subtitle: "Prática do capítulo O acaso tem forma"
+title-slide-attributes:
+  data-background-image: ../midia/capas/acaso.jpg
+  data-background-size: cover
+capitulo: 7
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/acaso.jpg){.capa fig-alt="Bolas caem por um tabuleiro de pinos e formam um morro."}
+
+[Apresentar esta atividade](../apresentacao/capitulos/atividade-07.html){.botao}
+[Ler o capítulo](acaso.qmd){.botao}
+:::
+
+## O que você vai testar
+
+| Ideia do capítulo | O que verá no Colab |
+|---|---|
+| Poucas repetições enganam | 10, 100 e 10.000 entregas |
+| A regra dos 68% e 95% | Mil pacotes de café |
+| O escore z compara com o grupo | O mesmo preço em duas cidades |
+| Casos fora do comum | Os postos mais distantes da sua cidade |
+
+::: {.destaque}
+Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+:::
+
+## Teste 1: quando a parte se firma
+
+Cada entrega tem 20% de chance de atrasar.
+
+::: {.destaque .decisao}
+**Preveja:** com 10 entregas, a parte de atrasos ficará perto de 20%? E com 10.000?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Com 10, o resultado muda muito de uma vez para outra. Com 10.000, fica entre 19% e 21% em quase todas.
+
+</details>
+
+## Teste 2: mil pacotes
+
+A máquina enche com média de 500 g e desvio de 10 g.
+
+::: {.destaque .decisao}
+**Preveja:** quantos dos mil pacotes ficarão entre 480 g e 520 g?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+Perto de **950**: é a faixa de dois desvios para cada lado. Os outros 50 não são defeito; são o acaso de uma máquina regulada.
+
+</details>
+
+## Teste 3: o mesmo preço em duas cidades
+
+::: {.destaque .decisao}
+**Preveja:** R\$ 5,95 tem escore z positivo ou negativo em São Luís? E em Imperatriz?
+:::
+
+<details>
+<summary>Confira depois de executar</summary>
+
+**+1,9** em São Luís e **−1,2** em Imperatriz. O preço é o mesmo; muda o grupo.
+
+</details>
+
+## Teste 4: a sua cidade
+
+Escolha uma cidade. A célula lista os três postos mais distantes da média dela.
+
+::: {.destaque .decisao}
+**Preveja:** haverá algum posto a mais de dois desvios?
+:::
+
+Depois escreva a frase: a cidade, o preço do posto, o escore z e o que você verificaria antes de chamar o preço de abusivo.
+
+## Entrega
+
+::: {.lado}
+::: {}
+1. As quatro previsões e os quatro resultados preenchidos.
+2. A frase do teste 4.
+3. A **decisão**: parar a máquina por causa de um pacote com z = −3? Por quê?
+
+::: {.destaque .conferido}
+**Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.
+:::
+:::
+::: {}
+![](../midia/icones/escudo.png){alt=""}
+:::
+:::
+
+## Referências
+
+::: {.referencias}
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). **Série histórica de preços de combustíveis**. Brasília, DF: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis>. Acesso em: 28 set. 2026.
+:::

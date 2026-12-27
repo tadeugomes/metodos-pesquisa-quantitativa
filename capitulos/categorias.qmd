@@ -1,0 +1,343 @@
+---
+title: "Comparar contagens e escolher o teste"
+subtitle: "O padrão da tabela é acaso?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/categorias.jpg
+  data-background-size: cover
+capitulo: 12
+ideias:
+  - contagem esperada e qui-quadrado
+  - erros tipo I e tipo II
+  - que teste para que pergunta
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/categorias.jpg){.capa fig-alt="Uma tabela de blocos coloridos com alturas diferentes."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/categorias.html){.botao}
+[Atividade prática](atividade-12.qmd){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa a **tabela de frequência** e o **valor-p**. Responda sem consultar.
+
+1. "Voltou" ou "não voltou" é uma variável de que tipo?
+2. Dá para calcular a média dela?
+3. Um *p* de 0,005 é menor que α = 5%. O que se decide?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Nominal.**
+2. **Não.** Conta-se quantos há em cada categoria.
+3. **Rejeita-se H0.** O acaso raramente faria isso.
+
+</details>
+
+## O cupom traz o cliente de volta? {#categorias-caso}
+
+Uma loja sorteou 100 clientes para receber um cupom. Outros 100 não receberam nada. Um mês depois:
+
+| | Voltou | Não voltou | Total |
+|---|---|---|---|
+| **Com cupom** | **60** | 40 | 100 |
+| **Sem cupom** | **40** | 60 | 100 |
+| Total | 100 | 100 | 200 |
+
+::: {.destaque .decisao}
+O cupom custa R\$ 20 por cliente. **A diferença veio do cupom ou do sorteio?**
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## E se o cupom não fizesse nada?  {.pergunta background-color="#101a33"}
+
+Dos 200 clientes, 100 voltaram. Se o cupom não muda nada, quantos dos 100 **com** cupom você esperaria ver de volta?
+
+::: {.cartoes}
+::: {}
+**40**
+:::
+::: {.c-ok}
+**50**
+:::
+::: {}
+**60**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**50.** No total, metade voltou. Sem efeito, metade de cada grupo voltaria. Esse número, que ninguém observou, é a régua do teste.
+
+</details>
+
+## O nome: contagem esperada
+
+::: {.destaque}
+**Contagem esperada** é a que cada célula teria se as duas variáveis não tivessem relação: total da linha × total da coluna ÷ total geral (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+| | Voltou | Não voltou |
+|---|---|---|
+| **Com cupom** | viu-se 60, esperava-se **50** | viu-se 40, esperava-se **50** |
+| **Sem cupom** | viu-se 40, esperava-se **50** | viu-se 60, esperava-se **50** |
+
+A conta de uma célula: 100 × 100 ÷ 200 = **50**.
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Quanto o visto se afasta do esperado
+
+| Passo | Uma célula | Na fórmula |
+|---|---|---|
+| 1. Observado menos esperado | 60 − 50 = 10 | $O - E$ |
+| 2. Eleve ao quadrado | 10² = 100 | $(O - E)^2$ |
+| 3. Divida pelo esperado | 100 ÷ 50 = 2 | $\div\ E$ |
+| 4. Some as quatro células | 2 + 2 + 2 + 2 = **8** | $\sum$ |
+
+$$\chi^2 = \sum \frac{(O - E)^2}{E}$$
+
+::: {.destaque}
+**Qui-quadrado** (χ²) mede a distância entre a tabela observada e a esperada sem relação (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013). Zero: iguais. Aqui, 8, com *p* = **0,005**: rejeita-se H0.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Experimente: quanto precisa mudar?
+
+Aproxime os dois grupos. **A partir de que diferença o teste deixa de rejeitar?**
+
+{{< include _categorias-quadro.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Com 57 contra 43, o teste ainda rejeita (*p* = 0,048). Com 56 contra 44, não (*p* = 0,09). Um cliente em cada grupo mudou a decisão: **o número perto da linha merece cautela**, dos dois lados.
+
+</details>
+
+## No mundo real: empresa maior dá lucro?
+
+São 449 companhias abertas, divididas pela receita mediana:
+
+| | Teve lucro | Não teve | Parte com lucro |
+|---|---|---|---|
+| **Menores** (225) | 139 | 86 | **62%** |
+| **Maiores** (224) | 179 | 45 | **80%** |
+
+χ² = 17,9; *p* < 0,001. A diferença, de **18 pontos**, dificilmente é acaso.
+
+::: {.destaque .decisao}
+**Na gestão:** para quem empresta, o porte é um sinal a olhar. Mas uma em cada cinco das maiores não teve lucro: o porte não substitui a análise do balanço.
+:::
+
+::: {.fonte}
+Fonte: CVM (2025). Elaboração própria.
+:::
+
+## Atenção: conte casos, não porcentagens
+
+| | Com cupom | Sem cupom | χ² | *p* |
+|---|---|---|---|---|
+| 100 em cada grupo | 60% | 40% | 8,0 | **0,005** |
+| **10** em cada grupo | 60% | 40% | 0,8 | **0,37** |
+
+::: {.destaque .atencao}
+**Mecanismo do erro:** quem põe 60 e 40 na conta, sem dizer de quantos, faz uma amostra de 10 passar por uma de 100. O teste usa **contagens**.
+:::
+
+::: {.destaque .decisao}
+**A regra do 5:** se alguma contagem **esperada** for menor que 5, junte categorias antes de testar.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Regra adaptada de Anderson, Sweeney e Williams (2013).
+:::
+
+## Todo teste pode errar  {.pergunta background-color="#101a33"}
+
+O alarme de incêndio de um depósito pode falhar de dois jeitos. Qual custa mais caro?
+
+::: {.cartoes}
+::: {}
+![](../midia/icones/alerta.png){alt=""}
+
+**Tocar sem fogo**
+:::
+::: {}
+![](../midia/icones/produto.png){alt=""}
+
+**Haver fogo e não tocar**
+:::
+::: {}
+![](../midia/icones/balanca.png){alt=""}
+
+**Depende do que se perde**
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Depende.** Num hospital, não tocar é pior. Numa fábrica que para a cada alarme, tocar à toa toda semana também custa, e ninguém mais sai do lugar. O pesquisador escolhe qual erro quer evitar mais.
+
+</details>
+
+## Os nomes: erro tipo I e erro tipo II
+
+| | O cupom **não** funciona | O cupom **funciona** |
+|---|---|---|
+| **O teste rejeita H0** | **Erro tipo I**: alarme falso | Acerto |
+| **O teste não rejeita H0** | Acerto | **Erro tipo II**: efeito perdido |
+| O que o erro custa | Pagar cupom à toa | Abandonar o que traria clientes |
+
+::: {.destaque}
+**Erro tipo I** é rejeitar uma hipótese nula verdadeira. **Erro tipo II** é não rejeitar uma falsa (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+:::
+
+O α é a chance do tipo I que você aceita. A chance de perceber um efeito que existe se chama **poder** do teste.
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).
+:::
+
+## Experimente: repita a pesquisa cem vezes
+
+{{< include _categorias-erros.qmd >}}
+
+<details>
+<summary>O que observar</summary>
+
+Quando o cupom **não faz nada**, perto de 5 em 100 dão alarme falso. Quando traz **10 pontos** e há 100 clientes por grupo, **7 em cada 10** pesquisas não percebem. Com 400 clientes, perto de 2 em cada 10. **Exigir 1%** reduz o alarme falso e aumenta o efeito perdido.
+
+</details>
+
+## Que teste para que pergunta
+
+::: {.fluxo}
+::: {}
+**1. O que você mede?**
+
+Quantidade ou categoria?
+:::
+::: {}
+**2. O que você compara?**
+
+Grupos ou outra quantidade?
+:::
+::: {.c-ok}
+**3. O teste sai daí**
+:::
+:::
+
+| O que você mede | O que compara | Exemplo | Use |
+|---|---|---|---|
+| Categoria | Categorias | Voltou × recebeu cupom | **Qui-quadrado** |
+| Quantidade | 2 grupos | Preço × bandeira | **Teste t** |
+| Quantidade | Quantidade | Venda × anúncio | [O próximo capítulo](relacao.qmd) |
+| Quantidade | 3 grupos ou mais | Preço × cidade | [ANOVA](escolher-teste.qmd) |
+
+::: {.destaque}
+Você já sabe responder às duas perguntas: são os **tipos de variável** do capítulo 2.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Para reconhecer: quando o teste t não serve
+
+Você não precisa calcular estes testes agora. Precisa saber que **existem** e quando pedir ajuda.
+
+| Situação | Teste | Uma saída, já lida |
+|---|---|---|
+| Três grupos ou mais | ANOVA | Preço em dez cidades, *p* < 0,001: **pelo menos uma** difere |
+| O mesmo caso, medido duas vezes | Teste t pareado | No mesmo posto, a gasolina custa **R\$ 1,14** a mais que o etanol |
+| Poucos casos e ponta longa | Testes de posição | Mann-Whitney compara a **posição na fila**, e não o valor |
+
+::: {.destaque}
+Se o seu projeto cair num destes casos, siga para [mais testes](escolher-teste.qmd).
+:::
+
+::: {.fonte}
+Dez cidades: 235 postos. Gasolina e etanol: 148 postos. Fonte: ANP (2025). Elaboração própria.
+:::
+
+## A frase que vai para o relatório
+
+::: {.versus}
+::: {.lado-risco}
+**Sem o quanto**
+
+"Há associação significativa entre cupom e retorno."
+:::
+::: {.lado-ok}
+**As duas porcentagens e o teste**
+
+"Voltaram 60% dos 100 clientes sorteados para o cupom e 40% dos 100 sem cupom: 20 pontos a mais (χ² = 8,0; p = 0,005)."
+:::
+:::
+
+::: {.destaque .atencao}
+**O que a frase não diz:** que o cupom dá lucro. Dos 60 que voltaram, uns 40 voltariam sem ele. São 100 cupons para trazer 20 clientes: **R\$ 100 por cliente a mais**.
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. São 200 clientes: 80 reclamaram. Sem relação com a loja, quantas reclamações você espera na loja A, que atendeu 50?
+2. Um banco aprova crédito para quem não vai pagar, porque o teste não acusou o risco. H0: "o cliente é bom pagador". Que erro é?
+3. Para saber se o salário difere entre homens e mulheres, que teste usar?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **20.** A conta: 50 × 80 ÷ 200.
+2. **Tipo II**: H0 era falsa e não foi rejeitada.
+3. **Teste t.** Salário é quantidade; são dois grupos.
+
+</details>
+
+Errou alguma? Volte ao [quadro dos erros](#os-nomes-erro-tipo-i-e-erro-tipo-ii).
+
+## Agora é com você
+
+Na [atividade prática](atividade-12.qmd), você cruza porte e lucro e descobre quantos clientes a pesquisa do cupom precisava ouvir.
+
+**No seu projeto:** diga que teste a sua pergunta pede e por quê.
+
+::: {.destaque}
+**Critério:** a justificativa cita o tipo de cada variável e o número de grupos. Se for qui-quadrado, nenhuma contagem esperada é menor que 5.
+:::
+
+**A seguir:** falta a última pergunta. Quando uma quantidade sobe, [a outra sobe junto](relacao.qmd)?
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| **Contagem esperada** | A que se teria se as variáveis não tivessem relação |
+| **Qui-quadrado (χ²)** | A distância entre a tabela observada e a esperada |
+| **Erro tipo I** | Alarme falso: rejeitar H0 verdadeira |
+| **Erro tipo II** | Efeito perdido: não rejeitar H0 falsa |
+| Poder | A chance de perceber um efeito que existe |
+
+## Referências
+
+::: {.referencias}
+ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. **Estatística aplicada à administração e economia**. 3. ed. São Paulo: Cengage Learning, 2013.
+
+COMISSÃO DE VALORES MOBILIÁRIOS (CVM). **Demonstrações financeiras padronizadas (DFP) 2024**. Rio de Janeiro: CVM, 2025. Disponível em: <https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp>. Acesso em: 28 set. 2026.
+:::

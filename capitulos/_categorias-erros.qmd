@@ -1,0 +1,44 @@
+```{=html}
+<div class="sim" id="erro-sim" data-prevent-swipe>
+  <div class="sim-modos">
+    <label>O cupom, na verdade: <select id="erro-d"><option value="0">não faz nada</option><option value="10" selected>traz 10 pontos a mais</option><option value="20">traz 20 pontos a mais</option></select></label>
+    <label>Clientes por grupo: <select id="erro-n"><option>50</option><option selected>100</option><option>400</option></select></label>
+    <label>α: <select id="erro-a"><option value="3.841" selected>5%</option><option value="6.635">1%</option></select></label>
+    <button type="button" class="pessoa-b" id="erro-vai">Repetir cem pesquisas</button>
+  </div>
+  <div class="rolo"><svg id="erro-svg" viewBox="0 0 1100 210" role="img" aria-label="Cem quadrados, um por pesquisa; os errados em vermelho"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">acertaram<b id="erro-ok"></b></div><div class="n-risco"><span id="erro-nome"></span><b id="erro-x"></b></div></div>
+  <p class="sim-fala" id="erro-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Cada quadrado é uma pesquisa completa, com clientes novos. Sem cupom, 40% voltam. Simulação. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("erro-sim"), $ = s => raiz.querySelector(s), svg = $("#erro-svg"), { cria, limpar } = Sim;
+  let res = null;
+  const conta = (n, p) => { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; };
+  function desenhar() {
+    const semEfeito = $("#erro-d").value === "0"; limpar(svg); let erros = 0;
+    for (let i = 0; i < 100; i++) {
+      const errou = res && res[i] === semEfeito; if (errou) erros++;
+      const x = 60 + (i % 25) * 39.5, y = 8 + Math.floor(i / 25) * 49;
+      cria(svg, "rect", { x, y, width: 34, height: 42, rx: 6, fill: !res ? "var(--linha)" : errou ? "var(--risco)" : "var(--ok)" });
+      if (res) cria(svg, "text", { x: x + 17, y: y + 30, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "var(--folha)" }, errou ? "✕" : "✓");
+    }
+    $("#erro-nome").textContent = semEfeito ? "alarmes falsos (tipo I)" : "efeitos perdidos (tipo II)";
+    $("#erro-ok").textContent = res ? 100 - erros : "–"; $("#erro-x").textContent = res ? erros : "–";
+    $("#erro-fala").textContent = !res ? "Aposte: quantas das cem pesquisas vão errar?"
+      : semEfeito ? "O cupom não faz nada, e estas pesquisas anunciaram um efeito." : "O cupom funciona, e estas pesquisas não perceberam.";
+  }
+  $("#erro-vai").addEventListener("click", () => {
+    const d = +$("#erro-d").value / 100, n = +$("#erro-n").value, corte = +$("#erro-a").value;
+    res = Array.from({ length: 100 }, () => {
+      const a = conta(n, .4 + d), b = conta(n, .4), m = (a + b) / 2 / n;
+      return n * ((a / n - m) ** 2 + (b / n - m) ** 2) / (m * (1 - m)) > corte;
+    });
+    desenhar();
+  });
+  raiz.querySelectorAll("select").forEach(s => s.addEventListener("input", () => { res = null; desenhar(); }));
+  desenhar();
+})();
+</script>
+```

@@ -1,0 +1,154 @@
+```{=html}
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Gráfico">
+<svg viewBox="0 0 1100 296" role="img" aria-label="Preço médio da gasolina em cada posto, em São Luís e em Imperatriz. Em Imperatriz os preços estão mais espalhados." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
+<rect x="351.8" y="10" width="116.6" height="104" rx="8" fill="var(--distancia)" opacity=".2"/>
+<line x1="210" x2="1070" y1="114" y2="114" stroke="var(--linha)" stroke-width="3"/>
+<line x1="410.1" x2="410.1" y1="10" y2="114" stroke="var(--ok)" stroke-width="4"/>
+<text x="0" y="42" font-size="27" font-weight="800">São Luís</text>
+<text x="0" y="72" font-size="22" fill="var(--ok)" font-weight="700">média 5,72</text>
+<text x="0" y="100" font-size="22" fill="var(--distancia)" font-weight="700">desvio 0,12</text>
+<circle cx="248.2" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="315.1" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="315.1" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="315.1" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="324.7" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="324.7" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="324.7" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="334.2" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="353.3" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="353.3" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="353.3" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="362.9" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="362.9" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="362.9" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="362.9" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="362.9" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="51.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="372.4" cy="42.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="51.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="42.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="33.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="23.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="382.0" cy="14.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="391.6" cy="51.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="51.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="42.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="33.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="23.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="401.1" cy="14.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="410.7" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="410.7" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="410.7" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="410.7" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="410.7" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="420.2" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="420.2" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="420.2" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="420.2" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="420.2" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="420.2" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="51.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="42.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="33.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="429.8" cy="23.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="439.3" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="439.3" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="439.3" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="439.3" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="439.3" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="60.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="448.9" cy="51.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="458.4" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="458.4" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="468.0" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="468.0" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="468.0" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="468.0" cy="79.0" r="4.4" fill="var(--maquina)"/>
+<circle cx="468.0" cy="69.8" r="4.4" fill="var(--maquina)"/>
+<circle cx="477.6" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="487.1" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="487.1" cy="97.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="487.1" cy="88.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="496.7" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="525.3" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="611.3" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="716.4" cy="106.6" r="4.4" fill="var(--maquina)"/>
+<rect x="555.6" y="138" width="313.8" height="104" rx="8" fill="var(--distancia)" opacity=".2"/>
+<line x1="210" x2="1070" y1="242" y2="242" stroke="var(--linha)" stroke-width="3"/>
+<line x1="712.5" x2="712.5" y1="138" y2="242" stroke="var(--ok)" stroke-width="4"/>
+<text x="0" y="170" font-size="27" font-weight="800">Imperatriz</text>
+<text x="0" y="200" font-size="22" fill="var(--ok)" font-weight="700">média 6,35</text>
+<text x="0" y="228" font-size="22" fill="var(--distancia)" font-weight="700">desvio 0,33</text>
+<circle cx="515.8" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="515.8" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="544.4" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="544.4" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="544.4" cy="216.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="601.8" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="601.8" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="630.4" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="640.0" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="649.6" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="659.1" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="659.1" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="659.1" cy="216.2" r="4.4" fill="var(--maquina)"/>
+<circle cx="668.7" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="678.2" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="697.3" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="697.3" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="706.9" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="716.4" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="726.0" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="726.0" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<circle cx="878.9" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="926.7" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="1003.1" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="1012.7" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="1022.2" cy="234.6" r="4.4" fill="var(--maquina)"/>
+<circle cx="1022.2" cy="225.4" r="4.4" fill="var(--maquina)"/>
+<text x="257.8" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">5,40</text>
+<text x="353.3" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">5,60</text>
+<text x="448.9" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">5,80</text>
+<text x="544.4" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,00</text>
+<text x="640.0" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,20</text>
+<text x="735.6" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,40</text>
+<text x="831.1" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,60</text>
+<text x="926.7" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">6,80</text>
+<text x="1022.2" y="282" text-anchor="middle" font-size="22" fill="var(--fraco)">7,00</text>
+</svg></div>
+```

@@ -1,0 +1,270 @@
+---
+title: "O questionário: perguntar sem empurrar a resposta"
+subtitle: "A pergunta mede o que você queria medir?"
+title-slide-attributes:
+  data-background-image: ../midia/capas/questionario.jpg
+  data-background-size: cover
+capitulo: 7
+---
+
+::: {.content-visible unless-format="revealjs"}
+![](../midia/capas/questionario.jpg){.capa fig-alt="Uma folha de questionário com respostas marcadas e três balões de fala."}
+
+[Apresentar este capítulo](../apresentacao/capitulos/questionario.html){.botao}
+:::
+
+## Antes de começar  {.pergunta background-color="#101a33"}
+
+Este capítulo usa os **tipos de variável** e a **matriz de amarração**. Responda sem consultar.
+
+1. Uma avaliação de "ruim" a "ótimo" é uma variável de que tipo?
+2. O que liga uma pergunta do questionário ao problema de pesquisa?
+3. Quando é preciso coletar dado primário?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Ordinal.**
+2. **A matriz de amarração**: cada pergunta mede uma variável, que serve a um objetivo.
+3. Quando nenhuma base responde à pergunta, como saber **por que** alguém agiu.
+
+</details>
+
+## 96% de clientes satisfeitos {#questionario-caso}
+
+Uma loja perguntou, no caixa, com o atendente ao lado:
+
+> "Você concorda que o nosso atendimento rápido e cordial melhorou neste ano?"
+
+De 500 clientes, 480 responderam "sim".
+
+::: {.destaque .decisao}
+O gerente quer pôr o número na vitrine. **O que 96% está medindo?**
+:::
+
+::: {.fonte}
+Fonte: caso fictício. Elaboração própria.
+:::
+
+## Quantos defeitos há na pergunta?  {.pergunta background-color="#101a33"}
+
+::: {.cartoes}
+::: {}
+**Nenhum**
+
+A pergunta é clara
+:::
+::: {}
+**Um**
+
+Ela é longa
+:::
+::: {.c-ok}
+**Três ou mais**
+
+E o lugar também atrapalha
+:::
+:::
+
+<details>
+<summary>Abrir a resposta</summary>
+
+**Três na frase:** "você concorda" sugere a resposta; "rápido **e** cordial" são duas perguntas; "melhorou" supõe que a pessoa comprou ali no ano anterior. **E um na situação:** com o atendente olhando, discordar constrange. Os 96% medem, em parte, educação.
+
+</details>
+
+## O nome: viés
+
+::: {.destaque}
+**Viés** é o erro que empurra o resultado sempre para o mesmo lado (adaptado de COOPER; SCHINDLER, 2016).
+:::
+
+| De onde vem | O que acontece | Como reduzir |
+|---|---|---|
+| **Da pergunta** | A redação sugere a resposta | Escreva neutro e teste antes |
+| **De quem falta** | Só responde quem amou ou odiou | Insista com quem faltou |
+| **Da lista** | Parte das pessoas nem poderia ser chamada | Diga quem ficou de fora |
+
+::: {.destaque .atencao}
+**Mais respostas não consertam viés.** Com 5.000 clientes e a mesma pergunta, o número sai errado do mesmo jeito, com mais cara de verdade.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Cooper e Schindler (2016).
+:::
+
+## Seis defeitos e o conserto
+
+| Defeito | Com defeito | Consertada |
+|---|---|---|
+| **Sugere** | "Você concorda que melhorou?" | "Comparado ao ano passado, o serviço está pior, igual ou melhor?" |
+| **Pergunta duas coisas** | "Foi rápido e cordial?" | Uma pergunta para cada |
+| **Usa jargão** | "Qual o seu *churn*?" | "Quantos clientes deixaram de comprar no mês?" |
+| **Não diz o período** | "Compra muito a prazo?" | "Nos últimos 30 dias, quantas compras fez a prazo?" |
+| **Opções se repetem** | "1 a 5; 5 a 10" | "1 a 4; 5 a 9; 10 ou mais" |
+| **Nega duas vezes** | "Não acha que não atrasa?" | "O fornecedor entrega no prazo?" |
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Babbie (1999).
+:::
+
+## Experimente: conserte a pergunta
+
+Descubra o defeito de cada pergunta e veja como fica a versão corrigida.
+
+{{< include _questionario-defeitos.qmd >}}
+
+## A escala Likert
+
+::: {.destaque}
+**Escala Likert** é um conjunto de afirmações sobre o mesmo assunto, respondidas em graus de concordância (adaptado de HAIR JR. *et al.*, 2005).
+:::
+
+| Sobre o fornecedor | Discordo totalmente | Discordo | Nem um nem outro | Concordo | Concordo totalmente |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Cumpre prazo | 1 | 2 | 3 | 4 | 5 |
+| É gentil | 1 | 2 | 3 | 4 | 5 |
+| **Erra muito** | 1 | 2 | 3 | 4 | 5 |
+
+A terceira está **invertida**: concordar é ruim. Ela revela quem marca sem ler. Antes de somar, troque 5 por 1 e 4 por 2, e vice-versa.
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## Atenção: de que tipo é a resposta?
+
+::: {.versus}
+::: {}
+**Uma afirmação sozinha**
+
+É **ordinal**. Mostre a porcentagem de cada resposta, ou a mediana.
+:::
+::: {.lado-violeta}
+**A média de várias afirmações**
+
+Costuma ser tratada como **quantitativa**. É uma convenção: escreva no relatório que você a adotou.
+:::
+:::
+
+::: {.destaque .decisao}
+**Na gestão:** "62% concordam que entregamos no prazo" diz mais que "nota 3,6 no prazo". Com a porcentagem, dá para saber quantos clientes procurar.
+:::
+
+**Para reconhecer:** antes de juntar afirmações numa nota só, confere-se se elas medem a mesma coisa. A conta mais comum é o **alfa de Cronbach**, em [medir bem](medir-bem.qmd).
+
+::: {.fonte}
+Fonte: Elaboração própria.
+:::
+
+## A ordem do questionário
+
+::: {.fluxo}
+::: {}
+![](../midia/icones/contrato.png){alt=""}
+
+**1. Consentimento**
+
+Quem pesquisa, para quê e o aceite
+:::
+::: {}
+![](../midia/icones/bolha.png){alt=""}
+
+**2. Perguntas fáceis**
+
+Hábitos e fatos
+:::
+::: {.c-pessoa}
+![](../midia/icones/alvo.png){alt=""}
+
+**3. O assunto central**
+
+Uma parte para cada tema
+:::
+::: {.c-ok}
+![](../midia/icones/pessoa.png){alt=""}
+
+**4. Quem responde**
+
+Faixa de idade, cargo, setor
+:::
+:::
+
+::: {.destaque}
+**A regra de ouro:** cada pergunta mede uma variável da sua matriz. Se você não sabe que tabela ela vai preencher, corte.
+:::
+
+::: {.destaque .decisao}
+**Teste antes** com cinco pessoas parecidas com as que vão responder. Quem escreveu a pergunta não vê a ambiguidade; quem responde, sim.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir de Babbie (1999).
+:::
+
+## Antes da primeira pergunta: o consentimento
+
+O termo de consentimento (TCLE) informa a pessoa, que então **aceita ou não**:
+
+| O termo informa | Exemplo |
+|---|---|
+| Quem pesquisa e para quê | "Pesquisa do curso de Administração sobre atendimento" |
+| O que se pede | "Responder a 12 perguntas" |
+| O risco | "Você pode se sentir desconfortável ao avaliar o chefe" |
+| O sigilo | "Os resultados serão divulgados só em conjunto" |
+| A liberdade | "Você pode parar quando quiser, sem prejuízo" |
+
+::: {.destaque .atencao}
+Peça **só o que vai usar**. Se a análise não usa o CPF, ele não entra no formulário. Pesquisas com pessoas podem precisar de aprovação do Comitê de Ética.
+:::
+
+::: {.fonte}
+Fonte: Elaboração própria, a partir da Resolução nº 510 (BRASIL, 2016) e da Lei nº 13.709 (BRASIL, 2018).
+:::
+
+## Posso seguir?  {.pergunta background-color="#101a33"}
+
+1. "O preço e a qualidade estão bons?" Qual é o defeito?
+2. Uma pesquisa de satisfação por e-mail teve 3% de resposta. O que preocupa mais?
+3. O seu projeto usa dados do IBGE. Precisa de questionário?
+
+<details>
+<summary>Abrir as respostas</summary>
+
+1. **Pergunta duas coisas.** Quem acha o preço ruim e a qualidade boa não tem como responder.
+2. **Quem falta.** Os 97% que não responderam podem pensar diferente.
+3. **Não.** Mas o consentimento e a proteção de dados voltam quando você entrevistar alguém, no TCC ou no trabalho.
+
+</details>
+
+**No seu projeto:** escreva três perguntas que você faria a um gestor para explicar o resultado que espera encontrar.
+
+::: {.destaque}
+**Critério:** cada pergunta mede uma variável, não sugere a resposta e diz o período.
+:::
+
+**A seguir:** mesmo com a pergunta perfeita, os resultados variam. Quanto dessa variação é puro [acaso](acaso.qmd)?
+
+## Palavras deste capítulo
+
+| Palavra | Significado |
+|---|---|
+| Viés | O erro que empurra o resultado sempre para o mesmo lado |
+| Escala Likert | Afirmações respondidas em graus de concordância |
+| Item invertido | Afirmação em que concordar é ruim; ela é recontada ao contrário |
+| Teste prévio | Aplicar o questionário a poucas pessoas antes da coleta |
+| TCLE | O termo que informa a pessoa e registra o aceite dela |
+
+## Referências
+
+::: {.referencias}
+BABBIE, Earl. **Métodos de pesquisas de survey**. Belo Horizonte: Editora UFMG, 1999.
+
+BRASIL. Conselho Nacional de Saúde. **Resolução nº 510, de 7 de abril de 2016**. Dispõe sobre as normas aplicáveis a pesquisas em Ciências Humanas e Sociais. Brasília, DF: CNS, 2016.
+
+BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018.
+
+COOPER, Donald R.; SCHINDLER, Pamela S. **Métodos de pesquisa em administração**. 12. ed. Porto Alegre: AMGH, 2016.
+
+HAIR JR., Joseph F. *et al.* **Fundamentos de métodos de pesquisa em administração**. Porto Alegre: Bookman, 2005.
+:::

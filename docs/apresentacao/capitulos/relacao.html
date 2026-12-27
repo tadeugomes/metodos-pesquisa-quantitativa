@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.25">
+
+  <meta name="author" content="Tadeu Gomes Teixeira">
+  <title>Duas quantidades: correlação e reta</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <script>
+  // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
+  window.Sim = (function () {
+    const NS = "http://www.w3.org/2000/svg";
+    const br = (n, c = 0) => {
+      if (Math.abs(n) < 0.5 * 10 ** -c) n = 0;
+      return n.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c }).replace("-", "−");
+    };
+    const cria = (pai, nome, attrs = {}, frase) => {
+      const e = document.createElementNS(NS, nome);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (frase !== undefined) e.textContent = frase;
+      return pai.appendChild(e);
+    };
+    const limpar = e => { while (e.firstChild) e.firstChild.remove(); };
+    // sorteio com semente: a mesma semente dá sempre a mesma sequência
+    const sorteio = semente => () => {
+      semente = (semente + 0x6D2B79F5) | 0;
+      let t = Math.imul(semente ^ (semente >>> 15), 1 | semente);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const embaralhar = (v, acaso = Math.random) => {
+      v = v.slice();
+      for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(acaso() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+      return v;
+    };
+    const soma = v => v.reduce((s, x) => s + x, 0);
+    const media = v => soma(v) / v.length;
+    // resto = 0 divide por n (grupo inteiro); resto = 1 divide por n - 1 (amostra)
+    const desvio = (v, resto = 0) => { const m = media(v); return Math.sqrt(soma(v.map(x => (x - m) ** 2)) / (v.length - resto)); };
+    const quantil = (v, p) => {
+      const o = v.slice().sort((a, b) => a - b), i = (o.length - 1) * p, k = Math.floor(i);
+      return o[k] + (i - k) * ((o[k + 1] ?? o[k]) - o[k]);
+    };
+    const mediana = v => quantil(v, .5);
+    // área da curva normal à esquerda de z (Zelen e Severo; erro menor que 0,0000001)
+    const area = z => {
+      const t = 1 / (1 + .2316419 * Math.abs(z)), d = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+      const c = d * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+      return z > 0 ? 1 - c : c;
+    };
+    // valor-p, para os dois lados, da distribuição t com gl graus de liberdade (regra de Simpson)
+    const valorT = (t, gl) => {
+      t = Math.abs(t); if (gl > 2000) return 2 * (1 - area(t));
+      const f = x => (1 + x * x / gl) ** (-(gl + 1) / 2);
+      const integral = (a, b, n = 400) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
+      // toda a metade direita, com x = tan(u), para fechar em infinito
+      const g = u => { const c = Math.cos(u); return c < 1e-9 ? 0 : f(Math.tan(u)) / (c * c); };
+      const n = 2000, h = Math.PI / 2 / n; let m = g(0); for (let i = 1; i < n; i++) m += (i % 2 ? 4 : 2) * g(i * h); m *= h / 3;
+      return Math.max(0, 1 - integral(0, t) / m);
+    };
+    const ponto = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    // arrastar com mouse ou toque, e mover pelas setas: aoMover({x, y}) e aoTecla(dx, dy)
+    const arrastar = (svg, alvo, aoMover, aoTecla) => {
+      alvo.style.touchAction = "none"; alvo.style.cursor = "grab";
+      alvo.addEventListener("pointerdown", e => { alvo.setPointerCapture(e.pointerId); if (alvo.focus) alvo.focus({ preventScroll: true }); e.preventDefault(); });
+      alvo.addEventListener("pointermove", e => { if (alvo.hasPointerCapture(e.pointerId)) aoMover(ponto(svg, e)); });
+      if (aoTecla) alvo.addEventListener("keydown", e => {
+        const p = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+        if (p) { e.preventDefault(); aoTecla(p[0], p[1]); }
+      });
+    };
+    // eixo horizontal com marcas
+    const eixo = (g, X, marcas, y, casas = 0, tam = 22) => {
+      cria(g, "line", { x1: X(marcas[0]), x2: X(marcas[marcas.length - 1]), y1: y, y2: y, stroke: "var(--linha)", "stroke-width": 3 });
+      marcas.forEach(m => cria(g, "text", { x: X(m), y: y + tam + 5, "text-anchor": "middle", "font-size": tam, fill: "var(--fraco)" }, br(m, casas)));
+    };
+    // na apresentação, setas e espaço usados num simulador não trocam de tela
+    document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".sim").forEach(s =>
+      s.addEventListener("keydown", e => { if (/^(Arrow|Page| $|Home|End)/.test(e.key)) e.stopPropagation(); })));
+    // preço médio da gasolina em 2025 nos 236 postos: {cidade: [preços]}, gravado por ferramentas/figuras.py
+    const POSTOS = {"São Luís":[5.741,5.716,5.662,5.84,5.516,5.791,5.724,5.659,5.617,5.705,5.672,5.752,5.667,5.652,5.732,5.693,5.753,5.685,5.818,5.639,5.733,5.717,5.748,5.648,5.689,5.646,5.704,5.655,5.519,6.133,5.615,5.738,5.56,5.598,5.71,5.765,5.755,5.83,5.751,5.694,5.61,5.762,5.837,5.697,5.698,5.642,5.767,5.53,5.77,5.39,5.608,5.527,5.895,5.614,5.62,6.367,5.739,5.8,5.65,5.707,5.78,5.657,5.797,5.68,5.89,5.793,5.64,5.77,5.89,5.69,5.857,5.69,5.692,5.95,5.807,5.69,5.813,5.55,5.774,5.64,5.777,5.642,5.785,5.775,5.84,5.727,5.767,5.55,5.66,5.68,5.65,5.668,5.89,5.65,5.678,5.64,5.59,5.79,5.807,5.842,5.68],"São José de Ribamar":[5.645,5.682,5.659,5.801,5.733,5.689,5.72,5.677,5.695,5.716,5.604,5.705,5.639,5.581,5.842,5.584,5.759,5.51,5.594,5.582,5.59,5.662,5.644,5.59,5.59,5.5,5.59,5.59,5.75,5.545],"Imperatriz":[6.366,6.315,6.979,7.008,6.969,6.798,6.384,5.934,5.934,6.241,6.124,6.314,6.234,6.71,6.35,6.19,6.007,6.119,6.282,6.182,6.217,5.99,6.254,5.99,6.23,6.39,6.99],"Presidente Dutra":[6.032,6.084,6.286,6.129,6.132,6.35,6.058,6.201,5.905,6.259,6.236,6.203,6.205,6.183,6.217,6.219,6.268,5.922,6.007],"Barra do Corda":[6.194,6.236,6.566,6.23,6.285,6.253,5.979,6.268,6.241,6.274,6.178,6.289],"Balsas":[6.714,6.671,6.786,6.717,6.761,6.669,6.978,6.67,6.79,6.794,6.786],"Açailândia":[6.484,6.511,6.492,6.644,6.522,6.535,6.514,6.465,6.014,6.39],"Bacabal":[5.747,5.753,6.35,5.771,5.899,5.831,5.834,5.931,5.738],"Codó":[6.548,6.546,6.605,6.61,6.564,6.577,6.546,6.496],"Pinheiro":[6.181,6.434,6.106,6.046,6.163,6.106,6.092,6.13],"Amarante do Maranhão":[5.99]}; /*postos*/
+    return { POSTOS, br, cria, limpar, sorteio, embaralhar, soma, media, desvio, quantil, mediana, area, valorT, ponto, arrastar, eixo };
+  })();
+  </script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="../midia/capas/relacao.jpg" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title">Duas quantidades: correlação e reta</h1>
+  <p class="subtitle">Quando uma sobe, a outra sobe?</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Tadeu Gomes Teixeira 
+</div>
+</div>
+</div>
+
+</section>
+<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Antes de começar</h2>
+<p>Este capítulo usa a <strong>média</strong> e os <strong>quadrados das distâncias</strong>. Responda sem consultar.</p>
+<ol type="1">
+<li>Por que o desvio padrão eleva as distâncias ao quadrado?</li>
+<li>Lojas que anunciam mais vendem mais. O anúncio é a causa?</li>
+<li>Faturamento é categoria ou quantidade?</li>
+</ol>
+<details>
+<summary>
+Abrir as respostas
+</summary>
+<ol type="1">
+<li>Para que as distâncias para cima e para baixo <strong>não se cancelem</strong>.</li>
+<li><strong>Não se sabe.</strong> Pode ser o contrário, ou uma terceira coisa, como o porte.</li>
+<li><strong>Quantidade.</strong> Anúncio, em reais, também.</li>
+</ol>
+</details>
+</section>
+<section id="relacao-caso" class="slide level2">
+<h2>Quanto anunciar?</h2>
+<p>A rede tem 12 lojas. O diretor quer gastar <strong>R$ 8 mil</strong> por mês em anúncios numa loja nova.</p>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 318" role="img" aria-label="Doze lojas: quanto maior o anúncio, maior o faturamento. A loja nova anunciaria 8 mil." style="width:100%;height:auto;display:block" fill="currentColor">
+<line x1="90.0" y1="262.0" x2="1060.0" y2="262.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="270.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">0</text>
+<line x1="90.0" y1="178.0" x2="1060.0" y2="178.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="186.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">60</text>
+<line x1="90.0" y1="94.0" x2="1060.0" y2="94.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="102.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">120</text>
+<line x1="90.0" y1="10.0" x2="1060.0" y2="10.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="18.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">180</text>
+<text x="90.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">0</text>
+<text x="266.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">2</text>
+<text x="442.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">4</text>
+<text x="618.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">6</text>
+<text x="794.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">8</text>
+<text x="970.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">10</text>
+<text x="90.0" y="312.0" font-size="20" text-anchor="start" font-weight="400" fill="var(--fraco)">anúncios (horizontal) e faturamento (vertical)</text>
+<line x1="794.0" y1="20.0" x2="794.0" y2="262.0" stroke="var(--pessoa)" stroke-width="4" stroke-dasharray="9 6"></line>
+<text x="782.0" y="34.0" font-size="23" text-anchor="end" font-weight="800" fill="var(--pessoa)">loja nova: 8 mil</text>
+<circle cx="266.0" cy="206.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="530.0" cy="164.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="442.0" cy="136.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="706.0" cy="108.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="794.0" cy="80.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="970.0" cy="38.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="618.0" cy="136.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="442.0" cy="129.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="530.0" cy="122.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="706.0" cy="122.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="706.0" cy="115.0" r="11" fill="var(--maquina)"></circle>
+<circle cx="706.0" cy="108.0" r="11" fill="var(--maquina)"></circle>
+</svg></div>
+<div class="destaque decisao">
+<p><strong>Quanto essa loja deve faturar?</strong> E dá para confiar na previsão?</p>
+</div>
+<div class="fonte">
+<p>Por mês, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="aposte-num-número" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Aposte num número</h2>
+<p>Olhe os pontos. Com R$ 8 mil em anúncios, quanto a loja nova faturaria?</p>
+<div class="cartoes">
+<div>
+<p><strong>R$ 100 mil</strong></p>
+<p>A média da rede</p>
+</div>
+<div class="c-ok">
+<p><strong>R$ 125 mil</strong></p>
+<p>Seguindo a subida</p>
+</div>
+<div>
+<p><strong>R$ 160 mil</strong></p>
+<p>O maior valor visto</p>
+</div>
+</div>
+<details>
+<summary>
+Abrir a resposta
+</summary>
+<p><strong>R$ 125 mil.</strong> Você traçou uma linha com os olhos, no meio dos pontos. Este capítulo faz duas perguntas sobre ela: os pontos ficam <strong>perto</strong> da linha? E <strong>onde</strong> ela passa?</p>
+</details>
+</section>
+<section id="o-nome-correlação" class="slide level2">
+<h2>O nome: correlação</h2>
+<div class="destaque">
+<p><strong>Correlação</strong> (<em>r</em>) mede se duas quantidades andam juntas, em linha reta. Vai de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+</div>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 222" role="img" aria-label="Quatro nuvens de pontos, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
+<rect x="12" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"></rect>
+<circle cx="108.4" cy="122.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="80.5" cy="141.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="137.9" cy="87.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="173.6" cy="88.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="211.8" cy="34.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="157.0" cy="70.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="121.7" cy="129.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="109.3" cy="102.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="191.1" cy="79.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="238.4" cy="37.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="165.7" cy="75.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="85.3" cy="148.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="100.0" cy="114.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="236.6" cy="42.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="162.0" cy="64.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="58.7" cy="150.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="146.7" cy="75.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="89.1" cy="133.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="117.6" cy="106.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="125.1" cy="110.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="113.1" cy="82.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="180.7" cy="60.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="147.8" cy="50.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="119.7" cy="91.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="173.0" cy="60.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="195.5" cy="48.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="63.5" cy="139.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="137.5" cy="92.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="98.8" cy="91.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="141.9" cy="94.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="82.3" cy="117.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="152.3" cy="83.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="149.1" cy="76.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="134.9" cy="98.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="95.2" cy="116.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="130.0" cy="91.8" r="6" fill="var(--maquina)"></circle>
+<text x="137.0" y="212.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--maquina)">r = 0,9</text>
+<rect x="287" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"></rect>
+<circle cx="383.4" cy="126.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="355.5" cy="136.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="412.9" cy="84.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="448.6" cy="123.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="486.8" cy="50.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="432.0" cy="67.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="396.7" cy="154.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="384.3" cy="84.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="466.1" cy="122.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="513.4" cy="84.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="440.7" cy="88.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="360.3" cy="156.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="375.0" cy="100.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="511.6" cy="93.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="437.0" cy="59.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="333.7" cy="132.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="421.7" cy="67.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="364.1" cy="128.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="392.6" cy="102.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="400.1" cy="118.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="388.1" cy="47.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="455.7" cy="70.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="422.8" cy="15.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="394.7" cy="72.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="448.0" cy="62.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="470.5" cy="61.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="338.5" cy="114.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="412.5" cy="93.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="373.8" cy="51.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="416.9" cy="103.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="357.3" cy="88.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="427.3" cy="91.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="424.1" cy="71.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="409.9" cy="102.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="370.2" cy="98.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="405.0" cy="84.1" r="6" fill="var(--maquina)"></circle>
+<text x="412.0" y="212.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--maquina)">r = 0,4</text>
+<rect x="562" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"></rect>
+<circle cx="658.4" cy="93.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="630.5" cy="79.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="687.9" cy="87.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="723.6" cy="140.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="761.8" cy="120.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="707.0" cy="91.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="671.7" cy="121.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="659.3" cy="66.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="741.1" cy="152.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="788.4" cy="162.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="715.7" cy="111.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="635.3" cy="95.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="650.0" cy="70.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="786.6" cy="167.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="712.0" cy="89.6" r="6" fill="var(--maquina)"></circle>
+<circle cx="608.7" cy="60.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="696.7" cy="83.4" r="6" fill="var(--maquina)"></circle>
+<circle cx="639.1" cy="79.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="667.6" cy="84.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="675.1" cy="100.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="663.1" cy="45.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="730.7" cy="110.9" r="6" fill="var(--maquina)"></circle>
+<circle cx="697.8" cy="49.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="669.7" cy="66.2" r="6" fill="var(--maquina)"></circle>
+<circle cx="723.0" cy="99.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="745.5" cy="115.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="613.5" cy="51.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="687.5" cy="93.3" r="6" fill="var(--maquina)"></circle>
+<circle cx="648.8" cy="37.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="691.9" cy="103.1" r="6" fill="var(--maquina)"></circle>
+<circle cx="632.3" cy="49.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="702.3" cy="102.8" r="6" fill="var(--maquina)"></circle>
+<circle cx="699.1" cy="87.7" r="6" fill="var(--maquina)"></circle>
+<circle cx="684.9" cy="97.5" r="6" fill="var(--maquina)"></circle>
+<circle cx="645.2" cy="65.0" r="6" fill="var(--maquina)"></circle>
+<circle cx="680.0" cy="81.6" r="6" fill="var(--maquina)"></circle>
+<text x="687.0" y="212.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--maquina)">r = −0,8</text>
+<rect x="837" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"></rect>
+<circle cx="887.2" cy="15.4" r="6" fill="var(--risco)"></circle>
+<circle cx="891.5" cy="53.9" r="6" fill="var(--risco)"></circle>
+<circle cx="895.7" cy="46.2" r="6" fill="var(--risco)"></circle>
+<circle cx="900.0" cy="61.7" r="6" fill="var(--risco)"></circle>
+<circle cx="904.3" cy="70.0" r="6" fill="var(--risco)"></circle>
+<circle cx="908.6" cy="76.9" r="6" fill="var(--risco)"></circle>
+<circle cx="912.8" cy="95.5" r="6" fill="var(--risco)"></circle>
+<circle cx="917.1" cy="91.8" r="6" fill="var(--risco)"></circle>
+<circle cx="921.4" cy="102.0" r="6" fill="var(--risco)"></circle>
+<circle cx="925.7" cy="82.6" r="6" fill="var(--risco)"></circle>
+<circle cx="929.9" cy="106.4" r="6" fill="var(--risco)"></circle>
+<circle cx="934.2" cy="114.5" r="6" fill="var(--risco)"></circle>
+<circle cx="938.5" cy="118.0" r="6" fill="var(--risco)"></circle>
+<circle cx="942.8" cy="123.6" r="6" fill="var(--risco)"></circle>
+<circle cx="947.0" cy="128.6" r="6" fill="var(--risco)"></circle>
+<circle cx="951.3" cy="126.6" r="6" fill="var(--risco)"></circle>
+<circle cx="955.6" cy="122.7" r="6" fill="var(--risco)"></circle>
+<circle cx="959.9" cy="127.8" r="6" fill="var(--risco)"></circle>
+<circle cx="964.1" cy="120.7" r="6" fill="var(--risco)"></circle>
+<circle cx="968.4" cy="127.2" r="6" fill="var(--risco)"></circle>
+<circle cx="972.7" cy="124.7" r="6" fill="var(--risco)"></circle>
+<circle cx="977.0" cy="113.8" r="6" fill="var(--risco)"></circle>
+<circle cx="981.2" cy="117.4" r="6" fill="var(--risco)"></circle>
+<circle cx="985.5" cy="120.7" r="6" fill="var(--risco)"></circle>
+<circle cx="989.8" cy="115.1" r="6" fill="var(--risco)"></circle>
+<circle cx="994.1" cy="106.5" r="6" fill="var(--risco)"></circle>
+<circle cx="998.3" cy="93.2" r="6" fill="var(--risco)"></circle>
+<circle cx="1002.6" cy="100.9" r="6" fill="var(--risco)"></circle>
+<circle cx="1006.9" cy="94.5" r="6" fill="var(--risco)"></circle>
+<circle cx="1011.2" cy="80.2" r="6" fill="var(--risco)"></circle>
+<circle cx="1015.4" cy="84.2" r="6" fill="var(--risco)"></circle>
+<circle cx="1019.7" cy="72.5" r="6" fill="var(--risco)"></circle>
+<circle cx="1024.0" cy="56.7" r="6" fill="var(--risco)"></circle>
+<circle cx="1028.3" cy="49.2" r="6" fill="var(--risco)"></circle>
+<circle cx="1032.5" cy="42.2" r="6" fill="var(--risco)"></circle>
+<circle cx="1036.8" cy="28.1" r="6" fill="var(--risco)"></circle>
+<text x="962.0" y="212.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--risco)">r = 0</text>
+</svg></div>
+<p>O <strong>sinal</strong> diz a direção. O <strong>tamanho</strong> diz quanto os pontos se aproximam de uma linha. Na rede, <em>r</em> = <strong>0,91</strong>.</p>
+<div class="destaque atencao">
+<p>Na quarta há relação, e <em>r</em> é zero: <strong>ele só enxerga linha reta.</strong> Olhe o desenho antes.</p>
+</div>
+<div class="fonte">
+<p>Dados fictícios. Elaboração própria.</p>
+</div>
+</section>
+<section id="experimente-adivinhe-a-correlação" class="slide level2">
+<h2>Experimente: adivinhe a correlação</h2>
+<div class="sim" id="adiv-sim" data-prevent-swipe="">
+  <div class="sim-modos">
+    <label>O meu palpite: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
+    <button type="button" class="pessoa-b" id="adiv-ok">Conferir</button>
+    <button type="button" id="adiv-nova">Outra nuvem</button>
+  </div>
+  <div class="rolo"><svg id="adiv-svg" viewbox="0 0 1100 290" role="img" aria-label="Nuvem de quarenta pontos cortada pelas duas médias"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">o meu palpite<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>nuvens perto do alvo<b id="adiv-n"></b></div></div>
+  <p class="sim-fala" id="adiv-fala" aria-live="polite"></p>
+</div>
+<p class="fonte">Traços verdes: as duas médias. Azul: as duas quantidades do mesmo lado da média. Coral: em lados opostos. Dados fictícios. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("adiv-sim"), $ = s => raiz.querySelector(s), svg = $("#adiv-svg"), { br, cria, limpar, sorteio, soma, media, desvio } = Sim;
+  const ALVOS = [.9, -.6, 0, .5, -.9, .3, .7, -.3], N = 40;
+  let vez = 0, aberto = false, certas = 0, vistas = 0, pontos;
+  const padrao = v => { const m = media(v), s = desvio(v); return v.map(x => (x - m) / s); };
+  // nuvem com a correlação exata: mistura x com a parte de w que não acompanha x
+  function sortear() {
+    const a = sorteio(101 + vez * 7), normal = () => { let s = 0; for (let i = 0; i < 6; i++) s += a(); return (s - 3) / .707; };
+    const x = padrao(Array.from({ length: N }, normal)), w = padrao(Array.from({ length: N }, normal)), rw = soma(x.map((v, i) => v * w[i])) / N;
+    const e = padrao(w.map((v, i) => v - rw * x[i])), r = ALVOS[vez % ALVOS.length];
+    pontos = x.map((v, i) => [v, r * v + Math.sqrt(1 - r * r) * e[i]]);
+  }
+  function desenhar() {
+    const r = ALVOS[vez % ALVOS.length], g = +$("#adiv-g").value / 10, X = v => 550 + v * 150, Y = v => 145 - v * 50;
+    limpar(svg);
+    cria(svg, "line", { x1: 130, x2: 970, y1: 145, y2: 145, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
+    cria(svg, "line", { x1: 550, x2: 550, y1: 5, y2: 285, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
+    pontos.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 9, fill: x * y >= 0 ? "var(--maquina)" : "var(--risco)", opacity: .8 }));
+    $("#adiv-gv").textContent = $("#adiv-a").textContent = br(g, 1); $("#adiv-r").textContent = aberto ? br(r, 1) : "?"; $("#adiv-n").textContent = certas + " de " + vistas;
+    $("#adiv-fala").textContent = !aberto ? "Muito azul puxa para +1; muito coral, para −1; metade a metade, para 0." : Math.abs(g - r) <= .21 ? "Perto do alvo." : "Longe. Compare a quantidade de azul e de coral, e o quanto os pontos se afinam numa linha.";
+  }
+  $("#adiv-g").addEventListener("input", desenhar);
+  $("#adiv-ok").addEventListener("click", () => { if (!aberto) { aberto = true; vistas++; if (Math.abs(+$("#adiv-g").value / 10 - ALVOS[vez % ALVOS.length]) <= .21) certas++; } desenhar(); });
+  $("#adiv-nova").addEventListener("click", () => { vez++; aberto = false; $("#adiv-g").value = 0; sortear(); desenhar(); });
+  sortear(); desenhar();
+})();
+</script>
+<details>
+<summary>
+O que observar
+</summary>
+<p>Em azul, as duas quantidades estão do <strong>mesmo lado</strong> da sua média: as duas altas, ou as duas baixas. Em coral, uma está alta e a outra, baixa. Se os dois tipos se equilibram, <em>r</em> fica perto de zero.</p>
+</details>
+</section>
+<section id="a-conta-mesmo-lado-ou-lados-opostos" class="slide level2">
+<h2>A conta: mesmo lado ou lados opostos</h2>
+<p>Cada loja contribui com a sua distância até a média de anúncios (6) vezes a sua distância até a média de faturamento (100):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Loja</th>
+<th>Anúncios</th>
+<th>Faturamento</th>
+<th>Produto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L01</td>
+<td>2 − 6 = −4</td>
+<td>40 − 100 = −60</td>
+<td><strong>+240</strong></td>
+</tr>
+<tr class="even">
+<td>L06</td>
+<td>10 − 6 = +4</td>
+<td>160 − 100 = +60</td>
+<td><strong>+240</strong></td>
+</tr>
+<tr class="odd">
+<td>L08</td>
+<td>4 − 6 = −2</td>
+<td>95 − 100 = −5</td>
+<td><strong>+10</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A soma das 12 é 625. Dividida por 687, o máximo que ela poderia ser, dá <strong>0,91</strong>.</p>
+<p><span class="math display">\[r = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sqrt{\sum (x - \bar{x})^2 \sum (y - \bar{y})^2}}\]</span></p>
+<div class="fonte">
+<p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="veja-a-reta-procurar-o-seu-lugar" class="slide level2 palco" data-background-color="#101a33">
+<h2>Veja a reta procurar o seu lugar</h2>
+<video class="cena" src="../midia/reta-com-molas.mp4" poster="../midia/reta-com-molas.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Doze pontos azuis ligados por molas violeta a uma haste. A haste gira até parar na posição em que as molas fazem menos força."></video>
+<p>Cada mola puxa a haste para o seu ponto. Quanto mais esticada, mais forte puxa. A haste para onde as molas <strong>se equilibram</strong>: é a reta com a menor soma dos quadrados.</p>
+<div class="fonte">
+<p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="experimente-ache-a-melhor-reta" class="slide level2">
+<h2>Experimente: ache a melhor reta</h2>
+<div class="sim" id="reta-sim" data-prevent-swipe="">
+  <div class="sim-modos">
+    <button type="button" class="pessoa-b" id="reta-melhor">Ver a melhor reta</button>
+    <button type="button" id="reta-volta">Recomeçar</button>
+    <label><input type="checkbox" id="reta-q"> mostrar os quadrados</label>
+  </div>
+  <div class="rolo"><svg id="reta-svg" viewbox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças que se arrastam"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">a sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">a menor possível<b>1.638</b></div></div>
+</div>
+<p class="fonte">Arraste as alças âmbar, ou use as setas do teclado. Horizontal: anúncios, em mil reais. Vertical: faturamento, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+<script>
+(function () {
+  const raiz = document.getElementById("reta-sim"), $ = s => raiz.querySelector(s), svg = $("#reta-svg"), { br, cria, limpar, soma, arrastar } = Sim;
+  const P = [[2, 40], [5, 70], [4, 90], [7, 110], [8, 130], [10, 160], [6, 90], [4, 95], [5, 100], [7, 100], [7, 105], [7, 110]];
+  const X = v => 90 + v * 88, Y = v => 292 - v * 1.5, XA = 1, XB = 11;
+  let a = 100, b = 100;
+  for (let v = 0; v <= 180; v += 60) { cria(svg, "line", { x1: 90, x2: 1060, y1: Y(v), y2: Y(v), stroke: "var(--linha)", "stroke-width": 2 }); cria(svg, "text", { x: 78, y: Y(v) + 8, "text-anchor": "end", "font-size": 22, fill: "var(--fraco)" }, v); }
+  for (let v = 0; v <= 10; v += 2) cria(svg, "text", { x: X(v), y: 322, "text-anchor": "middle", "font-size": 22, fill: "var(--fraco)" }, v);
+  const camada = cria(svg, "g"), reta = cria(svg, "line", { stroke: "var(--ok)", "stroke-width": 5 });
+  P.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 10, fill: "var(--maquina)" }));
+  const alca = nome => cria(svg, "circle", { r: 16, fill: "var(--pessoa)", stroke: "var(--folha)", "stroke-width": 4, tabindex: 0, role: "slider", "aria-label": nome });
+  const A = alca("Altura da reta à esquerda"), B = alca("Altura da reta à direita"), lim = v => Math.max(0, Math.min(190, v));
+  function desenhar() {
+    const inc = (b - a) / (XB - XA), ini = a - inc * XA;
+    limpar(camada);
+    P.forEach(([x, y]) => {
+      const p = ini + inc * x, l = Math.abs(Y(y) - Y(p));
+      if ($("#reta-q").checked) cria(camada, "rect", { x: y > p ? X(x) : X(x) - l, y: Math.min(Y(y), Y(p)), width: l, height: l, fill: "var(--distancia)", opacity: .22 });
+      cria(camada, "line", { x1: X(x), x2: X(x), y1: Y(y), y2: Y(p), stroke: "var(--distancia)", "stroke-width": 4 });
+    });
+    for (const [k, v] of Object.entries({ x1: X(XA), y1: Y(a), x2: X(XB), y2: Y(b) })) reta.setAttribute(k, v);
+    A.setAttribute("cx", X(XA)); A.setAttribute("cy", Y(a)); B.setAttribute("cx", X(XB)); B.setAttribute("cy", Y(b));
+    A.setAttribute("aria-valuenow", Math.round(a)); B.setAttribute("aria-valuenow", Math.round(b));
+    $("#reta-eq").textContent = br(ini, 0) + (inc < 0 ? " − " : " + ") + br(Math.abs(inc), 1) + " × anúncios";
+    $("#reta-s").textContent = br(soma(P.map(([x, y]) => (y - ini - inc * x) ** 2)));
+  }
+  arrastar(svg, A, p => { a = lim((292 - p.y) / 1.5); desenhar(); }, (dx, dy) => { a = lim(a + (dy || dx) * 2); desenhar(); });
+  arrastar(svg, B, p => { b = lim((292 - p.y) / 1.5); desenhar(); }, (dx, dy) => { b = lim(b + (dy || dx) * 2); desenhar(); });
+  $("#reta-melhor").addEventListener("click", () => { a = 37.5; b = 162.5; desenhar(); });
+  $("#reta-volta").addEventListener("click", () => { a = b = 100; desenhar(); });
+  $("#reta-q").addEventListener("change", desenhar);
+  desenhar();
+})();
+</script>
+<details>
+<summary>
+O que observar
+</summary>
+<p>A reta deitada, na média, soma 9.450. A melhor soma 1.638. Chegar perto a olho é fácil; chegar exatamente lá é trabalho para a conta.</p>
+</details>
+</section>
+<section id="o-nome-reta-de-regressão" class="slide level2">
+<h2>O nome: reta de regressão</h2>
+<div class="destaque">
+<p><strong>Regressão linear</strong> é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+</div>
+<p><span class="math display">\[\text{faturamento} = 25 + 12{,}5 \times \text{anúncios}\]</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Peça</th>
+<th>Valor</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Inclinação</strong></td>
+<td>12,5</td>
+<td>Cada R$ 1 mil a mais em anúncios <strong>acompanha</strong> R$ 12,5 mil a mais de faturamento</td>
+</tr>
+<tr class="even">
+<td><strong>Ponto de partida</strong></td>
+<td>25</td>
+<td>Onde a reta corta o zero; nenhuma loja anuncia zero</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A previsão:</strong> com 8 mil em anúncios, 25 + 12,5 × 8 = <strong>R$ 125 mil</strong>.</p>
+<div class="fonte">
+<p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="o-nome-r²" class="slide level2">
+<h2>O nome: R²</h2>
+<p>Sem saber nada da loja, o melhor palpite é a média. A reta melhora esse palpite?</p>
+<div class="numeros">
+<div class="c-risco">
+<p><strong>Erro usando a média</strong></p>
+<p><span class="numerao">9.450</span></p>
+</div>
+<div>
+<p><strong>Erro usando a reta</strong></p>
+<p><span class="numerao">1.638</span></p>
+</div>
+<div class="c-ok">
+<p><strong>O que a reta tirou</strong></p>
+<p><span class="numerao">83%</span></p>
+</div>
+</div>
+<p><span class="math display">\[R^2 = 1 - \frac{1.638}{9.450} = 0{,}83\]</span></p>
+<div class="destaque">
+<p><strong>R²</strong> é a parte da variação que a reta acompanha: de 0 (não ajuda) a 1 (passa por todos os pontos) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é a correlação ao quadrado: 0,91² = 0,83.</p>
+</div>
+<div class="fonte">
+<p>Soma dos quadrados das distâncias. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="no-mundo-real-gasolina-e-etanol" class="slide level2">
+<h2>No mundo real: gasolina e etanol</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: a nuvem sobe junto, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
+<line x1="90.0" y1="220.0" x2="1040.0" y2="220.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="228.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">4</text>
+<line x1="90.0" y1="115.0" x2="1040.0" y2="115.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="123.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">5</text>
+<line x1="90.0" y1="10.0" x2="1040.0" y2="10.0" stroke="var(--linha)" stroke-width="2"></line>
+<text x="78.0" y="18.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">6</text>
+<text x="146.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">5,5</text>
+<text x="426.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,0</text>
+<text x="706.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">6,5</text>
+<text x="986.0" y="290.0" font-size="21" text-anchor="middle" font-weight="400" fill="var(--fraco)">7,0</text>
+<circle cx="697.2" cy="140.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="718.5" cy="111.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="725.5" cy="117.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="714.1" cy="106.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="686.4" cy="105.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="434.1" cy="154.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="420.4" cy="126.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="369.2" cy="87.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="387.1" cy="133.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="826.0" cy="87.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="801.7" cy="91.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="866.0" cy="88.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="852.3" cy="76.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="800.5" cy="129.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="973.9" cy="38.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="868.2" cy="88.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="870.6" cy="89.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="534.5" cy="116.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="554.8" cy="36.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="567.7" cy="96.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="414.0" cy="120.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="525.4" cy="121.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="732.6" cy="65.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="732.0" cy="78.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="741.8" cy="65.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="749.2" cy="63.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="630.7" cy="129.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="602.4" cy="126.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="974.5" cy="81.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="990.4" cy="74.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="968.6" cy="80.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="641.2" cy="110.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="561.0" cy="135.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="495.3" cy="96.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="601.7" cy="123.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="557.1" cy="130.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="823.6" cy="44.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="621.8" cy="124.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="429.8" cy="126.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="492.4" cy="141.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="528.1" cy="108.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="547.7" cy="105.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="568.0" cy="109.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="554.8" cy="115.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="644.4" cy="105.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="980.4" cy="63.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="527.6" cy="91.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="451.8" cy="100.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="477.5" cy="151.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="500.0" cy="87.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="458.7" cy="96.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="538.7" cy="86.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="540.8" cy="100.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="528.5" cy="116.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="547.6" cy="82.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="429.9" cy="98.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="227.0" cy="135.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="247.8" cy="155.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="314.7" cy="122.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="276.6" cy="150.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="251.7" cy="153.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="269.0" cy="146.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="245.3" cy="151.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="255.4" cy="151.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="267.2" cy="150.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="260.8" cy="167.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="224.1" cy="163.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="191.2" cy="170.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="193.3" cy="172.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="290.8" cy="167.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="196.4" cy="153.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="196.4" cy="142.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="146.0" cy="162.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="196.4" cy="147.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="196.4" cy="168.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="286.0" cy="142.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="171.2" cy="168.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="281.0" cy="162.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="236.7" cy="167.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="271.2" cy="152.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="260.5" cy="164.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="242.5" cy="145.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="287.0" cy="162.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="239.5" cy="153.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="231.4" cy="146.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="276.0" cy="165.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="287.6" cy="149.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="249.5" cy="152.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="223.8" cy="173.4" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="276.3" cy="162.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="267.4" cy="153.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="284.8" cy="141.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="228.7" cy="152.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="252.0" cy="176.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="227.5" cy="174.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="210.7" cy="165.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="279.3" cy="159.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="179.6" cy="158.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="201.0" cy="165.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="263.6" cy="157.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="294.2" cy="144.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="288.7" cy="142.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="330.8" cy="151.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="286.6" cy="140.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="254.8" cy="143.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="207.6" cy="155.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="292.8" cy="147.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="334.8" cy="142.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="256.2" cy="147.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="257.0" cy="160.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="225.6" cy="163.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="295.6" cy="158.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="162.8" cy="164.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="297.2" cy="148.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="206.6" cy="154.9" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="161.0" cy="147.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="209.8" cy="170.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="279.6" cy="146.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="314.0" cy="136.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="230.0" cy="168.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="261.8" cy="126.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="233.8" cy="169.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="364.4" cy="116.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="310.2" cy="149.3" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="224.4" cy="168.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="297.2" cy="158.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="364.4" cy="147.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="346.2" cy="132.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="252.4" cy="169.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="253.5" cy="142.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="398.0" cy="117.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="317.8" cy="137.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="252.4" cy="179.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="321.4" cy="133.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="174.0" cy="158.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="299.4" cy="151.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="224.4" cy="173.8" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="301.0" cy="147.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="174.0" cy="169.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="235.6" cy="169.6" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="246.8" cy="158.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="240.1" cy="166.7" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="364.4" cy="137.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="230.0" cy="168.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="224.4" cy="147.2" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="196.4" cy="158.1" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="308.4" cy="116.0" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<circle cx="246.8" cy="147.5" r="6.5" fill="var(--maquina)" opacity=".55"></circle>
+<line x1="118.0" y1="169.4" x2="1014.0" y2="57.3" stroke="var(--ok)" stroke-width="5"></line>
+<line x1="118.0" y1="239.4" x2="1014.0" y2="121.8" stroke="var(--risco)" stroke-width="4" stroke-dasharray="10 7"></line>
+<text x="622.0" y="217.9" font-size="23" text-anchor="start" font-weight="800" fill="var(--risco)">70% do preço da gasolina</text>
+<text x="90.0" y="24.0" font-size="21" text-anchor="start" font-weight="400" fill="var(--fraco)">etanol (R$ por litro)</text>
+<text x="1080.0" y="252.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">gasolina (R$ por litro)</text>
+</svg></div>
+<p><strong>etanol = 0,84 + 0,67 × gasolina</strong> (<em>r</em> = 0,85; R² = 0,72; <em>p</em> &lt; 0,001)</p>
+<div class="destaque decisao">
+<p><strong>Na gestão:</strong> o etanol costuma compensar abaixo de 70% do preço da gasolina, e nenhum dos 148 postos ficou lá na média do ano. Em 2025, a frota flex devia usar <strong>gasolina</strong>.</p>
+</div>
+<div class="fonte">
+<p>Postos com os dois combustíveis; preço médio de 2025. Fonte: ANP (2025). Elaboração própria.</p>
+</div>
+</section>
+<section id="atenção-três-jeitos-de-usar-mal-a-reta" class="slide level2">
+<h2>Atenção: três jeitos de usar mal a reta</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Erro</th>
+<th>Exemplo</th>
+<th>Por que falha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sair da faixa</strong></td>
+<td>“Com 40 mil em anúncios, faturo 525 mil”</td>
+<td>As lojas anunciam de 2 a 10 mil. Fora disso, ninguém viu</td>
+</tr>
+<tr class="even">
+<td><strong>Um caso puxa</strong></td>
+<td>Receita e lucro na CVM: <em>r</em> = 0,69; sem a Petrobras, 0,57</td>
+<td>Um ponto distante estica a mola mais que todos</td>
+</tr>
+<tr class="odd">
+<td><strong>Trocar por causa</strong></td>
+<td>“Cada mil em anúncios <strong>gera</strong> 12,5 mil”</td>
+<td>Loja maior anuncia mais e vende mais</td>
+</tr>
+</tbody>
+</table>
+<div class="destaque atencao">
+<p>Na rede, o faturamento também acompanha o <strong>número de funcionários</strong> (<em>r</em> = 0,997). O porte pode explicar os dois. Para saber o efeito do anúncio, <strong>sorteie</strong> as lojas que vão anunciar.</p>
+</div>
+<div class="fonte">
+<p>Fonte: Elaboração própria, com dados da CVM (2025) e da rede fictícia.</p>
+</div>
+</section>
+<section id="para-reconhecer-quando-uma-reta-não-basta" class="slide level2">
+<h2>Para reconhecer: quando uma reta não basta</h2>
+<p>Você não precisa calcular estes modelos agora. Precisa saber que <strong>existem</strong> e quando pedir ajuda.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Situação</th>
+<th>O nome</th>
+<th>Uma saída, já lida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Várias explicações juntas</td>
+<td><a href="../capitulos/varias-explicacoes.html">Regressão múltipla</a></td>
+<td>No mesmo lugar, posto de rede cobra <strong>5 centavos</strong> a mais; estar no interior, <strong>61</strong></td>
+</tr>
+<tr class="even">
+<td>A resposta é sim ou não</td>
+<td><a href="../capitulos/prever-saida.html">Regressão logística</a></td>
+<td>Com receita de R$ 1 bilhão, a probabilidade de prejuízo é de <strong>32%</strong></td>
+</tr>
+<tr class="odd">
+<td>Valores de mil a bilhões</td>
+<td><a href="../capitulos/prever-saida.html#escala-log-contar-em-vezes">Escala log</a></td>
+<td>Cada passo <strong>multiplica por 10</strong></td>
+</tr>
+<tr class="even">
+<td>Um caso enorme distorce a conta</td>
+<td><a href="../capitulos/escolher-teste.html">Correlação de Spearman</a></td>
+<td>Usa a <strong>posição na fila</strong>: receita e lucro, 0,51</td>
+</tr>
+</tbody>
+</table>
+<div class="fonte">
+<p>Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025); CVM (2025). Elaboração própria.</p>
+</div>
+</section>
+<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
+<h2>A frase que vai para o relatório</h2>
+<div class="versus">
+<div class="lado-risco">
+<p><strong>Promete causa</strong></p>
+<p>“Investir em anúncios aumenta o faturamento em 1.250%.”</p>
+</div>
+<div class="lado-ok">
+<p><strong>Descreve a relação</strong></p>
+<p>“Nas 12 lojas, cada R$ 1 mil a mais em anúncios acompanha R$ 12,5 mil a mais de faturamento (r = 0,91; R² = 0,83), na faixa de 2 a 10 mil.”</p>
+</div>
+</div>
+<div class="destaque atencao">
+<p><strong>O que a frase não diz:</strong> que o anúncio trouxe a venda, nem o que ocorre acima de R$ 10 mil.</p>
+</div>
+<div class="fonte">
+<p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
+</div>
+</section>
+<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Posso seguir?</h2>
+<ol type="1">
+<li>Idade da máquina e peças boas por dia têm <em>r</em> = −0,8. Como se lê?</li>
+<li>A reta é “custo = 200 + 15 × peças”. Quanto custam 40 peças?</li>
+<li>Uma regressão tem R² = 0,10. Ela é inútil?</li>
+</ol>
+<details>
+<summary>
+Abrir as respostas
+</summary>
+<ol type="1">
+<li>Máquina <strong>mais velha, menos peças</strong> boas, e os pontos ficam perto de uma linha.</li>
+<li>200 + 15 × 40 = <strong>R$ 800</strong>.</li>
+<li><strong>Para prever um caso, ajuda pouco:</strong> 90% da variação fica de fora. Ainda pode mostrar uma relação que existe.</li>
+</ol>
+</details>
+<p>Errou alguma? Volte à <a href="#/o-nome-reta-de-regressão">reta</a>.</p>
+</section>
+<section id="agora-é-com-você" class="slide level2">
+<h2>Agora é com você</h2>
+<p>Na <a href="../capitulos/atividade-13.html">atividade prática</a>, você tira a Petrobras da conta e prevê o preço do etanol.</p>
+<p><strong>No seu projeto:</strong> se há duas quantidades, faça o gráfico de pontos <strong>antes</strong> de calcular <em>r</em>.</p>
+<div class="destaque">
+<p><strong>Critério:</strong> a frase traz a inclinação na unidade certa, <em>r</em> ou R², a faixa em que vale, e nenhum verbo de causa.</p>
+</div>
+<p><strong>A seguir:</strong> as contas acabaram. Falta fazer alguém <a href="../capitulos/comunicar.html">decidir com elas</a>.</p>
+</section>
+<section id="palavras-deste-capítulo" class="slide level2">
+<h2>Palavras deste capítulo</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palavra</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Correlação (r)</strong></td>
+<td>Se duas quantidades andam juntas em linha reta, de −1 a +1</td>
+</tr>
+<tr class="even">
+<td><strong>Regressão linear</strong></td>
+<td>A reta com a menor soma dos quadrados das distâncias</td>
+</tr>
+<tr class="odd">
+<td>Inclinação</td>
+<td>Quanto a segunda quantidade muda quando a primeira sobe uma unidade</td>
+</tr>
+<tr class="even">
+<td><strong>R²</strong></td>
+<td>A parte da variação que a reta acompanha</td>
+</tr>
+<tr class="odd">
+<td>Resíduo</td>
+<td>A distância de um ponto até a reta</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="referências" class="slide level2">
+<h2>Referências</h2>
+<div class="referencias">
+<p>AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). <strong>Série histórica de preços de combustíveis</strong>. Brasília, DF: ANP, 2025. Disponível em: <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis" class="uri">https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis</a>. Acesso em: 28 set. 2026.</p>
+<p>ANDERSON, David R.; SWEENEY, Dennis J.; WILLIAMS, Thomas A. <strong>Estatística aplicada à administração e economia</strong>. 3. ed.&nbsp;São Paulo: Cengage Learning, 2013.</p>
+<p>COMISSÃO DE VALORES MOBILIÁRIOS (CVM). <strong>Demonstrações financeiras padronizadas (DFP) 2024</strong>. Rio de Janeiro: CVM, 2025. Disponível em: <a href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp" class="uri">https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp</a>. Acesso em: 28 set. 2026.</p>
+<p>FÁVERO, Luiz Paulo; BELFIORE, Patrícia. <strong>Manual de análise de dados</strong>: estatística e modelagem multivariada com Excel, SPSS e Stata. Rio de Janeiro: Elsevier, 2017.</p>
+</div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p><a href="../../index.html">Ler como livro</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 4.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+    (function () {
+      const videos = [...document.querySelectorAll("video.cena")];
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        videos.forEach(v => v.removeAttribute("data-autoplay"));
+        return;
+      }
+      if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+      const olho = new IntersectionObserver(itens => itens.forEach(i => {
+        if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+      }), { threshold: 0.5 });
+      videos.forEach(v => olho.observe(v));
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiada");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiada");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

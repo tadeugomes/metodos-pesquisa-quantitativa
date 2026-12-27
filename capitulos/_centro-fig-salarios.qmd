@@ -1,0 +1,25 @@
+```{=html}
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 288" role="img" aria-label="Nove salários: oito entre 2 e 3,4 mil reais e o do diretor, de 25 mil. A média é 5 mil." style="width:100%;height:auto;display:block" fill="currentColor">
+<rect x="14.0" y="233.2" width="92.0" height="16.8" fill="var(--maquina)" rx="4"/>
+<text x="60.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,0</text>
+<rect x="134.0" y="233.2" width="92.0" height="16.8" fill="var(--maquina)" rx="4"/>
+<text x="180.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,0</text>
+<rect x="254.0" y="231.5" width="92.0" height="18.5" fill="var(--maquina)" rx="4"/>
+<text x="300.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,2</text>
+<rect x="374.0" y="229.0" width="92.0" height="21.0" fill="var(--maquina)" rx="4"/>
+<text x="420.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,5</text>
+<rect x="494.0" y="229.0" width="92.0" height="21.0" fill="var(--maquina)" rx="4"/>
+<text x="540.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,5</text>
+<rect x="614.0" y="228.2" width="92.0" height="21.8" fill="var(--maquina)" rx="4"/>
+<text x="660.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,6</text>
+<rect x="734.0" y="226.5" width="92.0" height="23.5" fill="var(--maquina)" rx="4"/>
+<text x="780.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">2,8</text>
+<rect x="854.0" y="221.4" width="92.0" height="28.6" fill="var(--maquina)" rx="4"/>
+<text x="900.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--maquina)">3,4</text>
+<rect x="974.0" y="40.0" width="92.0" height="210.0" fill="var(--pessoa)" rx="4"/>
+<text x="1020.0" y="278.0" font-size="25" text-anchor="middle" font-weight="800" fill="var(--pessoa)">25,0</text>
+<text x="954.0" y="60.0" font-size="23" text-anchor="end" font-weight="700" fill="var(--pessoa)">diretor</text>
+<line x1="8.0" y1="208.0" x2="1092.0" y2="208.0" stroke="var(--ok)" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="8.0" y="198.0" font-size="24" text-anchor="start" font-weight="800" fill="var(--ok)">média 5,0</text>
+</svg></div>
+```
