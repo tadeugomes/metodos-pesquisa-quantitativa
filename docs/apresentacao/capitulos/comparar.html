@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Comparar dois grupos</title>
+  <title>Comparação de dois grupos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/comparar.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Comparar dois grupos</h1>
-  <p class="subtitle">A diferença é grande para o acaso?</p>
+  <h1 class="title">Comparação de dois grupos</h1>
+  <p class="subtitle">Valor-p, nível de significância e teste t</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,76 +219,76 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa a <strong>hipótese nula</strong> e o <strong>erro padrão</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a hipótese nula e o erro padrão. Responda sem consultar.</p>
 <ol type="1">
 <li>O que a hipótese nula afirma?</li>
 <li>O que mede o erro padrão?</li>
-<li>O que acontece com ele quando a amostra cresce?</li>
+<li>O que ocorre com o erro padrão quando a amostra aumenta?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Que <strong>não há diferença</strong>: o que se vê é acaso.</li>
-<li>Quanto a <strong>média da amostra</strong> costuma errar.</li>
+<li>Que <strong>não há diferença</strong> e que o valor observado decorre do acaso.</li>
+<li>A distância típica entre a <strong>média da amostra</strong> e a média da população.</li>
 <li>Ele <strong>diminui</strong>. Com quatro vezes mais casos, cai pela metade.</li>
 </ol>
 </details>
 </section>
 <section id="comparar-caso" class="slide level2">
-<h2>Raro para quem?</h2>
-<p>A vitrine nova vendeu 5 a mais, e o acaso raramente faz isso. Na reunião:</p>
+<h2>Critério para considerar um resultado raro</h2>
+<p>As lojas com a vitrine nova venderam 5 unidades a mais, e o acaso raramente produz essa diferença. Na reunião, houve duas avaliações:</p>
 <div class="versus">
 <div>
 <p><strong>Diretora de vendas</strong></p>
-<p>“Acontece em menos de 1 a cada 100. É raro. Troquem todas.”</p>
+<p>“O acaso produz isso em menos de 1 a cada 100 sorteios. É raro. Vamos trocar todas.”</p>
 </div>
 <div class="lado-pessoa">
 <p><strong>Diretor financeiro</strong></p>
-<p>“Para mim, raro é 1 a cada 1.000. Esperem.”</p>
+<p>“Para mim, raro é 1 a cada 1.000 sorteios. Vamos esperar.”</p>
 </div>
 </div>
 <div class="destaque decisao">
-<p><strong>Quem tem razão?</strong> Se cada um escolhe o que é raro depois de ver o resultado, o teste não decide nada.</p>
+<p>Os dois usam o mesmo dado com critérios diferentes, definidos depois do resultado. Para que o teste oriente a decisão, o critério precisa ser fixado antes.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-que-quer-dizer-06" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>O que quer dizer 0,6%?</h2>
-<p>O acaso faz uma diferença de 5 ou mais, para qualquer lado, em <strong>0,6%</strong> dos sorteios. Que frase está certa?</p>
+<section id="como-interpretar-a-proporção-de-06" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Como interpretar a proporção de 0,6%?</h2>
+<p>O acaso produz uma diferença de 5 ou mais, em qualquer direção, em 0,6% dos sorteios. Qual interpretação está correta?</p>
 <div class="cartoes">
 <div>
-<p><strong>A vitrine tem 0,6% de chance de não funcionar</strong></p>
+<p><strong>A probabilidade de a vitrine não funcionar é de 0,6%</strong></p>
 </div>
 <div>
-<p><strong>A vitrine vende 0,6% a mais</strong></p>
+<p><strong>A vitrine aumenta as vendas em 0,6%</strong></p>
 </div>
 <div class="c-ok">
-<p><strong>Se a vitrine não fizesse nada, só 0,6% dos sorteios dariam isso</strong></p>
+<p><strong>Se a vitrine não tivesse efeito, 0,6% dos sorteios dariam esse resultado</strong></p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>A terceira.</strong> O número parte de uma suposição, a de que a vitrine não faz nada, e conta quanto o dado combina com ela. Ele não dá a chance de a suposição ser verdadeira.</p>
+<p><strong>A terceira.</strong> O cálculo supõe que a vitrine não tem efeito e mede quanto o dado é compatível com essa suposição. Ele não informa a probabilidade de a suposição ser verdadeira.</p>
 </details>
 </section>
-<section id="o-nome-valor-p" class="slide level2">
-<h2>O nome: valor-p</h2>
+<section id="definição-de-valor-p" class="slide level2">
+<h2>Definição de valor-p</h2>
 <div class="destaque">
-<p><strong>Valor-p</strong> é a probabilidade de obter um resultado tão extremo quanto o observado, ou mais, se a hipótese nula for verdadeira (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Valor-p</strong> é a probabilidade de obter um resultado tão extremo quanto o observado, ou mais extremo, se a hipótese nula for verdadeira (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Na vitrine</th>
-<th>Conta</th>
+<th>No caso da vitrine</th>
+<th>Cálculo</th>
 </tr>
 </thead>
 <tbody>
@@ -295,7 +297,7 @@ Abrir a resposta
 <td>924</td>
 </tr>
 <tr class="even">
-<td>Modos com diferença de 5 ou mais, para qualquer lado</td>
+<td>Modos com diferença de 5 ou mais, em qualquer direção</td>
 <td>6</td>
 </tr>
 <tr class="odd">
@@ -304,21 +306,21 @@ Abrir a resposta
 </tr>
 </tbody>
 </table>
-<p><strong>Leia assim:</strong> <em>p</em> pequeno, o acaso sozinho dificilmente faria isto. <em>p</em> grande, o acaso faz isto com frequência.</p>
+<p><strong>Interpretação:</strong> quando <em>p</em> é pequeno, o acaso dificilmente produziria o resultado. Quando <em>p</em> é grande, o acaso o produz com frequência.</p>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-até-onde-o-acaso-vai" class="slide level2">
-<h2>Experimente: até onde o acaso vai?</h2>
-<p>Aumente a diferença. <strong>Com quantas vendas a mais você passa a duvidar do acaso?</strong></p>
+<section id="simulador-valor-p-para-cada-diferença" class="slide level2">
+<h2>Simulador: valor-p para cada diferença</h2>
+<p>Aumente a diferença observada e verifique a partir de que valor a hipótese nula é rejeitada.</p>
 <div class="sim" id="valp-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Diferença observada: <input type="range" id="valp-d" min="0" max="6" step="1" value="2"> <b id="valp-dv"></b></label>
-    <label>Linha de corte: <select id="valp-a"><option value="10">10%</option><option value="5" selected="">5%</option><option value="1">1%</option></select></label>
+    <label>Nível de significância: <select id="valp-a"><option value="10">10%</option><option value="5" selected="">5%</option><option value="1">1%</option></select></label>
   </div>
-  <div class="rolo"><svg id="valp-svg" viewbox="0 0 1100 250" role="img" aria-label="Diferenças que o acaso faz, com as tão grandes quanto a observada em vermelho"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-risco">sorteios tão extremos<b id="valp-c"></b></div><div class="n-risco">valor-p<b id="valp-p"></b></div><div class="n-pessoa">decisão<b id="valp-h"></b></div></div>
+  <div class="rolo"><svg id="valp-svg" viewbox="0 0 1100 250" role="img" aria-label="Diferenças produzidas pelo acaso, com destaque em vermelho para as de tamanho igual ou maior que a observada"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-risco">divisões com essa diferença ou mais<b id="valp-c"></b></div><div class="n-risco">valor-p<b id="valp-p"></b></div><div class="n-pessoa">decisão<b id="valp-h"></b></div></div>
 </div>
 <p class="fonte">Os 924 modos de dividir as 12 lojas em dois grupos de 6. Dados fictícios. Elaboração própria.</p>
 <script>
@@ -342,7 +344,7 @@ Abrir a resposta
     [...new Set([-d, d])].forEach(v => cria(svg, "line", { x1: X(v), x2: X(v), y1: 10, y2: CHAO, stroke: "var(--pessoa)", "stroke-width": 4, "stroke-dasharray": "9 6" }));
     const p = extremos / 924 * 100;
     $("#valp-dv").textContent = br(d) + (d === 1 ? " venda" : " vendas"); $("#valp-c").textContent = br(extremos) + " de 924";
-    $("#valp-p").textContent = p === 0 ? "menos de 0,1%" : br(p, 1) + "%"; $("#valp-h").textContent = p < a ? "rejeite H0" : "não rejeite";
+    $("#valp-p").textContent = p === 0 ? "menos de 0,1%" : br(p, 1) + "%"; $("#valp-h").textContent = p < a ? "rejeita-se H0" : "não se rejeita H0";
   }
   raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
   desenhar();
@@ -352,70 +354,74 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Com <strong>3</strong> vendas a mais, <em>p</em> = 15%: comum. Com <strong>4</strong>, 4,1%: rejeita-se a 5%, mas não a 1%. A mesma diferença muda de decisão conforme a linha. Por isso a linha vem <strong>antes</strong> do dado.</p>
+<p>Com <strong>3</strong> vendas a mais, <em>p</em> = 15% e não se rejeita H0. Com <strong>4</strong>, <em>p</em> = 4,1%, e a decisão depende do critério, pois se rejeita a 5% e não se rejeita a 1%. Por isso, o critério é definido antes da análise dos dados.</p>
 </details>
 </section>
-<section id="o-nome-nível-de-significância" class="slide level2">
-<h2>O nome: nível de significância</h2>
+<section id="definição-de-nível-de-significância" class="slide level2">
+<h2>Definição de nível de significância</h2>
 <div class="destaque">
-<p><strong>Nível de significância</strong> (α, alfa) é a linha de corte do valor-p, escolhida <strong>antes</strong> de olhar o resultado. Se <em>p</em> ficar abaixo dela, rejeita-se H0 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Nível de significância</strong> (α, alfa) é o limite do valor-p definido antes da análise. Se <em>p</em> for menor que α, rejeita-se H0 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>α</th>
-<th>Quando usar</th>
+<th>Situação de uso</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>5%</strong></td>
-<td>O costume em administração</td>
+<td>Valor usual em pesquisas de administração</td>
 </tr>
 <tr class="even">
 <td><strong>1%</strong></td>
-<td>Quando agir à toa custa caro: parar uma fábrica, demitir</td>
+<td>Decisões em que o alarme falso custa caro, como parar uma fábrica</td>
 </tr>
 <tr class="odd">
 <td><strong>10%</strong></td>
-<td>Quando deixar passar custa mais: um primeiro teste, barato</td>
+<td>Estudos iniciais, em que deixar passar um efeito custa mais</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>“Significativo” não quer dizer importante.</strong> Quer dizer só que <em>p</em> ficou abaixo da linha.</p>
+<p><strong>Uso do termo “significativo”:</strong> em estatística, ele indica somente que <em>p</em> ficou abaixo de α. A relevância prática depende do tamanho da diferença.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).</p>
 </div>
 </section>
-<section id="o-atalho-comparar-com-o-erro-padrão" class="slide level2">
-<h2>O atalho: comparar com o erro padrão</h2>
-<p>Embaralhar mil vezes funciona. Há um caminho mais curto, usado em todo programa de estatística:</p>
+<section id="definição-de-teste-t" class="slide level2">
+<h2>Definição de teste t</h2>
+<p>As redistribuições ao acaso exigem muitas repetições. Os programas de estatística usam um cálculo direto, com o erro padrão:</p>
 <div class="fluxo">
 <div>
-<p><strong>A diferença</strong></p>
+<p><strong>Diferença entre as médias</strong></p>
 <p>5 vendas</p>
 </div>
 <div>
-<p><strong>O erro padrão dela</strong></p>
+<p><strong>Erro padrão da diferença</strong></p>
 <p>1,29 venda</p>
 </div>
 <div class="c-ok">
-<p><strong>Quantas vezes cabe</strong></p>
+<p><strong>Razão entre as duas</strong></p>
 <p>5 ÷ 1,29 = <strong>3,9</strong></p>
 </div>
 </div>
 <div class="destaque">
-<p><strong>Teste t</strong> é o que compara a diferença entre duas médias com o erro padrão dessa diferença (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Teste t</strong> é o teste que compara a diferença entre duas médias com o erro padrão dessa diferença (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
-<p>A diferença é <strong>3,9 vezes</strong> o erro que se espera do sorteio. Acima de 2, em geral, <em>p</em> fica abaixo de 5%.</p>
+<p>No exemplo, a diferença é 3,9 vezes o erro padrão. Em geral, valores de <em>t</em> acima de 2 correspondem a <em>p</em> abaixo de 5%.</p>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="a-conta-do-t" class="slide level2">
-<h2>A conta do t</h2>
+<section id="cálculo-do-teste-t" class="slide level2">
+<h2>Cálculo do teste t</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -425,7 +431,7 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Passo</th>
+<th>Etapa</th>
 <th>Nova</th>
 <th>Antiga</th>
 <th>Na fórmula</th>
@@ -433,25 +439,25 @@ O que observar
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Desvio ao quadrado (a variância)</td>
+<td>1. Calcular a variância, que é o desvio padrão ao quadrado</td>
 <td>6</td>
 <td>4</td>
 <td><span class="math inline">\(s_1^2,\ s_2^2\)</span></td>
 </tr>
 <tr class="even">
-<td>2. Divida pelo número de lojas</td>
+<td>2. Dividir pelo número de lojas</td>
 <td>6 ÷ 6 = 1</td>
 <td>4 ÷ 6 = 0,67</td>
 <td><span class="math inline">\(\div\ n_1,\ \div\ n_2\)</span></td>
 </tr>
 <tr class="odd">
-<td>3. Some e tire a raiz</td>
+<td>3. Somar e tirar a raiz</td>
 <td>√1,67 = <strong>1,29</strong></td>
 <td></td>
 <td>erro padrão</td>
 </tr>
 <tr class="even">
-<td>4. Diferença ÷ erro padrão</td>
+<td>4. Dividir a diferença pelo erro padrão</td>
 <td>5 ÷ 1,29 = <strong>3,9</strong></td>
 <td></td>
 <td><span class="math inline">\(t\)</span></td>
@@ -462,29 +468,29 @@ O que observar
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="a-fórmula-do-t" class="slide level2">
-<h2>A fórmula do t</h2>
+<section id="fórmula-do-teste-t" class="slide level2">
+<h2>Fórmula do teste t</h2>
 <p><span class="math display">\[t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}\]</span></p>
 <div class="destaque">
-<p><strong>Em cima:</strong> a diferença entre as médias. <strong>Embaixo:</strong> quanto essa diferença costuma errar, somando a incerteza dos dois grupos.</p>
+<p>O <strong>numerador</strong> é a diferença entre as médias. O <strong>denominador</strong> é o erro padrão dessa diferença, que reúne a incerteza dos dois grupos.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Antes de calcular, estime:</strong> a diferença é maior que o dobro do erro padrão? Se for, o resultado dificilmente é acaso.</p>
+<p><strong>Verificação rápida:</strong> se a diferença for maior que o dobro do erro padrão, o acaso dificilmente a explica.</p>
 </div>
-<p>O programa transforma <em>t</em> em valor-p: aqui, <strong>0,003</strong>. Embaralhando deu 0,006. Os dois dizem o mesmo: raro.</p>
+<p>O programa converte <em>t</em> em valor-p.&nbsp;No exemplo, <em>p</em> = <strong>0,003</strong>. As redistribuições ao acaso deram 0,006. Os dois métodos levam à mesma decisão, a rejeição de H0.</p>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-o-que-faz-o-t-crescer" class="slide level2">
-<h2>Experimente: o que faz o t crescer?</h2>
+<section id="simulador-fatores-que-alteram-o-valor-de-t" class="slide level2">
+<h2>Simulador: fatores que alteram o valor de t</h2>
 <div class="sim" id="tt-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Diferença: <input type="range" id="tt-d" min="0" max="10" step="1" value="5"> <b id="tt-dv"></b></label>
     <label>Desvio padrão: <input type="range" id="tt-s" min="2" max="12" step="1" value="6"> <b id="tt-sv"></b></label>
     <label>Lojas por grupo: <select id="tt-n"><option>6</option><option selected="">12</option><option>25</option><option>50</option></select></label>
   </div>
-  <div class="rolo"><svg id="tt-svg" viewbox="0 0 1100 200" role="img" aria-label="Dois grupos de lojas, cada bolinha uma loja, com a média de cada grupo"></svg></div>
+  <div class="rolo"><svg id="tt-svg" viewbox="0 0 1100 200" role="img" aria-label="Dois grupos de lojas, com um ponto para cada loja e com a média de cada grupo"></svg></div>
   <div class="sim-nums" aria-live="polite"><div class="n-ok">diferença<b id="tt-num"></b></div><div class="n-distancia">erro padrão<b id="tt-ep"></b></div><div class="n-maquina">t<b id="tt-t"></b></div><div class="n-risco">valor-p<b id="tt-p"></b></div></div>
   <p class="sim-fala" id="tt-fala" aria-live="polite"></p>
 </div>
@@ -509,7 +515,7 @@ O que observar
     cria(svg, "line", { x1: X(20), x2: X(20 + d), y1: 95, y2: 95, stroke: "var(--ok)", "stroke-width": 5 });
     $("#tt-dv").textContent = br(d); $("#tt-sv").textContent = br(s); $("#tt-num").textContent = br(d); $("#tt-ep").textContent = br(ep, 1); $("#tt-t").textContent = br(t, 1);
     $("#tt-p").textContent = p < .001 ? "< 0,001" : br(p, 3);
-    $("#tt-fala").innerHTML = p < .05 ? "<strong class='ok'>Rejeita-se H0 a 5%.</strong> A diferença é grande perto do que a amostra costuma errar." : "<strong>Não se rejeita H0 a 5%.</strong> Uma diferença assim cabe no erro da amostra.";
+    $("#tt-fala").innerHTML = p < .05 ? "<strong class='ok'>Rejeita-se H0 a 5%.</strong> A diferença é grande em relação ao erro padrão." : "<strong>Não se rejeita H0 a 5%.</strong> A diferença é compatível com o erro amostral.";
   }
   raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
   desenhar();
@@ -519,17 +525,17 @@ O que observar
 <summary>
 O que observar
 </summary>
-<p>Três coisas aumentam <em>t</em> e diminuem <em>p</em>: diferença <strong>maior</strong>, lojas <strong>mais parecidas</strong> entre si e <strong>mais lojas</strong>. Com desvio 12 e 6 lojas, nem 10 vendas a mais convencem.</p>
+<p>O valor de <em>t</em> aumenta, e o de <em>p</em> diminui, quando a diferença é maior, quando as lojas são mais parecidas entre si e quando há mais lojas. Com desvio padrão 12 e 6 lojas por grupo, uma diferença de 10 vendas não é suficiente para rejeitar H0.</p>
 </details>
 </section>
-<section id="no-mundo-real-a-bandeira-outra-vez" class="slide level2">
-<h2>No mundo real: a bandeira, outra vez</h2>
+<section id="aplicação-com-dados-reais-a-bandeira-do-posto" class="slide level2">
+<h2>Aplicação com dados reais: a bandeira do posto</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th>Postos</th>
 <th>De rede</th>
-<th>Branca</th>
+<th>Bandeira branca</th>
 <th>Diferença</th>
 <th><em>t</em></th>
 <th><em>p</em></th>
@@ -554,23 +560,23 @@ O que observar
 </tr>
 </tbody>
 </table>
-<p>Com mais postos, a diferença <strong>sumiu</strong>. Por quê?</p>
+<p>Com mais postos, a diferença quase desapareceu. O que explica essa mudança?</p>
 <details>
 <summary>
-Pense e abra
+Abrir a explicação
 </summary>
-<p>O estado mistura dois mercados. A Ilha é mais barata e tem mais postos de rede (69 de 131); o interior é mais caro e tem menos (48 de 105). A bandeira ficou misturada com o lugar. <strong>Compare o comparável:</strong> dentro da mesma cidade.</p>
+<p>O conjunto do estado reúne dois mercados. Na Ilha, o preço é menor e há mais postos de rede (69 de 131). No interior, o preço é maior e há menos postos de rede (48 de 105). O efeito da localização se mistura ao da bandeira. A comparação adequada é entre postos da mesma cidade.</p>
 </details>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> em São Luís, os postos de rede cobram 5 centavos a mais, e isso dificilmente é acaso. Não houve sorteio: o teste não diz que a bandeira é a causa.</p>
+<p><strong>Na gestão:</strong> em São Luís, os postos de rede cobram 5 centavos a mais, e o acaso dificilmente explica essa diferença. Como não houve sorteio, o teste não permite afirmar que a bandeira é a causa.</p>
 </div>
 <div class="fonte">
 <p>Preço médio de 2025, em reais por litro. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-p-pequeno-não-é-diferença-grande" class="slide level2">
-<h2>Atenção: p pequeno não é diferença grande</h2>
-<p>Um site testa uma página nova. O gasto médio sobe <strong>50 centavos</strong>, com desvio de R$ 10:</p>
+<section id="atenção-valor-p-e-tamanho-da-diferença" class="slide level2">
+<h2>Atenção: valor-p e tamanho da diferença</h2>
+<p>Um site testa uma página nova. O gasto médio aumenta 50 centavos, com desvio padrão de R$ 10:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -602,17 +608,17 @@ Pense e abra
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Mecanismo do erro:</strong> a diferença é a mesma nas três linhas. Só a amostra cresceu. Com gente suficiente, até centavos dão <em>p</em> pequeno.</p>
+<p><strong>Mecanismo do erro:</strong> a diferença é a mesma nas três linhas, e somente a amostra aumentou. Em amostras muito grandes, até uma diferença de centavos resulta em <em>p</em> pequeno.</p>
 </div>
 <div class="destaque decisao">
-<p>O valor-p responde “<strong>existe?</strong>”. A diferença, em reais, responde “<strong>importa?</strong>”. Mostre sempre as duas.</p>
+<p><strong>Na gestão:</strong> o valor-p indica se há evidência de diferença. A decisão depende do valor dessa diferença, em reais. O relatório deve apresentar os dois números.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="três-leituras-erradas-do-valor-p" class="slide level2">
-<h2>Três leituras erradas do valor-p</h2>
+<section id="erros-de-interpretação-do-valor-p" class="slide level2">
+<h2>Erros de interpretação do valor-p</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -620,81 +626,81 @@ Pense e abra
 </colgroup>
 <thead>
 <tr class="header">
-<th>Disseram</th>
-<th>Por que está errado</th>
+<th>Afirmação</th>
+<th>Erro</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>“<em>p</em> = 0,02: há 2% de chance de H0 ser verdadeira”</td>
-<td>O valor-p já <strong>supõe</strong> que H0 é verdadeira</td>
+<td>“<em>p</em> = 0,02, então há 2% de chance de H0 ser verdadeira”</td>
+<td>O cálculo do valor-p já supõe que H0 é verdadeira</td>
 </tr>
 <tr class="even">
-<td>“<em>p</em> = 0,86: está provado que é igual”</td>
-<td>Só não se achou diferença <strong>com estes dados</strong></td>
+<td>“<em>p</em> = 0,86, então está provado que os grupos são iguais”</td>
+<td>Os dados apenas não foram suficientes para rejeitar H0</td>
 </tr>
 <tr class="odd">
-<td>“Testei 20 variáveis e achei uma com <em>p</em> &lt; 0,05!”</td>
-<td>Com 20 testes, uma sai por acaso</td>
+<td>“Testei 20 variáveis e encontrei uma com <em>p</em> &lt; 0,05”</td>
+<td>Em 20 testes, espera-se um resultado desses por acaso</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p>Quem testa tudo e conta só o que “deu certo” está publicando acaso. <strong>Diga quantos testes fez.</strong></p>
+<p><strong>Relato dos testes:</strong> o relatório informa quantos testes foram feitos, inclusive os que não rejeitaram H0.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Só o p</strong></p>
+<p><strong>Somente o valor-p</strong></p>
 <p>“A diferença entre as bandeiras é significativa (p &lt; 0,05).”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Tamanho, casos, teste</strong></p>
-<p>“Em São Luís, os 56 postos de rede cobraram em média R$ 5,74 e os 45 de bandeira branca, R$ 5,69: 5 centavos a mais (t = 2,35; p = 0,02) (ANP, 2025).”</p>
+<p><strong>Médias, casos e teste</strong></p>
+<p>“Em São Luís, os 56 postos de rede cobraram em média R$ 5,74 e os 45 de bandeira branca, R$ 5,69: 5 centavos a mais (t = 2,35 e p = 0,02) (ANP, 2025).”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que a bandeira é a causa, nem que os 5 centavos valem para outras cidades.</p>
+<p><strong>O que a frase não permite concluir:</strong> que a bandeira é a causa da diferença ou que os 5 centavos se aplicam a outras cidades.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Um teste deu <em>p</em> = 0,30, com α = 5%. O que se decide?</li>
-<li>A diferença é de 8 e o erro padrão, de 2. Quanto vale <em>t</em>? O acaso explica?</li>
-<li>“Diferença significativa: p = 0,001.” O que falta para decidir?</li>
+<li>Um teste resultou em <em>p</em> = 0,30, com α = 5%. Qual é a decisão?</li>
+<li>A diferença entre as médias é 8, e o erro padrão é 2. Qual é o valor de <em>t</em>? O acaso explica a diferença?</li>
+<li>“Diferença significativa: p = 0,001.” Que informação falta para a decisão?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Não rejeitar H0.</strong> O acaso faz isso em 30 de cada 100 vezes.</li>
-<li><strong><em>t</em> = 4.</strong> Dificilmente: a diferença é quatro vezes o erro esperado.</li>
-<li><strong>O tamanho da diferença</strong>, na unidade do problema, e o que ela custa.</li>
+<li><strong>Não rejeitar H0.</strong> O acaso produz esse resultado em 30 de cada 100 vezes.</li>
+<li><strong><em>t</em> = 4.</strong> O acaso dificilmente a explica, porque a diferença é quatro vezes o erro padrão.</li>
+<li><strong>O tamanho da diferença</strong>, na unidade do problema, e o custo da decisão.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#/experimente-até-onde-o-acaso-vai">experimento do valor-p</a>.</p>
+<p>Em caso de erro, retome o <a href="#/simulador-valor-p-para-cada-diferença">simulador do valor-p</a>.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-11.html">atividade prática</a>, você testa a bandeira cidade por cidade e vê o que acontece quando se testa demais.</p>
-<p><strong>No seu projeto:</strong> se a sua pergunta compara a média de dois grupos, faça o teste t.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-11.html">atividade prática</a>, você testa a diferença entre as bandeiras em cada cidade e examina o efeito de fazer muitos testes.</p>
+<p><strong>Aplicação no projeto:</strong> se a sua pergunta compara a média de dois grupos, faça o teste t.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase traz as duas médias, a diferença na unidade certa, os casos de cada grupo, <em>t</em> e <em>p</em>. O α foi escrito antes.</p>
+<p><strong>Critério:</strong> a frase informa as duas médias, a diferença na unidade da variável, o número de casos de cada grupo, <em>t</em> e <em>p</em>. O valor de α foi definido antes da análise.</p>
 </div>
-<p><strong>A seguir:</strong> e quando não há média, só “sim” e “não”? O teste <a href="../capitulos/categorias.html">conta categorias</a>.</p>
+<p><strong>Próximo capítulo:</strong> a <a href="../capitulos/categorias.html">comparação de contagens</a>, usada quando a variável é uma categoria, como “voltou” e “não voltou”.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -702,26 +708,26 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Valor-p</strong></td>
-<td>A chance de um resultado tão extremo, se a hipótese nula for verdadeira</td>
+<td>Probabilidade de um resultado tão extremo quanto o observado, ou mais, se H0 for verdadeira</td>
 </tr>
 <tr class="even">
 <td><strong>Nível de significância (α)</strong></td>
-<td>A linha de corte do valor-p, escolhida antes</td>
+<td>Limite do valor-p, definido antes da análise</td>
 </tr>
 <tr class="odd">
 <td><strong>Teste t</strong></td>
-<td>A diferença entre duas médias dividida pelo erro padrão dela</td>
+<td>Teste que divide a diferença entre duas médias pelo erro padrão dessa diferença</td>
 </tr>
 <tr class="even">
 <td>Significativo</td>
-<td>Com <em>p</em> abaixo de α; não quer dizer importante</td>
+<td>Resultado com <em>p</em> menor que α, sem indicar relevância prática</td>
 </tr>
 </tbody>
 </table>
@@ -951,20 +957,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

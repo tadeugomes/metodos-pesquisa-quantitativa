@@ -1,6 +1,6 @@
 ---
-title: "Duas quantidades: correlação e reta"
-subtitle: "Quando uma sobe, a outra sobe?"
+title: "Correlação e regressão linear simples"
+subtitle: "Relação entre duas variáveis quantitativas e previsão"
 title-slide-attributes:
   data-background-image: ../midia/capas/relacao.jpg
   data-background-size: cover
@@ -18,98 +18,98 @@ ideias:
 [Atividade prática](atividade-13.qmd){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa a **média** e os **quadrados das distâncias**. Responda sem consultar.
+Este capítulo usa a média e os quadrados das distâncias. Responda sem consultar.
 
-1. Por que o desvio padrão eleva as distâncias ao quadrado?
-2. Lojas que anunciam mais vendem mais. O anúncio é a causa?
-3. Faturamento é categoria ou quantidade?
+1. Por que o cálculo do desvio padrão eleva as distâncias ao quadrado?
+2. As lojas que anunciam mais vendem mais. Essa informação permite afirmar que o anúncio é a causa?
+3. O faturamento é uma categoria ou uma quantidade?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. Para que as distâncias para cima e para baixo **não se cancelem**.
-2. **Não se sabe.** Pode ser o contrário, ou uma terceira coisa, como o porte.
-3. **Quantidade.** Anúncio, em reais, também.
+1. Para que as distâncias acima e abaixo da média **não se anulem**.
+2. **Não.** A relação pode ser inversa ou decorrer de uma terceira variável, como o porte da loja.
+3. **Quantidade.** O valor do anúncio, em reais, também é.
 
 </details>
 
-## Quanto anunciar? {#relacao-caso}
+## Previsão do faturamento a partir dos anúncios {#relacao-caso}
 
-A rede tem 12 lojas. O diretor quer gastar **R\$ 8 mil** por mês em anúncios numa loja nova.
+A rede tem 12 lojas. O diretor pretende gastar R\$ 8 mil por mês em anúncios de uma loja nova.
 
 {{< include _relacao-fig-lojas.qmd >}}
 
 ::: {.destaque .decisao}
-**Quanto essa loja deve faturar?** E dá para confiar na previsão?
+Qual é o faturamento esperado para essa loja, e qual é a confiança na previsão?
 :::
 
 ::: {.fonte}
 Por mês, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## Aposte num número  {.pergunta background-color="#101a33"}
+## Qual seria o faturamento da loja nova?  {.pergunta background-color="#101a33"}
 
-Olhe os pontos. Com R\$ 8 mil em anúncios, quanto a loja nova faturaria?
+Observe os pontos do gráfico e estime o faturamento de uma loja que gasta R\$ 8 mil em anúncios.
 
 ::: {.cartoes}
 ::: {}
 **R\$ 100 mil**
 
-A média da rede
+Média da rede
 :::
 ::: {.c-ok}
 **R\$ 125 mil**
 
-Seguindo a subida
+Valor na tendência dos pontos
 :::
 ::: {}
 **R\$ 160 mil**
 
-O maior valor visto
+Maior valor observado
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**R\$ 125 mil.** Você traçou uma linha com os olhos, no meio dos pontos. Este capítulo faz duas perguntas sobre ela: os pontos ficam **perto** da linha? E **onde** ela passa?
+**R\$ 125 mil.** A estimativa visual equivale a traçar uma linha entre os pontos. Este capítulo mostra como medir a proximidade dos pontos em relação à linha e como calcular a posição dela.
 
 </details>
 
-## O nome: correlação
+## Definição de correlação
 
 ::: {.destaque}
-**Correlação** (*r*) mede se duas quantidades andam juntas, em linha reta. Vai de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Correlação** (*r*) mede a direção e a intensidade da relação linear entre duas quantidades. O valor varia de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
 {{< include _relacao-fig-nuvens.qmd >}}
 
-O **sinal** diz a direção. O **tamanho** diz quanto os pontos se aproximam de uma linha. Na rede, *r* = **0,91**.
+O **sinal** indica a direção, e o **valor absoluto**, a proximidade dos pontos a uma reta. Na rede, *r* = **0,91**.
 
 ::: {.destaque .atencao}
-Na quarta há relação, e *r* é zero: **ele só enxerga linha reta.** Olhe o desenho antes.
+**Limite da medida:** no quarto gráfico, a relação é em curva e *r* é zero, porque a correlação mede somente a relação linear. Examine o gráfico antes do cálculo.
 :::
 
 ::: {.fonte}
 Dados fictícios. Elaboração própria.
 :::
 
-## Experimente: adivinhe a correlação
+## Simulador: estimativa da correlação
 
 {{< include _relacao-adivinhe.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-Em azul, as duas quantidades estão do **mesmo lado** da sua média: as duas altas, ou as duas baixas. Em coral, uma está alta e a outra, baixa. Se os dois tipos se equilibram, *r* fica perto de zero.
+Nos pontos azuis, as duas quantidades estão do mesmo lado da média, ambas acima ou ambas abaixo. Nos pontos coral, uma está acima e a outra, abaixo. Quando os dois tipos se equilibram, *r* fica próximo de zero.
 
 </details>
 
-## A conta: mesmo lado ou lados opostos
+## Cálculo da correlação
 
-Cada loja contribui com a sua distância até a média de anúncios (6) vezes a sua distância até a média de faturamento (100):
+Para cada loja, multiplica-se a distância até a média de anúncios (6) pela distância até a média de faturamento (100):
 
 | Loja | Anúncios | Faturamento | Produto |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Cada loja contribui com a sua distância até a média de anúncios (6) vezes a 
 | L06 | 10 − 6 = +4 | 160 − 100 = +60 | **+240** |
 | L08 | 4 − 6 = −2 | 95 − 100 = −5 | **+10** |
 
-A soma das 12 é 625. Dividida por 687, o máximo que ela poderia ser, dá **0,91**.
+A soma dos 12 produtos é 625. O valor máximo possível para essa soma é 687. A divisão de 625 por 687 resulta em **0,91**.
 
 $$r = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sqrt{\sum (x - \bar{x})^2 \sum (y - \bar{y})^2}}$$
 
@@ -125,65 +125,65 @@ $$r = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sqrt{\sum (x - \bar{x})^2 \sum (y 
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## Veja a reta procurar o seu lugar  {.palco background-color="#101a33"}
+## Animação: ajuste da reta aos pontos  {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/reta-com-molas.mp4" poster="../midia/reta-com-molas.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Doze pontos azuis ligados por molas violeta a uma haste. A haste gira até parar na posição em que as molas fazem menos força."></video>
 ```
 
-Cada mola puxa a haste para o seu ponto. Quanto mais esticada, mais forte puxa. A haste para onde as molas **se equilibram**: é a reta com a menor soma dos quadrados.
+Cada mola representa a distância entre um ponto e a haste. Quanto maior a distância, maior a força. A haste para na posição de equilíbrio, que corresponde à reta com a menor soma dos quadrados das distâncias.
 
 ::: {.fonte}
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## Experimente: ache a melhor reta
+## Simulador: soma dos quadrados das distâncias
 
 {{< include _relacao-reta.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-A reta deitada, na média, soma 9.450. A melhor soma 1.638. Chegar perto a olho é fácil; chegar exatamente lá é trabalho para a conta.
+A reta horizontal, na altura da média, tem soma de 9.450. A reta de melhor ajuste tem soma de 1.638. O ajuste visual se aproxima desse valor, e o cálculo encontra a posição exata.
 
 </details>
 
-## O nome: reta de regressão
+## Definição de regressão linear
 
 ::: {.destaque}
-**Regressão linear** é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Regressão linear** é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias até os pontos (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
 $$\text{faturamento} = 25 + 12{,}5 \times \text{anúncios}$$
 
-| Peça | Valor | Leitura |
+| Elemento | Valor | Interpretação |
 |---|---|---|
-| **Inclinação** | 12,5 | Cada R\$ 1 mil a mais em anúncios **acompanha** R\$ 12,5 mil a mais de faturamento |
-| **Ponto de partida** | 25 | Onde a reta corta o zero; nenhuma loja anuncia zero |
+| **Inclinação** | 12,5 | A cada R\$ 1 mil a mais em anúncios, o faturamento é, em média, R\$ 12,5 mil maior |
+| **Intercepto** | 25 | Valor da reta quando o anúncio é zero, situação que não ocorre em nenhuma loja |
 
-**A previsão:** com 8 mil em anúncios, 25 + 12,5 × 8 = **R\$ 125 mil**.
+**Previsão:** com R\$ 8 mil em anúncios, o faturamento estimado é 25 + 12,5 × 8 = **R\$ 125 mil**.
 
 ::: {.fonte}
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## O nome: R²
+## Definição de R²
 
-Sem saber nada da loja, o melhor palpite é a média. A reta melhora esse palpite?
+Sem informação sobre os anúncios, a melhor estimativa do faturamento é a média. O R² mede quanto a reta reduz o erro dessa estimativa.
 
 ::: {.numeros}
 ::: {.c-risco}
-**Erro usando a média**
+**Erro com a média**
 
 [9.450]{.numerao}
 :::
 ::: {}
-**Erro usando a reta**
+**Erro com a reta**
 
 [1.638]{.numerao}
 :::
 ::: {.c-ok}
-**O que a reta tirou**
+**Redução do erro**
 
 [83%]{.numerao}
 :::
@@ -192,119 +192,119 @@ Sem saber nada da loja, o melhor palpite é a média. A reta melhora esse palpit
 $$R^2 = 1 - \frac{1.638}{9.450} = 0{,}83$$
 
 ::: {.destaque}
-**R²** é a parte da variação que a reta acompanha: de 0 (não ajuda) a 1 (passa por todos os pontos) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é a correlação ao quadrado: 0,91² = 0,83.
+**R²** é a proporção da variação associada à reta, entre 0 (nenhuma) e 1 (todos os pontos sobre a reta) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é o quadrado da correlação: 0,91² = 0,83.
 :::
 
 ::: {.fonte}
 Soma dos quadrados das distâncias. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## No mundo real: gasolina e etanol
+## Aplicação com dados reais: gasolina e etanol
 
 {{< include _relacao-fig-etanol.qmd >}}
 
-**etanol = 0,84 + 0,67 × gasolina** (*r* = 0,85; R² = 0,72; *p* < 0,001)
+**etanol = 0,84 + 0,67 × gasolina** (*r* = 0,85, R² = 0,72 e *p* < 0,001)
 
 ::: {.destaque .decisao}
-**Na gestão:** o etanol costuma compensar abaixo de 70% do preço da gasolina, e nenhum dos 148 postos ficou lá na média do ano. Em 2025, a frota flex devia usar **gasolina**.
+**Na gestão:** em geral, o etanol é vantajoso quando custa menos de 70% do preço da gasolina. Nenhum dos 148 postos atingiu essa proporção na média de 2025. Para uma frota flex, a **gasolina** teve o menor custo.
 :::
 
 ::: {.fonte}
-Postos com os dois combustíveis; preço médio de 2025. Fonte: ANP (2025). Elaboração própria.
+Postos com os dois combustíveis. Preço médio de 2025. Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Atenção: três jeitos de usar mal a reta
+## Atenção: erros de uso da reta de regressão
 
-| Erro | Exemplo | Por que falha |
+| Erro | Exemplo | Mecanismo do erro |
 |---|---|---|
-| **Sair da faixa** | "Com 40 mil em anúncios, faturo 525 mil" | As lojas anunciam de 2 a 10 mil. Fora disso, ninguém viu |
-| **Um caso puxa** | Receita e lucro na CVM: *r* = 0,69; sem a Petrobras, 0,57 | Um ponto distante estica a mola mais que todos |
-| **Trocar por causa** | "Cada mil em anúncios **gera** 12,5 mil" | Loja maior anuncia mais e vende mais |
+| **Previsão fora da faixa observada** | "Com 40 mil em anúncios, o faturamento será de 525 mil" | As lojas gastam de 2 a 10 mil, sem dados fora dessa faixa |
+| **Efeito de um caso extremo** | Receita e lucro na CVM: *r* = 0,69 e, sem a Petrobras, 0,57 | Um ponto muito distante altera a posição da reta |
+| **Conclusão de causa** | "Cada mil em anúncios **gera** 12,5 mil" | Lojas maiores anunciam mais e vendem mais |
 
 ::: {.destaque .atencao}
-Na rede, o faturamento também acompanha o **número de funcionários** (*r* = 0,997). O porte pode explicar os dois. Para saber o efeito do anúncio, **sorteie** as lojas que vão anunciar.
+**Terceira variável:** na rede, o faturamento também acompanha o número de funcionários (*r* = 0,997). O porte pode explicar os dois valores. Para medir o efeito do anúncio, seria necessário sortear as lojas que vão anunciar.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da CVM (2025) e da rede fictícia.
 :::
 
-## Para reconhecer: quando uma reta não basta
+## Leitura complementar: situações que exigem outros modelos
 
-Você não precisa calcular estes modelos agora. Precisa saber que **existem** e quando pedir ajuda.
+Os modelos abaixo não serão calculados neste capítulo. O objetivo é reconhecer as situações em que são necessários.
 
-| Situação | O nome | Uma saída, já lida |
+| Situação | Modelo | Exemplo de resultado |
 |---|---|---|
-| Várias explicações juntas | [Regressão múltipla](varias-explicacoes.qmd) | No mesmo lugar, posto de rede cobra **5 centavos** a mais; estar no interior, **61** |
-| A resposta é sim ou não | [Regressão logística](prever-saida.qmd) | Com receita de R\$ 1 bilhão, a probabilidade de prejuízo é de **32%** |
-| Valores de mil a bilhões | [Escala log](prever-saida.qmd#escala-log-contar-em-vezes) | Cada passo **multiplica por 10** |
-| Um caso enorme distorce a conta | [Correlação de Spearman](escolher-teste.qmd) | Usa a **posição na fila**: receita e lucro, 0,51 |
+| Várias variáveis explicativas | [Regressão múltipla](varias-explicacoes.qmd) | Na mesma região, o posto de rede cobra **5 centavos** a mais. No interior, o preço é **61** centavos maior |
+| Resposta do tipo sim ou não | [Regressão logística](prever-saida.qmd) | Com receita de R\$ 1 bilhão, a probabilidade de prejuízo é de **32%** |
+| Valores de mil a bilhões | [Escala logarítmica](prever-saida.qmd#definição-de-escala-logarítmica) | Cada unidade da escala equivale a **multiplicar por 10** |
+| Caso extremo que distorce o cálculo | [Correlação de Spearman](escolher-teste.qmd) | Usa a posição dos casos na ordem crescente. Para receita e lucro, resulta em 0,51 |
 
 ::: {.fonte}
-Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025); CVM (2025). Elaboração própria.
+Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025) e CVM (2025). Elaboração própria.
 :::
 
-## A frase que vai para o relatório
+## Redação do resultado no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Promete causa**
+**Afirmação de causa**
 
 "Investir em anúncios aumenta o faturamento em 1.250%."
 :::
 ::: {.lado-ok}
-**Descreve a relação**
+**Descrição da relação**
 
-"Nas 12 lojas, cada R\$ 1 mil a mais em anúncios acompanha R\$ 12,5 mil a mais de faturamento (r = 0,91; R² = 0,83), na faixa de 2 a 10 mil."
+"Nas 12 lojas, cada R\$ 1 mil a mais em anúncios acompanha R\$ 12,5 mil a mais de faturamento (r = 0,91 e R² = 0,83), na faixa de 2 a 10 mil."
 :::
 :::
 
 ::: {.destaque .atencao}
-**O que a frase não diz:** que o anúncio trouxe a venda, nem o que ocorre acima de R\$ 10 mil.
+**O que a frase não permite concluir:** que o anúncio causou a venda ou que a relação se mantém acima de R\$ 10 mil.
 :::
 
 ::: {.fonte}
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Idade da máquina e peças boas por dia têm *r* = −0,8. Como se lê?
-2. A reta é "custo = 200 + 15 × peças". Quanto custam 40 peças?
-3. Uma regressão tem R² = 0,10. Ela é inútil?
+1. A idade da máquina e o número de peças boas por dia têm *r* = −0,8. Qual é a interpretação?
+2. A reta é "custo = 200 + 15 × peças". Qual é o custo estimado de 40 peças?
+3. Uma regressão tem R² = 0,10. Ela tem alguma utilidade?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. Máquina **mais velha, menos peças** boas, e os pontos ficam perto de uma linha.
+1. As máquinas **mais velhas produzem menos peças boas**, e os pontos ficam próximos de uma reta.
 2. 200 + 15 × 40 = **R\$ 800**.
-3. **Para prever um caso, ajuda pouco:** 90% da variação fica de fora. Ainda pode mostrar uma relação que existe.
+3. **Para a previsão de um caso, a utilidade é pequena**, porque 90% da variação não está associada à reta. Ela ainda pode indicar que existe relação entre as variáveis.
 
 </details>
 
-Errou alguma? Volte à [reta](#o-nome-reta-de-regressão).
+Em caso de erro, retome a [definição de regressão](#definição-de-regressão-linear).
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
-Na [atividade prática](atividade-13.qmd), você tira a Petrobras da conta e prevê o preço do etanol.
+Na [atividade prática](atividade-13.qmd), você refaz o cálculo sem a Petrobras e estima o preço do etanol.
 
-**No seu projeto:** se há duas quantidades, faça o gráfico de pontos **antes** de calcular *r*.
+**Aplicação no projeto:** se a sua base tem duas quantidades, faça o gráfico de pontos antes de calcular *r*.
 
 ::: {.destaque}
-**Critério:** a frase traz a inclinação na unidade certa, *r* ou R², a faixa em que vale, e nenhum verbo de causa.
+**Critério:** a frase informa a inclinação na unidade da variável, *r* ou R² e a faixa de valores observada, sem verbo de causa.
 :::
 
-**A seguir:** as contas acabaram. Falta fazer alguém [decidir com elas](comunicar.qmd).
+**Próximo capítulo:** a [comunicação dos resultados](comunicar.qmd), que mostra como redigir e apresentar o que foi calculado.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| **Correlação (r)** | Se duas quantidades andam juntas em linha reta, de −1 a +1 |
-| **Regressão linear** | A reta com a menor soma dos quadrados das distâncias |
-| Inclinação | Quanto a segunda quantidade muda quando a primeira sobe uma unidade |
-| **R²** | A parte da variação que a reta acompanha |
-| Resíduo | A distância de um ponto até a reta |
+| **Correlação (r)** | Medida da relação linear entre duas quantidades, de −1 a +1 |
+| **Regressão linear** | Reta com a menor soma dos quadrados das distâncias até os pontos |
+| Inclinação | Variação média da segunda quantidade quando a primeira aumenta uma unidade |
+| **R²** | Proporção da variação associada à reta |
+| Resíduo | Distância entre um ponto e a reta |
 
 ## Referências
 

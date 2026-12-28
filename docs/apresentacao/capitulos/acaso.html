@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>O acaso tem forma</title>
+  <title>Probabilidade e curva normal</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/acaso.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">O acaso tem forma</h1>
-  <p class="subtitle">Isto é estranho ou é comum?</p>
+  <h1 class="title">Probabilidade e curva normal</h1>
+  <p class="subtitle">Frequência a longo prazo, regra dos desvios e escore z</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,45 +219,45 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa o <strong>histograma</strong>, a <strong>média</strong> e o <strong>desvio padrão</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa o histograma, a média e o desvio padrão. Responda sem consultar.</p>
 <ol type="1">
-<li>O que a altura de cada coluna do histograma mostra?</li>
+<li>O que indica a altura de cada coluna do histograma?</li>
 <li>O que o desvio padrão mede?</li>
-<li>Num grupo com média 500 e desvio 10, o valor 505 está longe do centro?</li>
+<li>Em um grupo com média 500 e desvio padrão 10, o valor 505 está distante do centro?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Quantos casos</strong> caíram naquela faixa.</li>
-<li><strong>Quanto os casos costumam se afastar da média.</strong></li>
-<li><strong>Não.</strong> Está a 5 do centro, metade de uma distância típica.</li>
+<li><strong>O número de casos</strong> em cada faixa.</li>
+<li><strong>O quanto os casos costumam se afastar da média.</strong></li>
+<li><strong>Não.</strong> Ele está a 5 unidades da média, o que corresponde a meio desvio padrão.</li>
 </ol>
 </details>
 </section>
 <section id="acaso-caso" class="slide level2">
-<h2>O pacote com 30 gramas a menos</h2>
-<p>Uma torrefação vende café em pacotes de 500 g. A máquina não é perfeita: a média é de <strong>500 g</strong>, com desvio padrão de <strong>10 g</strong>.</p>
-<p>Um cliente pesou o seu pacote: <strong>470 g</strong>. Ele diz que a máquina está desregulada. O encarregado responde que é azar.</p>
+<h2>Um pacote com 30 gramas a menos</h2>
+<p>Uma torrefação vende café em pacotes de 500 g. O peso varia de um pacote para outro, com média de 500 g e desvio padrão de 10 g.</p>
+<p>Um cliente pesou o seu pacote e obteve 470 g. Ele afirma que a máquina está desregulada. O encarregado atribui o resultado ao acaso.</p>
 <div class="destaque decisao">
-<p>Parar a produção custa R$ 20 mil. <strong>Você para?</strong></p>
+<p>Parar a produção custa R$ 20 mil. Um único pacote de 470 g justifica a parada?</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="quantos-pacotes-saem-tão-leves" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Quantos pacotes saem tão leves?</h2>
-<p>Com a máquina bem regulada, de cada <strong>1.000</strong> pacotes, quantos teriam 470 g ou menos?</p>
+<section id="qual-é-a-frequência-de-pacotes-com-470-g-ou-menos" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Qual é a frequência de pacotes com 470 g ou menos?</h2>
+<p>Suponha que a máquina esteja regulada. Em cada 1.000 pacotes, quantos teriam 470 g ou menos?</p>
 <div class="cartoes">
 <div>
-<p><strong>Uns 160</strong></p>
+<p><strong>Cerca de 160</strong></p>
 </div>
 <div>
-<p><strong>Uns 20</strong></p>
+<p><strong>Cerca de 20</strong></p>
 </div>
 <div class="c-ok">
 <p><strong>Um ou dois</strong></p>
@@ -265,23 +267,23 @@ Abrir as respostas
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>Um ou dois.</strong> É raro, mas não impossível. Este capítulo mostra de onde vem esse número e como ele ajuda a decidir.</p>
+<p><strong>Um ou dois.</strong> O resultado é raro, mas possível. Este capítulo apresenta o cálculo dessa frequência e o seu uso na decisão.</p>
 </details>
 </section>
-<section id="experimente-o-acaso-no-começo-e-no-fim" class="slide level2">
-<h2>Experimente: o acaso no começo e no fim</h2>
-<p>Uma transportadora atrasa <strong>2 em cada 10</strong> entregas, ao acaso. <strong>A parte de atrasos se firma?</strong></p>
+<section id="simulador-proporção-de-atrasos-em-muitas-entregas" class="slide level2">
+<h2>Simulador: proporção de atrasos em muitas entregas</h2>
+<p>Uma transportadora atrasa, ao acaso, 2 em cada 10 entregas. Aumente o número de entregas e observe a proporção de atrasos.</p>
 <div class="sim" id="freq-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <button type="button" id="freq-1">1 entrega</button>
     <button type="button" id="freq-10">10 entregas</button>
     <button type="button" class="pessoa-b" id="freq-1000">Ir até 1.000</button>
-    <button type="button" id="freq-volta">Outra transportadora igual</button>
+    <button type="button" id="freq-volta">Repetir a simulação</button>
   </div>
-  <div class="rolo"><svg id="freq-svg" viewbox="0 0 1100 270" role="img" aria-label="Parte de entregas atrasadas, conforme as entregas se acumulam"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">parte de atrasos<b id="freq-p"></b></div></div>
+  <div class="rolo"><svg id="freq-svg" viewbox="0 0 1100 270" role="img" aria-label="Proporção de entregas atrasadas, conforme o número de entregas aumenta"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">proporção de atrasos<b id="freq-p"></b></div></div>
 </div>
-<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas se abre no começo e se fecha no fim. Simulação. Elaboração própria.</p>
+<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas é ampliada no início do gráfico. Simulação. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("freq-sim"), $ = s => raiz.querySelector(s), svg = $("#freq-svg"), { br, cria, limpar } = Sim;
@@ -315,13 +317,13 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Com 10 entregas, a parte de atrasos pula: pode dar 0%, 40%. Com 1.000, ela fica perto de <strong>20%</strong> toda vez. O próximo atraso continua imprevisível; o conjunto, não.</p>
+<p>Com 10 entregas, a proporção de atrasos oscila bastante e pode ser de 0% ou de 40%. Com 1.000 entregas, ela fica próxima de 20% em todas as tentativas. Não é possível prever se a próxima entrega vai atrasar, mas é possível prever a proporção do conjunto.</p>
 </details>
 </section>
-<section id="o-nome-probabilidade" class="slide level2">
-<h2>O nome: probabilidade</h2>
+<section id="definição-de-probabilidade" class="slide level2">
+<h2>Definição de probabilidade</h2>
 <div class="destaque">
-<p><strong>Probabilidade</strong> é a parte das vezes em que um resultado aparece quando a situação se repete muitas vezes. Vai de 0 (nunca) a 1 (sempre) (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Probabilidade</strong> é a proporção de vezes em que um resultado ocorre quando a situação se repete muitas vezes. O valor varia de 0 (nunca ocorre) a 1 (sempre ocorre) (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -330,8 +332,8 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>O que se diz</th>
-<th>O que quer dizer</th>
+<th>Enunciado</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
@@ -340,34 +342,34 @@ O que observar
 <td>Em muitas entregas, 20% atrasam</td>
 </tr>
 <tr class="even">
-<td>Probabilidade <strong>1/6</strong> no dado</td>
-<td>Em muitos lances, um sexto dá a face 4</td>
+<td>Probabilidade de <strong>1/6</strong> no dado</td>
+<td>Em muitos lançamentos, um sexto resulta na face 4</td>
 </tr>
 <tr class="odd">
-<td>Probabilidade <strong>0,001</strong></td>
-<td>Uma vez em mil</td>
+<td>Probabilidade de <strong>0,001</strong></td>
+<td>O resultado ocorre uma vez em mil</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>O acaso não compensa.</strong> Depois de cinco entregas no prazo, a sexta não está “devendo” um atraso: a chance continua 20%.</p>
+<p><strong>Independência entre os resultados:</strong> cinco entregas seguidas no prazo não alteram a probabilidade de atraso da sexta, que continua em 20%.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="veja-o-acaso-formar-um-morro" class="slide level2 palco" data-background-color="#101a33">
-<h2>Veja o acaso formar um morro</h2>
-<video class="cena" src="../midia/tabuleiro-do-acaso.mp4" poster="../midia/tabuleiro-do-acaso.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Bolas caem por dez fileiras de pinos e desviam ao acaso para a esquerda ou para a direita. Acumuladas, formam um morro simétrico, coberto pela curva normal."></video>
-<p>O peso de um pacote é assim: a vibração, a umidade, o tamanho do grão. Muitos empurrões pequenos, para um lado e para o outro. Quase todos se cancelam, e poucos casos vão longe.</p>
+<section id="animação-formação-da-curva-normal" class="slide level2 palco" data-background-color="#101a33">
+<h2>Animação: formação da curva normal</h2>
+<video class="cena" src="../midia/tabuleiro-do-acaso.mp4" poster="../midia/tabuleiro-do-acaso.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Bolas caem por dez fileiras de pinos e desviam ao acaso para a esquerda ou para a direita. Acumuladas, formam uma distribuição simétrica, com um único pico, coberta pela curva normal."></video>
+<p>O peso de um pacote sofre o efeito de várias causas pequenas, como a vibração, a umidade e o tamanho do grão. Cada uma aumenta ou diminui um pouco o peso. A maior parte desses efeitos se cancela, e poucos pacotes ficam distantes da média.</p>
 <div class="fonte">
 <p>Dez fileiras e 160 bolas. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-nome-curva-normal" class="slide level2">
-<h2>O nome: curva normal</h2>
+<section id="definição-de-curva-normal" class="slide level2">
+<h2>Definição de curva normal</h2>
 <div class="destaque">
-<p><strong>Curva normal</strong> é o desenho de um morro só, simétrico, em que os casos rareiam conforme se afastam da média (adaptado de FÁVERO; BELFIORE, 2017).</p>
+<p><strong>Curva normal</strong> é uma distribuição simétrica, com um único pico, em que a frequência dos casos diminui com a distância até a média (adaptado de FÁVERO; BELFIORE, 2017).</p>
 </div>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 348" role="img" aria-label="Curva normal do peso dos pacotes: 68% entre 490 e 510 g, 95% entre 480 e 520 g e 99,7% entre 470 e 530 g." style="width:100%;height:auto;display:block" fill="currentColor">
 <path d="M410.0 90.8 L412.4 89.0 L414.7 87.2 L417.1 85.3 L419.4 83.5 L421.8 81.7 L424.1 79.9 L426.5 78.0 L428.8 76.2 L431.2 74.4 L433.5 72.7 L435.9 70.9 L438.2 69.1 L440.6 67.4 L442.9 65.6 L445.3 63.9 L447.6 62.2 L450.0 60.5 L452.4 58.9 L454.7 57.2 L457.1 55.6 L459.4 54.0 L461.8 52.4 L464.1 50.9 L466.5 49.3 L468.8 47.9 L471.2 46.4 L473.5 44.9 L475.9 43.5 L478.2 42.2 L480.6 40.8 L482.9 39.5 L485.3 38.2 L487.6 37.0 L490.0 35.8 L492.4 34.6 L494.7 33.5 L497.1 32.4 L499.4 31.4 L501.8 30.4 L504.1 29.4 L506.5 28.5 L508.8 27.6 L511.2 26.8 L513.5 26.0 L515.9 25.3 L518.2 24.6 L520.6 23.9 L522.9 23.3 L525.3 22.8 L527.6 22.3 L530.0 21.8 L532.4 21.4 L534.7 21.1 L537.1 20.8 L539.4 20.5 L541.8 20.3 L544.1 20.2 L546.5 20.1 L548.8 20.0 L551.2 20.0 L553.5 20.1 L555.9 20.2 L558.2 20.3 L560.6 20.5 L562.9 20.8 L565.3 21.1 L567.6 21.4 L570.0 21.8 L572.4 22.3 L574.7 22.8 L577.1 23.3 L579.4 23.9 L581.8 24.6 L584.1 25.3 L586.5 26.0 L588.8 26.8 L591.2 27.6 L593.5 28.5 L595.9 29.4 L598.2 30.4 L600.6 31.4 L602.9 32.4 L605.3 33.5 L607.6 34.6 L610.0 35.8 L612.4 37.0 L614.7 38.2 L617.1 39.5 L619.4 40.8 L621.8 42.2 L624.1 43.5 L626.5 44.9 L628.8 46.4 L631.2 47.9 L633.5 49.3 L635.9 50.9 L638.2 52.4 L640.6 54.0 L642.9 55.6 L645.3 57.2 L647.6 58.9 L650.0 60.5 L652.4 62.2 L654.7 63.9 L657.1 65.6 L659.4 67.4 L661.8 69.1 L664.1 70.9 L666.5 72.7 L668.8 74.4 L671.2 76.2 L673.5 78.0 L675.9 79.9 L678.2 81.7 L680.6 83.5 L682.9 85.3 L685.3 87.2 L687.6 89.0 L690.0 90.8 L690.0 200 L410.0 200 Z" fill="var(--maquina)" fill-opacity="0.75"></path>
@@ -404,8 +406,8 @@ O que observar
 <p>Pacotes de café: média 500 g e desvio padrão 10 g. Dados fictícios. Elaboração própria.</p>
 </div>
 </section>
-<section id="três-distâncias-para-guardar" class="slide level2">
-<h2>Três distâncias para guardar</h2>
+<section id="proporção-de-casos-a-um-dois-e-três-desvios-da-média" class="slide level2">
+<h2>Proporção de casos a um, dois e três desvios da média</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -414,9 +416,9 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Distância da média</th>
-<th>Quantos pacotes ficam dentro</th>
-<th>Quantos ficam fora</th>
+<th>Distância até a média</th>
+<th>Pacotes dentro do intervalo</th>
+<th>Pacotes fora do intervalo</th>
 </tr>
 </thead>
 <tbody>
@@ -438,26 +440,26 @@ O que observar
 </tbody>
 </table>
 <div class="destaque">
-<p>As partes de fora se dividem entre os dois lados. Se 5 em cada 100 passam de dois desvios, cerca de 2,5 são leves demais e 2,5, pesados demais.</p>
+<p>Os casos fora do intervalo se dividem entre os dois lados. Dos 5 em cada 100 que passam de dois desvios, cerca de 2,5 têm peso muito baixo e 2,5, peso muito alto.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> muitas fábricas param para verificar a máquina quando um item passa de <strong>três</strong> desvios. Um alarme falso a cada 370 itens sai mais barato que um lote ruim.</p>
+<p><strong>Na gestão:</strong> muitas fábricas verificam a máquina quando um item passa de três desvios. Esse critério produz cerca de um alarme falso a cada 370 itens, custo menor que o de um lote defeituoso.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Anderson, Sweeney e Williams (2013). Dados fictícios.</p>
 </div>
 </section>
-<section id="experimente-onde-começa-o-estranho" class="slide level2">
-<h2>Experimente: onde começa o estranho?</h2>
-<p>Mova o peso do pacote. <strong>A parte colorida é a probabilidade de um pacote tão leve, ou mais.</strong></p>
+<section id="simulador-probabilidade-de-cada-peso" class="slide level2">
+<h2>Simulador: probabilidade de cada peso</h2>
+<p>Mova o peso do pacote. A área colorida indica a probabilidade de um pacote com esse peso ou menos.</p>
 <div class="sim" id="norm-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Peso do pacote: <input type="range" id="norm-x" min="465" max="535" step="1" value="490"> <b id="norm-xv"></b></label>
-    <button type="button" data-x="470">O pacote do cliente</button>
+    <button type="button" data-x="470">Pacote do cliente</button>
     <button type="button" data-x="500">A média</button>
   </div>
   <div class="rolo"><svg id="norm-svg" viewbox="0 0 1100 280" role="img" aria-label="Curva normal do peso dos pacotes, com a parte à esquerda do peso escolhido colorida"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade de pesar isso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade desse peso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
 </div>
 <p class="fonte">Média de 500 g e desvio padrão de 10 g. Dados fictícios. Elaboração própria.</p>
 <script>
@@ -489,48 +491,53 @@ O que observar
 })();
 </script>
 </section>
-<section id="escore-z-quantos-desvios-de-distância" class="slide level2">
-<h2>Escore z: quantos desvios de distância?</h2>
+<section id="definição-de-escore-z" class="slide level2">
+<h2>Definição de escore z</h2>
 <div class="destaque">
-<p><strong>Escore z</strong> é a distância entre um valor e a média, contada em desvios padrão (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Escore z</strong> é a distância entre um valor e a média, medida em desvios padrão (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Passo</th>
+<th>Etapa</th>
 <th>O pacote do cliente</th>
 <th>Na fórmula</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Distância até a média</td>
+<td>1. Calcular a distância até a média</td>
 <td>470 − 500 = −30 g</td>
 <td><span class="math inline">\(x - \mu\)</span></td>
 </tr>
 <tr class="even">
-<td>2. Divida pelo desvio padrão</td>
+<td>2. Dividir pelo desvio padrão</td>
 <td>−30 ÷ 10 = <strong>−3</strong></td>
 <td><span class="math inline">\(\div\, \sigma\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><span class="math display">\[z = \frac{x - \mu}{\sigma}\]</span></p>
-<p><span class="math inline">\(x\)</span> é o valor, <span class="math inline">\(\mu\)</span> (mi), a média, e <span class="math inline">\(\sigma\)</span> (sigma), o desvio padrão. Tão leve assim, só <strong>1 em cada 740</strong>.</p>
+<p><span class="math inline">\(x\)</span>: valor. <span class="math inline">\(\mu\)</span> (mi): média. <span class="math inline">\(\sigma\)</span> (sigma): desvio padrão. Esse peso ou menos ocorre uma vez em cada <strong>740</strong>.</p>
 <div class="destaque decisao">
-<p><strong>A decisão:</strong> um assim pode acontecer. Pese mais dez; se aparecer outro, pare a máquina.</p>
+<p><strong>Na gestão:</strong> um único caso pode decorrer do acaso. A empresa pode pesar mais dez pacotes e parar a máquina se encontrar outro com peso semelhante.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-r-595-é-caro" class="slide level2">
-<h2>No mundo real: R$ 5,95 é caro?</h2>
-<p>Dois postos cobram o <strong>mesmo preço</strong> pela gasolina. Um fica em São Luís e o outro, em Imperatriz.</p>
+<section id="aplicação-com-dados-reais-o-mesmo-preço-em-duas-cidades" class="slide level2">
+<h2>Aplicação com dados reais: o mesmo preço em duas cidades</h2>
+<p>Dois postos cobram R$ 5,95 pela gasolina. Um fica em São Luís e o outro, em Imperatriz.</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th></th>
+<th>Medida</th>
 <th>São Luís</th>
 <th>Imperatriz</th>
 </tr>
@@ -552,88 +559,88 @@ O que observar
 <td><strong>−1,2</strong></td>
 </tr>
 <tr class="even">
-<td><strong>Leitura</strong></td>
-<td>Dos mais caros da cidade</td>
-<td>Abaixo do comum na cidade</td>
+<td><strong>Interpretação</strong></td>
+<td>Entre os mais caros da cidade</td>
+<td>Abaixo da média da cidade</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> o escore z compara cada caso <strong>com o seu grupo</strong>. Serve para vendedores de regiões diferentes e notas de provas diferentes.</p>
+<p><strong>Na gestão:</strong> o escore z compara cada caso com o seu próprio grupo. Ele permite comparar vendedores de regiões diferentes ou notas de provas diferentes.</p>
 </div>
 <div class="fonte">
 <p>Média de 2025 em cada posto: 101 em São Luís e 27 em Imperatriz. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-nem-tudo-é-normal" class="slide level2">
-<h2>Atenção: nem tudo é normal</h2>
+<section id="atenção-condições-de-uso-da-curva-normal" class="slide level2">
+<h2>Atenção: condições de uso da curva normal</h2>
 <div class="versus">
 <div>
-<p><strong>O que sempre vale</strong></p>
-<p>O escore z diz a quantos desvios da média um caso está, em <strong>qualquer</strong> forma.</p>
+<p><strong>Válido para qualquer distribuição</strong></p>
+<p>O escore z informa a quantos desvios da média um caso está.</p>
 </div>
 <div class="lado-risco">
-<p><strong>O que só vale na curva normal</strong></p>
-<p>As partes 68%, 95% e 99,7%. Elas dependem do morro único e simétrico.</p>
+<p><strong>Válido somente para a curva normal</strong></p>
+<p>As proporções de 68%, 95% e 99,7% dependem de uma distribuição simétrica com um único pico.</p>
 </div>
 </div>
-<p>A receita das companhias abertas tem uma ponta longa à direita. O desvio (R$ 41 bi) é maior que a média (R$ 12 bi): “um desvio abaixo da média” daria uma receita <strong>negativa</strong>.</p>
+<p>A receita das companhias abertas tem uma cauda longa à direita. O desvio padrão (R$ 41 bi) é maior que a média (R$ 12 bi), e um desvio abaixo da média corresponderia a uma receita negativa, que não existe nesses dados.</p>
 <div class="destaque decisao">
-<p><strong>Olhe o histograma antes</strong> de usar a regra dos 68% e 95%.</p>
+<p><strong>Antes do cálculo:</strong> consulte o histograma para verificar se a regra dos 68% e 95% se aplica.</p>
 </div>
 <div class="fonte">
 <p>Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Assusta sem medir</strong></p>
+<p><strong>Descrição sem medida</strong></p>
 <p>“Foi encontrado um pacote com peso muito abaixo do normal.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Mede o quanto é raro</strong></p>
+<p><strong>Descrição com medida</strong></p>
 <p>“O pacote de 470 g está três desvios padrão abaixo da média. Com a máquina regulada, isso ocorre em cerca de 1 a cada 740 pacotes.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que a máquina quebrou. O raro acontece: em 740 pacotes, espera-se um assim.</p>
+<p><strong>O que a frase não permite concluir:</strong> que a máquina está desregulada. Em 740 pacotes, espera-se um com esse peso ou menos.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>A chance de um cliente comprar é 0,10. Depois de 20 clientes sem compra, a chance do próximo aumenta?</li>
-<li>O tempo de atendimento tem média 8 e desvio 2. Um atendimento de 12 está a quantos desvios?</li>
-<li>Uma vendedora tem z = +2 na região dela. O que isso diz?</li>
+<li>A probabilidade de um cliente comprar é 0,10. Depois de 20 clientes sem compra, a probabilidade do próximo aumenta?</li>
+<li>O tempo de atendimento tem média 8 e desvio padrão 2. Um atendimento com tempo 12 está a quantos desvios da média?</li>
+<li>O escore z de uma vendedora é +2 em relação à sua região. O que isso informa?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Não.</strong> O acaso não compensa. Continua 0,10.</li>
-<li><strong>Dois acima</strong>: (12 − 8) ÷ 2 = 2. Se a forma for normal, cerca de 2 em 100 passam disso.</li>
-<li>Ela vende <strong>bem acima</strong> do comum na região, dois desvios acima da média.</li>
+<li><strong>Não.</strong> Os resultados são independentes, e a probabilidade continua em 0,10.</li>
+<li><strong>Dois desvios acima</strong>, porque (12 − 8) ÷ 2 = 2. Se a distribuição for normal, cerca de 2 em cada 100 atendimentos passam desse valor.</li>
+<li>As vendas dela estão <strong>dois desvios acima da média</strong> da região.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#/experimente-onde-começa-o-estranho">experimento da curva</a>.</p>
+<p>Em caso de erro, retome o <a href="#/simulador-probabilidade-de-cada-peso">simulador da curva normal</a>.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-07.html">atividade prática</a>, você simula mil pacotes e procura os postos mais fora do comum.</p>
-<p><strong>No seu projeto:</strong> calcule o escore z do caso que mais chama a atenção na sua base.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-07.html">atividade prática</a>, você simula mil pacotes e identifica os postos com preços mais distantes da média.</p>
+<p><strong>Aplicação no projeto:</strong> calcule o escore z do caso mais distante da média na sua base.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase diz a que grupo o caso foi comparado, a quantos desvios está e se a forma do grupo permite usar a regra dos 95%.</p>
+<p><strong>Critério:</strong> a frase informa o grupo de comparação, o número de desvios e se a forma da distribuição permite usar a regra dos 95%.</p>
 </div>
-<p><strong>A seguir:</strong> até aqui você olhou todos os casos. E quando só dá para ver uma <a href="../capitulos/amostra.html">parte deles</a>?</p>
+<p><strong>Próximo capítulo:</strong> o <a href="../capitulos/amostra.html">sorteio de casos</a>, para as situações em que só é possível observar uma parte da população.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -641,26 +648,26 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Probabilidade</strong></td>
-<td>A parte das vezes em que algo acontece, com muitas repetições</td>
+<td>Proporção de vezes em que um resultado ocorre em muitas repetições</td>
 </tr>
 <tr class="even">
 <td><strong>Curva normal</strong></td>
-<td>O morro único e simétrico, formado por muitos empurrões pequenos</td>
+<td>Distribuição simétrica, com um único pico, resultante da soma de muitos efeitos pequenos</td>
 </tr>
 <tr class="odd">
 <td><strong>Escore z</strong></td>
-<td>A distância até a média, contada em desvios padrão</td>
+<td>Distância até a média, medida em desvios padrão</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\mu\)</span> e <span class="math inline">\(\sigma\)</span></td>
-<td>A média e o desvio padrão do grupo inteiro</td>
+<td>Média e desvio padrão do grupo inteiro</td>
 </tr>
 </tbody>
 </table>
@@ -892,20 +899,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -1,6 +1,6 @@
 ```{=html}
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Gráfico">
-<svg viewBox="0 0 1100 296" role="img" aria-label="Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital estão mais espalhadas." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
+<svg viewBox="0 0 1100 296" role="img" aria-label="Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital têm maior dispersão." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
 <rect x="399.5" y="10" width="481.1" height="104" rx="8" fill="var(--distancia)" opacity=".2"/>
 <line x1="210" x2="1070" y1="114" y2="114" stroke="var(--linha)" stroke-width="3"/>
 <line x1="640.0" x2="640.0" y1="10" y2="114" stroke="var(--ok)" stroke-width="4"/>

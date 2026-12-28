@@ -1,6 +1,6 @@
 ---
-title: "Atividade 7: raro ou comum?"
-subtitle: "Prática do capítulo O acaso tem forma"
+title: "Atividade 7: probabilidade e escore z"
+subtitle: "Prática do capítulo Probabilidade e curva normal"
 title-slide-attributes:
   data-background-image: ../midia/capas/acaso.jpg
   data-background-size: cover
@@ -8,77 +8,77 @@ capitulo: 7
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/acaso.jpg){.capa fig-alt="Bolas caem por um tabuleiro de pinos e formam um morro."}
+![](../midia/capas/acaso.jpg){.capa fig-alt="Bolas caem por um tabuleiro de pinos e formam uma distribuição com um pico central."}
 
 [Apresentar esta atividade](../apresentacao/capitulos/atividade-07.html){.botao}
 [Ler o capítulo](acaso.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| Poucas repetições enganam | 10, 100 e 10.000 entregas |
-| A regra dos 68% e 95% | Mil pacotes de café |
-| O escore z compara com o grupo | O mesmo preço em duas cidades |
-| Casos fora do comum | Os postos mais distantes da sua cidade |
+| Com poucas repetições, a proporção oscila | 10, 100 e 10.000 entregas |
+| Regra dos 68% e 95% | Mil pacotes de café |
+| O escore z compara o caso com o seu grupo | O mesmo preço em duas cidades |
+| Casos distantes da média | Os postos com preços mais distantes da média da cidade |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: quando a parte se firma
+## Teste 1: proporção de atrasos e número de entregas
 
-Cada entrega tem 20% de chance de atrasar.
+Cada entrega tem probabilidade de 20% de atrasar.
 
 ::: {.destaque .decisao}
-**Preveja:** com 10 entregas, a parte de atrasos ficará perto de 20%? E com 10.000?
+**Previsão:** com 10 entregas, a proporção de atrasos ficará próxima de 20%? E com 10.000?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Com 10, o resultado muda muito de uma vez para outra. Com 10.000, fica entre 19% e 21% em quase todas.
+Com 10 entregas, a proporção varia muito de uma simulação para outra. Com 10.000, fica entre 19% e 21% em quase todas.
 
 </details>
 
-## Teste 2: mil pacotes
+## Teste 2: pacotes a até dois desvios da média
 
-A máquina enche com média de 500 g e desvio de 10 g.
+A máquina enche os pacotes com média de 500 g e desvio padrão de 10 g.
 
 ::: {.destaque .decisao}
-**Preveja:** quantos dos mil pacotes ficarão entre 480 g e 520 g?
+**Previsão:** quantos dos mil pacotes ficarão entre 480 g e 520 g?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Perto de **950**: é a faixa de dois desvios para cada lado. Os outros 50 não são defeito; são o acaso de uma máquina regulada.
+Cerca de **950**, porque a faixa corresponde a dois desvios padrão para cada lado da média. Os outros 50 pacotes também são esperados em uma máquina regulada.
 
 </details>
 
-## Teste 3: o mesmo preço em duas cidades
+## Teste 3: escore z do mesmo preço em duas cidades
 
 ::: {.destaque .decisao}
-**Preveja:** R\$ 5,95 tem escore z positivo ou negativo em São Luís? E em Imperatriz?
+**Previsão:** o preço de R\$ 5,95 tem escore z positivo ou negativo em São Luís? E em Imperatriz?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-**+1,9** em São Luís e **−1,2** em Imperatriz. O preço é o mesmo; muda o grupo.
+**+1,9** em São Luís e **−1,2** em Imperatriz. O preço é o mesmo, e o grupo de comparação é diferente.
 
 </details>
 
-## Teste 4: a sua cidade
+## Teste 4: postos mais distantes da média de uma cidade
 
 Escolha uma cidade. A célula lista os três postos mais distantes da média dela.
 
 ::: {.destaque .decisao}
-**Preveja:** haverá algum posto a mais de dois desvios?
+**Previsão:** algum posto ficará a mais de dois desvios padrão da média?
 :::
 
-Depois escreva a frase: a cidade, o preço do posto, o escore z e o que você verificaria antes de chamar o preço de abusivo.
+Depois, escreva a frase com a cidade, o preço do posto, o escore z e o que deve ser verificado antes de classificar o preço como abusivo.
 
 ## Entrega
 
@@ -86,7 +86,7 @@ Depois escreva a frase: a cidade, o preço do posto, o escore z e o que você ve
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A frase do teste 4.
-3. A **decisão**: parar a máquina por causa de um pacote com z = −3? Por quê?
+3. A decisão de gestão: um pacote com z = −3 justifica parar a máquina? Explique.
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

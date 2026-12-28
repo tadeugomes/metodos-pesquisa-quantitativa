@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 8: sortear postos</title>
+  <title>Atividade 8: sorteio de amostras e viés</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/amostra.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 8: sortear postos</h1>
-  <p class="subtitle">Prática do capítulo A amostra</p>
+  <h1 class="title">Atividade 8: sorteio de amostras e viés</h1>
+  <p class="subtitle">Prática do capítulo População e amostra</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,8 +219,8 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -226,77 +228,77 @@ Tadeu Gomes Teixeira
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A estimativa muda a cada sorteio</td>
+<td>A estimativa varia a cada sorteio</td>
 <td>Cinco amostras de 30 postos</td>
 </tr>
 <tr class="even">
-<td>Amostra maior erra menos</td>
+<td>O erro amostral diminui com amostras maiores</td>
 <td>10, 30 e 100 postos, mil vezes cada</td>
 </tr>
 <tr class="odd">
-<td>Viés não diminui</td>
-<td>Só postos da capital, com amostras cada vez maiores</td>
+<td>O viés não diminui com amostras maiores</td>
+<td>Somente postos da capital, com amostras crescentes</td>
 </tr>
 <tr class="even">
-<td>Estratos ajudam</td>
-<td>Sorteio simples e estratificado</td>
+<td>Efeito da estratificação</td>
+<td>Sorteio simples e sorteio estratificado</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-cinco-sorteios" class="slide level2">
-<h2>Teste 1: cinco sorteios</h2>
+<section id="teste-1-médias-de-cinco-amostras" class="slide level2">
+<h2>Teste 1: médias de cinco amostras</h2>
 <p>A média dos 236 postos é R$ 5,97.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> cinco amostras de 30 postos darão cinco médias iguais?</p>
+<p><strong>Previsão:</strong> cinco amostras de 30 postos terão médias iguais?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Não. Elas variam alguns centavos em torno de 5,97, umas acima e outras abaixo.</p>
+<p><strong>Não.</strong> As médias variam alguns centavos em torno de R$ 5,97, algumas acima e outras abaixo.</p>
 </details>
 </section>
-<section id="teste-2-o-tamanho-importa" class="slide level2">
-<h2>Teste 2: o tamanho importa</h2>
+<section id="teste-2-tamanho-da-amostra-e-erro-típico" class="slide level2">
+<h2>Teste 2: tamanho da amostra e erro típico</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> passando de 10 para 100 postos, a distância típica entre a estimativa e o valor verdadeiro cai à metade, a um quarto ou a um décimo?</p>
+<p><strong>Previsão:</strong> quando a amostra passa de 10 para 100 postos, a distância típica entre a estimativa e o parâmetro cai para a metade, um quarto ou um décimo?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Cai a cerca de <strong>um quarto</strong>: de 12 para 3 centavos. Dez vezes mais postos não dão dez vezes mais precisão.</p>
+<p>Cai para cerca de <strong>um quarto</strong>, de 12 para 3 centavos. A precisão aumenta em proporção menor que o número de postos.</p>
 </details>
 </section>
-<section id="teste-3-só-na-capital" class="slide level2">
-<h2>Teste 3: só na capital</h2>
+<section id="teste-3-amostra-restrita-à-capital" class="slide level2">
+<h2>Teste 3: amostra restrita à capital</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> se você sortear só postos de São Luís, aumentar a amostra de 30 para 100 aproxima a média de R$ 5,97?</p>
+<p><strong>Previsão:</strong> em um sorteio só com postos de São Luís, o aumento da amostra de 30 para 100 aproxima a média de R$ 5,97?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>Não.</strong> Ela fica presa em torno de R$ 5,72, a 25 centavos do valor verdadeiro. A amostra maior só dá mais certeza do número errado.</p>
+<p><strong>Não.</strong> A média continua em torno de R$ 5,72, a 25 centavos do parâmetro. O aumento da amostra reduz o erro amostral e mantém o viés.</p>
 </details>
 </section>
-<section id="teste-4-a-sua-semente" class="slide level2">
-<h2>Teste 4: a sua semente</h2>
-<p>Digite um número qualquer. Ele fixa o sorteio: quem digitar o mesmo número chega à mesma amostra. A célula compara o sorteio simples e o estratificado por cidade.</p>
+<section id="teste-4-sorteio-simples-e-sorteio-estratificado" class="slide level2">
+<h2>Teste 4: sorteio simples e sorteio estratificado</h2>
+<p>Digite um número qualquer, chamado de semente. Ele fixa o sorteio, e a mesma semente gera sempre a mesma amostra. A célula compara o sorteio simples e o estratificado por cidade.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> em mil sorteios, qual dos dois fica mais perto de R$ 5,97?</p>
+<p><strong>Previsão:</strong> em mil sorteios, qual dos dois resulta em médias mais próximas de R$ 5,97?</p>
 </div>
-<p>Depois escreva a frase: a técnica, o número de postos, a semente e a média que você encontrou.</p>
+<p>Depois, escreva a frase com a técnica, o número de postos, a semente e a média obtida.</p>
 </section>
 <section id="entrega" class="slide level2">
 <h2>Entrega</h2>
@@ -305,7 +307,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A frase do teste 4.</li>
-<li>A <strong>decisão</strong>: com dinheiro para visitar 30 postos, como você os escolheria?</li>
+<li>A decisão de gestão: com orçamento para visitar 30 postos, que técnica de amostragem você usaria?</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -540,20 +542,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

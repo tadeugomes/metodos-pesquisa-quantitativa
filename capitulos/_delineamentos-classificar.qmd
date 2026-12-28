@@ -17,16 +17,16 @@
   const raiz = document.getElementById("clas-sim"), $ = s => raiz.querySelector(s);
   const T = { d: "Descritiva", c: "Correlacional", q: "Quase-experimental", e: "Experimental" };
   const Q = [
-    ["Que parte das empresas de São Luís é do comércio?", "d", "Só conta. Nada é comparado para explicar."],
-    ["O site sorteia qual de dois botões cada visitante vê e compara as compras.", "e", "Houve intervenção, e o sorteio formou os grupos: é um teste A/B."],
-    ["Compara-se o salário de quem tem e de quem não tem curso superior, com dados do IBGE.", "c", "Compara, mas ninguém interveio."],
-    ["Uma filial recebe a nova vitrine, e outra, escolhida pela gerência, fica como estava. Medem-se as vendas antes e depois.", "q", "Houve intervenção, mas a gerência escolheu os grupos."],
-    ["Qual é a nota média de satisfação dos clientes da rede?", "d", "É uma medida só, sem comparação."],
+    ["Que parte das empresas de São Luís é do comércio?", "d", "A pesquisa apenas conta, sem comparar grupos para explicar."],
+    ["O site sorteia qual de dois botões cada visitante vê e compara as compras.", "e", "Houve intervenção, e os grupos foram formados por sorteio. Trata-se de um teste A/B."],
+    ["Compara-se o salário de quem tem e de quem não tem curso superior, com dados do IBGE.", "c", "Há comparação entre grupos, sem intervenção do pesquisador."],
+    ["Uma filial recebe a nova vitrine, e outra, escolhida pela gerência, fica como estava. Medem-se as vendas antes e depois.", "q", "Houve intervenção, mas os grupos foram escolhidos pela gerência."],
+    ["Qual é a nota média de satisfação dos clientes da rede?", "d", "A pesquisa apresenta uma única medida, sem comparação."],
     ["Sorteiam-se 100 funcionários: 50 começam o trabalho remoto agora e 50, em seis meses.", "e", "O sorteio decidiu quem começa. Os outros 50 são o grupo de controle."],
-    ["Municípios com mais agências bancárias têm renda maior?", "c", "Observa se duas características andam juntas."],
+    ["Municípios com mais agências bancárias têm renda maior?", "c", "A pesquisa observa se duas características variam juntas."],
     ["Um estado baixa o imposto da gasolina. Comparam-se os preços ali e no estado vizinho, antes e depois.", "q", "A intervenção foi da lei, e ninguém sorteou os estados."],
-    ["Vendedores que se inscreveram por vontade própria no curso vendem mais que os outros?", "c", "Quem se inscreve já é diferente. O pesquisador não formou os grupos nem mediu o antes."],
-    ["Quantas empresas nasceram por ano no Maranhão?", "d", "Conta ao longo do tempo, sem explicar."]
+    ["Vendedores que se inscreveram por vontade própria no curso vendem mais que os outros?", "c", "Quem se inscreve pode ser diferente dos demais. O pesquisador não formou os grupos nem mediu as vendas anteriores."],
+    ["Quantas empresas nasceram por ano no Maranhão?", "d", "A pesquisa conta ao longo do tempo, sem comparar grupos para explicar."]
   ];
   let i, acertos, respondida;
   function mostrar() {
@@ -42,7 +42,7 @@
         if (ok && !respondida) acertos++;
         respondida = true;
         $("#clas-placar").textContent = acertos + " certas de primeira";
-        $("#clas-fala").innerHTML = ok ? "<strong class='ok'>Certo.</strong> " + Q[i][2] : "<strong class='risco'>Pense de novo.</strong> Alguém interveio? O sorteio formou os grupos?";
+        $("#clas-fala").innerHTML = ok ? "<strong class='ok'>Certo.</strong> " + Q[i][2] : "<strong class='risco'>Resposta incorreta.</strong> Verifique se houve intervenção e se os grupos foram formados por sorteio.";
       });
       $("#clas-op").appendChild(b);
     });

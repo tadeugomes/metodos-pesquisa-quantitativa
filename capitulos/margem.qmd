@@ -1,6 +1,6 @@
 ---
-title: "A margem de erro: quanto a amostra pode errar"
-subtitle: "Em que faixa está o valor verdadeiro?"
+title: "Erro padrão, margem de erro e intervalo de confiança"
+subtitle: "Precisão da estimativa e tamanho da amostra"
 title-slide-attributes:
   data-background-image: ../midia/capas/margem.jpg
   data-background-size: cover
@@ -12,32 +12,32 @@ ideias:
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/margem.jpg){.capa fig-alt="Oito intervalos horizontais cruzam uma linha verde; um deles não a alcança."}
+![](../midia/capas/margem.jpg){.capa fig-alt="Oito intervalos horizontais cruzam uma linha verde, e um deles não a alcança."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/margem.html){.botao}
 [Atividade prática](atividade-09.qmd){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa a **estimativa**, o **desvio padrão** e a **curva normal**. Responda sem consultar.
+Este capítulo usa a estimativa, o desvio padrão e a curva normal. Responda sem consultar.
 
-1. A média de uma amostra é o parâmetro ou uma estimativa?
-2. Na curva normal, quantos casos ficam a até 2 desvios da média?
-3. O que acontece com a distância entre a estimativa e o valor verdadeiro quando a amostra cresce?
+1. A média de uma amostra é um parâmetro ou uma estimativa?
+2. Na curva normal, qual é a proporção de casos a até 2 desvios da média?
+3. O que ocorre com o erro amostral quando a amostra aumenta?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Uma estimativa.** O parâmetro é da população.
+1. **Uma estimativa.** O parâmetro se refere à população.
 2. **95 em cada 100.**
-3. **Diminui**, se houve sorteio.
+3. **Diminui**, desde que a amostra tenha sido sorteada.
 
 </details>
 
-## 52% preferem a embalagem nova {#margem-caso}
+## Preferência de 52% pela embalagem nova {#margem-caso}
 
-Uma fábrica de biscoitos sorteou **100 clientes** e mostrou duas embalagens.
+Uma fábrica de biscoitos sorteou 100 clientes e apresentou duas embalagens.
 
 ::: {.numeros}
 ::: {}
@@ -53,110 +53,110 @@ Uma fábrica de biscoitos sorteou **100 clientes** e mostrou duas embalagens.
 :::
 
 ::: {.destaque .decisao}
-Trocar a embalagem custa R\$ 300 mil. O diretor diz: "a maioria quer a nova". **Você assina?**
+A troca da embalagem custa R\$ 300 mil. O diretor afirma que a maioria dos clientes prefere a nova. Os dados sustentam essa afirmação?
 :::
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## E se outros 100 fossem sorteados?  {.pergunta background-color="#101a33"}
+## Que resultado outra amostra de 100 clientes poderia dar?  {.pergunta background-color="#101a33"}
 
-Que resultado seria possível para a embalagem nova, vindo da **mesma** população de clientes?
+Suponha outro sorteio, na mesma população de clientes. Que valores seriam comuns para a embalagem nova?
 
 ::: {.cartoes}
 ::: {}
-**52% de novo**
+**Exatamente 52%**
 
-O número é esse
+O resultado se repetiria
 :::
 ::: {}
 **De 51% a 53%**
 
-Muda pouco
+A variação seria pequena
 :::
 ::: {.c-ok}
 **De 42% a 62%**
 
-Muda bastante
+A variação seria grande
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**De 42% a 62%.** Com 100 pessoas, a estimativa balança cerca de 10 pontos para cada lado. A maioria pode preferir a embalagem nova ou a atual: esta amostra não decide.
+**De 42% a 62%.** Com 100 pessoas, a estimativa varia cerca de 10 pontos para mais ou para menos. A maioria dos clientes pode preferir a embalagem nova ou a atual, e esta amostra não permite saber qual.
 
 </details>
 
-## Veja as médias se empilharem  {.palco background-color="#101a33"}
+## Animação: distribuição das médias de 120 amostras  {.palco background-color="#101a33"}
 
 ```{=html}
-<video class="cena" src="../midia/medias-se-empilham.mp4" poster="../midia/medias-se-empilham.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Os 236 preços se espalham de 5,39 a 7,01. As médias de 120 amostras de 30 postos se empilham num morro estreito em torno de 5,97."></video>
+<video class="cena" src="../midia/medias-se-empilham.mp4" poster="../midia/medias-se-empilham.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Os 236 preços variam de 5,39 a 7,01. As médias de 120 amostras de 30 postos formam uma distribuição estreita em torno de 5,97."></video>
 ```
 
-Os preços têm dois morros. As **médias das amostras** formam um morro só, estreito, em volta do valor verdadeiro.
+A distribuição dos preços tem dois picos. As médias das amostras formam um único pico, estreito, em torno da média da população.
 
 ::: {.fonte}
 Preço médio da gasolina por posto. Fonte: ANP (2025). Elaboração própria.
 :::
 
-## O nome: erro padrão
+## Definição de erro padrão
 
 ::: {.destaque}
-**Erro padrão** é o desvio padrão das estimativas: a distância típica entre a média de uma amostra e a média da população (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Erro padrão** é o desvio padrão das estimativas. Ele mede a distância típica entre a média de uma amostra e a média da população (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
 ::: {.versus}
 ::: {}
 **Desvio padrão**
 
-Quanto os **postos** diferem entre si.
+Mede quanto os postos diferem entre si.
 
 R\$ 0,37
 :::
 ::: {.lado-pessoa}
 **Erro padrão**
 
-Quanto a **média da amostra** varia de um sorteio para outro.
+Mede quanto a média da amostra varia de um sorteio para outro.
 
 R\$ 0,07
 :::
 :::
 
 ::: {.destaque .atencao}
-Os dois nomes se parecem e medem coisas diferentes. O desvio descreve os casos; o erro padrão descreve a **precisão da sua média**.
+**Diferença entre as medidas:** o desvio padrão descreve a variação dos casos, e o erro padrão descreve a precisão da média.
 :::
 
 ::: {.fonte}
 Amostras de 30 postos. Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## A conta: uma amostra basta
+## Cálculo do erro padrão com uma única amostra
 
-Não é preciso sortear mil vezes. A sua amostra de 30 postos deu média de R\$ 5,93 e desvio de R\$ 0,37:
+O erro padrão pode ser calculado com uma só amostra. Os 30 postos sorteados tiveram média de R\$ 5,93 e desvio padrão de R\$ 0,37:
 
-| Passo | Nos postos | Na fórmula |
+| Etapa | Nos postos | Na fórmula |
 |---|---|---|
-| 1. Desvio padrão da amostra | 0,37 | $s$ |
-| 2. Raiz do número de casos | √30 = 5,48 | $\sqrt{n}$ |
-| 3. Divida | 0,37 ÷ 5,48 = **0,07** | $s \div \sqrt{n}$ |
+| 1. Calcular o desvio padrão da amostra | 0,37 | $s$ |
+| 2. Tirar a raiz do número de casos | √30 = 5,48 | $\sqrt{n}$ |
+| 3. Dividir o desvio pela raiz | 0,37 ÷ 5,48 = **0,07** | $s \div \sqrt{n}$ |
 
 $$EP = \frac{s}{\sqrt{n}}$$
 
-**Leia a fórmula:** se os casos são muito diferentes ($s$ grande), a média erra mais. Se há mais casos ($n$ grande), erra menos.
+**Leitura da fórmula:** o erro padrão aumenta com a dispersão ($s$) e diminui com o número de casos ($n$).
 
 ::: {.destaque .decisao}
-**O preço da raiz:** para cortar o erro pela **metade**, é preciso uma amostra **quatro vezes** maior.
+**Na gestão:** como o cálculo usa a raiz de $n$, reduzir o erro pela metade exige uma amostra quatro vezes maior, o que afeta o custo da pesquisa.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Do erro padrão à margem
+## Definição de margem de erro e de intervalo de confiança
 
-As médias das amostras formam uma curva normal. Então, em 95 de cada 100 sorteios, a estimativa fica a até **2 erros padrão** do valor verdadeiro.
+As médias das amostras seguem aproximadamente a curva normal. Por isso, em 95 de cada 100 sorteios, a estimativa fica a até 2 erros padrão da média da população.
 
 ::: {.fluxo}
 ::: {}
@@ -182,152 +182,152 @@ As médias das amostras formam uma curva normal. Então, em 95 de cada 100 sorte
 :::
 
 ::: {.destaque}
-**Margem de erro** é o quanto a estimativa pode se afastar do valor verdadeiro, no nível de confiança escolhido. **Intervalo de confiança** é a faixa que vai da estimativa menos a margem até a estimativa mais a margem (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Margem de erro** é a distância máxima esperada entre a estimativa e o parâmetro, no nível de confiança escolhido. **Intervalo de confiança** é a faixa entre a estimativa menos a margem e a estimativa mais a margem (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
-A média dos 236 postos é **5,97**. Desta vez, o intervalo a contém.
+A média dos 236 postos é R\$ 5,97 e está dentro do intervalo calculado.
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Experimente: cem intervalos
+## Simulador: intervalos de confiança de cem amostras
 
-Cada traço é o intervalo de uma amostra. **Quantos, em cem, não tocam a linha verde?**
+Cada traço representa o intervalo de uma amostra. Conte quantos, em cem, não contêm a média da população, indicada pela linha verde.
 
 {{< include _margem-cem.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-Perto de **5 em cada 100** erram o alvo. Quem fez a pesquisa não sabe se o seu intervalo é um dos 95 ou um dos 5. Com amostras maiores, os traços encurtam, mas a parte que erra continua perto de 5%.
+Cerca de 5 em cada 100 intervalos não contêm a média da população. Em uma pesquisa real, não é possível saber se o intervalo obtido é um dos 95 ou um dos 5. Com amostras maiores, os intervalos ficam mais curtos, e a proporção de erros continua próxima de 5%.
 
 </details>
 
-## O que "95% de confiança" quer dizer
+## Interpretação dos "95% de confiança"
 
-| Frase | Está certa? |
+| Frase | Avaliação |
 |---|---|
-| "O **método** acerta em 95 de cada 100 amostras" | **Sim** |
-| "95% dos postos cobram entre 5,79 e 6,07" | Não: o intervalo é sobre a **média**, e não sobre os postos |
-| "Se eu repetir a pesquisa, 95% das vezes a média será 5,93" | Não: a média da amostra muda |
+| "O **método** acerta em 95 de cada 100 amostras" | **Correta** |
+| "95% dos postos cobram entre 5,79 e 6,07" | Incorreta, porque o intervalo se refere à média dos postos |
+| "Se a pesquisa for repetida, em 95% das vezes a média será 5,93" | Incorreta, porque a média da amostra varia |
 
 ::: {.destaque}
-Pense numa rede de pesca que pega o peixe em 95 de cada 100 lançamentos. A confiança é **na rede**. Num lançamento já feito, o peixe está nela ou não está.
+O nível de confiança descreve o desempenho do método em muitas amostras. Depois do cálculo, um intervalo específico contém ou não contém o parâmetro.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## A margem de uma porcentagem
+## Margem de erro de uma porcentagem
 
-Na embalagem nova: 52% de 100 clientes.
+Na pesquisa da embalagem, 52% dos 100 clientes preferiram a nova.
 
-| Passo | Na embalagem | Na fórmula |
+| Etapa | Na embalagem | Na fórmula |
 |---|---|---|
-| 1. Multiplique as duas partes | 0,52 × 0,48 = 0,25 | $p(1-p)$ |
-| 2. Divida pelo número de casos | 0,25 ÷ 100 = 0,0025 | $\div\, n$ |
-| 3. Tire a raiz | √0,0025 = 0,05 | $\sqrt{\ \ }$ |
-| 4. Multiplique por 2 | 0,10, ou **10 pontos** | $2 \times EP$ |
+| 1. Multiplicar as duas proporções | 0,52 × 0,48 = 0,25 | $p(1-p)$ |
+| 2. Dividir pelo número de casos | 0,25 ÷ 100 = 0,0025 | $\div\, n$ |
+| 3. Tirar a raiz | √0,0025 = 0,05 | $\sqrt{\ \ }$ |
+| 4. Multiplicar por 2 | 0,10, ou **10 pontos** | $2 \times EP$ |
 
-O intervalo vai de **42% a 62%**. Ele contém 50%: a amostra não diz qual embalagem a maioria prefere.
+O intervalo vai de 42% a 62% e contém 50%. A amostra não permite afirmar qual embalagem a maioria dos clientes prefere.
 
 ::: {.destaque .decisao}
-**A decisão:** não assine ainda. Ou se aumenta a amostra, ou se aceita que as duas agradam parecido e se poupam os R\$ 300 mil.
+**Na gestão:** os dados não justificam a troca neste momento. A empresa pode aumentar a amostra ou manter a embalagem atual e economizar os R\$ 300 mil.
 :::
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## Quantas pessoas ouvir?
+## Simulador: cálculo do tamanho da amostra
 
-É a mesma conta, ao contrário: você escolhe a margem e descobre o $n$.
+O cálculo usa a mesma fórmula em sentido inverso. Escolha a margem de erro e obtenha o número de casos.
 
 {{< include _margem-tamanho.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-1. De 10 para 5 pontos de margem, a amostra passa de 97 para **385**: quase quatro vezes mais.
-2. De 1 milhão para 10 milhões de clientes, a amostra **quase não muda**.
-3. Só quando a população é pequena a amostra encolhe. A conta está em [medir bem](medir-bem.qmd#para-sortear-quando-a-população-é-pequena).
+1. Quando a margem passa de 10 para 5 pontos, a amostra passa de 97 para **385**, quase quatro vezes maior.
+2. Quando a população passa de 1 milhão para 10 milhões de clientes, a amostra **quase não muda**.
+3. Quando a população é pequena, a amostra diminui. O cálculo está no capítulo sobre [validade e confiabilidade](medir-bem.qmd#cálculo-da-amostra-em-populações-pequenas).
 
 </details>
 
-## Atenção: não existe "10% da população"
+## Atenção: a amostra não é uma porcentagem da população
 
 {{< include _margem-fig-populacao.qmd >}}
 
 ::: {.fonte}
-Pessoas a ouvir para uma margem de 5 pontos, com 95% de confiança. Fonte: Elaboração própria; número de empresas do IBGE (2024) e de postos da ANP (2025).
+Pessoas a ouvir para uma margem de 5 pontos, com 95% de confiança. Fonte: Elaboração própria, com o número de empresas do IBGE (2024) e o de postos da ANP (2025).
 :::
 
 ::: {.destaque .atencao}
-Uma colher basta para provar o sal de uma panela pequena ou de um caldeirão, **se a sopa foi mexida**. O tamanho da colher importa. O do caldeirão, quase nada. Mexer a sopa é sortear.
+**Mecanismo do erro:** a regra de "10% da população" supõe que populações maiores exigem amostras proporcionalmente maiores. A precisão depende do número de casos sorteados e quase não depende do tamanho da população.
 :::
 
-## A frase que vai para o relatório
+## Redação do resultado no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Finge certeza**
+**Sem a margem de erro**
 
 "O preço médio da gasolina é de R\$ 5,93."
 :::
 ::: {.lado-ok}
-**Diz até onde vai a certeza**
+**Com a margem de erro**
 
 "Em amostra aleatória de 30 dos 236 postos pesquisados pela ANP no Maranhão, o preço médio de 2025 foi de R\$ 5,93, com margem de erro de R\$ 0,14 e 95% de confiança."
 :::
 :::
 
 ::: {.destaque .atencao}
-**O que a frase não diz:** que a lista era boa. A margem mede **só o acaso** do sorteio. Se a pergunta ou a lista forem enviesadas, a margem não avisa.
+**O que a frase não permite concluir:** que a pesquisa está livre de viés. A margem mede somente o erro amostral. Os erros causados pela lista ou pela pergunta não aparecem nela.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Uma pesquisa mediu 40% com margem de 3 pontos. Qual é o intervalo?
-2. Você quer a metade da margem. A amostra dobra?
-3. Mil pessoas responderam a uma enquete aberta num site. Qual é a margem de erro?
+1. Uma pesquisa obteve 40%, com margem de 3 pontos. Qual é o intervalo?
+2. Para reduzir a margem pela metade, a amostra precisa dobrar?
+3. Mil pessoas responderam a uma enquete aberta em um site. Qual é a margem de erro?
 
 <details>
 <summary>Abrir as respostas</summary>
 
 1. **De 37% a 43%.**
-2. **Não: quadruplica.**
-3. **Não há.** Sem sorteio, a margem não tem sentido. Ninguém sabe a chance de cada pessoa ter entrado.
+2. **Não.** Ela precisa quadruplicar.
+3. **O cálculo não se aplica.** Sem sorteio, a probabilidade de cada pessoa participar é desconhecida.
 
 </details>
 
-Errou alguma? Volte aos [cem intervalos](#experimente-cem-intervalos).
+Em caso de erro, retome o [simulador dos intervalos](#simulador-intervalos-de-confiança-de-cem-amostras).
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
-Na [atividade prática](atividade-09.qmd), você calcula a margem da sua amostra e planeja uma pesquisa com o orçamento contado. Depois, a [segunda avaliação](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb) reúne os capítulos 1 a 9: descrever, planejar a amostra e dar a margem.
+Na [atividade prática](atividade-09.qmd), você calcula a margem da sua amostra e planeja uma pesquisa com orçamento limitado. Depois, a [segunda avaliação](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb) reúne os capítulos 1 a 9, com descrição de dados, planejamento da amostra e cálculo da margem.
 
-**No seu projeto:** se a sua base é uma amostra, dê a margem da estimativa principal. Se é um censo, calcule quantos casos bastariam para uma margem de 5 pontos.
+**Aplicação no projeto:** se a sua base é uma amostra, informe a margem da estimativa principal. Se é um censo, calcule o número de casos necessário para uma margem de 5 pontos.
 
 ::: {.destaque}
-**Critério:** o resultado traz a estimativa, a margem, o nível de confiança e o número de casos.
+**Critério:** o resultado informa a estimativa, a margem, o nível de confiança e o número de casos.
 :::
 
-**A seguir:** a margem diz a faixa. Falta decidir se uma diferença entre dois grupos [é real ou é acaso](hipotese.qmd).
+**Próximo capítulo:** a [lógica do teste de hipóteses](hipotese.qmd), usada para avaliar se uma diferença entre dois grupos pode ser atribuída ao acaso.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| **Erro padrão** | O quanto a estimativa varia de um sorteio para outro |
-| **Margem de erro** | O quanto a estimativa pode errar, no nível de confiança escolhido |
-| **Intervalo de confiança** | A estimativa menos a margem até a estimativa mais a margem |
-| Nível de confiança | Em quantas de cada 100 amostras o método acerta |
+| **Erro padrão** | Variação típica da estimativa de um sorteio para outro |
+| **Margem de erro** | Distância máxima esperada entre a estimativa e o parâmetro, no nível de confiança escolhido |
+| **Intervalo de confiança** | Faixa entre a estimativa menos a margem e a estimativa mais a margem |
+| Nível de confiança | Proporção de amostras em que o intervalo contém o parâmetro |
 
 ## Referências
 

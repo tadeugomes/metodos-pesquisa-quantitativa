@@ -1,14 +1,14 @@
 ```{=html}
 <div class="sim" id="emba-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <button type="button" class="pessoa-b" id="emba-1">Embaralhar uma vez</button>
+    <button type="button" class="pessoa-b" id="emba-1">Redistribuir uma vez</button>
     <button type="button" class="pessoa-b" id="emba-1000">Mais 1.000 vezes</button>
     <button type="button" id="emba-volta">Recomeçar</button>
   </div>
-  <div class="rolo"><svg id="emba-svg" viewBox="0 0 1100 360" role="img" aria-label="Cartas com as vendas e a distribuição das diferenças feitas pelo acaso"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>embaralhadas<b id="emba-n"></b></div><div class="n-maquina">diferença desta vez<b id="emba-d"></b></div><div class="n-risco">chegaram a 5, para qualquer lado<b id="emba-c"></b></div><div class="n-pessoa">parte do total<b id="emba-p"></b></div></div>
+  <div class="rolo"><svg id="emba-svg" viewBox="0 0 1100 360" role="img" aria-label="Cartas com as vendas e a distribuição das diferenças produzidas pelo acaso"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>redistribuições<b id="emba-n"></b></div><div class="n-maquina">diferença atual<b id="emba-d"></b></div><div class="n-risco">diferenças de 5 ou mais<b id="emba-c"></b></div><div class="n-pessoa">proporção do total<b id="emba-p"></b></div></div>
 </div>
-<p class="fonte">Âmbar: lojas que tinham a vitrine nova. Azul: as que tinham a antiga. Dados fictícios. Elaboração própria.</p>
+<p class="fonte">Âmbar: lojas com a vitrine nova. Azul: lojas com a vitrine antiga. Dados fictícios. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("emba-sim"), $ = s => raiz.querySelector(s), svg = $("#emba-svg"), { br, cria, limpar, media, embaralhar } = Sim;
@@ -33,7 +33,7 @@
     cria(svg, "line", { x1: 50, x2: 1050, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 3 });
     for (let d = -6; d <= 6; d++) cria(svg, "text", { x: X(d), y: 352, "text-anchor": "middle", "font-size": 22, fill: Math.abs(d) === 5 ? "var(--risco)" : "var(--fraco)", "font-weight": Math.abs(d) === 5 ? 800 : 400 }, br(d));
     [-5, 5].forEach(d => cria(svg, "line", { x1: X(d), x2: X(d), y1: 125, y2: CHAO, stroke: "var(--risco)", "stroke-width": 3, "stroke-dasharray": "8 6" }));
-    cria(svg, "text", { x: X(5) + 8, y: 142, "font-size": 21, "font-weight": 700, fill: "var(--risco)" }, "o que se viu: 5");
+    cria(svg, "text", { x: X(5) + 8, y: 142, "font-size": 21, "font-weight": 700, fill: "var(--risco)" }, "diferença observada: 5");
     const d = dif(ordem);
     $("#emba-n").textContent = br(n); $("#emba-d").textContent = (d > 0 ? "+" : "") + br(d, 1); $("#emba-c").textContent = br(extremos); $("#emba-p").textContent = n ? br(100 * extremos / n, 1) + "%" : "–";
   }

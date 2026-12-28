@@ -4,12 +4,12 @@
     <button type="button" id="freq-1">1 entrega</button>
     <button type="button" id="freq-10">10 entregas</button>
     <button type="button" class="pessoa-b" id="freq-1000">Ir até 1.000</button>
-    <button type="button" id="freq-volta">Outra transportadora igual</button>
+    <button type="button" id="freq-volta">Repetir a simulação</button>
   </div>
-  <div class="rolo"><svg id="freq-svg" viewBox="0 0 1100 270" role="img" aria-label="Parte de entregas atrasadas, conforme as entregas se acumulam"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">parte de atrasos<b id="freq-p"></b></div></div>
+  <div class="rolo"><svg id="freq-svg" viewBox="0 0 1100 270" role="img" aria-label="Proporção de entregas atrasadas, conforme o número de entregas aumenta"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">proporção de atrasos<b id="freq-p"></b></div></div>
 </div>
-<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas se abre no começo e se fecha no fim. Simulação. Elaboração própria.</p>
+<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas é ampliada no início do gráfico. Simulação. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("freq-sim"), $ = s => raiz.querySelector(s), svg = $("#freq-svg"), { br, cria, limpar } = Sim;

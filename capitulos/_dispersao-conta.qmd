@@ -15,12 +15,12 @@
     <button type="button" data-turma="A" aria-pressed="true">Turma A</button>
     <button type="button" data-turma="B" aria-pressed="false">Turma B</button>
     <button type="button" class="pessoa-b" id="dispc-volta">Voltar</button>
-    <button type="button" class="pessoa-b" id="dispc-passo">Próximo passo</button>
+    <button type="button" class="pessoa-b" id="dispc-passo">Próxima etapa</button>
   </div>
-  <div class="dispc-rolo" tabindex="0" role="region" aria-label="A conta, passo a passo"><table id="dispc-tab"></table></div>
+  <div class="dispc-rolo" tabindex="0" role="region" aria-label="Cálculo do desvio padrão, etapa por etapa"><table id="dispc-tab"></table></div>
   <p class="dispc-fala" id="dispc-fala" aria-live="polite"></p>
 </div>
-<p class="fonte">Notas fictícias. A página faz a conta. Elaboração própria.</p>
+<p class="fonte">Notas fictícias. Cálculo feito pela própria página. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("dispc-sim"), $ = s => raiz.querySelector(s);
@@ -42,11 +42,11 @@
       ["4. Raiz quadrada", v.map(() => ""), dois(dp)]
     ];
     const falas = [
-      "Oito notas e a média " + br(m, 2) + ". Quanto elas se afastam da média?",
-      "Quem está abaixo fica negativo; quem está acima, positivo. A soma é sempre zero: uns cancelam os outros.",
-      "Ao quadrado, o sinal some e ninguém se cancela. Quem está longe passa a pesar mais.",
-      br(soma, 2) + " ÷ " + n + " = " + dois(vari) + ". Esse número está em pontos ao quadrado, e ninguém tira nota em pontos ao quadrado.",
-      "A raiz volta para pontos: " + dois(dp) + ". É o desvio padrão da turma " + turma + "."
+      "As oito notas têm média " + br(m, 2) + ". A próxima etapa calcula a distância de cada uma até a média.",
+      "As notas abaixo da média têm distância negativa, e as notas acima, positiva. A soma é sempre zero, porque os valores se cancelam.",
+      "O quadrado elimina o sinal e impede o cancelamento. As notas mais distantes passam a ter peso maior.",
+      br(soma, 2) + " ÷ " + n + " = " + dois(vari) + ". O resultado é a variância, expressa em pontos ao quadrado.",
+      "A raiz quadrada devolve a medida à unidade original: " + dois(dp) + " pontos. Esse é o desvio padrão da turma " + turma + "."
     ];
     $("#dispc-tab").innerHTML = linhas.map((l, i) =>
       '<tr class="' + (i > passo ? "dispc-oculta" : i === passo ? "dispc-atual" : "") + '"' + (i > passo ? ' aria-hidden="true"' : "") + '><th scope="row">' + l[0] + "</th>" +

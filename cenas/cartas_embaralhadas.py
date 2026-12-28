@@ -42,8 +42,8 @@ for v, (de, _) in enumerate(VEZES):
         chave(cartas[i], de + 1.7 + k * 0.04, (X(k), Y(k), 0.1), None, 0)
     ate = VEZES[v + 1][0] if v + 1 < len(VEZES) else None
     placar(ordem, de + 2.2, ate, "risco")
-legenda(t, "vendas de doze lojas: a vitrine nova vendeu 5 a mais", 0, VEZES[0][0])
-legenda(t, "e se a vitrine não fizesse diferença? Embaralhe", VEZES[0][0], VEZES[1][0])
-legenda(t, "as diferenças de agora são só do acaso", VEZES[1][0], VEZES[2][0], "risco")
-legenda(t, "em mil embaralhadas, quantas chegam a 5?", VEZES[2][0] + 1.6, None, "ok")
+legenda(t, "vendas de doze lojas, com 5 a mais na vitrine nova", 0, VEZES[0][0])
+legenda(t, "sem efeito da vitrine, as cartas podem ser redistribuídas", VEZES[0][0], VEZES[1][0])
+legenda(t, "estas diferenças decorrem somente do acaso", VEZES[1][0], VEZES[2][0], "risco")
+legenda(t, "em mil redistribuições, quantas diferenças chegam a 5?", VEZES[2][0] + 1.6, None, "ok")
 fim()

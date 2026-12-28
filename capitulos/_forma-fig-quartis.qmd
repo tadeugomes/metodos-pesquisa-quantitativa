@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 150" role="img" aria-label="As doze lojas em ordem de faturamento, cortadas em quatro grupos de três: Q1 90, mediana 100 e Q3 110." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 150" role="img" aria-label="As doze lojas em ordem de faturamento, divididas em quatro grupos de três: Q1 90, mediana 100 e Q3 110." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="10.0" y="40.0" width="76.0" height="54.0" fill="var(--maquina)" rx="10"/>
 <text x="48" y="76" font-size="27" font-weight="800" text-anchor="middle" fill="var(--folha)">40</text>
 <rect x="98.0" y="40.0" width="76.0" height="54.0" fill="var(--maquina)" rx="10"/>

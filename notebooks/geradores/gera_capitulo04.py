@@ -16,43 +16,43 @@ def code(texto):
 
 
 def previsao(n, pergunta):
-    return code(f'''#@title Teste {n}: a sua previsão { '{' } display-mode: "form" { '}' }
-#@markdown {pergunta} **Escreva antes de executar o teste.**
+    return code(f'''#@title Teste {n}: previsão { '{' } display-mode: "form" { '}' }
+#@markdown {pergunta} **Registre a resposta antes de executar o teste.**
 previ_{n} = "" #@param {{type:"string"}}
 print("Previsão {n}:", previ_{n} or "ainda em branco")''')
 
 
 def visto(n, pedido):
-    return code(f'''#@title Teste {n}: o que você viu { '{' } display-mode: "form" { '}' }
+    return code(f'''#@title Teste {n}: resultado observado { '{' } display-mode: "form" { '}' }
 #@markdown {pedido}
 vi_{n} = "" #@param {{type:"string"}}
 print("Resultado {n}:", vi_{n} or "ainda em branco")''')
 
 
 CELULAS = [
-    md("""# Capítulo 4. Dispersão: o que a média esconde
+    md("""# Atividade 4: desvio padrão e coeficiente de variação
 
-**Atividade prática.** Você não vai escrever código. Em cada um dos quatro testes:
+A atividade não exige programação. Em cada um dos quatro testes, siga estas etapas:
 
-1. escreva a sua **previsão** no campo e execute a célula;
-2. **execute** o teste e leia o resultado;
-3. escreva **o que viu**, com o número.
+1. Registre a previsão no campo e execute a célula.
+2. Execute o teste e leia o resultado.
+3. Escreva o resultado observado, com o número.
 
-Execute de cima para baixo (`Shift+Enter`). Os resultados já vêm salvos: faça a previsão antes de olhar.
+Execute as células na ordem em que aparecem (`Shift+Enter`). O notebook já contém os resultados salvos. Por isso, registre a previsão antes de consultar a saída de cada teste.
 
-| Palavra | O que quer dizer |
+| Termo | Definição |
 |---|---|
-| Média | O centro: a soma dividida pelo número de casos |
-| Desvio padrão | Quanto os casos costumam se afastar da média, na unidade dos dados |
-| CV | O desvio padrão dividido pela média, em porcentagem |"""),
+| Média | Soma dos valores dividida pelo número de casos |
+| Desvio padrão | Medida de quanto os casos costumam se afastar da média, na unidade dos dados |
+| Coeficiente de variação (CV) | Desvio padrão dividido pela média, em porcentagem |"""),
     md("""## Preparação
 
-Execute as duas células. Não é preciso mudar nada nelas."""),
+Execute as duas células, sem alterar o conteúdo."""),
     {"tipo": "util"},
     code('''import os
 import pandas as pd
 
-# os arquivos vêm do repositório do livro; se já estiverem na pasta, são lidos dali
+# os arquivos vêm do repositório do livro ou da pasta dados/, quando ela existe
 ORIGEM = "dados/" if os.path.exists("dados/rede_12_lojas.csv") else (
     "https://raw.githubusercontent.com/tadeugomes/metodos-pesquisa-quantitativa/main/dados/")
 
@@ -77,10 +77,10 @@ def conferir_registro():
 
 print(len(lojas), "lojas |", len(postos), "postos com gasolina")'''),
 
-    md("""## Teste 1. Duas notas extremas
+    md("""## Teste 1: efeito de duas notas extremas
 
-A turma B tinha notas 4, 4,5, 5, 5, 5, 5, 5,5 e 6. Agora quem tirou 4 passa a ter **0**, e quem tirou 6
-passa a ter **10**."""),
+As notas da turma B são 4 / 4,5 / 5 / 5 / 5 / 5 / 5,5 / 6. No teste, a nota 4 passa a ser 0, e a nota 6
+passa a ser 10."""),
     previsao(1, "A média muda? E o desvio padrão, que era 0,56?"),
     code('''antes  = pd.Series([4, 4.5, 5, 5, 5, 5, 5.5, 6])
 depois = pd.Series([0, 4.5, 5, 5, 5, 5, 5.5, 10])
@@ -91,11 +91,11 @@ print(f"depois     {depois.mean():.2f}    {depois.std(ddof=0):.2f}")
 print()
 conferir("média depois da troca", depois.mean(), 5.00, unidade=" pontos")
 conferir("desvio padrão depois da troca", depois.std(ddof=0), 2.51, unidade=" pontos")'''),
-    visto(1, "O que mudou, o que ficou igual e por quê?"),
+    visto(1, "Qual medida mudou, qual permaneceu igual e por quê?"),
 
-    md("""## Teste 2. A meta única
+    md("""## Teste 2: lojas dentro da faixa da meta única
 
-A rede quer uma meta de **R$ 100 mil** para todas as lojas e aceita R$ 10 mil de diferença, para mais ou
+A rede pretende definir uma meta de R$ 100 mil para todas as lojas, com tolerância de R$ 10 mil para mais ou
 para menos."""),
     previsao(2, "Quantas das 6 lojas da capital ficam dentro da faixa? E das 6 do interior?"),
     code('''META, FOLGA = 100, 10   # em mil reais
@@ -114,13 +114,13 @@ conferir("lojas da capital dentro da faixa", dentro["Capital"], 2, unidade=" loj
 conferir("lojas do interior dentro da faixa", dentro["Interior"], 6, unidade=" lojas")
 conferir("desvio padrão na capital", por_regiao.loc["Capital", "desvio"], 39.16, unidade=" mil reais")
 conferir("desvio padrão no interior", por_regiao.loc["Interior", "desvio"], 6.45, unidade=" mil reais")'''),
-    visto(2, "A meta única serve às duas regiões? Use o desvio padrão na resposta."),
+    visto(2, "A meta única é adequada às duas regiões? Use o desvio padrão na resposta."),
 
-    md("""## Teste 3. Gasolina ou etanol?
+    md("""## Teste 3: variação dos preços da gasolina e do etanol
 
-Cada caso é um posto do Maranhão, com o seu preço médio de 2025 (ANP). O etanol é mais barato que a
-gasolina, então as médias são diferentes."""),
-    previsao(3, "Em qual dos dois o preço varia mais de um posto para outro, em proporção da média?"),
+Cada caso é um posto do Maranhão, com o seu preço médio de 2025 (ANP). O preço médio do etanol é menor que o da
+gasolina, o que torna necessária uma medida de dispersão relativa."""),
+    previsao(3, "Em qual dos dois o preço varia mais entre os postos, em proporção da média?"),
     code('''por_posto = (anp[anp["produto"].isin(["GASOLINA", "ETANOL"])]
              .groupby(["produto", "cnpj_da_revenda"], as_index=False)["valor_venda"].mean())
 
@@ -131,12 +131,12 @@ conferir("desvio padrão da gasolina", produtos.loc["GASOLINA", "desvio"], 0.37,
 conferir("desvio padrão do etanol", produtos.loc["ETANOL", "desvio"], 0.31, unidade=" reais")
 conferir("CV da gasolina", produtos.loc["GASOLINA", "cv_%"], 6.3, tolerancia=0.05)
 conferir("CV do etanol", produtos.loc["ETANOL", "cv_%"], 6.3, tolerancia=0.05)'''),
-    visto(3, "Por que o desvio padrão e o CV contam histórias diferentes aqui?"),
+    visto(3, "Por que o desvio padrão e o CV levam a respostas diferentes neste caso?"),
 
-    md("""## Teste 4. Duas cidades, uma frase
+    md("""## Teste 4: comparação de duas cidades
 
-Escolha duas cidades na lista da célula do teste. Antes de executá-la, registre a previsão."""),
-    previsao(4, "Em qual das duas cidades os postos cobram preços mais parecidos?"),
+Escolha duas cidades na lista da célula do teste e registre a previsão antes de executá-la."""),
+    previsao(4, "Em qual das duas cidades os preços dos postos são mais parecidos?"),
     code('''#@title Teste 4: escolha as duas cidades { display-mode: "form" }
 cidade_1 = "SAO LUIS" #@param ["ACAILANDIA", "AMARANTE DO MARANHAO", "BACABAL", "BALSAS", "BARRA DO CORDA", "CODO", "IMPERATRIZ", "PINHEIRO", "PRESIDENTE DUTRA", "SAO JOSE DE RIBAMAR", "SAO LUIS"]
 cidade_2 = "BACABAL" #@param ["ACAILANDIA", "AMARANTE DO MARANHAO", "BACABAL", "BALSAS", "BARRA DO CORDA", "CODO", "IMPERATRIZ", "PINHEIRO", "PRESIDENTE DUTRA", "SAO JOSE DE RIBAMAR", "SAO LUIS"]
@@ -147,30 +147,30 @@ print()
 print(escolhidas.round(2).to_string())
 if (escolhidas["casos"] == 1).any():
     print()
-    print("Atenção: há cidade com um posto só. Desvio padrão zero, nesse caso, não quer dizer preços iguais.")'''),
-    visto(4, "Qual cidade tem preços mais parecidos? Escreva os dois desvios."),
+    print("Atenção: uma das cidades tem um único posto. O desvio padrão igual a zero decorre do número de casos.")'''),
+    visto(4, "Qual cidade tem os preços mais parecidos? Escreva os dois desvios padrão."),
 
-    md("""## A frase e a decisão
+    md("""## Frase do relatório e decisão de gestão
 
-A frase precisa ter **média, desvio padrão, unidade, número de postos e fonte**. Modelo:
+A frase informa a média, o desvio padrão, a unidade, o número de postos e a fonte. Modelo:
 
 > "Em 2025, o preço médio da gasolina nos 27 postos pesquisados em Imperatriz foi de R$ 6,35, com desvio
 > padrão de R$ 0,33 (ANP, 2025)."
 
-Escreva a sua, com uma das cidades que você escolheu."""),
-    code('''#@title A frase e a decisão { display-mode: "form" }
+Escreva a frase com uma das cidades escolhidas no teste 4."""),
+    code('''#@title Frase do relatório e decisão de gestão { display-mode: "form" }
 frase = "" #@param {type:"string"}
-#@markdown Em qual das duas cidades você mandaria pesquisar o preço antes de abastecer, e por quê?
+#@markdown Em qual das duas cidades é mais útil pesquisar o preço antes de abastecer? Justifique.
 decisao = "" #@param {type:"string"}
 print("Frase:", frase or "ainda em branco")
 print("Decisão:", decisao or "ainda em branco")'''),
-    md("""## Extra. Pedir os dados a uma API
+    md("""## Atividade complementar: consulta de dados por uma API
 
-Uma **API** é um endereço que o programa consulta e que devolve os dados na hora, sem baixar arquivo à mão.
-A célula pede ao Banco Central o IPCA de cada mês de 2025. Se o serviço estiver fora do ar, ela lê a cópia
+**API** é um endereço consultado pelo programa, que responde com os dados e dispensa o download manual do arquivo.
+A célula consulta no Banco Central o IPCA de cada mês de 2025. Se o serviço estiver indisponível, ela lê a cópia
 guardada no repositório do livro e avisa.
 
-Compare com os preços da gasolina: a inflação de um mês se parece com a do outro?"""),
+Compare a dispersão do IPCA mensal com a dispersão dos preços da gasolina. Em qual dos dois os valores são mais parecidos?"""),
     code('''# série 433: IPCA mensal, em %
 ENDERECO = ("https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados"
             "?formato=json&dataInicial=01/01/2025&dataFinal=31/12/2025")
@@ -189,9 +189,9 @@ conferir("média do IPCA mensal de 2025", ipca.mean(), 0.35, unidade="%")'''),
 
     md("""## Conferência final
 
-Quando tudo estiver preenchido, a célula responde `Registro completo.`"""),
+Com todos os campos preenchidos, a célula responde `Registro completo.`"""),
     code("conferir_registro()"),
-    md("""**Usou um assistente de IA?** Registre abaixo o pedido que você fez e como conferiu a resposta.
+    md("""**Registro do uso de IA.** Se você usou um assistente de IA, registre o pedido enviado e o procedimento de verificação da resposta.
 
 *(escreva aqui)*"""),
 ]

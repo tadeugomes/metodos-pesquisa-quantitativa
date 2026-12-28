@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 12: porte, lucro e cupom</title>
+  <title>Atividade 12: qui-quadrado e poder do teste</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/categorias.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 12: porte, lucro e cupom</h1>
-  <p class="subtitle">Prática do capítulo Comparar contagens e escolher o teste</p>
+  <h1 class="title">Atividade 12: qui-quadrado e poder do teste</h1>
+  <p class="subtitle">Prática do capítulo Comparação de contagens e escolha do teste</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,59 +219,59 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Contagem esperada</td>
-<td>A tabela do cupom, célula por célula</td>
+<td>A tabela do cupom, em cada célula</td>
 </tr>
 <tr class="even">
 <td>Qui-quadrado</td>
-<td>Porte e lucro em 449 companhias</td>
+<td>Porte e lucro de 449 companhias</td>
 </tr>
 <tr class="odd">
-<td>Erros tipo I e II</td>
+<td>Erros tipo I e tipo II</td>
 <td>Mil pesquisas com e sem efeito</td>
 </tr>
 <tr class="even">
-<td>Que teste usar</td>
+<td>Escolha do teste</td>
 <td>Seis perguntas para classificar</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-a-tabela-do-cupom" class="slide level2">
-<h2>Teste 1: a tabela do cupom</h2>
+<section id="teste-1-qui-quadrado-com-uma-diferença-menor" class="slide level2">
+<h2>Teste 1: qui-quadrado com uma diferença menor</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> se 55 voltassem com cupom e 45 sem, o qui-quadrado cairia de 8 para quanto?</p>
+<p><strong>Previsão:</strong> se 55 clientes voltassem com o cupom e 45 sem ele, o qui-quadrado cairia de 8 para quanto?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Para <strong>2</strong>, e não para 4. A distância caiu pela metade (de 10 para 5), mas ela entra <strong>ao quadrado</strong>. Com <em>p</em> = 0,16, não se rejeita H0.</p>
+<p>Para <strong>2</strong>. A distância entre o observado e o esperado cai pela metade (de 10 para 5), e o cálculo a eleva ao quadrado, o que divide o resultado por quatro. Com <em>p</em> = 0,16, não se rejeita H0.</p>
 </details>
 </section>
-<section id="teste-2-porte-e-lucro" class="slide level2">
-<h2>Teste 2: porte e lucro</h2>
-<p>Agora as companhias estão em <strong>quatro</strong> faixas de receita, com cerca de 112 em cada.</p>
+<section id="teste-2-lucro-por-faixa-de-receita" class="slide level2">
+<h2>Teste 2: lucro por faixa de receita</h2>
+<p>Neste teste, as companhias estão em quatro faixas de receita, com cerca de 112 em cada uma.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a parte que teve lucro sobe a cada faixa?</p>
+<p><strong>Previsão:</strong> a proporção de companhias com lucro aumenta a cada faixa?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
 <table class="caption-top">
 <thead>
@@ -297,32 +299,32 @@ Confira depois de executar
 </tr>
 </tbody>
 </table>
-<p>O salto está na <strong>primeira</strong> faixa. Depois dela, quase não muda. χ² = 39,6; <em>p</em> &lt; 0,001.</p>
+<p>O maior aumento ocorre da primeira para a segunda faixa. Nas demais, a proporção quase não muda. O teste resultou em χ² = 39,6 e <em>p</em> &lt; 0,001.</p>
 </details>
 </section>
-<section id="teste-3-quantas-pesquisas-erram" class="slide level2">
-<h2>Teste 3: quantas pesquisas erram?</h2>
-<p>Na verdade, o cupom traz 10 pontos a mais.</p>
+<section id="teste-3-efeitos-não-detectados" class="slide level2">
+<h2>Teste 3: efeitos não detectados</h2>
+<p>Na simulação, o cupom aumenta o retorno em 10 pontos percentuais.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> de mil pesquisas com 100 clientes por grupo, quantas não percebem?</p>
+<p><strong>Previsão:</strong> entre mil pesquisas com 100 clientes por grupo, quantas não detectam o efeito?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Perto de <strong>700</strong>. Com 400 clientes por grupo, cerca de 190. Uma pesquisa pequena pode enterrar uma boa ideia.</p>
+<p>Cerca de <strong>700</strong>. Com 400 clientes por grupo, são cerca de 190. Uma pesquisa com poucos casos pode levar ao abandono de uma ação que funciona.</p>
 </details>
 </section>
-<section id="teste-4-escolha-o-teste" class="slide level2">
-<h2>Teste 4: escolha o teste</h2>
+<section id="teste-4-escolha-do-teste" class="slide level2">
+<h2>Teste 4: escolha do teste</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> qual destas pede qui-quadrado? “O tempo de entrega difere entre duas transportadoras?” ou “A forma de pagamento difere entre duas lojas?”</p>
+<p><strong>Previsão:</strong> qual das perguntas exige o qui-quadrado? “O tempo de entrega difere entre duas transportadoras?” ou “A forma de pagamento difere entre duas lojas?”</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>A segunda.</strong> Forma de pagamento é categoria. Tempo é quantidade: teste t.</p>
+<p><strong>A segunda</strong>, porque a forma de pagamento é uma categoria. O tempo de entrega é uma quantidade e exige o teste t.</p>
 </details>
 </section>
 <section id="entrega" class="slide level2">
@@ -332,7 +334,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A <strong>frase de resultado</strong> do teste 2, com porcentagens, χ² e <em>p</em>.</li>
-<li>A <strong>decisão</strong>: a loja abandonou o cupom depois de uma pesquisa com 50 clientes por grupo. O que você diria ao gerente?</li>
+<li>A decisão de gestão: a loja abandonou o cupom depois de uma pesquisa com 50 clientes por grupo. Que orientação você daria ao gerente?</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -567,20 +569,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>A amostra: ver uma parte e falar do todo</title>
+  <title>População e amostra</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/amostra.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">A amostra: ver uma parte e falar do todo</h1>
-  <p class="subtitle">De quem estes dados falam?</p>
+  <h1 class="title">População e amostra</h1>
+  <p class="subtitle">Parâmetro, estimativa, viés e técnicas de amostragem</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,9 +219,9 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa a <strong>média</strong> e a ideia de <strong>probabilidade</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a média e a ideia de probabilidade. Responda sem consultar.</p>
 <ol type="1">
 <li>O que é a probabilidade de um resultado?</li>
 <li>O que é viés?</li>
@@ -230,96 +232,96 @@ Tadeu Gomes Teixeira
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>A parte das vezes</strong> em que ele aparece, com muitas repetições.</li>
-<li>O erro que empurra <strong>sempre para o mesmo lado</strong>.</li>
-<li>Porque ele <strong>não olha para ninguém</strong>: todos têm a mesma chance de cair em cada grupo.</li>
+<li><strong>A proporção de vezes</strong> em que ele ocorre em muitas repetições.</li>
+<li>O erro sistemático, que desloca o resultado <strong>sempre na mesma direção</strong>.</li>
+<li>Porque ele independe das características das pessoas, e todas têm a mesma chance de ficar em cada grupo.</li>
 </ol>
 </details>
 </section>
 <section id="amostra-caso" class="slide level2">
-<h2>2,4 milhões de respostas e o resultado errado</h2>
-<p>Em 1936, a revista norte-americana <em>Literary Digest</em> quis prever a eleição presidencial. Enviou cerca de <strong>10 milhões</strong> de cédulas a pessoas tiradas de listas de assinantes, de donos de automóvel e de telefone. Recebeu <strong>2,4 milhões</strong> de volta e anunciou a vitória de Landon.</p>
+<h2>Uma pesquisa com 2,4 milhões de respostas</h2>
+<p>Em 1936, a revista norte-americana <em>Literary Digest</em> tentou prever a eleição presidencial. Enviou cerca de 10 milhões de cédulas a pessoas retiradas de listas de assinantes, de donos de automóvel e de telefone. Recebeu 2,4 milhões de respostas e anunciou a vitória de Landon.</p>
 <div class="numeros">
 <div class="c-risco">
-<p><strong>A previsão</strong></p>
+<p><strong>Previsão da revista</strong></p>
 <p><span class="numerao">Landon</span></p>
 <p>com 2,4 milhões de respostas</p>
 </div>
 <div class="c-ok">
-<p><strong>A eleição</strong></p>
+<p><strong>Resultado da eleição</strong></p>
 <p><span class="numerao">Roosevelt</span></p>
 <p>com cerca de 61% dos votos</p>
 </div>
 </div>
 <div class="destaque decisao">
-<p>Nunca se havia ouvido tanta gente. <strong>O que deu errado?</strong></p>
+<p>A pesquisa teve um número muito alto de respostas e errou o resultado. Qual foi a causa do erro?</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Babbie (1999).</p>
 </div>
 </section>
-<section id="o-que-deu-errado" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>O que deu errado?</h2>
+<section id="qual-foi-a-causa-do-erro-da-previsão" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Qual foi a causa do erro da previsão?</h2>
 <div class="cartoes">
 <div>
 <p><img data-src="../midia/icones/pessoa.png" alt=""></p>
-<p><strong>Faltou gente</strong></p>
-<p>Deviam ter ouvido mais</p>
+<p><strong>O número de respostas</strong></p>
+<p>Seria necessário ouvir mais pessoas</p>
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/pasta.png" alt=""></p>
-<p><strong>A lista era torta</strong></p>
-<p>Só entrava quem tinha telefone ou carro</p>
+<p><strong>A lista de contatos</strong></p>
+<p>Ela incluía apenas quem tinha assinatura, telefone ou carro</p>
 </div>
 <div>
 <p><img data-src="../midia/icones/alerta.png" alt=""></p>
-<p><strong>As pessoas mentiram</strong></p>
+<p><strong>A sinceridade das respostas</strong></p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>A lista.</strong> Em 1936, telefone e automóvel eram coisa de quem tinha dinheiro, e o voto dos mais ricos era diferente. Além disso, só devolveu a cédula quem quis. Mais respostas da mesma lista repetiriam o mesmo erro.</p>
+<p><strong>A lista de contatos.</strong> Em 1936, telefone e automóvel eram bens de pessoas com renda mais alta, cujo voto diferia do restante da população. A devolução da cédula também era voluntária. Mais respostas obtidas da mesma lista manteriam o erro.</p>
 </details>
 </section>
-<section id="veja-uma-parte-falar-pelo-todo" class="slide level2 palco" data-background-color="#101a33">
-<h2>Veja uma parte falar pelo todo</h2>
+<section id="animação-sorteio-de-duas-amostras" class="slide level2 palco" data-background-color="#101a33">
+<h2>Animação: sorteio de duas amostras</h2>
 <video class="cena" src="../midia/urna-dos-postos.mp4" poster="../midia/urna-dos-postos.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Trinta dos 236 postos são sorteados. A média de todos é 5,97. A primeira amostra dá 5,93 e a segunda, 6,01."></video>
-<p>A média dos 236 postos é uma só. A dos 30 sorteados chega perto e <strong>muda a cada sorteio</strong>.</p>
+<p>A média dos 236 postos tem um único valor. A média dos 30 postos sorteados fica próxima dela e varia a cada sorteio.</p>
 <div class="fonte">
 <p>Preço médio da gasolina por posto. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="os-nomes-população-e-amostra" class="slide level2">
-<h2>Os nomes: população e amostra</h2>
+<section id="definição-de-população-e-de-amostra" class="slide level2">
+<h2>Definição de população e de amostra</h2>
 <div class="versus">
 <div>
 <p><strong>População</strong></p>
-<p>Todos os casos sobre os quais você quer falar.</p>
-<p><em>Os 236 postos</em></p>
-<p>A média dela se chama <strong>parâmetro</strong>. É fixa e, quase sempre, desconhecida.</p>
+<p>Conjunto de todos os casos aos quais a conclusão se refere.</p>
+<p><em>Exemplo: os 236 postos</em></p>
+<p>A média da população é um <strong>parâmetro</strong>. O seu valor é fixo e, em geral, desconhecido.</p>
 </div>
 <div class="lado-pessoa">
 <p><strong>Amostra</strong></p>
-<p>A parte que você observa.</p>
-<p><em>Os 30 sorteados</em></p>
-<p>A média dela se chama <strong>estimativa</strong>. Você a conhece, e ela muda de um sorteio para outro.</p>
+<p>Parte da população que é observada.</p>
+<p><em>Exemplo: os 30 postos sorteados</em></p>
+<p>A média da amostra é uma <strong>estimativa</strong>. O seu valor é conhecido e varia de um sorteio para outro.</p>
 </div>
 </div>
 <div class="destaque">
-<p>Pesquisar por amostra é usar a <strong>estimativa</strong>, que se vê, para falar do <strong>parâmetro</strong>, que não se vê (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p>A pesquisa por amostra usa a <strong>estimativa</strong>, calculada com os casos observados, para tirar conclusões sobre o <strong>parâmetro</strong>, que não foi observado (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="uma-letra-para-cada-lado" class="slide level2">
-<h2>Uma letra para cada lado</h2>
+<section id="símbolos-da-população-e-da-amostra" class="slide level2">
+<h2>Símbolos da população e da amostra</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th></th>
+<th>Medida</th>
 <th>População</th>
 <th>Amostra</th>
 </tr>
@@ -341,54 +343,54 @@ Abrir a resposta
 <td><span class="math inline">\(s\)</span></td>
 </tr>
 <tr class="even">
-<td>Quantas existem?</td>
-<td>Uma</td>
-<td>Muitas: uma por sorteio</td>
+<td>Quantidade de valores</td>
+<td>Um único valor</td>
+<td>Um valor para cada sorteio</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Letra <strong>grega</strong> para o que é fixo e desconhecido; letra <strong>comum</strong> para o que você calculou. Ao ler uma fórmula, a letra diz de quem o número fala.</p>
+<p>As letras gregas indicam valores da população, fixos e em geral desconhecidos. As letras latinas indicam valores calculados na amostra.</p>
 </div>
 <div class="destaque atencao">
-<p>Na amostra, o desvio padrão divide por <strong>n − 1</strong>, e não por n.&nbsp;A amostra raramente traz os casos mais distantes, e essa pequena correção compensa. O computador já faz isso.</p>
+<p><strong>Desvio padrão da amostra:</strong> o cálculo divide por <strong>n − 1</strong>. A amostra tende a não incluir os casos mais distantes, e essa correção compensa a diferença. O computador a aplica automaticamente.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Anderson, Sweeney e Williams (2013).</p>
 </div>
 </section>
-<section id="atenção-a-lista-não-é-a-população" class="slide level2">
-<h2>Atenção: a lista não é a população</h2>
+<section id="atenção-diferença-entre-a-população-e-o-cadastro" class="slide level2">
+<h2>Atenção: diferença entre a população e o cadastro</h2>
 <div class="fluxo">
 <div>
-<p><strong>De quem quero falar</strong></p>
+<p><strong>População de interesse</strong></p>
 <p>Todos os postos do Maranhão</p>
 </div>
 <div class="c-risco">
-<p><strong>De quem tenho a lista</strong></p>
+<p><strong>Cadastro disponível</strong></p>
 <p>236 postos, em 11 cidades</p>
 </div>
 <div class="c-pessoa">
-<p><strong>Quem foi sorteado</strong></p>
+<p><strong>Amostra sorteada</strong></p>
 <p>30 postos</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p>A lista de onde se sorteia se chama <strong>cadastro</strong>. O que fica fora dele nunca será sorteado. A ANP pesquisa 11 das 217 cidades: com esta base, você fala dos <strong>postos dessas 11 cidades</strong>.</p>
+<p><strong>Cadastro</strong> é a lista usada no sorteio. Os casos ausentes da lista não podem ser sorteados. A ANP pesquisa 11 das 217 cidades do Maranhão, e a conclusão obtida com essa base se refere aos postos dessas 11 cidades.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Antes de sortear, pergunte:</strong> quem está fora da lista? É diferente de quem está dentro?</p>
+<p><strong>Antes do sorteio:</strong> identifique quem está fora da lista e avalie se esses casos são diferentes dos demais.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="experimente-sorteie-e-compare" class="slide level2">
-<h2>Experimente: sorteie e compare</h2>
-<p>Cada ponto âmbar é a média de uma amostra. <strong>E se os postos forem só os da capital?</strong></p>
+<section id="simulador-comparação-entre-amostras" class="slide level2">
+<h2>Simulador: comparação entre amostras</h2>
+<p>Cada ponto âmbar é a média de uma amostra. Compare o sorteio entre todos os postos com o sorteio restrito à capital.</p>
 <div class="sim" id="amos-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label><input type="radio" name="amos-t" value="s" checked=""> sortear entre todos</label>
+    <label><input type="radio" name="amos-t" value="s" checked=""> sorteio entre todos</label>
     <label><input type="radio" name="amos-t" value="c"> só na capital</label>
     <label>Postos na amostra: <select id="amos-n"><option>10</option><option selected="">30</option><option>90</option></select></label>
   </div>
@@ -412,9 +414,9 @@ Abrir a resposta
       const passo = Math.min(19, 200 / Math.max(10, topo()));
       cria(svg, "circle", { cx: X(Math.max(5.56, Math.min(6.39, (i + .5) * L))), cy: CHAO - 10 - (a - 1) * passo, r: Math.min(9, passo * .52 + 1), fill: "var(--pessoa)", stroke: ultima ? "currentColor" : "none", "stroke-width": 3 });
     });
-    if (!medias.length) { $("#amos-fala").textContent = "Aposte antes: a primeira média cairá em cima da linha verde?"; return; }
+    if (!medias.length) { $("#amos-fala").textContent = "Registre a sua previsão: a primeira média será igual à média de todos os postos?"; return; }
     const u = medias[medias.length - 1], d = media(medias) - MU;
-    $("#amos-fala").innerHTML = "Última média: <strong class='pessoa'>" + br(u, 2) + "</strong>. " + (medias.length < 20 ? "" : "As " + medias.length + " médias ficam, em geral, " + (Math.abs(d) < .03 ? "<strong class='ok'>em volta da linha verde</strong>." : "<strong class='risco'>" + br(Math.abs(d) * 100) + " centavos abaixo dela</strong>: é viés."));
+    $("#amos-fala").innerHTML = "Última média: <strong class='pessoa'>" + br(u, 2) + "</strong>. " + (medias.length < 20 ? "" : "As " + medias.length + " médias estão, em geral, " + (Math.abs(d) < .03 ? "<strong class='ok'>em torno da linha verde</strong>." : "<strong class='risco'>" + br(Math.abs(d) * 100) + " centavos abaixo dela</strong>, o que indica viés."));
   }
   const topo = () => { const c = {}; medias.forEach(m => { const i = Math.floor(m / .02); c[i] = (c[i] || 0) + 1; }); return Math.max(...Object.values(c)); };
   function sortear(vezes) {
@@ -436,35 +438,35 @@ Abrir a resposta
 O que observar
 </summary>
 <ol type="1">
-<li><strong>Com sorteio</strong>, os pontos ficam dos dois lados da linha verde. Uns erram para mais, outros para menos.</li>
-<li><strong>Só na capital</strong>, todos os pontos caem do mesmo lado. É viés, e aumentar a amostra não conserta.</li>
-<li><strong>Com amostras maiores</strong>, os pontos se juntam mais perto da linha.</li>
+<li><strong>Sorteio entre todos.</strong> Os pontos se distribuem dos dois lados da linha verde, com erros para mais e para menos.</li>
+<li><strong>Sorteio só na capital.</strong> Todos os pontos ficam do mesmo lado. O erro é um viés, e o aumento da amostra não o corrige.</li>
+<li><strong>Amostras maiores.</strong> Os pontos ficam mais próximos da linha.</li>
 </ol>
 </details>
 </section>
-<section id="dois-erros-que-não-se-parecem" class="slide level2">
-<h2>Dois erros que não se parecem</h2>
+<section id="erro-amostral-e-viés" class="slide level2">
+<h2>Erro amostral e viés</h2>
 <div class="versus">
 <div>
-<p><strong>Erro do acaso</strong></p>
-<p>Vem do sorteio. Vai para os dois lados.</p>
-<p><strong>Diminui</strong> quando a amostra cresce. Dá para medir, e é o assunto do próximo capítulo.</p>
+<p><strong>Erro amostral</strong></p>
+<p>Decorre do sorteio e ocorre nas duas direções.</p>
+<p>Diminui quando a amostra aumenta e pode ser medido, como mostra o próximo capítulo.</p>
 </div>
 <div class="lado-risco">
 <p><strong>Viés</strong></p>
-<p>Vem da escolha errada, da lista ou da pergunta. Vai sempre para o mesmo lado.</p>
-<p><strong>Não diminui</strong> com amostra maior. Só se evita antes da coleta.</p>
+<p>Decorre da escolha dos casos, da lista ou da pergunta e ocorre sempre na mesma direção.</p>
+<p>Não diminui com o aumento da amostra e precisa ser evitado antes da coleta.</p>
 </div>
 </div>
-<div class="frase">
-<p>Trezentas pessoas sorteadas valem mais que dois milhões que quiseram responder.</p>
+<div class="destaque">
+<p>No caso de 1936, uma amostra sorteada de poucas centenas de eleitores teria sido mais confiável que os 2,4 milhões de respostas voluntárias.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, a partir de Babbie (1999).</p>
 </div>
 </section>
-<section id="quatro-jeitos-de-sortear" class="slide level2">
-<h2>Quatro jeitos de sortear</h2>
+<section id="técnicas-de-amostragem-com-sorteio" class="slide level2">
+<h2>Técnicas de amostragem com sorteio</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -474,70 +476,70 @@ O que observar
 <thead>
 <tr class="header">
 <th>Técnica</th>
-<th>Como se faz</th>
-<th>Quando usar</th>
+<th>Procedimento</th>
+<th>Situação indicada</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Aleatória simples</strong></td>
-<td>Sorteia direto da lista</td>
-<td>A lista é completa e numerada</td>
+<td>Sorteio direto na lista</td>
+<td>Lista completa e numerada</td>
 </tr>
 <tr class="even">
 <td><strong>Sistemática</strong></td>
-<td>Sorteia o começo e pega um a cada tantos</td>
-<td>Há uma fila ou linha de produção</td>
+<td>Sorteio do primeiro caso e seleção em intervalos fixos</td>
+<td>Fila ou linha de produção</td>
 </tr>
 <tr class="odd">
 <td><strong>Estratificada</strong></td>
-<td>Sorteia dentro de cada grupo</td>
-<td>Os grupos são diferentes entre si, e a lista diz o grupo de cada um</td>
+<td>Sorteio dentro de cada grupo</td>
+<td>Grupos diferentes entre si e identificados na lista</td>
 </tr>
 <tr class="even">
 <td><strong>Por conglomerados</strong></td>
-<td>Sorteia grupos inteiros</td>
-<td>Viajar custa caro, ou só há a lista dos grupos</td>
+<td>Sorteio de grupos inteiros</td>
+<td>Deslocamento caro ou lista disponível apenas para os grupos</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Nas quatro, <strong>o sorteio decide</strong>, e a chance de cada caso é conhecida. É isso que permite medir o erro.</p>
+<p>Nas quatro técnicas, a escolha dos casos é feita por sorteio e a probabilidade de seleção é conhecida. Essa condição permite medir o erro.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Babbie (1999).</p>
 </div>
 </section>
-<section id="o-mesmo-cadastro-quatro-sorteios" class="slide level2">
-<h2>O mesmo cadastro, quatro sorteios</h2>
-<p>Para escolher 48 dos 236 postos:</p>
+<section id="exemplo-seleção-de-48-entre-236-postos" class="slide level2">
+<h2>Exemplo: seleção de 48 entre 236 postos</h2>
+<p>O mesmo cadastro da ANP permite aplicar as quatro técnicas:</p>
 <div class="cartoes quatro">
 <div>
 <p><strong>Simples</strong></p>
-<p>Um programa sorteia 48 números de 1 a 236</p>
+<p>Um programa sorteia 48 números entre 1 e 236</p>
 </div>
 <div>
 <p><strong>Sistemática</strong></p>
-<p>236 ÷ 48 ≈ 5: sorteie o primeiro e siga de 5 em 5, até o fim da lista</p>
+<p>Como 236 ÷ 48 ≈ 5, sorteia-se o primeiro posto e seleciona-se um a cada 5</p>
 </div>
 <div class="c-ok">
 <p><strong>Estratificada</strong></p>
-<p>São Luís tem 43% dos postos: 43% dos sorteados saem de lá</p>
+<p>São Luís tem 43% dos postos e recebe 43% das vagas da amostra</p>
 </div>
 <div>
 <p><strong>Conglomerados</strong></p>
-<p>Sorteie 3 cidades e visite os postos delas</p>
+<p>Sorteiam-se 3 cidades e visitam-se todos os seus postos</p>
 </div>
 </div>
 <div class="destaque decisao">
-<p><strong>Qual escolher aqui?</strong> O preço muda muito de uma cidade para outra, e a lista diz a cidade: a <strong>estratificada</strong> é a melhor. Sortear 3 cidades sairia barato e erraria mais, porque postos da mesma cidade cobram parecido.</p>
+<p><strong>Escolha para este caso:</strong> a amostra estratificada, porque o preço varia muito entre as cidades e a lista informa a cidade de cada posto. O sorteio de 3 cidades teria custo menor e erro maior, já que postos da mesma cidade cobram preços semelhantes.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="e-quando-não-há-sorteio" class="slide level2">
-<h2>E quando não há sorteio?</h2>
+<section id="técnicas-sem-sorteio" class="slide level2">
+<h2>Técnicas sem sorteio</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -546,119 +548,123 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Jeito</th>
+<th>Técnica</th>
 <th>Exemplo</th>
-<th>O que se pode concluir</th>
+<th>Conclusão permitida</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Conveniência</strong></td>
 <td>Os colegas de sala</td>
-<td>Só sobre quem respondeu</td>
+<td>Restrita a quem respondeu</td>
 </tr>
 <tr class="even">
 <td><strong>Por quotas</strong></td>
-<td>50 homens e 50 mulheres, os primeiros que passarem</td>
-<td>Só sobre quem respondeu</td>
+<td>50 homens e 50 mulheres, na ordem de chegada</td>
+<td>Restrita a quem respondeu</td>
 </tr>
 <tr class="odd">
 <td><strong>Bola de neve</strong></td>
 <td>Um entrevistado indica outro</td>
-<td>Útil para grupos difíceis de achar</td>
+<td>Restrita a quem respondeu, com utilidade em grupos de difícil acesso</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p>“Pesquisa com 300 consumidores de São Luís”, feita por link em grupo de WhatsApp, fala dos <strong>300 que responderam</strong>. Não fala dos consumidores de São Luís.</p>
+<p>Uma pesquisa feita por link em grupo de WhatsApp, com 300 respostas, descreve essas 300 pessoas. O resultado não pode ser atribuído ao conjunto dos consumidores de São Luís.</p>
 </div>
 <div class="destaque decisao">
-<p>Conveniência serve para testar um questionário e levantar ideias. <strong>Escreva no relatório</strong> que foi por conveniência.</p>
+<p><strong>Uso adequado:</strong> a amostra por conveniência serve para testar um questionário e levantar hipóteses. O relatório deve declarar que ela foi usada.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, a partir de Hair Jr.&nbsp;<em>et al.</em> (2005).</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Fala por quem não ouviu</strong></p>
+<p><strong>Sem informar a amostra</strong></p>
 <p>“O preço médio da gasolina no Maranhão é de R$ 5,93.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Diz de onde veio o número</strong></p>
+<p><strong>Com a origem do número</strong></p>
 <p>“Em uma amostra aleatória simples de 30 dos 236 postos pesquisados pela ANP em 11 cidades do Maranhão, o preço médio de 2025 foi de R$ 5,93.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase ainda não diz:</strong> quanto essa estimativa pode estar errada.</p>
+<p><strong>O que falta na frase:</strong> a medida do erro dessa estimativa, assunto do próximo capítulo.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Uma empresa pesquisa o clima com todos os seus 80 funcionários, e todos respondem. Há amostra?</li>
-<li>Duas amostras de 100 clientes, da mesma lista, deram médias de 7,1 e 7,4. Alguém errou?</li>
-<li>Um banco pesquisa os clientes pelo aplicativo. Quem fica de fora?</li>
+<li>Uma empresa pesquisa o clima organizacional com todos os seus 80 funcionários, e todos respondem. Há amostra?</li>
+<li>Duas amostras de 100 clientes, sorteadas da mesma lista, tiveram médias de 7,1 e 7,4. A diferença indica erro de cálculo?</li>
+<li>Um banco pesquisa os clientes pelo aplicativo. Quem fica fora da pesquisa?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Não.</strong> É um <strong>censo</strong>: a população inteira foi observada. O resultado é o parâmetro.</li>
-<li><strong>Não.</strong> A estimativa muda a cada sorteio.</li>
-<li><strong>Quem não usa o aplicativo</strong>, em geral mais velho ou com menos acesso à internet. É viés da lista.</li>
+<li><strong>Não.</strong> Trata-se de um <strong>censo</strong>, em que toda a população é observada. O resultado é o parâmetro.</li>
+<li><strong>Não.</strong> A estimativa varia a cada sorteio.</li>
+<li><strong>Os clientes que não usam o aplicativo</strong>, em geral mais velhos ou com menor acesso à internet. O viés vem da lista.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#/experimente-sorteie-e-compare">experimento</a>.</p>
+<p>Em caso de erro, retome o <a href="#/simulador-comparação-entre-amostras">simulador</a>.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-08.html">atividade prática</a>, você sorteia as suas próprias amostras e compara os jeitos de sortear.</p>
-<p><strong>No seu projeto:</strong> diga qual é a população, de onde vem a lista e quem ficou fora dela.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-08.html">atividade prática</a>, você sorteia amostras e compara as técnicas de amostragem.</p>
+<p><strong>Aplicação no projeto:</strong> informe a população, a origem da lista e os casos que ficaram fora dela.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> as três frases existem, mesmo que a sua base seja um censo. Nesse caso, diga que não houve amostra.</p>
+<p><strong>Critério:</strong> o texto traz as três informações. Se a base for um censo, ele declara que não houve amostra.</p>
 </div>
-<p><strong>A seguir:</strong> se cada sorteio dá um número, em qual acreditar? Dá para dizer <a href="../capitulos/margem.html">quanto ele pode errar</a>.</p>
+<p><strong>Próximo capítulo:</strong> o cálculo da <a href="../capitulos/margem.html">distância provável</a> entre uma estimativa e o parâmetro.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>População</strong></td>
-<td>Todos os casos sobre os quais se quer falar</td>
+<td>Conjunto de todos os casos aos quais a conclusão se refere</td>
 </tr>
 <tr class="even">
 <td><strong>Amostra</strong></td>
-<td>A parte observada</td>
+<td>Parte da população que é observada</td>
 </tr>
 <tr class="odd">
 <td><strong>Parâmetro</strong></td>
-<td>O número da população; em geral, desconhecido</td>
+<td>Valor calculado na população, em geral desconhecido</td>
 </tr>
 <tr class="even">
 <td><strong>Estimativa</strong></td>
-<td>O número da amostra, usado para falar da população</td>
+<td>Valor calculado na amostra e usado para inferir o parâmetro</td>
 </tr>
 <tr class="odd">
 <td>Cadastro</td>
-<td>A lista de onde se sorteia</td>
+<td>Lista usada no sorteio</td>
 </tr>
 <tr class="even">
 <td>Censo</td>
-<td>A observação da população inteira</td>
+<td>Observação de toda a população</td>
 </tr>
 </tbody>
 </table>
@@ -890,20 +896,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>É real ou é acaso? – Métodos de pesquisa quantitativa</title>
+<title>Lógica do teste de hipóteses – Métodos de pesquisa quantitativa</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,7 +75,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
 <script>
 // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
 window.Sim = (function () {
@@ -327,7 +329,7 @@ window.Sim = (function () {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/hipotese.html"><span class="chapter-title">É real ou é acaso?</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/hipotese.html"><span class="chapter-title">Lógica do teste de hipóteses</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -367,7 +369,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Descrever o que se tem</span></a>
+ <span class="menu-text">Descrição dos dados</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -380,12 +382,12 @@ window.Sim = (function () {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem: de quê?</span></a>
+  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem e denominador</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis: o que cada coluna permite</span></a>
+  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -395,32 +397,32 @@ window.Sim = (function () {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O centro: que número representa o grupo?</span></a>
+  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de tendência central</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade do dado</span></a>
+  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade dos dados</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dispersão: o que a média esconde</span></a>
+  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de dispersão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A hipótese e o projeto amarrado</span></a>
+  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hipótese e matriz de amarração</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A forma: como os casos se distribuem</span></a>
+  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forma da distribuição</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O desenho da pesquisa: quando se pode falar em causa</span></a>
+  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delineamentos de pesquisa</span></a>
   </div>
 </li>
       </ul>
@@ -436,27 +438,27 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></a>
+  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Elaboração do questionário</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O acaso tem forma</span></a>
+  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probabilidade e curva normal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a>
+  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">População e amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></a>
+  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Erro padrão, margem de erro e intervalo de confiança</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">É real ou é acaso?</span></a>
+  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Lógica do teste de hipóteses</span></a>
   </div>
 </li>
       </ul>
@@ -464,7 +466,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Comparar, relacionar e comunicar</span></a>
+ <span class="menu-text">Comparação, relação e comunicação</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -472,22 +474,22 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar dois grupos</span></a>
+  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de dois grupos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar contagens e escolher o teste</span></a>
+  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de contagens e escolha do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Duas quantidades: correlação e reta</span></a>
+  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlação e regressão linear simples</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do número à decisão</span></a>
+  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comunicação dos resultados</span></a>
   </div>
 </li>
       </ul>
@@ -495,7 +497,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Para ir além</span></a>
+ <span class="menu-text">Aprofundamento</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -503,27 +505,27 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Outros delineamentos: coorte e caso-controle</span></a>
+  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estudos de coorte e de caso-controle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mais testes: três grupos, pares e pontas longas</span></a>
+  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ANOVA, amostras pareadas e testes não paramétricos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Várias explicações ao mesmo tempo</span></a>
+  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão múltipla</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever um sim ou não</span></a>
+  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão logística</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medir bem: validade e confiabilidade</span></a>
+  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Validade e confiabilidade das medidas</span></a>
   </div>
 </li>
       </ul>
@@ -539,62 +541,62 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: a porcentagem de quê?</span></a>
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: cálculo e redação de porcentagens</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: o tipo decide a conta</span></a>
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: tipos de variável e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: média ou mediana?</span></a>
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: escolha entre média e mediana</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></a>
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: desvio padrão e coeficiente de variação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: ler a forma</span></a>
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></a>
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: delineamento e conclusão permitida</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: raro ou comum?</span></a>
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: probabilidade e escore z</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sortear postos</span></a>
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sorteio de amostras e viés</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: a margem da sua amostra</span></a>
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: margem de erro e tamanho da amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: a bandeira do posto</span></a>
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: teste t e valor-p</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: porte, lucro e cupom</span></a>
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: qui-quadrado e poder do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: gasolina, etanol e Petrobras</span></a>
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: correlação e reta de regressão</span></a>
   </div>
 </li>
       </ul>
@@ -609,20 +611,20 @@ window.Sim = (function () {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#antes-de-começar" id="toc-antes-de-começar" class="nav-link active" data-scroll-target="#antes-de-começar">Antes de começar</a></li>
-  <li><a href="#hipotese-caso" id="toc-hipotese-caso" class="nav-link" data-scroll-target="#hipotese-caso">A vitrine nova vende mais?</a></li>
-  <li><a href="#o-que-faria-você-duvidar-da-vitrine" id="toc-o-que-faria-você-duvidar-da-vitrine" class="nav-link" data-scroll-target="#o-que-faria-você-duvidar-da-vitrine">O que faria você duvidar da vitrine?</a></li>
-  <li><a href="#comece-supondo-que-nada-mudou" id="toc-comece-supondo-que-nada-mudou" class="nav-link" data-scroll-target="#comece-supondo-que-nada-mudou">Comece supondo que nada mudou</a></li>
-  <li><a href="#veja-o-que-o-acaso-faria" id="toc-veja-o-que-o-acaso-faria" class="nav-link" data-scroll-target="#veja-o-que-o-acaso-faria">Veja o que o acaso faria</a></li>
-  <li><a href="#experimente-embaralhe-mil-vezes" id="toc-experimente-embaralhe-mil-vezes" class="nav-link" data-scroll-target="#experimente-embaralhe-mil-vezes">Experimente: embaralhe mil vezes</a></li>
-  <li><a href="#como-se-lê-o-resultado" id="toc-como-se-lê-o-resultado" class="nav-link" data-scroll-target="#como-se-lê-o-resultado">Como se lê o resultado</a></li>
-  <li><a href="#só-há-duas-conclusões-possíveis" id="toc-só-há-duas-conclusões-possíveis" class="nav-link" data-scroll-target="#só-há-duas-conclusões-possíveis">Só há duas conclusões possíveis</a></li>
-  <li><a href="#no-mundo-real-a-bandeira-do-posto" id="toc-no-mundo-real-a-bandeira-do-posto" class="nav-link" data-scroll-target="#no-mundo-real-a-bandeira-do-posto">No mundo real: a bandeira do posto</a></li>
-  <li><a href="#o-que-se-conclui-da-bandeira" id="toc-o-que-se-conclui-da-bandeira" class="nav-link" data-scroll-target="#o-que-se-conclui-da-bandeira">O que se conclui da bandeira</a></li>
-  <li><a href="#a-frase-que-vai-para-o-relatório" id="toc-a-frase-que-vai-para-o-relatório" class="nav-link" data-scroll-target="#a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</a></li>
-  <li><a href="#posso-seguir" id="toc-posso-seguir" class="nav-link" data-scroll-target="#posso-seguir">Posso seguir?</a></li>
-  <li><a href="#agora-é-com-você" id="toc-agora-é-com-você" class="nav-link" data-scroll-target="#agora-é-com-você">Agora é com você</a></li>
-  <li><a href="#palavras-deste-capítulo" id="toc-palavras-deste-capítulo" class="nav-link" data-scroll-target="#palavras-deste-capítulo">Palavras deste capítulo</a></li>
+  <li><a href="#verificação-dos-conhecimentos-prévios" id="toc-verificação-dos-conhecimentos-prévios" class="nav-link active" data-scroll-target="#verificação-dos-conhecimentos-prévios">Verificação dos conhecimentos prévios</a></li>
+  <li><a href="#hipotese-caso" id="toc-hipotese-caso" class="nav-link" data-scroll-target="#hipotese-caso">Efeito da vitrine nova sobre as vendas</a></li>
+  <li><a href="#que-situação-enfraquece-a-conclusão-sobre-a-vitrine" id="toc-que-situação-enfraquece-a-conclusão-sobre-a-vitrine" class="nav-link" data-scroll-target="#que-situação-enfraquece-a-conclusão-sobre-a-vitrine">Que situação enfraquece a conclusão sobre a vitrine?</a></li>
+  <li><a href="#definição-de-hipótese-nula-e-de-hipótese-alternativa" id="toc-definição-de-hipótese-nula-e-de-hipótese-alternativa" class="nav-link" data-scroll-target="#definição-de-hipótese-nula-e-de-hipótese-alternativa">Definição de hipótese nula e de hipótese alternativa</a></li>
+  <li><a href="#animação-diferenças-produzidas-pelo-acaso" id="toc-animação-diferenças-produzidas-pelo-acaso" class="nav-link" data-scroll-target="#animação-diferenças-produzidas-pelo-acaso">Animação: diferenças produzidas pelo acaso</a></li>
+  <li><a href="#simulador-mil-redistribuições-ao-acaso" id="toc-simulador-mil-redistribuições-ao-acaso" class="nav-link" data-scroll-target="#simulador-mil-redistribuições-ao-acaso">Simulador: mil redistribuições ao acaso</a></li>
+  <li><a href="#etapas-do-teste-de-hipóteses" id="toc-etapas-do-teste-de-hipóteses" class="nav-link" data-scroll-target="#etapas-do-teste-de-hipóteses">Etapas do teste de hipóteses</a></li>
+  <li><a href="#atenção-conclusões-que-o-teste-permite" id="toc-atenção-conclusões-que-o-teste-permite" class="nav-link" data-scroll-target="#atenção-conclusões-que-o-teste-permite">Atenção: conclusões que o teste permite</a></li>
+  <li><a href="#aplicação-com-dados-reais-a-bandeira-do-posto" id="toc-aplicação-com-dados-reais-a-bandeira-do-posto" class="nav-link" data-scroll-target="#aplicação-com-dados-reais-a-bandeira-do-posto">Aplicação com dados reais: a bandeira do posto</a></li>
+  <li><a href="#interpretação-do-resultado-da-bandeira" id="toc-interpretação-do-resultado-da-bandeira" class="nav-link" data-scroll-target="#interpretação-do-resultado-da-bandeira">Interpretação do resultado da bandeira</a></li>
+  <li><a href="#redação-do-resultado-no-relatório" id="toc-redação-do-resultado-no-relatório" class="nav-link" data-scroll-target="#redação-do-resultado-no-relatório">Redação do resultado no relatório</a></li>
+  <li><a href="#questões-de-verificação" id="toc-questões-de-verificação" class="nav-link" data-scroll-target="#questões-de-verificação">Questões de verificação</a></li>
+  <li><a href="#atividade-prática-e-aplicação-no-projeto" id="toc-atividade-prática-e-aplicação-no-projeto" class="nav-link" data-scroll-target="#atividade-prática-e-aplicação-no-projeto">Atividade prática e aplicação no projeto</a></li>
+  <li><a href="#glossário-do-capítulo" id="toc-glossário-do-capítulo" class="nav-link" data-scroll-target="#glossário-do-capítulo">Glossário do capítulo</a></li>
   <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
 </nav>
@@ -631,10 +633,10 @@ window.Sim = (function () {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/hipotese.html"><span class="chapter-title">É real ou é acaso?</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/hipotese.html"><span class="chapter-title">Lógica do teste de hipóteses</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">É real ou é acaso?</span></h1>
-<p class="subtitle lead">O acaso, sozinho, faria isto?</p>
+<h1 class="title"><span class="chapter-title">Lógica do teste de hipóteses</span></h1>
+<p class="subtitle lead">Hipótese nula, hipótese alternativa e o efeito do acaso</p>
 </div>
 
 
@@ -653,28 +655,28 @@ window.Sim = (function () {
 
 <p><img src="../midia/capas/hipotese.jpg" class="capa img-fluid" alt="Cartas azuis e âmbar abertas em leque."></p>
 <p><a href="../apresentacao/capitulos/hipotese.html" class="botao">Apresentar este capítulo</a></p>
-<section id="antes-de-começar" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="antes-de-começar">Antes de começar</h2>
-<p>Este capítulo usa a <strong>hipótese</strong>, o <strong>sorteio</strong> e o <strong>erro do acaso</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="verificação-dos-conhecimentos-prévios">Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a hipótese, o sorteio e o erro amostral. Responda sem consultar.</p>
 <ol type="1">
-<li>O que faz de uma frase uma hipótese?</li>
-<li>Duas amostras da mesma população dão a mesma média?</li>
-<li>O que o sorteio garante num experimento?</li>
+<li>Que condição uma frase precisa atender para ser uma hipótese?</li>
+<li>Duas amostras da mesma população têm a mesma média?</li>
+<li>O que o sorteio produz em um experimento?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Ela <strong>pode dar errado</strong>: os dados podem contrariá-la.</li>
-<li><strong>Não.</strong> Diferem um pouco, só pelo acaso.</li>
-<li>Que os grupos <strong>começam parecidos</strong>.</li>
+<li>Ela precisa <strong>poder ser contrariada</strong> pelos dados.</li>
+<li><strong>Em geral, não.</strong> As médias diferem um pouco por causa do acaso.</li>
+<li>Grupos <strong>parecidos</strong> antes da intervenção.</li>
 </ol>
 </details>
 </section>
 <section id="hipotese-caso" class="level2">
-<h2 class="anchored" data-anchor-id="hipotese-caso">A vitrine nova vende mais?</h2>
-<p>Uma rede sorteou <strong>6 lojas</strong> para receber a vitrine nova. As outras 6 ficaram com a antiga. Vendas do dia:</p>
+<h2 class="anchored" data-anchor-id="hipotese-caso">Efeito da vitrine nova sobre as vendas</h2>
+<p>Uma rede sorteou 6 lojas para receber a vitrine nova. As outras 6 ficaram com a antiga. As vendas do dia foram:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -698,82 +700,82 @@ Abrir as respostas
 </table>
 <div class="numeros">
 <div class="c-pessoa">
-<p><strong>A diferença</strong></p>
+<p><strong>Diferença entre as médias</strong></p>
 <p><span class="numerao">5</span></p>
-<p>vendas a mais</p>
+<p>vendas por dia</p>
 </div>
 </div>
 <div class="destaque decisao">
-<p>Trocar todas as vitrines custa caro. <strong>A vitrine funciona, ou o sorteio pôs as lojas boas no mesmo grupo?</strong></p>
+<p>A troca de todas as vitrines tem custo alto. A diferença decorre da vitrine ou da distribuição das lojas no sorteio?</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-que-faria-você-duvidar-da-vitrine" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="o-que-faria-você-duvidar-da-vitrine">O que faria você duvidar da vitrine?</h2>
+<section id="que-situação-enfraquece-a-conclusão-sobre-a-vitrine" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="que-situação-enfraquece-a-conclusão-sobre-a-vitrine">Que situação enfraquece a conclusão sobre a vitrine?</h2>
 <div class="cartoes">
 <div>
-<p><strong>A diferença ser pequena</strong></p>
-<p>11 contra 10,8</p>
+<p><strong>Diferença pequena entre as médias</strong></p>
+<p>Médias de 11 e 10,8</p>
 </div>
 <div>
-<p><strong>As lojas variarem muito</strong></p>
+<p><strong>Grande variação entre as lojas</strong></p>
 <p>De 1 a 40 vendas em cada grupo</p>
 </div>
 <div class="c-ok">
-<p><strong>As duas coisas</strong></p>
+<p><strong>As duas situações</strong></p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>As duas coisas.</strong> Uma diferença convence quando é grande <strong>em comparação com a variação que já existe</strong> entre as lojas. É essa comparação que um teste faz.</p>
+<p><strong>As duas situações.</strong> Uma diferença é convincente quando é grande em relação à variação que já existe entre as lojas. O teste de hipóteses faz essa comparação.</p>
 </details>
 </section>
-<section id="comece-supondo-que-nada-mudou" class="level2">
-<h2 class="anchored" data-anchor-id="comece-supondo-que-nada-mudou">Comece supondo que nada mudou</h2>
-<p>No julgamento, o réu é inocente <strong>até que as provas digam o contrário</strong>. No teste, a vitrine não faz efeito até que os dados digam o contrário.</p>
+<section id="definição-de-hipótese-nula-e-de-hipótese-alternativa" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-hipótese-nula-e-de-hipótese-alternativa">Definição de hipótese nula e de hipótese alternativa</h2>
+<p>O teste parte da suposição de que a vitrine não tem efeito e verifica se os dados são compatíveis com ela.</p>
 <div class="versus">
 <div>
 <p><strong>Hipótese nula (H0)</strong></p>
-<p>Não há diferença. O que se vê é acaso.</p>
+<p>Não há diferença entre os grupos. O valor observado decorre do acaso.</p>
 <p><em>“A vitrine não muda a venda média.”</em></p>
 </div>
 <div class="lado-pessoa">
 <p><strong>Hipótese alternativa (H1)</strong></p>
-<p>Há diferença.</p>
+<p>Há diferença entre os grupos.</p>
 <p><em>“A vitrine muda a venda média.”</em></p>
 </div>
 </div>
 <div class="destaque">
-<p><strong>Hipótese nula</strong> é a afirmação de que não há efeito nem diferença. Ela é posta à prova; se os dados forem muito improváveis sob ela, é rejeitada (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Hipótese nula</strong> é a afirmação de que não há efeito nem diferença. O teste a rejeita quando os dados observados seriam muito improváveis se ela fosse verdadeira (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="veja-o-que-o-acaso-faria" class="level2 palco" data-background-color="#101a33">
-<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="veja-o-que-o-acaso-faria">Veja o que o acaso faria</h2>
-<video class="cena" src="../midia/cartas-embaralhadas.mp4" poster="../midia/cartas-embaralhadas.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Doze cartas com as vendas são embaralhadas e distribuídas de novo entre os grupos nova e antiga. A diferença, que era 5, passa a 1,3, depois a −1,7 e a −0,3."></video>
-<p>Se a vitrine não importa, a loja teria vendido o mesmo com a outra. Então as etiquetas “nova” e “antiga” podem ser <strong>trocadas ao acaso</strong>, e a diferença que aparecer será só do acaso.</p>
+<section id="animação-diferenças-produzidas-pelo-acaso" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="animação-diferenças-produzidas-pelo-acaso">Animação: diferenças produzidas pelo acaso</h2>
+<video class="cena" src="../midia/cartas-embaralhadas.mp4" poster="../midia/cartas-embaralhadas.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Doze cartas com as vendas são redistribuídas ao acaso entre os grupos nova e antiga. A diferença, que era 5, passa a 1,3, depois a −1,7 e a −0,3."></video>
+<p>Se a vitrine não tem efeito, cada loja teria vendido o mesmo com qualquer uma delas. Nesse caso, as etiquetas “nova” e “antiga” podem ser redistribuídas ao acaso, e a diferença resultante decorre somente do acaso.</p>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-embaralhe-mil-vezes" class="level2">
-<h2 class="anchored" data-anchor-id="experimente-embaralhe-mil-vezes">Experimente: embaralhe mil vezes</h2>
+<section id="simulador-mil-redistribuições-ao-acaso" class="level2">
+<h2 class="anchored" data-anchor-id="simulador-mil-redistribuições-ao-acaso">Simulador: mil redistribuições ao acaso</h2>
 <div class="sim" id="emba-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <button type="button" class="pessoa-b" id="emba-1">Embaralhar uma vez</button>
+    <button type="button" class="pessoa-b" id="emba-1">Redistribuir uma vez</button>
     <button type="button" class="pessoa-b" id="emba-1000">Mais 1.000 vezes</button>
     <button type="button" id="emba-volta">Recomeçar</button>
   </div>
-  <div class="rolo"><svg id="emba-svg" viewbox="0 0 1100 360" role="img" aria-label="Cartas com as vendas e a distribuição das diferenças feitas pelo acaso"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>embaralhadas<b id="emba-n"></b></div><div class="n-maquina">diferença desta vez<b id="emba-d"></b></div><div class="n-risco">chegaram a 5, para qualquer lado<b id="emba-c"></b></div><div class="n-pessoa">parte do total<b id="emba-p"></b></div></div>
+  <div class="rolo"><svg id="emba-svg" viewbox="0 0 1100 360" role="img" aria-label="Cartas com as vendas e a distribuição das diferenças produzidas pelo acaso"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>redistribuições<b id="emba-n"></b></div><div class="n-maquina">diferença atual<b id="emba-d"></b></div><div class="n-risco">diferenças de 5 ou mais<b id="emba-c"></b></div><div class="n-pessoa">proporção do total<b id="emba-p"></b></div></div>
 </div>
-<p class="fonte">Âmbar: lojas que tinham a vitrine nova. Azul: as que tinham a antiga. Dados fictícios. Elaboração própria.</p>
+<p class="fonte">Âmbar: lojas com a vitrine nova. Azul: lojas com a vitrine antiga. Dados fictícios. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("emba-sim"), $ = s => raiz.querySelector(s), svg = $("#emba-svg"), { br, cria, limpar, media, embaralhar } = Sim;
@@ -798,7 +800,7 @@ Abrir a resposta
     cria(svg, "line", { x1: 50, x2: 1050, y1: CHAO, y2: CHAO, stroke: "var(--linha)", "stroke-width": 3 });
     for (let d = -6; d <= 6; d++) cria(svg, "text", { x: X(d), y: 352, "text-anchor": "middle", "font-size": 22, fill: Math.abs(d) === 5 ? "var(--risco)" : "var(--fraco)", "font-weight": Math.abs(d) === 5 ? 800 : 400 }, br(d));
     [-5, 5].forEach(d => cria(svg, "line", { x1: X(d), x2: X(d), y1: 125, y2: CHAO, stroke: "var(--risco)", "stroke-width": 3, "stroke-dasharray": "8 6" }));
-    cria(svg, "text", { x: X(5) + 8, y: 142, "font-size": 21, "font-weight": 700, fill: "var(--risco)" }, "o que se viu: 5");
+    cria(svg, "text", { x: X(5) + 8, y: 142, "font-size": 21, "font-weight": 700, fill: "var(--risco)" }, "diferença observada: 5");
     const d = dif(ordem);
     $("#emba-n").textContent = br(n); $("#emba-d").textContent = (d > 0 ? "+" : "") + br(d, 1); $("#emba-c").textContent = br(extremos); $("#emba-p").textContent = n ? br(100 * extremos / n, 1) + "%" : "–";
   }
@@ -819,41 +821,41 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>As diferenças do acaso se empilham em torno de <strong>zero</strong>. Quase todas ficam entre −4 e 4. Uma diferença de 5, para qualquer lado, aparece em <strong>menos de 1 a cada 100</strong> embaralhadas.</p>
+<p>As diferenças produzidas pelo acaso se concentram em torno de zero, e quase todas ficam entre −4 e 4. Uma diferença de 5 ou mais, em qualquer direção, ocorre em <strong>menos de 1 a cada 100</strong> redistribuições.</p>
 </details>
 </section>
-<section id="como-se-lê-o-resultado" class="level2">
-<h2 class="anchored" data-anchor-id="como-se-lê-o-resultado">Como se lê o resultado</h2>
+<section id="etapas-do-teste-de-hipóteses" class="level2">
+<h2 class="anchored" data-anchor-id="etapas-do-teste-de-hipóteses">Etapas do teste de hipóteses</h2>
 <div class="fluxo">
 <div>
-<p><strong>1. Suponha H0</strong></p>
-<p>A vitrine não muda nada</p>
+<p><strong>1. Supor H0</strong></p>
+<p>A vitrine não tem efeito</p>
 </div>
 <div>
-<p><strong>2. Veja o que o acaso faz</strong></p>
-<p>Embaralhe mil vezes</p>
+<p><strong>2. Simular o acaso</strong></p>
+<p>As etiquetas são redistribuídas mil vezes</p>
 </div>
 <div class="c-pessoa">
-<p><strong>3. Compare com o seu dado</strong></p>
-<p>5 é comum ou raro ali?</p>
+<p><strong>3. Comparar com o dado</strong></p>
+<p>A diferença de 5 é comum ou rara?</p>
 </div>
 <div class="c-ok">
-<p><strong>4. Decida</strong></p>
-<p>Raro: rejeite H0. Comum: não rejeite</p>
+<p><strong>4. Decidir</strong></p>
+<p>Se é rara, rejeita-se H0. Se é comum, não se rejeita</p>
 </div>
 </div>
 <div class="destaque">
-<p>Aqui, 5 é <strong>raro</strong>: o acaso quase nunca faria isso sozinho. <strong>Rejeita-se a hipótese nula.</strong> Como houve sorteio, dá para dizer que a vitrine aumentou as vendas.</p>
+<p>A diferença de 5 vendas é rara quando a vitrine não tem efeito. Por isso, <strong>rejeita-se a hipótese nula</strong>. Como houve sorteio das lojas, a diferença pode ser atribuída à vitrine.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>A decisão:</strong> 5 vendas a mais por dia pagam a troca da vitrine? O teste diz que o efeito existe. Se ele <strong>compensa</strong>, quem diz é a conta do negócio.</p>
+<p><strong>Na gestão:</strong> o teste indica que há efeito. A decisão de trocar as vitrines depende também do cálculo financeiro, que compara o ganho de 5 vendas por dia com o custo da troca.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="só-há-duas-conclusões-possíveis" class="level2">
-<h2 class="anchored" data-anchor-id="só-há-duas-conclusões-possíveis">Só há duas conclusões possíveis</h2>
+<section id="atenção-conclusões-que-o-teste-permite" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-conclusões-que-o-teste-permite">Atenção: conclusões que o teste permite</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -861,8 +863,8 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>O que se escreve</th>
-<th>O que <strong>não</strong> se escreve</th>
+<th>Redação adequada</th>
+<th>Redação inadequada</th>
 </tr>
 </thead>
 <tbody>
@@ -877,23 +879,23 @@ O que observar
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Não rejeitar não é provar que é igual.</strong> O júri que absolve por falta de provas não declara o réu santo. Talvez a amostra fosse pequena demais para mostrar a diferença.</p>
+<p><strong>Mecanismo do erro:</strong> não rejeitar H0 significa apenas que os dados não foram suficientes para descartá-la. A diferença pode existir e ser pequena demais para o tamanho da amostra.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).</p>
 </div>
 </section>
-<section id="no-mundo-real-a-bandeira-do-posto" class="level2">
-<h2 class="anchored" data-anchor-id="no-mundo-real-a-bandeira-do-posto">No mundo real: a bandeira do posto</h2>
-<p>Em São Luís, os postos com bandeira de rede cobram mais que os de bandeira branca?</p>
+<section id="aplicação-com-dados-reais-a-bandeira-do-posto" class="level2">
+<h2 class="anchored" data-anchor-id="aplicação-com-dados-reais-a-bandeira-do-posto">Aplicação com dados reais: a bandeira do posto</h2>
+<p>A comparação envolve os postos de São Luís com bandeira de rede e os de bandeira branca.</p>
 <div class="numeros">
 <div>
-<p><strong>De rede</strong></p>
+<p><strong>Postos de rede</strong></p>
 <p><span class="numerao">R$ 5,74</span></p>
 <p>56 postos</p>
 </div>
 <div class="c-pessoa">
-<p><strong>Branca</strong></p>
+<p><strong>Bandeira branca</strong></p>
 <p><span class="numerao">R$ 5,69</span></p>
 <p>45 postos</p>
 </div>
@@ -903,7 +905,7 @@ O que observar
 <p>centavos</p>
 </div>
 </div>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 228" role="img" aria-label="Diferenças feitas pelo acaso, de -8 a 8 centavos, com centro em zero. A diferença observada, 5,5 centavos, está na ponta." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 228" role="img" aria-label="Diferenças produzidas pelo acaso, de -8 a 8 centavos, com centro em zero. A diferença observada, 5,5 centavos, está na cauda direita." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="109.0" y="189.8" width="24.0" height="0.2" fill="var(--risco)" rx="2"></rect>
 <rect x="135.0" y="189.2" width="24.0" height="0.8" fill="var(--risco)" rx="2"></rect>
 <rect x="161.0" y="188.8" width="24.0" height="1.2" fill="var(--risco)" rx="2"></rect>
@@ -949,75 +951,75 @@ O que observar
 <text x="862.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">6</text>
 <text x="966.0" y="220.0" font-size="22" text-anchor="middle" font-weight="400" fill="var(--fraco)">8</text>
 <line x1="833.6" y1="60.0" x2="833.6" y2="190.0" stroke="var(--pessoa)" stroke-width="5"></line>
-<text x="843.6" y="78.0" font-size="24" text-anchor="start" font-weight="800" fill="var(--pessoa)">o que se viu: 5</text>
+<text x="843.6" y="78.0" font-size="24" text-anchor="start" font-weight="800" fill="var(--pessoa)">diferença observada: 5</text>
 <text x="70.0" y="40.0" font-size="22" text-anchor="start" font-weight="400" fill="var(--fraco)">diferença entre as médias, em centavos</text>
 </svg></div>
 <div class="fonte">
-<p>Diferenças de 10 mil embaralhadas entre os 101 postos. Fonte: ANP (2025). Elaboração própria.</p>
+<p>Diferenças de 10 mil redistribuições entre os 101 postos. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="o-que-se-conclui-da-bandeira" class="level2">
-<h2 class="anchored" data-anchor-id="o-que-se-conclui-da-bandeira">O que se conclui da bandeira</h2>
-<p>O acaso faz uma diferença desse tamanho, para qualquer lado, em cerca de <strong>2 a cada 100</strong> embaralhadas. É raro: <strong>rejeita-se H0</strong>.</p>
+<section id="interpretação-do-resultado-da-bandeira" class="level2">
+<h2 class="anchored" data-anchor-id="interpretação-do-resultado-da-bandeira">Interpretação do resultado da bandeira</h2>
+<p>O acaso produz uma diferença desse tamanho ou maior, em qualquer direção, em cerca de 2 a cada 100 redistribuições. Como o resultado é raro, <strong>rejeita-se H0</strong>.</p>
 <div class="destaque atencao">
-<p><strong>Ninguém sorteou a bandeira dos postos.</strong> Os de rede podem estar em bairros mais caros. Escreva “os postos de rede <strong>cobram</strong> mais”, e não “a bandeira <strong>encarece</strong> a gasolina”.</p>
+<p><strong>Limite da conclusão:</strong> a bandeira dos postos não foi sorteada, e os postos de rede podem estar em bairros mais caros. A redação adequada é “os postos de rede cobram mais”. A frase “a bandeira encarece a gasolina” exigiria um experimento.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> são 5 centavos por litro. Para um tanque de 50 litros, R$ 2,50. Para uma frota que consome 20 mil litros por mês, <strong>R$ 1 mil por mês</strong>. A mesma diferença importa ou não, conforme quem decide.</p>
+<p><strong>Na gestão:</strong> a diferença é de 5 centavos por litro. Ela representa R$ 2,50 em um tanque de 50 litros e R$ 1 mil por mês em uma frota que consome 20 mil litros. A relevância do valor depende do volume de compra.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="level2">
-<h2 class="anchored" data-anchor-id="a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="level2">
+<h2 class="anchored" data-anchor-id="redação-do-resultado-no-relatório">Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Anuncia uma prova</strong></p>
+<p><strong>Conclusão excessiva</strong></p>
 <p>“Está provado que a vitrine nova vende mais.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Diz o que foi testado</strong></p>
+<p><strong>Conclusão adequada</strong></p>
 <p>“As 6 lojas sorteadas para a vitrine nova venderam em média 11 unidades, contra 6 das demais. Uma diferença desse tamanho ocorreria por acaso em menos de 1 a cada 100 sorteios.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que toda loja venderá 5 a mais. Foram 12 lojas, em um dia.</p>
+<p><strong>O que a frase não permite concluir:</strong> que toda loja venderá 5 unidades a mais. O estudo observou 12 lojas em um único dia.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="posso-seguir">Posso seguir?</h2>
+<section id="questões-de-verificação" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="questões-de-verificação">Questões de verificação</h2>
 <ol type="1">
-<li>Qual é a hipótese nula de “clientes com cupom voltam mais”?</li>
-<li>A diferença observada apareceu em 40 de cada 100 embaralhadas. O que concluir?</li>
-<li>O teste não rejeitou H0. O gerente anuncia: “está provado que o cupom não funciona”. Corrija.</li>
+<li>Qual é a hipótese nula correspondente a “clientes com cupom voltam mais”?</li>
+<li>A diferença observada ocorreu em 40 de cada 100 redistribuições. Qual é a conclusão?</li>
+<li>O teste não rejeitou H0, e o gerente afirmou: “está provado que o cupom não funciona”. Corrija a frase.</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>O cupom não muda a volta</strong>: a parte que volta é a mesma com e sem cupom.</li>
-<li><strong>Não rejeitar H0.</strong> O acaso faz isso com frequência.</li>
-<li>“Com estes dados, <strong>não encontramos</strong> diferença.” Pode haver uma, pequena demais para esta amostra.</li>
+<li><strong>O cupom não altera o retorno dos clientes.</strong> A proporção que volta é a mesma com e sem cupom.</li>
+<li><strong>Não se rejeita H0.</strong> O acaso produz essa diferença com frequência.</li>
+<li>“Com estes dados, <strong>não encontramos</strong> diferença.” Pode haver uma diferença pequena demais para esta amostra.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#experimente-embaralhe-mil-vezes">experimento</a>.</p>
+<p>Em caso de erro, retome o <a href="#simulador-mil-redistribuições-ao-acaso">simulador</a>.</p>
 </section>
-<section id="agora-é-com-você" class="level2">
-<h2 class="anchored" data-anchor-id="agora-é-com-você">Agora é com você</h2>
-<p>Volte ao <a href="#experimente-embaralhe-mil-vezes">experimento</a>, embaralhe mais mil vezes e compare o seu resultado com o de um colega. <strong>Os dois números são iguais? A decisão é a mesma?</strong></p>
-<p><strong>No seu projeto:</strong> escreva H0 e H1 para a sua pergunta principal.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="level2">
+<h2 class="anchored" data-anchor-id="atividade-prática-e-aplicação-no-projeto">Atividade prática e aplicação no projeto</h2>
+<p>Retome o <a href="#simulador-mil-redistribuições-ao-acaso">simulador</a>, faça mais mil redistribuições e compare o resultado com o de um colega. Verifique se os números são iguais e se a decisão é a mesma.</p>
+<p><strong>Aplicação no projeto:</strong> escreva H0 e H1 para a sua pergunta principal.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> H0 diz “não há diferença” ou “não há relação” e cita as mesmas variáveis da sua hipótese.</p>
+<p><strong>Critério:</strong> H0 afirma que não há diferença ou que não há relação e cita as mesmas variáveis da hipótese do projeto.</p>
 </div>
-<p><strong>A seguir:</strong> “raro” precisa de um número e de uma linha de corte. É o que o <a href="../capitulos/comparar.html">próximo capítulo</a> dá.</p>
+<p><strong>Próximo capítulo:</strong> a <a href="../capitulos/comparar.html">comparação de dois grupos</a>, que apresenta o critério numérico de decisão.</p>
 </section>
-<section id="palavras-deste-capítulo" class="level2">
-<h2 class="anchored" data-anchor-id="palavras-deste-capítulo">Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="level2">
+<h2 class="anchored" data-anchor-id="glossário-do-capítulo">Glossário do capítulo</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1025,26 +1027,26 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Hipótese nula (H0)</strong></td>
-<td>Não há diferença; o que se vê é acaso</td>
+<td>Afirmação de que não há diferença nem efeito</td>
 </tr>
 <tr class="even">
 <td><strong>Hipótese alternativa (H1)</strong></td>
-<td>Há diferença</td>
+<td>Afirmação de que há diferença ou efeito</td>
 </tr>
 <tr class="odd">
-<td>Embaralhar as etiquetas</td>
-<td>Trocar os casos de grupo ao acaso, para ver o que ele faria sozinho</td>
+<td>Redistribuição ao acaso</td>
+<td>Troca aleatória das etiquetas dos grupos, para calcular as diferenças que o acaso produz</td>
 </tr>
 <tr class="even">
 <td>Rejeitar H0</td>
-<td>Concluir que o acaso, sozinho, dificilmente explicaria o dado</td>
+<td>Concluir que o acaso, sozinho, dificilmente produziria o resultado</td>
 </tr>
 </tbody>
 </table>
@@ -1061,20 +1063,35 @@ Abrir as respostas
 
 </main> <!-- /main -->
 <script>
+
 // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
 (function () {
+
   const videos = [...document.querySelectorAll("video.cena")];
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     videos.forEach(v => v.removeAttribute("data-autoplay"));
+
     return;
+
   }
+
   if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
   const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
     if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
   }), { threshold: 0.5 });
+
   videos.forEach(v => olho.observe(v));
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1495,13 +1512,13 @@ Abrir as respostas
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../capitulos/margem.html" class="pagination-link" aria-label="A margem de erro: quanto a amostra pode errar">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></span>
+      <a href="../capitulos/margem.html" class="pagination-link" aria-label="Erro padrão, margem de erro e intervalo de confiança">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Erro padrão, margem de erro e intervalo de confiança</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../capitulos/comparar.html" class="pagination-link" aria-label="Comparar dois grupos">
-        <span class="nav-page-text"><span class="chapter-title">Comparar dois grupos</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../capitulos/comparar.html" class="pagination-link" aria-label="Comparação de dois grupos">
+        <span class="nav-page-text"><span class="chapter-title">Comparação de dois grupos</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

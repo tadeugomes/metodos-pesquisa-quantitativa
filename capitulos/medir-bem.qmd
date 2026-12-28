@@ -1,6 +1,6 @@
 ---
-title: "Medir bem: validade e confiabilidade"
-subtitle: "A escala mede o que promete?"
+title: "Validade e confiabilidade das medidas"
+subtitle: "Avaliação de escalas e alfa de Cronbach"
 title-slide-attributes:
   data-background-image: ../midia/capas/medir-bem.jpg
   data-background-size: cover
@@ -17,30 +17,30 @@ ideias:
 [Apresentar este capítulo](../apresentacao/capitulos/medir-bem.html){.botao}
 :::
 
-## Para que serve este aprofundamento
+## Objetivo do capítulo
 
-Peso se mede com balança. Satisfação, liderança e clima não têm balança: usa-se um [questionário](questionario.qmd) com várias perguntas.
+O peso é medido diretamente com uma balança. Satisfação, liderança e clima organizacional não têm medida direta e são avaliados por um [questionário](questionario.qmd) com várias perguntas.
 
 ::: {.destaque}
-Leia se o seu projeto usa uma **escala com vários itens**, ou se vai [sortear numa população pequena](#para-sortear-quando-a-população-é-pequena).
+**Quando consultar:** se o seu projeto usa uma escala com vários itens ou uma [amostra de população pequena](#cálculo-da-amostra-em-populações-pequenas).
 :::
 
-## Duas qualidades diferentes
+## Definição de validade e de confiabilidade
 
 ::: {.versus}
 ::: {}
 **Validade**
 
-A escala mede **o que promete**?
+A escala mede a característica que se propõe a medir?
 
-*Uma prova de estatística com textos longos pode estar medindo leitura.*
+*Exemplo: uma prova de estatística com textos longos pode medir também a leitura.*
 :::
 ::: {.lado-pessoa}
 **Confiabilidade**
 
-Ela dá **o mesmo resultado** quando nada mudou?
+A escala dá resultados semelhantes quando a situação não mudou?
 
-*A nota de clima não deveria mudar da manhã para a tarde.*
+*Exemplo: a nota de clima organizacional não deveria variar da manhã para a tarde.*
 :::
 :::
 
@@ -52,29 +52,29 @@ Ela dá **o mesmo resultado** quando nada mudou?
 Fonte: adaptado de Hair Jr. *et al.* (2005).
 :::
 
-## Experimente: o alvo
+## Simulador: validade e confiabilidade em vinte medições
 
 {{< include _medir-alvo.qmd >}}
 
-## Como se verifica a validade
+## Verificação da validade
 
-| Tipo | A pergunta | Como se faz |
+| Tipo | Pergunta | Procedimento |
 |---|---|---|
-| **De conteúdo** | Os itens cobrem o assunto todo? | Pede-se a leitura de quem entende do tema |
-| **De critério** | Combina com um fato já conhecido? | A satisfação acompanha a recompra? |
-| **De construto** | Comporta-se como a teoria diz? | Correlação com escalas parecidas |
+| **De conteúdo** | Os itens abrangem todo o assunto? | Avaliação por especialistas no tema |
+| **De critério** | O resultado é coerente com um fato conhecido? | Comparação da satisfação com a recompra |
+| **De construto** | A medida se comporta como a teoria prevê? | Correlação com escalas semelhantes |
 
 ::: {.destaque .decisao}
-**No seu projeto:** prefira uma escala já validada e publicada a inventar uma. Cite de onde ela veio e não troque as perguntas.
+**Aplicação no projeto:** prefira uma escala já validada e publicada. Cite a fonte e mantenha a redação original das perguntas.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Hair Jr. *et al.* (2005).
 :::
 
-## O alfa de Cronbach
+## Definição de alfa de Cronbach
 
-Cinco clientes deram notas de 1 a 5 a três afirmações sobre o atendimento:
+Cinco clientes avaliaram três afirmações sobre o atendimento, com notas de 1 a 5:
 
 | Cliente | Foi rápido | Foi gentil | Resolveu | Soma |
 |---|---|---|---|---|
@@ -85,79 +85,79 @@ Cinco clientes deram notas de 1 a 5 a três afirmações sobre o atendimento:
 | E | 3 | 2 | 3 | 8 |
 | **Variância** | 2,5 | 1,0 | 2,5 | **16** |
 
-Quem dá nota alta num item dá nos outros: **os itens andam juntos**.
+Os clientes que dão nota alta em um item tendem a dar nota alta nos demais, o que indica que os itens variam juntos.
 
 ::: {.destaque}
-**Alfa de Cronbach** mede se os itens de uma escala variam juntos. Em geral vai de 0 a 1 (adaptado de HAIR JR. *et al.*, 2005).
+**Alfa de Cronbach** mede quanto os itens de uma escala variam juntos. Em geral, o valor fica entre 0 e 1 (adaptado de HAIR JR. *et al.*, 2005).
 :::
 
 ::: {.fonte}
 Dados fictícios. Elaboração própria.
 :::
 
-## A conta do alfa
+## Cálculo do alfa de Cronbach
 
-| Passo | No exemplo | Na fórmula |
+| Etapa | No exemplo | Na fórmula |
 |---|---|---|
-| 1. Some as variâncias dos itens | 2,5 + 1,0 + 2,5 = 6 | $\sum s_i^2$ |
-| 2. Divida pela variância da soma | 6 ÷ 16 = 0,375 | $\div\ s_T^2$ |
-| 3. Tire de 1 | 1 − 0,375 = 0,625 |  |
-| 4. Multiplique por *k* ÷ (*k* − 1) | 0,625 × 3 ÷ 2 = **0,94** | *k* = 3 itens |
+| 1. Somar as variâncias dos itens | 2,5 + 1,0 + 2,5 = 6 | $\sum s_i^2$ |
+| 2. Dividir pela variância da soma | 6 ÷ 16 = 0,375 | $\div\ s_T^2$ |
+| 3. Subtrair o resultado de 1 | 1 − 0,375 = 0,625 |  |
+| 4. Multiplicar por *k* ÷ (*k* − 1) | 0,625 × 3 ÷ 2 = **0,94** | *k* = 3 itens |
 
 $$\alpha = \frac{k}{k - 1}\left(1 - \frac{\sum s_i^2}{s_T^2}\right)$$
 
 ::: {.destaque}
-**A referência usual:** 0,70 ou mais. Aqui, 0,94: os três itens podem virar uma nota só.
+**Valor de referência:** 0,70 ou mais. No exemplo, o alfa de 0,94 permite reunir os três itens em uma única nota.
 :::
 
 ::: {.fonte}
 Dados fictícios. Referência de Hair Jr. *et al.* (2005). Elaboração própria.
 :::
 
-## Atenção: o alfa não mede tudo
+## Atenção: limites do alfa de Cronbach
 
-| Erro | Por que falha |
+| Situação | Mecanismo do erro |
 |---|---|
-| "Alfa alto: a escala é válida" | Mostra que os itens andam juntos, e não que medem o assunto certo |
-| Alfa baixo por item ao contrário | Esqueceu-se de [inverter o item](questionario.qmd#a-escala-likert) antes da conta |
-| "Alfa 0,98: perfeito" | Pode ser a mesma pergunta feita dez vezes |
+| "O alfa é alto, então a escala é válida" | O alfa indica que os itens variam juntos e não informa se medem a característica pretendida |
+| Alfa baixo por causa de item invertido | O item não foi [recodificado](questionario.qmd#definição-de-escala-likert) antes do cálculo |
+| "Alfa de 0,98 indica escala perfeita" | Os itens podem repetir a mesma pergunta com outras palavras |
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Hair Jr. *et al.* (2005).
 :::
 
-## Para sortear: quando a população é pequena
+## Cálculo da amostra em populações pequenas
 
-A conta da [margem](margem.qmd#quantas-pessoas-ouvir) dá 385 pessoas para 5 pontos. Se a população é pequena, bastam menos:
+O cálculo da [margem de erro](margem.qmd#simulador-cálculo-do-tamanho-da-amostra) indica 385 pessoas para 5 pontos de margem. Em populações pequenas, uma correção reduz esse número:
 
 $$n = \frac{n_0}{1 + \dfrac{n_0 - 1}{N}}$$
 
-$n_0$ é o tamanho sem correção; $N$, a população.
+$n_0$ é o tamanho da amostra sem correção e $N$ é o tamanho da população.
 
 | População (N) | 236 postos | 1.000 clientes | 10.000 | 100.000 |
 |---|---|---|---|---|
-| **Quantos ouvir (n)** | **147** | **278** | **370** | **383** |
+| **Amostra (n)** | **147** | **278** | **370** | **383** |
 
 ::: {.destaque .decisao}
-**Na gestão:** com poucas centenas de casos, a amostra já é mais da metade. Compare o custo com o de ouvir **todos**.
+**Na gestão:** em populações de poucas centenas de casos, a amostra corresponde a mais da metade do total. Nessa situação, compare o seu custo com o de um censo.
 :::
 
 ::: {.fonte}
 Margem de 5 pontos, 95% de confiança. Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013) e da ANP (2025).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Uma balança marca sempre 2 kg a mais. Falta validade ou confiabilidade?
-2. O alfa de uma escala deu 0,45. O que verificar primeiro?
-3. Uma pergunta só pode ter alfa?
+1. Uma balança marca sempre 2 kg a mais. O problema é de validade ou de confiabilidade?
+2. O alfa de uma escala foi 0,45. O que deve ser verificado primeiro?
+3. É possível calcular o alfa de uma única pergunta?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Validade.** Ela é firme, e erra sempre igual.
-2. Se há **item invertido** sem inverter. Depois, se algum item trata de outro assunto.
-3. **Não.** O alfa compara itens: é preciso pelo menos dois.
+1. **De validade.** O resultado é consistente e se desvia sempre no mesmo valor.
+2. Se há **item invertido** sem recodificação. Depois, se algum item trata de outro assunto.
+3. **Não.** O cálculo compara itens e exige pelo menos dois.
 
 </details>
 

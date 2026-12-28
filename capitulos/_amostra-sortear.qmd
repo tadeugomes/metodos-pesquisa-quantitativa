@@ -1,7 +1,7 @@
 ```{=html}
 <div class="sim" id="amos-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <label><input type="radio" name="amos-t" value="s" checked> sortear entre todos</label>
+    <label><input type="radio" name="amos-t" value="s" checked> sorteio entre todos</label>
     <label><input type="radio" name="amos-t" value="c"> só na capital</label>
     <label>Postos na amostra: <select id="amos-n"><option>10</option><option selected>30</option><option>90</option></select></label>
   </div>
@@ -25,9 +25,9 @@
       const passo = Math.min(19, 200 / Math.max(10, topo()));
       cria(svg, "circle", { cx: X(Math.max(5.56, Math.min(6.39, (i + .5) * L))), cy: CHAO - 10 - (a - 1) * passo, r: Math.min(9, passo * .52 + 1), fill: "var(--pessoa)", stroke: ultima ? "currentColor" : "none", "stroke-width": 3 });
     });
-    if (!medias.length) { $("#amos-fala").textContent = "Aposte antes: a primeira média cairá em cima da linha verde?"; return; }
+    if (!medias.length) { $("#amos-fala").textContent = "Registre a sua previsão: a primeira média será igual à média de todos os postos?"; return; }
     const u = medias[medias.length - 1], d = media(medias) - MU;
-    $("#amos-fala").innerHTML = "Última média: <strong class='pessoa'>" + br(u, 2) + "</strong>. " + (medias.length < 20 ? "" : "As " + medias.length + " médias ficam, em geral, " + (Math.abs(d) < .03 ? "<strong class='ok'>em volta da linha verde</strong>." : "<strong class='risco'>" + br(Math.abs(d) * 100) + " centavos abaixo dela</strong>: é viés."));
+    $("#amos-fala").innerHTML = "Última média: <strong class='pessoa'>" + br(u, 2) + "</strong>. " + (medias.length < 20 ? "" : "As " + medias.length + " médias estão, em geral, " + (Math.abs(d) < .03 ? "<strong class='ok'>em torno da linha verde</strong>." : "<strong class='risco'>" + br(Math.abs(d) * 100) + " centavos abaixo dela</strong>, o que indica viés."));
   }
   const topo = () => { const c = {}; medias.forEach(m => { const i = Math.floor(m / .02); c[i] = (c[i] || 0) + 1; }); return Math.max(...Object.values(c)); };
   function sortear(vezes) {

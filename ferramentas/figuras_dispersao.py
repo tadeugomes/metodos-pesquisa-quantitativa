@@ -58,7 +58,7 @@ def main():
     faixas = [(r, lojas.loc[lojas["regiao"] == r, "faturamento_mil"]) for r in ("Capital", "Interior")]
     (destino / "_dispersao-fig-lojas.qmd").write_text(
         figura(faixas, 30, 170, range(40, 161, 20), 1,
-               "Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital estão mais espalhadas.",
+               "Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital têm maior dispersão.",
                11, 23, 5), encoding="utf-8", newline="\n")
 
     postos = pd.read_csv(RAIZ / "dados" / "postos_gasolina_ma_2025.csv")
@@ -66,7 +66,7 @@ def main():
               for nome, m in (("São Luís", "SAO LUIS"), ("Imperatriz", "IMPERATRIZ"))]
     (destino / "_dispersao-fig-postos.qmd").write_text(
         figura(faixas, 5.3, 7.1, [5.4, 5.6, 5.8, 6.0, 6.2, 6.4, 6.6, 6.8, 7.0], 2,
-               "Preço médio da gasolina em cada posto, em São Luís e em Imperatriz. Em Imperatriz os preços estão mais espalhados.",
+               "Preço médio da gasolina em cada posto, em São Luís e em Imperatriz. Em Imperatriz os preços têm maior dispersão.",
                4.4, 9.2, 0.02), encoding="utf-8", newline="\n")
     print("figuras gravadas")
 

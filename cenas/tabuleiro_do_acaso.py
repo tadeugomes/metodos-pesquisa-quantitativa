@@ -37,7 +37,7 @@ curva = traco(t, [(x / 20, BASE + alto * math.exp(-(x / 20) ** 2 / 2 / desvio **
 curva.location.z = 0.35
 visivel(curva, FIM)
 legenda(t, "em cada pino, a bola vai para a esquerda ou para a direita", 0, 4.2)
-legenda(t, "uma bola sozinha ninguém prevê", 4.2, 7)
-legenda(t, "muitas bolas formam sempre o mesmo desenho", 7, FIM)
-legenda(t, "um morro só, igual dos dois lados: a curva normal", FIM, None, "ok")
+legenda(t, "não é possível prever a posição de uma única bola", 4.2, 7)
+legenda(t, "a distribuição de muitas bolas é previsível", 7, FIM)
+legenda(t, "curva normal: simétrica e com um único pico", FIM, None, "ok")
 fim()

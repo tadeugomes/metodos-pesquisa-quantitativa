@@ -1,6 +1,6 @@
 ---
-title: "Atividade 2: o tipo decide a conta"
-subtitle: "Prática do capítulo Variáveis"
+title: "Atividade 2: tipos de variável e tabela de frequência"
+subtitle: "Prática do capítulo Variáveis e tabela de frequência"
 title-slide-attributes:
   data-background-image: ../midia/capas/variaveis.jpg
   data-background-size: cover
@@ -14,19 +14,19 @@ capitulo: 2
 [Ler o capítulo](variaveis.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| O computador soma até o que não se soma | A coluna de região, em código |
+| O programa soma códigos sem significado numérico | A coluna de região, registrada em código |
 | A tabela de frequência | Os nascimentos de empresas por faixa de tamanho |
-| Ponto percentual e proporção | Um setor que você escolhe, no Maranhão e no Brasil |
+| Ponto percentual e proporção | Um setor à sua escolha, no Maranhão e no Brasil |
 
 ::: {.destaque}
-Você **não escreve código**. Em cada teste, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Em cada teste, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Preparar
+## Preparação do notebook
 
 ::: {.fluxo}
 ::: {}
@@ -44,44 +44,44 @@ Arquivo, Salvar uma cópia no Drive
 ::: {.c-pessoa}
 ![](../midia/icones/folha.png){alt=""}
 
-**Preveja**\
-Preencha "Previ" antes de executar
+**Registre a previsão**\
+Preencha o campo "Previ" antes de executar
 :::
 ::: {.c-ok}
 ![](../midia/icones/escudo.png){alt=""}
 
 **Confira**\
-A célula responde `[ok]` ou diz o que rever
+A célula responde `[ok]` ou indica o que revisar
 :::
 :::
 
 ::: {.destaque .atencao}
-O notebook já vem com os resultados salvos. Escreva a previsão **antes** de descer a página.
+**Resultados salvos:** o notebook já traz os resultados. Registre a previsão antes de avançar na página.
 :::
 
-## Teste 1: o computador soma tudo
+## Teste 1: soma de uma coluna de códigos
 
-A região foi digitada como 1 (capital) e 2 (interior). Alguém troca os códigos para 10 e 20.
+A região foi registrada como 1 (capital) e 2 (interior). Em outra versão da base, os códigos são 10 e 20.
 
 ::: {.destaque .decisao}
-**Preveja:** a soma da coluna muda? E o número de lojas em cada região?
+**Previsão:** a soma da coluna muda com a troca dos códigos? E o número de lojas em cada região?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-A soma vai de **18** para **180**, e as lojas continuam **6 e 6**. Um resultado que muda só porque trocamos o nome não mede nada.
+A soma passa de **18** para **180**, e o número de lojas continua em **6 e 6**. A soma muda apenas por causa do código escolhido, o que mostra que ela não mede nenhuma característica das lojas.
 
 </details>
 
-## Teste 2: até que tamanho?
+## Teste 2: porcentagem acumulada por faixa de tamanho
 
 ::: {.destaque .decisao}
-**Preveja:** das empresas nascidas em 2021, que parte tinha até 49 pessoas?
+**Previsão:** que proporção das empresas nascidas em 2021 tinha até 49 pessoas?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
 | Faixa | Empresas | Porcentagem | Acumulada |
 |---|---|---|---|
@@ -93,18 +93,18 @@ Fonte: IBGE (2021).
 
 </details>
 
-## Teste 3: pontos ou proporção?
+## Teste 3: diferença em pontos percentuais e em proporção
 
-Escolha um setor. A célula mostra a porcentagem dele no Maranhão e no Brasil, e as duas formas de comparar.
+Escolha um setor. A célula mostra a participação dele no Maranhão e no Brasil e as duas formas de comparação.
 
 ::: {.destaque .decisao}
-**Preveja:** qual das duas formas dará o número que mais impressiona?
+**Previsão:** qual das duas formas resulta no maior número?
 :::
 
 <details>
 <summary>O que observar</summary>
 
-Em setor pequeno, a diferença em pontos quase some e a proporção assusta. Extrativas, por exemplo: 0,16% e 0,19%. São 0,03 ponto, ou 15% a menos.
+Em setores pequenos, a diferença em pontos percentuais é mínima, e a diferença em proporção parece grande. Nas indústrias extrativas, as participações são 0,16% e 0,19%. A diferença é de 0,03 ponto percentual, ou 15% a menos.
 
 </details>
 
@@ -114,7 +114,7 @@ Em setor pequeno, a diferença em pontos quase some e a proporção assusta. Ext
 ::: {}
 1. As três previsões e os três resultados preenchidos.
 2. A frase do teste 3, com as duas porcentagens e a diferença em pontos percentuais.
-3. A **decisão**: qual das duas comparações você mostraria a um sócio, e por quê?
+3. A decisão de gestão: qual das duas comparações você apresentaria a um sócio? Justifique.
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

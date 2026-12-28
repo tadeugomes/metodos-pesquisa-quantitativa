@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 258" role="img" aria-label="Histograma dos 236 postos: um morro perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 258" role="img" aria-label="Histograma dos 236 postos, com um pico perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="61.0" y="216.2" width="53.6" height="3.8" fill="var(--maquina)" rx="2"/>
 <rect x="172.1" y="140.2" width="53.6" height="79.8" fill="var(--maquina)" rx="2"/>
 <rect x="227.7" y="30.0" width="53.6" height="190.0" fill="var(--maquina)" rx="2"/>

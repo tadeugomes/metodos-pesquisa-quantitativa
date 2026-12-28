@@ -2,11 +2,11 @@
 <div class="sim" id="norm-sim" data-prevent-swipe>
   <div class="sim-modos">
     <label>Peso do pacote: <input type="range" id="norm-x" min="465" max="535" step="1" value="490"> <b id="norm-xv"></b></label>
-    <button type="button" data-x="470">O pacote do cliente</button>
+    <button type="button" data-x="470">Pacote do cliente</button>
     <button type="button" data-x="500">A média</button>
   </div>
   <div class="rolo"><svg id="norm-svg" viewBox="0 0 1100 280" role="img" aria-label="Curva normal do peso dos pacotes, com a parte à esquerda do peso escolhido colorida"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade de pesar isso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade desse peso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
 </div>
 <p class="fonte">Média de 500 g e desvio padrão de 10 g. Dados fictícios. Elaboração própria.</p>
 <script>

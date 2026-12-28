@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Dispersão: o que a média esconde</title>
+  <title>Medidas de dispersão</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/dispersao.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Dispersão: o que a média esconde</h1>
-  <p class="subtitle">Os casos são parecidos entre si?</p>
+  <h1 class="title">Medidas de dispersão</h1>
+  <p class="subtitle">Amplitude, desvio padrão e coeficiente de variação</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,28 +219,28 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa uma ideia que você já tem: a <strong>média</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a média, apresentada no capítulo 3. Responda sem consultar.</p>
 <ol type="1">
 <li>Quatro lojas venderam 10, 20, 30 e 40. Qual é a média?</li>
-<li>Se a loja de 40 passar a vender 80, a média muda? E a mediana?</li>
-<li>A média de um grupo é 5. Isso garante que alguém do grupo tenha 5?</li>
+<li>Se a loja de 40 passar a vender 80, a média se altera? E a mediana?</li>
+<li>A média de um grupo é 5. Pode-se afirmar que alguém do grupo tem o valor 5?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>25</strong>: 100 dividido por 4.</li>
-<li>A média sobe para <strong>35</strong>. A mediana continua em <strong>25</strong>, porque o meio da lista não mudou.</li>
-<li><strong>Não.</strong> Metade pode ter 0 e metade, 10. É desse ponto que o capítulo parte.</li>
+<li><strong>25</strong>, que é o resultado de 100 dividido por 4.</li>
+<li>A média passa para <strong>35</strong>. A mediana continua em <strong>25</strong>, porque a posição central da lista não se altera.</li>
+<li><strong>Não.</strong> Metade do grupo pode ter o valor 0 e a outra metade, o valor 10. Este capítulo mostra como medir essa diferença entre os casos.</li>
 </ol>
 </details>
 </section>
 <section id="dispersao-caso" class="slide level2">
-<h2>Duas turmas, a mesma média</h2>
-<p>Uma empresa treinou duas turmas de atendentes, com oito pessoas cada. Na prova final, as duas tiveram <strong>média 5</strong>.</p>
+<h2>Duas turmas com a mesma média</h2>
+<p>Uma empresa treinou duas turmas de atendentes, com oito pessoas cada. Na prova final, as duas tiveram média 5.</p>
 <div class="numeros">
 <div class="c-ok">
 <p><strong>Turma A</strong></p>
@@ -252,15 +254,15 @@ Abrir as respostas
 </div>
 </div>
 <div class="destaque decisao">
-<p>O relatório diz: “as turmas aprenderam igual; um reforço único serve para as duas”. <strong>Você assinaria?</strong></p>
+<p>O relatório conclui que as turmas aprenderam igualmente e que um único reforço atende às duas. As notas sustentam essa conclusão?</p>
 </div>
 <div class="fonte">
 <p>Fonte: notas fictícias, em escala de 0 a 10. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-reforço-único-erra-mais-em-qual-turma" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>O reforço único erra mais em qual turma?</h2>
-<p>O reforço será preparado para quem tirou <strong>5</strong>. Aposte antes de seguir.</p>
+<section id="em-qual-turma-o-reforço-único-é-menos-adequado" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Em qual turma o reforço único é menos adequado?</h2>
+<p>O reforço será preparado para quem tirou nota 5. Registre a sua previsão antes de continuar.</p>
 <div class="cartoes">
 <div>
 <p><img data-src="../midia/icones/pessoa.png" alt=""></p>
@@ -272,28 +274,28 @@ Abrir as respostas
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/balanca.png" alt=""></p>
-<p><strong>Igual nas duas</strong></p>
-<p>A média é a mesma</p>
+<p><strong>Nas duas igualmente</strong></p>
+<p>As médias são iguais</p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>Turma A.</strong> O reforço é difícil demais para quem tirou 0 e inútil para quem tirou 10. Na turma B, todos estão perto de 5. A média é igual; o que muda é <strong>quanto as pessoas se afastam dela</strong>.</p>
+<p><strong>Turma A.</strong> O reforço é difícil para quem tirou 0 e desnecessário para quem tirou 10. Na turma B, todas as notas estão próximas de 5. As médias são iguais, e a diferença entre as turmas está na distância das notas em relação à média.</p>
 </details>
 </section>
-<section id="veja-a-distância-virar-um-número" class="slide level2 palco" data-background-color="#101a33">
-<h2>Veja a distância virar um número</h2>
+<section id="animação-da-distância-ao-quadrado-médio" class="slide level2 palco" data-background-color="#101a33">
+<h2>Animação: da distância ao quadrado médio</h2>
 <video class="cena" src="../midia/distancias-viram-quadrados.mp4" poster="../midia/distancias-viram-quadrados.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Oito notas se afastam da média 5. Cada distância vira um quadrado. O quadrado médio tem área 8,75 e lado 2,96."></video>
-<p>As oito notas da turma A se afastam da média. Cada distância vira um quadrado. O lado do <strong>quadrado médio</strong> é 2,96: uma distância típica.</p>
+<p>As oito notas da turma A se afastam da média, e cada distância forma um quadrado. O lado do quadrado médio mede 2,96 e representa uma distância típica até a média.</p>
 <div class="fonte">
 <p>Régua e quadrados na mesma escala. Fonte: notas fictícias da turma A. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-espalhe-as-notas" class="slide level2">
-<h2>Experimente: espalhe as notas</h2>
-<p>Arraste as notas. <strong>Qual é o maior espalhamento possível sem tirar a média do 5?</strong></p>
+<section id="simulador-espalhamento-das-notas" class="slide level2">
+<h2>Simulador: espalhamento das notas</h2>
+<p>Arraste as notas e procure o maior espalhamento possível com a média mantida em 5.</p>
 <style>
 #dispe-sim .dispe-nota { cursor: grab; touch-action: none; }
 #dispe-sim .dispe-nota:focus { outline: none; }
@@ -313,7 +315,7 @@ Abrir a resposta
   <div class="dispe-nums" aria-live="polite">
     <div style="border-color: var(--ok); color: var(--ok)">média<b id="dispe-media"></b></div>
     <div style="border-color: var(--distancia); color: var(--distancia)">espalhamento<b id="dispe-esp"></b></div>
-    <div>a maior menos a menor<b id="dispe-amp"></b></div>
+    <div>amplitude (maior − menor)<b id="dispe-amp"></b></div>
   </div>
 </div>
 <p class="fonte">Com a média travada, mover uma nota move outra na direção contrária. Faixa violeta: um espalhamento para cada lado. Notas fictícias. Elaboração própria.</p>
@@ -403,11 +405,11 @@ Abrir a resposta
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>5,00</strong>, com quatro notas 0 e quatro notas 10. Todos ficam a 5 pontos da média. O menor é <strong>zero</strong>, quando todas as notas são iguais.</p>
+<p><strong>5,00</strong>, com quatro notas 0 e quatro notas 10, situação em que todas ficam a 5 pontos da média. O menor valor é <strong>zero</strong>, quando todas as notas são iguais.</p>
 </details>
 </section>
-<section id="primeira-tentativa-a-maior-menos-a-menor" class="slide level2">
-<h2>Primeira tentativa: a maior menos a menor</h2>
+<section id="amplitude-a-diferença-entre-o-maior-e-o-menor-valor" class="slide level2">
+<h2>Amplitude: a diferença entre o maior e o menor valor</h2>
 <div class="versus">
 <div>
 <p><strong>Turma A</strong></p>
@@ -418,20 +420,20 @@ Abrir a resposta
 <p>6 − 4 = <strong>2 pontos</strong></p>
 </div>
 </div>
-<p>Essa diferença se chama <strong>amplitude</strong>. Ela separa as duas turmas, e a conta é imediata.</p>
+<p><strong>Amplitude</strong> é a diferença entre o maior e o menor valor. O cálculo é simples e distingue as duas turmas.</p>
 <div class="destaque atencao">
-<p><strong>O defeito:</strong> ela olha só para duas pessoas. Se quem tirou 10 faltasse à prova, a amplitude da turma A cairia de 10 para 8, sem que nenhuma outra nota mudasse.</p>
+<p><strong>Limite da amplitude:</strong> ela usa apenas dois valores. Se a pessoa que tirou 10 faltasse à prova, a amplitude da turma A passaria de 10 para 8, sem alteração nas demais notas.</p>
 </div>
 <div class="destaque decisao">
-<p>Precisamos de uma medida que ouça <strong>todas</strong> as pessoas da turma.</p>
+<p>As próximas medidas incluem no cálculo as notas de todas as pessoas da turma.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Anderson, Sweeney e Williams (2013). Notas fictícias.</p>
 </div>
 </section>
-<section id="segunda-tentativa-a-distância-até-a-média" class="slide level2">
-<h2>Segunda tentativa: a distância até a média</h2>
-<p>A distância de cada nota até a média se chama <strong>desvio</strong>. Na turma A:</p>
+<section id="desvio-e-desvio-médio" class="slide level2">
+<h2>Desvio e desvio médio</h2>
+<p><strong>Desvio</strong> é a distância entre um valor e a média, com o sinal. Os desvios da turma A são estes:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -476,25 +478,25 @@ Abrir a resposta
 </table>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Somar os desvios não serve</strong></p>
-<p>Dá zero em qualquer grupo: quem está abaixo cancela quem está acima.</p>
+<p><strong>Soma dos desvios</strong></p>
+<p>O resultado é zero em qualquer grupo, porque os valores negativos cancelam os positivos.</p>
 </div>
 <div class="lado-violeta">
-<p><strong>Sem o sinal, funciona</strong></p>
-<p>18 ÷ 8 = <strong>2,25</strong>. Em média, cada pessoa está a 2,25 pontos da média. É o <strong>desvio médio</strong>.</p>
+<p><strong>Média das distâncias sem o sinal</strong></p>
+<p>18 ÷ 8 = <strong>2,25</strong>. As notas estão, em média, a 2,25 pontos da média. Essa medida é o <strong>desvio médio</strong>.</p>
 </div>
 </div>
 <div class="destaque">
-<p>O desvio médio é fácil de entender e pouco usado. Há outro jeito de tirar o sinal, que combina melhor com as contas dos próximos capítulos: <strong>elevar ao quadrado</strong>.</p>
+<p>O desvio médio é pouco usado. A medida mais comum elimina o sinal por outro procedimento, que é elevar cada desvio ao quadrado. Ela é a base dos cálculos dos próximos capítulos.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Anderson, Sweeney e Williams (2013). Notas fictícias.</p>
 </div>
 </section>
-<section id="o-nome-desvio-padrão" class="slide level2">
-<h2>O nome: desvio padrão</h2>
+<section id="definição-de-desvio-padrão" class="slide level2">
+<h2>Definição de desvio padrão</h2>
 <div class="destaque">
-<p><strong>Desvio padrão</strong> é a raiz quadrada da média dos quadrados dos desvios. Ele diz, na unidade dos dados, quanto os casos costumam se afastar da média (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Desvio padrão</strong> é a raiz quadrada da média dos quadrados dos desvios. Ele informa, na unidade dos dados, quanto os casos costumam se afastar da média (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <div class="numeros">
 <div class="c-violeta">
@@ -508,17 +510,17 @@ Abrir a resposta
 <p>ponto: notas parecidas</p>
 </div>
 </div>
-<p>É o “espalhamento” que você mexeu no experimento. <strong>Quanto menor, mais parecidos são os casos.</strong> Se todos forem iguais, ele é zero.</p>
+<p>O espalhamento medido no simulador é o desvio padrão. Quanto menor o seu valor, mais parecidos são os casos. Ele é igual a zero quando todos os valores são iguais.</p>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> a turma B pode receber um reforço único. A turma A precisa ser dividida em níveis.</p>
+<p><strong>Na gestão:</strong> a turma B pode receber um reforço único. A turma A deve ser dividida por nível de conhecimento.</p>
 </div>
 <div class="fonte">
 <p>Fonte: notas fictícias. Elaboração própria.</p>
 </div>
 </section>
-<section id="a-conta-aberta-passo-a-passo" class="slide level2">
-<h2>A conta aberta, passo a passo</h2>
-<p>Avance um passo por vez. Depois troque de turma e veja a mesma conta dar outro resultado.</p>
+<section id="simulador-cálculo-do-desvio-padrão-por-etapas" class="slide level2">
+<h2>Simulador: cálculo do desvio padrão por etapas</h2>
+<p>Avance uma etapa por vez. Depois, troque de turma e compare os resultados.</p>
 <style>
 #dispc-sim .dispc-rolo { overflow-x: auto; }
 #dispc-sim table { width: 100%; border-collapse: collapse; margin: 0; font-variant-numeric: tabular-nums; }
@@ -535,12 +537,12 @@ Abrir a resposta
     <button type="button" data-turma="A" aria-pressed="true">Turma A</button>
     <button type="button" data-turma="B" aria-pressed="false">Turma B</button>
     <button type="button" class="pessoa-b" id="dispc-volta">Voltar</button>
-    <button type="button" class="pessoa-b" id="dispc-passo">Próximo passo</button>
+    <button type="button" class="pessoa-b" id="dispc-passo">Próxima etapa</button>
   </div>
-  <div class="dispc-rolo" tabindex="0" role="region" aria-label="A conta, passo a passo"><table id="dispc-tab"></table></div>
+  <div class="dispc-rolo" tabindex="0" role="region" aria-label="Cálculo do desvio padrão, etapa por etapa"><table id="dispc-tab"></table></div>
   <p class="dispc-fala" id="dispc-fala" aria-live="polite"></p>
 </div>
-<p class="fonte">Notas fictícias. A página faz a conta. Elaboração própria.</p>
+<p class="fonte">Notas fictícias. Cálculo feito pela própria página. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("dispc-sim"), $ = s => raiz.querySelector(s);
@@ -562,11 +564,11 @@ Abrir a resposta
       ["4. Raiz quadrada", v.map(() => ""), dois(dp)]
     ];
     const falas = [
-      "Oito notas e a média " + br(m, 2) + ". Quanto elas se afastam da média?",
-      "Quem está abaixo fica negativo; quem está acima, positivo. A soma é sempre zero: uns cancelam os outros.",
-      "Ao quadrado, o sinal some e ninguém se cancela. Quem está longe passa a pesar mais.",
-      br(soma, 2) + " ÷ " + n + " = " + dois(vari) + ". Esse número está em pontos ao quadrado, e ninguém tira nota em pontos ao quadrado.",
-      "A raiz volta para pontos: " + dois(dp) + ". É o desvio padrão da turma " + turma + "."
+      "As oito notas têm média " + br(m, 2) + ". A próxima etapa calcula a distância de cada uma até a média.",
+      "As notas abaixo da média têm distância negativa, e as notas acima, positiva. A soma é sempre zero, porque os valores se cancelam.",
+      "O quadrado elimina o sinal e impede o cancelamento. As notas mais distantes passam a ter peso maior.",
+      br(soma, 2) + " ÷ " + n + " = " + dois(vari) + ". O resultado é a variância, expressa em pontos ao quadrado.",
+      "A raiz quadrada devolve a medida à unidade original: " + dois(dp) + " pontos. Esse é o desvio padrão da turma " + turma + "."
     ];
     $("#dispc-tab").innerHTML = linhas.map((l, i) =>
       '<tr class="' + (i > passo ? "dispc-oculta" : i === passo ? "dispc-atual" : "") + '"' + (i > passo ? ' aria-hidden="true"' : "") + '><th scope="row">' + l[0] + "</th>" +
@@ -583,11 +585,11 @@ Abrir a resposta
 })();
 </script>
 <div class="destaque">
-<p>O passo 3 tem nome próprio: <strong>variância</strong>. É um degrau; no relatório, use o desvio padrão.</p>
+<p>O resultado da etapa 3 é a <strong>variância</strong>. O relatório apresenta o desvio padrão, que está na mesma unidade dos dados.</p>
 </div>
 </section>
-<section id="a-fórmula-resume-o-que-você-já-fez" class="slide level2">
-<h2>A fórmula resume o que você já fez</h2>
+<section id="fórmula-do-desvio-padrão" class="slide level2">
+<h2>Fórmula do desvio padrão</h2>
 <p><span class="math display">\[\sigma = \sqrt{\frac{\sum (x_i - \mu)^2}{N}}\]</span></p>
 <table class="caption-top">
 <colgroup>
@@ -597,7 +599,7 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th>Passo</th>
+<th>Etapa</th>
 <th>Na turma A</th>
 <th>Na fórmula</th>
 </tr>
@@ -625,16 +627,16 @@ Abrir a resposta
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\(x_i\)</span> é cada nota, <span class="math inline">\(\mu\)</span> (mi) é a média, <span class="math inline">\(N\)</span> é o número de casos, <span class="math inline">\(\sum\)</span> (sigma maiúsculo) manda somar e <span class="math inline">\(\sigma\)</span> (sigma) é o desvio padrão.</p>
+<p><span class="math inline">\(x_i\)</span> é cada nota, <span class="math inline">\(\mu\)</span> (mi) é a média, <span class="math inline">\(N\)</span> é o número de casos, <span class="math inline">\(\sum\)</span> (sigma maiúsculo) indica a soma e <span class="math inline">\(\sigma\)</span> (sigma) é o desvio padrão.</p>
 <div class="fonte">
 <p>Fonte: adaptado de Anderson, Sweeney e Williams (2013).</p>
 </div>
 </section>
-<section id="uma-meta-só-para-doze-lojas" class="slide level2">
-<h2>Uma meta só para doze lojas?</h2>
-<p>Uma rede tem seis lojas na capital e seis no interior. Média mensal das duas: <strong>R$ 100 mil</strong>.</p>
+<section id="exemplo-de-gestão-meta-única-para-doze-lojas" class="slide level2">
+<h2>Exemplo de gestão: meta única para doze lojas</h2>
+<p>Uma rede tem seis lojas na capital e seis no interior. O faturamento mensal médio das duas regiões é de R$ 100 mil.</p>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Gráfico">
-<svg viewbox="0 0 1100 296" role="img" aria-label="Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital estão mais espalhadas." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
+<svg viewbox="0 0 1100 296" role="img" aria-label="Faturamento de cada loja, em mil reais, na Capital e no Interior. As da Capital têm maior dispersão." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
 <rect x="399.5" y="10" width="481.1" height="104" rx="8" fill="var(--distancia)" opacity=".2"></rect>
 <line x1="210" x2="1070" y1="114" y2="114" stroke="var(--linha)" stroke-width="3"></line>
 <line x1="640.0" x2="640.0" y1="10" y2="114" stroke="var(--ok)" stroke-width="4"></line>
@@ -671,12 +673,12 @@ Abrir a resposta
 <p>Um ponto por loja, em mil reais. Traço verde: média. Faixa violeta: um desvio padrão para cada lado. Fonte: <a href="https://github.com/tadeugomes/metodos-pesquisa-quantitativa/blob/main/dados/rede_12_lojas.csv">rede fictícia de 12 lojas</a>.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> a meta única serve ao interior, onde o desvio é de R$ 6,5 mil. Na capital, com desvio de R$ 39,2 mil, ela não serve: a menor loja fatura R$ 40 mil e a maior, R$ 160 mil. Ali, a meta precisa ser por loja.</p>
+<p><strong>Na gestão:</strong> a meta única é adequada ao interior, com desvio de R$ 6,5 mil. Na capital, com desvio de R$ 39,2 mil e lojas que faturam de R$ 40 mil a R$ 160 mil, a meta deve ser definida por loja.</p>
 </div>
 </section>
-<section id="o-que-varia-mais" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>O que varia mais?</h2>
-<p>Nas mesmas doze lojas, considerando a rede inteira:</p>
+<section id="comparação-de-dispersões-em-unidades-diferentes" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Comparação de dispersões em unidades diferentes</h2>
+<p>O quadro apresenta duas variáveis das doze lojas da rede.</p>
 <div class="numeros">
 <div class="c-violeta">
 <p><strong>Faturamento</strong></p>
@@ -691,16 +693,16 @@ média de 100 mil reais</p>
 média de 10 pessoas</p>
 </div>
 </div>
-<p>O faturamento varia dez vezes mais que o número de funcionários?</p>
+<p>Pode-se concluir que o faturamento varia dez vezes mais que o número de funcionários?</p>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>Não.</strong> Um número está em mil reais e o outro, em pessoas: não se comparam. Em proporção da média, os dois variam quase o mesmo, cerca de <strong>28%</strong>.</p>
+<p><strong>Não.</strong> Um desvio está em mil reais e o outro, em pessoas, o que impede a comparação direta. Em proporção da média, as duas variáveis têm dispersão semelhante, de cerca de <strong>28%</strong>.</p>
 </details>
 </section>
-<section id="coeficiente-de-variação-a-dispersão-em-proporção" class="slide level2">
-<h2>Coeficiente de variação: a dispersão em proporção</h2>
+<section id="definição-de-coeficiente-de-variação" class="slide level2">
+<h2>Definição de coeficiente de variação</h2>
 <div class="destaque" style="font-size:.95em">
 <p><strong>Coeficiente de variação (CV)</strong> é o desvio padrão dividido pela média, em porcentagem. Ele compara a dispersão de grandezas com unidades ou médias diferentes (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
@@ -719,32 +721,32 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th>Para comparar</th>
-<th>Use</th>
+<th>Situação</th>
+<th>Medida indicada</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A mesma grandeza, com médias próximas</td>
+<td>Mesma grandeza, com médias próximas</td>
 <td>Desvio padrão</td>
 </tr>
 <tr class="even">
-<td>Unidades diferentes, ou médias muito diferentes</td>
+<td>Unidades diferentes ou médias muito diferentes</td>
 <td>Coeficiente de variação</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p>O CV só vale quando zero quer dizer “nada”: reais, pessoas, quilos. Graus Celsius não servem, porque zero grau não é ausência de temperatura.</p>
+<p><strong>Condição de uso:</strong> o CV exige uma variável em que zero indique ausência, como reais, pessoas e quilos. Ele não se aplica a graus Celsius, porque zero grau não indica ausência de temperatura.</p>
 </div>
 <div class="fonte">
 <p>Funcionários: 2,83 ÷ 10, com o desvio sem arredondar. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-vale-a-pena-pesquisar-o-preço" class="slide level2">
-<h2>No mundo real: vale a pena pesquisar o preço?</h2>
+<section id="aplicação-com-dados-reais-preço-da-gasolina-em-duas-cidades" class="slide level2">
+<h2>Aplicação com dados reais: preço da gasolina em duas cidades</h2>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Gráfico">
-<svg viewbox="0 0 1100 296" role="img" aria-label="Preço médio da gasolina em cada posto, em São Luís e em Imperatriz. Em Imperatriz os preços estão mais espalhados." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
+<svg viewbox="0 0 1100 296" role="img" aria-label="Preço médio da gasolina em cada posto, em São Luís e em Imperatriz. Em Imperatriz os preços têm maior dispersão." style="width:100%;min-width:620px;height:auto;display:block" fill="currentColor">
 <rect x="351.8" y="10" width="116.6" height="104" rx="8" fill="var(--distancia)" opacity=".2"></rect>
 <line x1="210" x2="1070" y1="114" y2="114" stroke="var(--linha)" stroke-width="3"></line>
 <line x1="410.1" x2="410.1" y1="10" y2="114" stroke="var(--ok)" stroke-width="4"></line>
@@ -898,119 +900,119 @@ Abrir a resposta
 <div class="fonte">
 <p>Preço médio da gasolina comum em 2025, em reais por litro. Um ponto por posto: 101 postos em São Luís e 27 em Imperatriz. Fonte: ANP (2025).</p>
 </div>
-<p>As médias são diferentes, então o <strong>CV</strong> decide a comparação: <strong>2,1%</strong> em São Luís e <strong>5,2%</strong> em Imperatriz.</p>
+<p>As médias das duas cidades são diferentes, e a comparação usa o CV: <strong>2,1%</strong> em São Luís e <strong>5,2%</strong> em Imperatriz.</p>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> para uma frota em Imperatriz, escolher o posto faz mais diferença: ali os preços variam mais que o dobro, em proporção da média.</p>
+<p><strong>Na gestão:</strong> a escolha do posto tem maior efeito sobre o custo de uma frota em Imperatriz, onde os preços variam mais que o dobro, em proporção da média.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Não diz o bastante</strong></p>
+<p><strong>Somente a média</strong></p>
 <p>“O preço médio da gasolina em Imperatriz foi de R$ 6,35.”</p>
-<p>Quem lê imagina que todos os postos cobram perto disso.</p>
+<p>O leitor não sabe se os postos cobram valores próximos ou distantes da média.</p>
 </div>
 <div class="lado-ok">
-<p><strong>Centro e dispersão juntos</strong></p>
+<p><strong>Média e desvio padrão</strong></p>
 <p>“Em 2025, o preço médio da gasolina nos 27 postos pesquisados em Imperatriz foi de R$ 6,35, com desvio padrão de R$ 0,33 (ANP, 2025).”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que a gasolina está cara, nem por que os preços diferem. Desvio alto mostra que há diferença; a causa pede outra investigação.</p>
+<p><strong>O que a frase não permite concluir:</strong> que a gasolina está cara ou por que os preços diferem. O desvio padrão mede a diferença entre os preços, e a causa exige outra investigação.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="atenção-desvio-alto-não-é-defeito" class="slide level2">
-<h2>Atenção: desvio alto não é defeito</h2>
+<section id="atenção-o-desvio-alto-depende-do-contexto" class="slide level2">
+<h2>Atenção: o desvio alto depende do contexto</h2>
 <div class="cartoes">
 <div class="c-risco">
 <p><img data-src="../midia/icones/balanca.png" alt=""></p>
 <p><strong>Peso do pacote de café</strong></p>
-<p>Desvio alto é problema: o cliente paga por 500 g e leva 470 g.</p>
+<p>O desvio alto é um problema, porque o cliente paga por 500 g e pode levar 470 g.</p>
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/moedas.png" alt=""></p>
 <p><strong>Preço entre postos</strong></p>
-<p>Desvio alto é oportunidade: pesquisar compensa.</p>
+<p>O desvio alto indica que a pesquisa de preços reduz o custo.</p>
 </div>
 <div class="c-pessoa">
 <p><img data-src="../midia/icones/pessoa.png" alt=""></p>
 <p><strong>Salários da empresa</strong></p>
-<p>Desvio alto pede pergunta: são cargos diferentes ou pessoas no mesmo cargo?</p>
+<p>O desvio alto exige verificar se a diferença ocorre entre cargos ou dentro do mesmo cargo.</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>Mecanismo do erro:</strong> o desvio padrão mede diferença, e não qualidade. Quem decide se a diferença é boa ou ruim é a pergunta de gestão.</p>
+<p><strong>Mecanismo do erro:</strong> o desvio padrão mede a diferença entre os casos, sem informar se ela é favorável. Essa avaliação depende da pergunta de gestão.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-a-planilha-tem-duas-funções" class="slide level2">
-<h2>Atenção: a planilha tem duas funções</h2>
-<p>No Excel, as notas da turma A dão dois resultados:</p>
+<section id="atenção-duas-funções-de-desvio-padrão-na-planilha" class="slide level2">
+<h2>Atenção: duas funções de desvio padrão na planilha</h2>
+<p>No Excel, as notas da turma A produzem dois resultados, conforme a função escolhida.</p>
 <div class="numeros">
 <div class="c-ok">
 <p><strong><code>DESVPAD.P</code></strong></p>
 <p><span class="numerao">2,96</span></p>
-<p>os dados são o <strong>grupo inteiro</strong><br>
-divide por 8</p>
+<p>os dados são o grupo inteiro<br>
+divisão por 8</p>
 </div>
 <div class="c-pessoa">
 <p><strong><code>DESVPAD.A</code></strong></p>
 <p><span class="numerao">3,16</span></p>
-<p>os dados são <strong>uma parte</strong> do grupo<br>
-divide por 7</p>
+<p>os dados são uma parte do grupo<br>
+divisão por 7</p>
 </div>
 </div>
-<p>As oito notas são a turma toda, então vale a primeira. O motivo da segunda aparece quando estudarmos o que uma parte diz sobre o todo.</p>
+<p>As oito notas correspondem à turma inteira, e a função adequada é a primeira. O capítulo 8 explica por que a segunda divide por um caso a menos.</p>
 <div class="destaque decisao">
-<p><strong>Antes de clicar, pergunte:</strong> tenho todos os casos ou só uma parte deles? Escreva no relatório qual função usou.</p>
+<p><strong>Antes do cálculo:</strong> verifique se os dados incluem todos os casos ou somente uma parte deles. O relatório deve informar a função usada.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com as notas fictícias da turma A.</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Dois fornecedores entregam em 10 dias, em média. O desvio do primeiro é de 1 dia; o do segundo, de 6. Qual você escolhe para um item que não pode faltar?</li>
-<li>Todos os vendedores bateram exatamente 50 vendas. Qual é o desvio padrão?</li>
-<li>O desvio do salário é de R$ 800 e o da idade, de 9 anos. O salário varia mais?</li>
+<li>Dois fornecedores entregam em 10 dias, em média. O desvio padrão do primeiro é de 1 dia, e o do segundo, de 6 dias. Qual deles é mais adequado para um item que não pode faltar no estoque?</li>
+<li>Todos os vendedores fizeram exatamente 50 vendas. Qual é o desvio padrão?</li>
+<li>O desvio padrão do salário é de R$ 800, e o da idade, de 9 anos. O salário varia mais?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>O primeiro.</strong> A média é igual, mas ele é previsível: os prazos ficam perto de 10 dias.</li>
-<li><strong>Zero.</strong> Ninguém se afasta da média.</li>
-<li><strong>Não dá para dizer.</strong> As unidades são diferentes. Divida cada desvio pela sua média e compare os CVs.</li>
+<li><strong>O primeiro.</strong> As médias são iguais, mas os prazos do primeiro ficam próximos de 10 dias, o que facilita o planejamento do estoque.</li>
+<li><strong>Zero.</strong> Nenhum valor se afasta da média.</li>
+<li><strong>Os dados não permitem afirmar.</strong> As unidades são diferentes. Divida cada desvio pela sua média e compare os coeficientes de variação.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#/experimente-espalhe-as-notas">experimento</a> ou à <a href="#/a-conta-aberta-passo-a-passo">conta aberta</a> antes de seguir.</p>
+<p>Em caso de erro, retome o <a href="#/simulador-espalhamento-das-notas">simulador das notas</a> ou o <a href="#/simulador-cálculo-do-desvio-padrão-por-etapas">cálculo por etapas</a> antes de continuar.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
 <div class="lado">
 <div>
-<p>Na <a href="../capitulos/atividade-04.html">atividade prática</a>, você testa as três ideias no Colab, sem escrever código: prevê, executa e confere.</p>
-<p><strong>No seu projeto:</strong> escolha uma variável numérica da sua base, calcule a média e o desvio padrão e escreva a frase com os dois juntos.</p>
+<p>Na <a href="../capitulos/atividade-04.html">atividade prática</a>, você aplica as três medidas no Colab, com o código já escrito. A sequência é prever, executar e conferir.</p>
+<p><strong>Aplicação no projeto:</strong> escolha uma variável numérica da sua base, calcule a média e o desvio padrão e escreva a frase que apresenta as duas medidas.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase traz a média, o desvio padrão, a unidade, o número de casos e a fonte.</p>
+<p><strong>Critério:</strong> a frase informa a média, o desvio padrão, a unidade, o número de casos e a fonte.</p>
 </div>
 </div>
 <div>
 <p><img data-src="../midia/icones/alvo.png" alt=""></p>
 </div>
 </div>
-<p><strong>A seguir:</strong> o desvio padrão diz <em>quanto</em> os casos se espalham. Falta ver <em>como</em>: juntos num lado, com uma ponta longa, em dois blocos. É a forma dos dados.</p>
+<p><strong>Próximo capítulo:</strong> a hipótese e a <a href="../capitulos/projeto.html">matriz de amarração do projeto</a>, que ligam a pergunta, os dados e a análise.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1018,38 +1020,38 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Dispersão</td>
-<td>Quanto os casos se afastam uns dos outros e do centro</td>
+<td>Grau de afastamento dos casos entre si e em relação ao centro</td>
 </tr>
 <tr class="even">
 <td>Amplitude</td>
-<td>O maior valor menos o menor</td>
+<td>Diferença entre o maior e o menor valor</td>
 </tr>
 <tr class="odd">
 <td>Desvio</td>
-<td>A distância de um caso até a média, com sinal</td>
+<td>Distância entre um caso e a média, com sinal</td>
 </tr>
 <tr class="even">
 <td>Desvio médio</td>
-<td>A média das distâncias, sem o sinal</td>
+<td>Média das distâncias, sem o sinal</td>
 </tr>
 <tr class="odd">
 <td>Variância</td>
-<td>A média dos quadrados dos desvios</td>
+<td>Média dos quadrados dos desvios</td>
 </tr>
 <tr class="even">
 <td><strong>Desvio padrão</strong></td>
-<td>A raiz da variância; uma distância típica até a média, na unidade dos dados</td>
+<td>Raiz quadrada da variância, na unidade dos dados</td>
 </tr>
 <tr class="odd">
 <td><strong>Coeficiente de variação</strong></td>
-<td>O desvio padrão dividido pela média, em porcentagem</td>
+<td>Desvio padrão dividido pela média, em porcentagem</td>
 </tr>
 </tbody>
 </table>
@@ -1279,20 +1281,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

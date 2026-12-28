@@ -1,12 +1,12 @@
 ```{=html}
 <div class="sim" id="reta-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <button type="button" class="pessoa-b" id="reta-melhor">Ver a melhor reta</button>
+    <button type="button" class="pessoa-b" id="reta-melhor">Reta de melhor ajuste</button>
     <button type="button" id="reta-volta">Recomeçar</button>
-    <label><input type="checkbox" id="reta-q"> mostrar os quadrados</label>
+    <label><input type="checkbox" id="reta-q"> mostrar os quadrados das distâncias</label>
   </div>
-  <div class="rolo"><svg id="reta-svg" viewBox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças que se arrastam"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">a sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">a menor possível<b>1.638</b></div></div>
+  <div class="rolo"><svg id="reta-svg" viewBox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças móveis"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">menor soma possível<b>1.638</b></div></div>
 </div>
 <p class="fonte">Arraste as alças âmbar, ou use as setas do teclado. Horizontal: anúncios, em mil reais. Vertical: faturamento, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 <script>

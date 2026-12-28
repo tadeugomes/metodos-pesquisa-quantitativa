@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Duas quantidades: correlação e reta</title>
+  <title>Correlação e regressão linear simples</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/relacao.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Duas quantidades: correlação e reta</h1>
-  <p class="subtitle">Quando uma sobe, a outra sobe?</p>
+  <h1 class="title">Correlação e regressão linear simples</h1>
+  <p class="subtitle">Relação entre duas variáveis quantitativas e previsão</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,28 +219,28 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa a <strong>média</strong> e os <strong>quadrados das distâncias</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a média e os quadrados das distâncias. Responda sem consultar.</p>
 <ol type="1">
-<li>Por que o desvio padrão eleva as distâncias ao quadrado?</li>
-<li>Lojas que anunciam mais vendem mais. O anúncio é a causa?</li>
-<li>Faturamento é categoria ou quantidade?</li>
+<li>Por que o cálculo do desvio padrão eleva as distâncias ao quadrado?</li>
+<li>As lojas que anunciam mais vendem mais. Essa informação permite afirmar que o anúncio é a causa?</li>
+<li>O faturamento é uma categoria ou uma quantidade?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Para que as distâncias para cima e para baixo <strong>não se cancelem</strong>.</li>
-<li><strong>Não se sabe.</strong> Pode ser o contrário, ou uma terceira coisa, como o porte.</li>
-<li><strong>Quantidade.</strong> Anúncio, em reais, também.</li>
+<li>Para que as distâncias acima e abaixo da média <strong>não se anulem</strong>.</li>
+<li><strong>Não.</strong> A relação pode ser inversa ou decorrer de uma terceira variável, como o porte da loja.</li>
+<li><strong>Quantidade.</strong> O valor do anúncio, em reais, também é.</li>
 </ol>
 </details>
 </section>
 <section id="relacao-caso" class="slide level2">
-<h2>Quanto anunciar?</h2>
-<p>A rede tem 12 lojas. O diretor quer gastar <strong>R$ 8 mil</strong> por mês em anúncios numa loja nova.</p>
+<h2>Previsão do faturamento a partir dos anúncios</h2>
+<p>A rede tem 12 lojas. O diretor pretende gastar R$ 8 mil por mês em anúncios de uma loja nova.</p>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 318" role="img" aria-label="Doze lojas: quanto maior o anúncio, maior o faturamento. A loja nova anunciaria 8 mil." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="90.0" y1="262.0" x2="1060.0" y2="262.0" stroke="var(--linha)" stroke-width="2"></line>
 <text x="78.0" y="270.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">0</text>
@@ -271,42 +273,42 @@ Abrir as respostas
 <circle cx="706.0" cy="108.0" r="11" fill="var(--maquina)"></circle>
 </svg></div>
 <div class="destaque decisao">
-<p><strong>Quanto essa loja deve faturar?</strong> E dá para confiar na previsão?</p>
+<p>Qual é o faturamento esperado para essa loja, e qual é a confiança na previsão?</p>
 </div>
 <div class="fonte">
 <p>Por mês, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="aposte-num-número" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Aposte num número</h2>
-<p>Olhe os pontos. Com R$ 8 mil em anúncios, quanto a loja nova faturaria?</p>
+<section id="qual-seria-o-faturamento-da-loja-nova" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Qual seria o faturamento da loja nova?</h2>
+<p>Observe os pontos do gráfico e estime o faturamento de uma loja que gasta R$ 8 mil em anúncios.</p>
 <div class="cartoes">
 <div>
 <p><strong>R$ 100 mil</strong></p>
-<p>A média da rede</p>
+<p>Média da rede</p>
 </div>
 <div class="c-ok">
 <p><strong>R$ 125 mil</strong></p>
-<p>Seguindo a subida</p>
+<p>Valor na tendência dos pontos</p>
 </div>
 <div>
 <p><strong>R$ 160 mil</strong></p>
-<p>O maior valor visto</p>
+<p>Maior valor observado</p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>R$ 125 mil.</strong> Você traçou uma linha com os olhos, no meio dos pontos. Este capítulo faz duas perguntas sobre ela: os pontos ficam <strong>perto</strong> da linha? E <strong>onde</strong> ela passa?</p>
+<p><strong>R$ 125 mil.</strong> A estimativa visual equivale a traçar uma linha entre os pontos. Este capítulo mostra como medir a proximidade dos pontos em relação à linha e como calcular a posição dela.</p>
 </details>
 </section>
-<section id="o-nome-correlação" class="slide level2">
-<h2>O nome: correlação</h2>
+<section id="definição-de-correlação" class="slide level2">
+<h2>Definição de correlação</h2>
 <div class="destaque">
-<p><strong>Correlação</strong> (<em>r</em>) mede se duas quantidades andam juntas, em linha reta. Vai de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Correlação</strong> (<em>r</em>) mede a direção e a intensidade da relação linear entre duas quantidades. O valor varia de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 222" role="img" aria-label="Quatro nuvens de pontos, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 222" role="img" aria-label="Quatro gráficos de dispersão, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="12" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"></rect>
 <circle cx="108.4" cy="122.9" r="6" fill="var(--maquina)"></circle>
 <circle cx="80.5" cy="141.6" r="6" fill="var(--maquina)"></circle>
@@ -460,24 +462,24 @@ Abrir a resposta
 <circle cx="1036.8" cy="28.1" r="6" fill="var(--risco)"></circle>
 <text x="962.0" y="212.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--risco)">r = 0</text>
 </svg></div>
-<p>O <strong>sinal</strong> diz a direção. O <strong>tamanho</strong> diz quanto os pontos se aproximam de uma linha. Na rede, <em>r</em> = <strong>0,91</strong>.</p>
+<p>O <strong>sinal</strong> indica a direção, e o <strong>valor absoluto</strong>, a proximidade dos pontos a uma reta. Na rede, <em>r</em> = <strong>0,91</strong>.</p>
 <div class="destaque atencao">
-<p>Na quarta há relação, e <em>r</em> é zero: <strong>ele só enxerga linha reta.</strong> Olhe o desenho antes.</p>
+<p><strong>Limite da medida:</strong> no quarto gráfico, a relação é em curva e <em>r</em> é zero, porque a correlação mede somente a relação linear. Examine o gráfico antes do cálculo.</p>
 </div>
 <div class="fonte">
 <p>Dados fictícios. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-adivinhe-a-correlação" class="slide level2">
-<h2>Experimente: adivinhe a correlação</h2>
+<section id="simulador-estimativa-da-correlação" class="slide level2">
+<h2>Simulador: estimativa da correlação</h2>
 <div class="sim" id="adiv-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>O meu palpite: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
+    <label>Minha estimativa: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
     <button type="button" class="pessoa-b" id="adiv-ok">Conferir</button>
-    <button type="button" id="adiv-nova">Outra nuvem</button>
+    <button type="button" id="adiv-nova">Outros dados</button>
   </div>
-  <div class="rolo"><svg id="adiv-svg" viewbox="0 0 1100 290" role="img" aria-label="Nuvem de quarenta pontos cortada pelas duas médias"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">o meu palpite<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>nuvens perto do alvo<b id="adiv-n"></b></div></div>
+  <div class="rolo"><svg id="adiv-svg" viewbox="0 0 1100 290" role="img" aria-label="Gráfico de quarenta pontos, dividido pelas duas médias"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">minha estimativa<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>estimativas próximas<b id="adiv-n"></b></div></div>
   <p class="sim-fala" id="adiv-fala" aria-live="polite"></p>
 </div>
 <p class="fonte">Traços verdes: as duas médias. Azul: as duas quantidades do mesmo lado da média. Coral: em lados opostos. Dados fictícios. Elaboração própria.</p>
@@ -501,7 +503,7 @@ Abrir a resposta
     cria(svg, "line", { x1: 550, x2: 550, y1: 5, y2: 285, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
     pontos.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 9, fill: x * y >= 0 ? "var(--maquina)" : "var(--risco)", opacity: .8 }));
     $("#adiv-gv").textContent = $("#adiv-a").textContent = br(g, 1); $("#adiv-r").textContent = aberto ? br(r, 1) : "?"; $("#adiv-n").textContent = certas + " de " + vistas;
-    $("#adiv-fala").textContent = !aberto ? "Muito azul puxa para +1; muito coral, para −1; metade a metade, para 0." : Math.abs(g - r) <= .21 ? "Perto do alvo." : "Longe. Compare a quantidade de azul e de coral, e o quanto os pontos se afinam numa linha.";
+    $("#adiv-fala").textContent = !aberto ? "Quando predominam os pontos azuis, a correlação se aproxima de +1. Quando predominam os pontos coral, de −1. Com equilíbrio, de 0." : Math.abs(g - r) <= .21 ? "Estimativa próxima da correlação calculada." : "Estimativa distante. Compare as quantidades de pontos azuis e coral e a proximidade dos pontos em relação a uma reta.";
   }
   $("#adiv-g").addEventListener("input", desenhar);
   $("#adiv-ok").addEventListener("click", () => { if (!aberto) { aberto = true; vistas++; if (Math.abs(+$("#adiv-g").value / 10 - ALVOS[vez % ALVOS.length]) <= .21) certas++; } desenhar(); });
@@ -513,12 +515,12 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Em azul, as duas quantidades estão do <strong>mesmo lado</strong> da sua média: as duas altas, ou as duas baixas. Em coral, uma está alta e a outra, baixa. Se os dois tipos se equilibram, <em>r</em> fica perto de zero.</p>
+<p>Nos pontos azuis, as duas quantidades estão do mesmo lado da média, ambas acima ou ambas abaixo. Nos pontos coral, uma está acima e a outra, abaixo. Quando os dois tipos se equilibram, <em>r</em> fica próximo de zero.</p>
 </details>
 </section>
-<section id="a-conta-mesmo-lado-ou-lados-opostos" class="slide level2">
-<h2>A conta: mesmo lado ou lados opostos</h2>
-<p>Cada loja contribui com a sua distância até a média de anúncios (6) vezes a sua distância até a média de faturamento (100):</p>
+<section id="cálculo-da-correlação" class="slide level2">
+<h2>Cálculo da correlação</h2>
+<p>Para cada loja, multiplica-se a distância até a média de anúncios (6) pela distância até a média de faturamento (100):</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -549,30 +551,30 @@ O que observar
 </tr>
 </tbody>
 </table>
-<p>A soma das 12 é 625. Dividida por 687, o máximo que ela poderia ser, dá <strong>0,91</strong>.</p>
+<p>A soma dos 12 produtos é 625. O valor máximo possível para essa soma é 687. A divisão de 625 por 687 resulta em <strong>0,91</strong>.</p>
 <p><span class="math display">\[r = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sqrt{\sum (x - \bar{x})^2 \sum (y - \bar{y})^2}}\]</span></p>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="veja-a-reta-procurar-o-seu-lugar" class="slide level2 palco" data-background-color="#101a33">
-<h2>Veja a reta procurar o seu lugar</h2>
+<section id="animação-ajuste-da-reta-aos-pontos" class="slide level2 palco" data-background-color="#101a33">
+<h2>Animação: ajuste da reta aos pontos</h2>
 <video class="cena" src="../midia/reta-com-molas.mp4" poster="../midia/reta-com-molas.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Doze pontos azuis ligados por molas violeta a uma haste. A haste gira até parar na posição em que as molas fazem menos força."></video>
-<p>Cada mola puxa a haste para o seu ponto. Quanto mais esticada, mais forte puxa. A haste para onde as molas <strong>se equilibram</strong>: é a reta com a menor soma dos quadrados.</p>
+<p>Cada mola representa a distância entre um ponto e a haste. Quanto maior a distância, maior a força. A haste para na posição de equilíbrio, que corresponde à reta com a menor soma dos quadrados das distâncias.</p>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-ache-a-melhor-reta" class="slide level2">
-<h2>Experimente: ache a melhor reta</h2>
+<section id="simulador-soma-dos-quadrados-das-distâncias" class="slide level2">
+<h2>Simulador: soma dos quadrados das distâncias</h2>
 <div class="sim" id="reta-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <button type="button" class="pessoa-b" id="reta-melhor">Ver a melhor reta</button>
+    <button type="button" class="pessoa-b" id="reta-melhor">Reta de melhor ajuste</button>
     <button type="button" id="reta-volta">Recomeçar</button>
-    <label><input type="checkbox" id="reta-q"> mostrar os quadrados</label>
+    <label><input type="checkbox" id="reta-q"> mostrar os quadrados das distâncias</label>
   </div>
-  <div class="rolo"><svg id="reta-svg" viewbox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças que se arrastam"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">a sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">a menor possível<b>1.638</b></div></div>
+  <div class="rolo"><svg id="reta-svg" viewbox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças móveis"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">menor soma possível<b>1.638</b></div></div>
 </div>
 <p class="fonte">Arraste as alças âmbar, ou use as setas do teclado. Horizontal: anúncios, em mil reais. Vertical: faturamento, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 <script>
@@ -613,13 +615,13 @@ O que observar
 <summary>
 O que observar
 </summary>
-<p>A reta deitada, na média, soma 9.450. A melhor soma 1.638. Chegar perto a olho é fácil; chegar exatamente lá é trabalho para a conta.</p>
+<p>A reta horizontal, na altura da média, tem soma de 9.450. A reta de melhor ajuste tem soma de 1.638. O ajuste visual se aproxima desse valor, e o cálculo encontra a posição exata.</p>
 </details>
 </section>
-<section id="o-nome-reta-de-regressão" class="slide level2">
-<h2>O nome: reta de regressão</h2>
+<section id="definição-de-regressão-linear" class="slide level2">
+<h2>Definição de regressão linear</h2>
 <div class="destaque">
-<p><strong>Regressão linear</strong> é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Regressão linear</strong> é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias até os pontos (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <p><span class="math display">\[\text{faturamento} = 25 + 12{,}5 \times \text{anúncios}\]</span></p>
 <table class="caption-top">
@@ -630,57 +632,57 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Peça</th>
+<th>Elemento</th>
 <th>Valor</th>
-<th>Leitura</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Inclinação</strong></td>
 <td>12,5</td>
-<td>Cada R$ 1 mil a mais em anúncios <strong>acompanha</strong> R$ 12,5 mil a mais de faturamento</td>
+<td>A cada R$ 1 mil a mais em anúncios, o faturamento é, em média, R$ 12,5 mil maior</td>
 </tr>
 <tr class="even">
-<td><strong>Ponto de partida</strong></td>
+<td><strong>Intercepto</strong></td>
 <td>25</td>
-<td>Onde a reta corta o zero; nenhuma loja anuncia zero</td>
+<td>Valor da reta quando o anúncio é zero, situação que não ocorre em nenhuma loja</td>
 </tr>
 </tbody>
 </table>
-<p><strong>A previsão:</strong> com 8 mil em anúncios, 25 + 12,5 × 8 = <strong>R$ 125 mil</strong>.</p>
+<p><strong>Previsão:</strong> com R$ 8 mil em anúncios, o faturamento estimado é 25 + 12,5 × 8 = <strong>R$ 125 mil</strong>.</p>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-nome-r²" class="slide level2">
-<h2>O nome: R²</h2>
-<p>Sem saber nada da loja, o melhor palpite é a média. A reta melhora esse palpite?</p>
+<section id="definição-de-r²" class="slide level2">
+<h2>Definição de R²</h2>
+<p>Sem informação sobre os anúncios, a melhor estimativa do faturamento é a média. O R² mede quanto a reta reduz o erro dessa estimativa.</p>
 <div class="numeros">
 <div class="c-risco">
-<p><strong>Erro usando a média</strong></p>
+<p><strong>Erro com a média</strong></p>
 <p><span class="numerao">9.450</span></p>
 </div>
 <div>
-<p><strong>Erro usando a reta</strong></p>
+<p><strong>Erro com a reta</strong></p>
 <p><span class="numerao">1.638</span></p>
 </div>
 <div class="c-ok">
-<p><strong>O que a reta tirou</strong></p>
+<p><strong>Redução do erro</strong></p>
 <p><span class="numerao">83%</span></p>
 </div>
 </div>
 <p><span class="math display">\[R^2 = 1 - \frac{1.638}{9.450} = 0{,}83\]</span></p>
 <div class="destaque">
-<p><strong>R²</strong> é a parte da variação que a reta acompanha: de 0 (não ajuda) a 1 (passa por todos os pontos) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é a correlação ao quadrado: 0,91² = 0,83.</p>
+<p><strong>R²</strong> é a proporção da variação associada à reta, entre 0 (nenhuma) e 1 (todos os pontos sobre a reta) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é o quadrado da correlação: 0,91² = 0,83.</p>
 </div>
 <div class="fonte">
 <p>Soma dos quadrados das distâncias. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-gasolina-e-etanol" class="slide level2">
-<h2>No mundo real: gasolina e etanol</h2>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: a nuvem sobe junto, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="aplicação-com-dados-reais-gasolina-e-etanol" class="slide level2">
+<h2>Aplicação com dados reais: gasolina e etanol</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: os dois preços crescem juntos, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="90.0" y1="220.0" x2="1040.0" y2="220.0" stroke="var(--linha)" stroke-width="2"></line>
 <text x="78.0" y="228.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">4</text>
 <line x1="90.0" y1="115.0" x2="1040.0" y2="115.0" stroke="var(--linha)" stroke-width="2"></line>
@@ -845,16 +847,16 @@ O que observar
 <text x="90.0" y="24.0" font-size="21" text-anchor="start" font-weight="400" fill="var(--fraco)">etanol (R$ por litro)</text>
 <text x="1080.0" y="252.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">gasolina (R$ por litro)</text>
 </svg></div>
-<p><strong>etanol = 0,84 + 0,67 × gasolina</strong> (<em>r</em> = 0,85; R² = 0,72; <em>p</em> &lt; 0,001)</p>
+<p><strong>etanol = 0,84 + 0,67 × gasolina</strong> (<em>r</em> = 0,85, R² = 0,72 e <em>p</em> &lt; 0,001)</p>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> o etanol costuma compensar abaixo de 70% do preço da gasolina, e nenhum dos 148 postos ficou lá na média do ano. Em 2025, a frota flex devia usar <strong>gasolina</strong>.</p>
+<p><strong>Na gestão:</strong> em geral, o etanol é vantajoso quando custa menos de 70% do preço da gasolina. Nenhum dos 148 postos atingiu essa proporção na média de 2025. Para uma frota flex, a <strong>gasolina</strong> teve o menor custo.</p>
 </div>
 <div class="fonte">
-<p>Postos com os dois combustíveis; preço médio de 2025. Fonte: ANP (2025). Elaboração própria.</p>
+<p>Postos com os dois combustíveis. Preço médio de 2025. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-três-jeitos-de-usar-mal-a-reta" class="slide level2">
-<h2>Atenção: três jeitos de usar mal a reta</h2>
+<section id="atenção-erros-de-uso-da-reta-de-regressão" class="slide level2">
+<h2>Atenção: erros de uso da reta de regressão</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -865,121 +867,121 @@ O que observar
 <tr class="header">
 <th>Erro</th>
 <th>Exemplo</th>
-<th>Por que falha</th>
+<th>Mecanismo do erro</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Sair da faixa</strong></td>
-<td>“Com 40 mil em anúncios, faturo 525 mil”</td>
-<td>As lojas anunciam de 2 a 10 mil. Fora disso, ninguém viu</td>
+<td><strong>Previsão fora da faixa observada</strong></td>
+<td>“Com 40 mil em anúncios, o faturamento será de 525 mil”</td>
+<td>As lojas gastam de 2 a 10 mil, sem dados fora dessa faixa</td>
 </tr>
 <tr class="even">
-<td><strong>Um caso puxa</strong></td>
-<td>Receita e lucro na CVM: <em>r</em> = 0,69; sem a Petrobras, 0,57</td>
-<td>Um ponto distante estica a mola mais que todos</td>
+<td><strong>Efeito de um caso extremo</strong></td>
+<td>Receita e lucro na CVM: <em>r</em> = 0,69 e, sem a Petrobras, 0,57</td>
+<td>Um ponto muito distante altera a posição da reta</td>
 </tr>
 <tr class="odd">
-<td><strong>Trocar por causa</strong></td>
+<td><strong>Conclusão de causa</strong></td>
 <td>“Cada mil em anúncios <strong>gera</strong> 12,5 mil”</td>
-<td>Loja maior anuncia mais e vende mais</td>
+<td>Lojas maiores anunciam mais e vendem mais</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p>Na rede, o faturamento também acompanha o <strong>número de funcionários</strong> (<em>r</em> = 0,997). O porte pode explicar os dois. Para saber o efeito do anúncio, <strong>sorteie</strong> as lojas que vão anunciar.</p>
+<p><strong>Terceira variável:</strong> na rede, o faturamento também acompanha o número de funcionários (<em>r</em> = 0,997). O porte pode explicar os dois valores. Para medir o efeito do anúncio, seria necessário sortear as lojas que vão anunciar.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da CVM (2025) e da rede fictícia.</p>
 </div>
 </section>
-<section id="para-reconhecer-quando-uma-reta-não-basta" class="slide level2">
-<h2>Para reconhecer: quando uma reta não basta</h2>
-<p>Você não precisa calcular estes modelos agora. Precisa saber que <strong>existem</strong> e quando pedir ajuda.</p>
+<section id="leitura-complementar-situações-que-exigem-outros-modelos" class="slide level2">
+<h2>Leitura complementar: situações que exigem outros modelos</h2>
+<p>Os modelos abaixo não serão calculados neste capítulo. O objetivo é reconhecer as situações em que são necessários.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th>Situação</th>
-<th>O nome</th>
-<th>Uma saída, já lida</th>
+<th>Modelo</th>
+<th>Exemplo de resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Várias explicações juntas</td>
+<td>Várias variáveis explicativas</td>
 <td><a href="../capitulos/varias-explicacoes.html">Regressão múltipla</a></td>
-<td>No mesmo lugar, posto de rede cobra <strong>5 centavos</strong> a mais; estar no interior, <strong>61</strong></td>
+<td>Na mesma região, o posto de rede cobra <strong>5 centavos</strong> a mais. No interior, o preço é <strong>61</strong> centavos maior</td>
 </tr>
 <tr class="even">
-<td>A resposta é sim ou não</td>
+<td>Resposta do tipo sim ou não</td>
 <td><a href="../capitulos/prever-saida.html">Regressão logística</a></td>
 <td>Com receita de R$ 1 bilhão, a probabilidade de prejuízo é de <strong>32%</strong></td>
 </tr>
 <tr class="odd">
 <td>Valores de mil a bilhões</td>
-<td><a href="../capitulos/prever-saida.html#escala-log-contar-em-vezes">Escala log</a></td>
-<td>Cada passo <strong>multiplica por 10</strong></td>
+<td><a href="../capitulos/prever-saida.html#definição-de-escala-logarítmica">Escala logarítmica</a></td>
+<td>Cada unidade da escala equivale a <strong>multiplicar por 10</strong></td>
 </tr>
 <tr class="even">
-<td>Um caso enorme distorce a conta</td>
+<td>Caso extremo que distorce o cálculo</td>
 <td><a href="../capitulos/escolher-teste.html">Correlação de Spearman</a></td>
-<td>Usa a <strong>posição na fila</strong>: receita e lucro, 0,51</td>
+<td>Usa a posição dos casos na ordem crescente. Para receita e lucro, resulta em 0,51</td>
 </tr>
 </tbody>
 </table>
 <div class="fonte">
-<p>Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025); CVM (2025). Elaboração própria.</p>
+<p>Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025) e CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Promete causa</strong></p>
+<p><strong>Afirmação de causa</strong></p>
 <p>“Investir em anúncios aumenta o faturamento em 1.250%.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Descreve a relação</strong></p>
-<p>“Nas 12 lojas, cada R$ 1 mil a mais em anúncios acompanha R$ 12,5 mil a mais de faturamento (r = 0,91; R² = 0,83), na faixa de 2 a 10 mil.”</p>
+<p><strong>Descrição da relação</strong></p>
+<p>“Nas 12 lojas, cada R$ 1 mil a mais em anúncios acompanha R$ 12,5 mil a mais de faturamento (r = 0,91 e R² = 0,83), na faixa de 2 a 10 mil.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que o anúncio trouxe a venda, nem o que ocorre acima de R$ 10 mil.</p>
+<p><strong>O que a frase não permite concluir:</strong> que o anúncio causou a venda ou que a relação se mantém acima de R$ 10 mil.</p>
 </div>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Idade da máquina e peças boas por dia têm <em>r</em> = −0,8. Como se lê?</li>
-<li>A reta é “custo = 200 + 15 × peças”. Quanto custam 40 peças?</li>
-<li>Uma regressão tem R² = 0,10. Ela é inútil?</li>
+<li>A idade da máquina e o número de peças boas por dia têm <em>r</em> = −0,8. Qual é a interpretação?</li>
+<li>A reta é “custo = 200 + 15 × peças”. Qual é o custo estimado de 40 peças?</li>
+<li>Uma regressão tem R² = 0,10. Ela tem alguma utilidade?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Máquina <strong>mais velha, menos peças</strong> boas, e os pontos ficam perto de uma linha.</li>
+<li>As máquinas <strong>mais velhas produzem menos peças boas</strong>, e os pontos ficam próximos de uma reta.</li>
 <li>200 + 15 × 40 = <strong>R$ 800</strong>.</li>
-<li><strong>Para prever um caso, ajuda pouco:</strong> 90% da variação fica de fora. Ainda pode mostrar uma relação que existe.</li>
+<li><strong>Para a previsão de um caso, a utilidade é pequena</strong>, porque 90% da variação não está associada à reta. Ela ainda pode indicar que existe relação entre as variáveis.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte à <a href="#/o-nome-reta-de-regressão">reta</a>.</p>
+<p>Em caso de erro, retome a <a href="#/definição-de-regressão-linear">definição de regressão</a>.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-13.html">atividade prática</a>, você tira a Petrobras da conta e prevê o preço do etanol.</p>
-<p><strong>No seu projeto:</strong> se há duas quantidades, faça o gráfico de pontos <strong>antes</strong> de calcular <em>r</em>.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-13.html">atividade prática</a>, você refaz o cálculo sem a Petrobras e estima o preço do etanol.</p>
+<p><strong>Aplicação no projeto:</strong> se a sua base tem duas quantidades, faça o gráfico de pontos antes de calcular <em>r</em>.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase traz a inclinação na unidade certa, <em>r</em> ou R², a faixa em que vale, e nenhum verbo de causa.</p>
+<p><strong>Critério:</strong> a frase informa a inclinação na unidade da variável, <em>r</em> ou R² e a faixa de valores observada, sem verbo de causa.</p>
 </div>
-<p><strong>A seguir:</strong> as contas acabaram. Falta fazer alguém <a href="../capitulos/comunicar.html">decidir com elas</a>.</p>
+<p><strong>Próximo capítulo:</strong> a <a href="../capitulos/comunicar.html">comunicação dos resultados</a>, que mostra como redigir e apresentar o que foi calculado.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -987,30 +989,30 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Correlação (r)</strong></td>
-<td>Se duas quantidades andam juntas em linha reta, de −1 a +1</td>
+<td>Medida da relação linear entre duas quantidades, de −1 a +1</td>
 </tr>
 <tr class="even">
 <td><strong>Regressão linear</strong></td>
-<td>A reta com a menor soma dos quadrados das distâncias</td>
+<td>Reta com a menor soma dos quadrados das distâncias até os pontos</td>
 </tr>
 <tr class="odd">
 <td>Inclinação</td>
-<td>Quanto a segunda quantidade muda quando a primeira sobe uma unidade</td>
+<td>Variação média da segunda quantidade quando a primeira aumenta uma unidade</td>
 </tr>
 <tr class="even">
 <td><strong>R²</strong></td>
-<td>A parte da variação que a reta acompanha</td>
+<td>Proporção da variação associada à reta</td>
 </tr>
 <tr class="odd">
 <td>Resíduo</td>
-<td>A distância de um ponto até a reta</td>
+<td>Distância entre um ponto e a reta</td>
 </tr>
 </tbody>
 </table>
@@ -1242,20 +1244,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

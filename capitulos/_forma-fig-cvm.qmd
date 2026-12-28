@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 246" role="img" aria-label="Histograma da receita das 449 companhias: quase todas perto de zero e uma ponta longa à direita." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 246" role="img" aria-label="Histograma da receita das 449 companhias: a maior parte perto de zero e uma cauda longa à direita." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="61.0" y="30.0" width="36.5" height="180.0" fill="var(--maquina)" rx="2"/>
 <rect x="99.5" y="150.6" width="36.5" height="59.4" fill="var(--maquina)" rx="2"/>
 <rect x="137.9" y="186.9" width="36.5" height="23.1" fill="var(--maquina)" rx="2"/>

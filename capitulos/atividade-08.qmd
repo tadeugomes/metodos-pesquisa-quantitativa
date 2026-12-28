@@ -1,6 +1,6 @@
 ---
-title: "Atividade 8: sortear postos"
-subtitle: "Prática do capítulo A amostra"
+title: "Atividade 8: sorteio de amostras e viés"
+subtitle: "Prática do capítulo População e amostra"
 title-slide-attributes:
   data-background-image: ../midia/capas/amostra.jpg
   data-background-size: cover
@@ -14,69 +14,69 @@ capitulo: 8
 [Ler o capítulo](amostra.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| A estimativa muda a cada sorteio | Cinco amostras de 30 postos |
-| Amostra maior erra menos | 10, 30 e 100 postos, mil vezes cada |
-| Viés não diminui | Só postos da capital, com amostras cada vez maiores |
-| Estratos ajudam | Sorteio simples e estratificado |
+| A estimativa varia a cada sorteio | Cinco amostras de 30 postos |
+| O erro amostral diminui com amostras maiores | 10, 30 e 100 postos, mil vezes cada |
+| O viés não diminui com amostras maiores | Somente postos da capital, com amostras crescentes |
+| Efeito da estratificação | Sorteio simples e sorteio estratificado |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: cinco sorteios
+## Teste 1: médias de cinco amostras
 
 A média dos 236 postos é R\$ 5,97.
 
 ::: {.destaque .decisao}
-**Preveja:** cinco amostras de 30 postos darão cinco médias iguais?
+**Previsão:** cinco amostras de 30 postos terão médias iguais?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Não. Elas variam alguns centavos em torno de 5,97, umas acima e outras abaixo.
+**Não.** As médias variam alguns centavos em torno de R\$ 5,97, algumas acima e outras abaixo.
 
 </details>
 
-## Teste 2: o tamanho importa
+## Teste 2: tamanho da amostra e erro típico
 
 ::: {.destaque .decisao}
-**Preveja:** passando de 10 para 100 postos, a distância típica entre a estimativa e o valor verdadeiro cai à metade, a um quarto ou a um décimo?
+**Previsão:** quando a amostra passa de 10 para 100 postos, a distância típica entre a estimativa e o parâmetro cai para a metade, um quarto ou um décimo?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Cai a cerca de **um quarto**: de 12 para 3 centavos. Dez vezes mais postos não dão dez vezes mais precisão.
+Cai para cerca de **um quarto**, de 12 para 3 centavos. A precisão aumenta em proporção menor que o número de postos.
 
 </details>
 
-## Teste 3: só na capital
+## Teste 3: amostra restrita à capital
 
 ::: {.destaque .decisao}
-**Preveja:** se você sortear só postos de São Luís, aumentar a amostra de 30 para 100 aproxima a média de R\$ 5,97?
+**Previsão:** em um sorteio só com postos de São Luís, o aumento da amostra de 30 para 100 aproxima a média de R\$ 5,97?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-**Não.** Ela fica presa em torno de R\$ 5,72, a 25 centavos do valor verdadeiro. A amostra maior só dá mais certeza do número errado.
+**Não.** A média continua em torno de R\$ 5,72, a 25 centavos do parâmetro. O aumento da amostra reduz o erro amostral e mantém o viés.
 
 </details>
 
-## Teste 4: a sua semente
+## Teste 4: sorteio simples e sorteio estratificado
 
-Digite um número qualquer. Ele fixa o sorteio: quem digitar o mesmo número chega à mesma amostra. A célula compara o sorteio simples e o estratificado por cidade.
+Digite um número qualquer, chamado de semente. Ele fixa o sorteio, e a mesma semente gera sempre a mesma amostra. A célula compara o sorteio simples e o estratificado por cidade.
 
 ::: {.destaque .decisao}
-**Preveja:** em mil sorteios, qual dos dois fica mais perto de R\$ 5,97?
+**Previsão:** em mil sorteios, qual dos dois resulta em médias mais próximas de R\$ 5,97?
 :::
 
-Depois escreva a frase: a técnica, o número de postos, a semente e a média que você encontrou.
+Depois, escreva a frase com a técnica, o número de postos, a semente e a média obtida.
 
 ## Entrega
 
@@ -84,7 +84,7 @@ Depois escreva a frase: a técnica, o número de postos, a semente e a média qu
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A frase do teste 4.
-3. A **decisão**: com dinheiro para visitar 30 postos, como você os escolheria?
+3. A decisão de gestão: com orçamento para visitar 30 postos, que técnica de amostragem você usaria?
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

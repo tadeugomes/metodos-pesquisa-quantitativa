@@ -1,6 +1,6 @@
 ---
-title: "O questionário: perguntar sem empurrar a resposta"
-subtitle: "A pergunta mede o que você queria medir?"
+title: "Elaboração do questionário"
+subtitle: "Viés, redação das perguntas, escala Likert e consentimento"
 title-slide-attributes:
   data-background-image: ../midia/capas/questionario.jpg
   data-background-size: cover
@@ -13,33 +13,33 @@ capitulo: 7
 [Apresentar este capítulo](../apresentacao/capitulos/questionario.html){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa os **tipos de variável** e a **matriz de amarração**. Responda sem consultar.
+Este capítulo usa os tipos de variável e a matriz de amarração. Responda sem consultar.
 
 1. Uma avaliação de "ruim" a "ótimo" é uma variável de que tipo?
-2. O que liga uma pergunta do questionário ao problema de pesquisa?
-3. Quando é preciso coletar dado primário?
+2. Que instrumento do projeto relaciona cada pergunta do questionário ao problema de pesquisa?
+3. Em que situação é necessário coletar dados primários?
 
 <details>
 <summary>Abrir as respostas</summary>
 
 1. **Ordinal.**
-2. **A matriz de amarração**: cada pergunta mede uma variável, que serve a um objetivo.
-3. Quando nenhuma base responde à pergunta, como saber **por que** alguém agiu.
+2. **A matriz de amarração.** Cada pergunta mede uma variável, e cada variável atende a um objetivo.
+3. Quando nenhuma base responde à pergunta, como nas questões sobre os motivos de uma decisão.
 
 </details>
 
-## 96% de clientes satisfeitos {#questionario-caso}
+## Uma pesquisa com 96% de clientes satisfeitos {#questionario-caso}
 
-Uma loja perguntou, no caixa, com o atendente ao lado:
+Uma loja fez a seguinte pergunta no caixa, na presença do atendente:
 
 > "Você concorda que o nosso atendimento rápido e cordial melhorou neste ano?"
 
 De 500 clientes, 480 responderam "sim".
 
 ::: {.destaque .decisao}
-O gerente quer pôr o número na vitrine. **O que 96% está medindo?**
+O gerente pretende divulgar o resultado como índice de satisfação. Os 96% medem a satisfação dos clientes?
 :::
 
 ::: {.fonte}
@@ -52,112 +52,112 @@ Fonte: caso fictício. Elaboração própria.
 ::: {}
 **Nenhum**
 
-A pergunta é clara
+A redação é clara
 :::
 ::: {}
 **Um**
 
-Ela é longa
+A frase é longa
 :::
 ::: {.c-ok}
 **Três ou mais**
 
-E o lugar também atrapalha
+Há defeitos na frase e na situação de coleta
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**Três na frase:** "você concorda" sugere a resposta; "rápido **e** cordial" são duas perguntas; "melhorou" supõe que a pessoa comprou ali no ano anterior. **E um na situação:** com o atendente olhando, discordar constrange. Os 96% medem, em parte, educação.
+**Há três defeitos na frase.** A expressão "você concorda" sugere a resposta, "rápido e cordial" reúne duas perguntas e "melhorou" supõe que a pessoa comprou na loja no ano anterior. **Há um defeito na coleta.** A presença do atendente constrange quem discorda. Os 96% medem, em parte, a cortesia dos clientes.
 
 </details>
 
-## O nome: viés
+## Definição de viés
 
 ::: {.destaque}
-**Viés** é o erro que empurra o resultado sempre para o mesmo lado (adaptado de COOPER; SCHINDLER, 2016).
+**Viés** é o erro sistemático, que desloca o resultado sempre na mesma direção (adaptado de COOPER; SCHINDLER, 2016).
 :::
 
-| De onde vem | O que acontece | Como reduzir |
+| Origem | Mecanismo | Como reduzir |
 |---|---|---|
-| **Da pergunta** | A redação sugere a resposta | Escreva neutro e teste antes |
-| **De quem falta** | Só responde quem amou ou odiou | Insista com quem faltou |
-| **Da lista** | Parte das pessoas nem poderia ser chamada | Diga quem ficou de fora |
+| **Redação da pergunta** | O enunciado sugere a resposta | Usar redação neutra e aplicar teste prévio |
+| **Ausência de respostas** | Respondem apenas os muito satisfeitos ou os muito insatisfeitos | Insistir com quem não respondeu |
+| **Lista de contatos** | Parte das pessoas não poderia ser escolhida | Informar quem ficou de fora |
 
 ::: {.destaque .atencao}
-**Mais respostas não consertam viés.** Com 5.000 clientes e a mesma pergunta, o número sai errado do mesmo jeito, com mais cara de verdade.
+**Limite do número de respostas:** o viés não diminui com mais respostas. Com 5.000 clientes e a mesma pergunta, o erro permanece.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Cooper e Schindler (2016).
 :::
 
-## Seis defeitos e o conserto
+## Seis defeitos de redação e suas correções
 
-| Defeito | Com defeito | Consertada |
+| Defeito | Exemplo com defeito | Versão corrigida |
 |---|---|---|
-| **Sugere** | "Você concorda que melhorou?" | "Comparado ao ano passado, o serviço está pior, igual ou melhor?" |
-| **Pergunta duas coisas** | "Foi rápido e cordial?" | Uma pergunta para cada |
-| **Usa jargão** | "Qual o seu *churn*?" | "Quantos clientes deixaram de comprar no mês?" |
-| **Não diz o período** | "Compra muito a prazo?" | "Nos últimos 30 dias, quantas compras fez a prazo?" |
-| **Opções se repetem** | "1 a 5; 5 a 10" | "1 a 4; 5 a 9; 10 ou mais" |
-| **Nega duas vezes** | "Não acha que não atrasa?" | "O fornecedor entrega no prazo?" |
+| **Resposta sugerida** | "Você concorda que melhorou?" | "Em relação ao ano passado, o serviço está pior, igual ou melhor?" |
+| **Pergunta dupla** | "Foi rápido e cordial?" | Uma pergunta para cada aspecto |
+| **Jargão** | "Qual o seu *churn*?" | "Quantos clientes deixaram de comprar no mês?" |
+| **Falta de período** | "Compra muito a prazo?" | "Nos últimos 30 dias, quantas compras fez a prazo?" |
+| **Opções sobrepostas** | "1 a 5" e "5 a 10" | "1 a 4", "5 a 9" e "10 ou mais" |
+| **Dupla negação** | "Não acha que não atrasa?" | "O fornecedor entrega no prazo?" |
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Babbie (1999).
 :::
 
-## Experimente: conserte a pergunta
+## Simulador: identificação de defeitos nas perguntas
 
-Descubra o defeito de cada pergunta e veja como fica a versão corrigida.
+Identifique o defeito de cada pergunta e consulte a versão corrigida.
 
 {{< include _questionario-defeitos.qmd >}}
 
-## A escala Likert
+## Definição de escala Likert
 
 ::: {.destaque}
 **Escala Likert** é um conjunto de afirmações sobre o mesmo assunto, respondidas em graus de concordância (adaptado de HAIR JR. *et al.*, 2005).
 :::
 
-| Sobre o fornecedor | Discordo totalmente | Discordo | Nem um nem outro | Concordo | Concordo totalmente |
+| Sobre o fornecedor | Discordo totalmente | Discordo | Não concordo nem discordo | Concordo | Concordo totalmente |
 |---|:-:|:-:|:-:|:-:|:-:|
 | Cumpre prazo | 1 | 2 | 3 | 4 | 5 |
-| É gentil | 1 | 2 | 3 | 4 | 5 |
-| **Erra muito** | 1 | 2 | 3 | 4 | 5 |
+| É cordial | 1 | 2 | 3 | 4 | 5 |
+| **Comete muitos erros** | 1 | 2 | 3 | 4 | 5 |
 
-A terceira está **invertida**: concordar é ruim. Ela revela quem marca sem ler. Antes de somar, troque 5 por 1 e 4 por 2, e vice-versa.
+A terceira afirmação está **invertida**, porque a concordância indica avaliação negativa. Ela ajuda a identificar quem responde sem ler. Antes da soma, os valores são recodificados: 5 passa a 1, 4 passa a 2 e vice-versa.
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Atenção: de que tipo é a resposta?
+## Atenção: tipo de variável na escala Likert
 
 ::: {.versus}
 ::: {}
-**Uma afirmação sozinha**
+**Uma única afirmação**
 
-É **ordinal**. Mostre a porcentagem de cada resposta, ou a mediana.
+A variável é ordinal. O relatório apresenta a porcentagem de cada resposta ou a mediana.
 :::
 ::: {.lado-violeta}
 **A média de várias afirmações**
 
-Costuma ser tratada como **quantitativa**. É uma convenção: escreva no relatório que você a adotou.
+Costuma ser tratada como quantitativa. Trata-se de uma convenção, que deve ser declarada no relatório.
 :::
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** "62% concordam que entregamos no prazo" diz mais que "nota 3,6 no prazo". Com a porcentagem, dá para saber quantos clientes procurar.
+**Na gestão:** "62% concordam que entregamos no prazo" informa mais que "nota 3,6 no prazo", porque a porcentagem permite saber quantos clientes devem ser procurados.
 :::
 
-**Para reconhecer:** antes de juntar afirmações numa nota só, confere-se se elas medem a mesma coisa. A conta mais comum é o **alfa de Cronbach**, em [medir bem](medir-bem.qmd).
+**Leitura complementar:** antes de reunir afirmações em uma única nota, verifica-se se elas medem a mesma característica. A medida mais usada é o **alfa de Cronbach**, apresentado no capítulo sobre [validade e confiabilidade](medir-bem.qmd).
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## A ordem do questionário
+## Sequência das partes do questionário
 
 ::: {.fluxo}
 ::: {}
@@ -165,95 +165,95 @@ Fonte: Elaboração própria.
 
 **1. Consentimento**
 
-Quem pesquisa, para quê e o aceite
+Identificação da pesquisa, finalidade e aceite
 :::
 ::: {}
 ![](../midia/icones/bolha.png){alt=""}
 
-**2. Perguntas fáceis**
+**2. Perguntas simples**
 
 Hábitos e fatos
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/alvo.png){alt=""}
 
-**3. O assunto central**
+**3. Tema central**
 
-Uma parte para cada tema
+Um bloco para cada assunto
 :::
 ::: {.c-ok}
 ![](../midia/icones/pessoa.png){alt=""}
 
-**4. Quem responde**
+**4. Perfil do respondente**
 
 Faixa de idade, cargo, setor
 :::
 :::
 
 ::: {.destaque}
-**A regra de ouro:** cada pergunta mede uma variável da sua matriz. Se você não sabe que tabela ela vai preencher, corte.
+**Critério de inclusão:** cada pergunta mede uma variável da matriz de amarração. Retire a pergunta que não alimenta nenhuma tabela da análise.
 :::
 
 ::: {.destaque .decisao}
-**Teste antes** com cinco pessoas parecidas com as que vão responder. Quem escreveu a pergunta não vê a ambiguidade; quem responde, sim.
+**Teste prévio:** aplique o questionário a cinco pessoas com perfil semelhante ao dos respondentes. Elas identificam ambiguidades que o autor da pergunta não percebe.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Babbie (1999).
 :::
 
-## Antes da primeira pergunta: o consentimento
+## Termo de consentimento
 
-O termo de consentimento (TCLE) informa a pessoa, que então **aceita ou não**:
+O termo de consentimento livre e esclarecido (TCLE) informa a pessoa sobre a pesquisa e registra se ela aceita participar.
 
-| O termo informa | Exemplo |
+| Conteúdo do termo | Exemplo |
 |---|---|
-| Quem pesquisa e para quê | "Pesquisa do curso de Administração sobre atendimento" |
-| O que se pede | "Responder a 12 perguntas" |
-| O risco | "Você pode se sentir desconfortável ao avaliar o chefe" |
-| O sigilo | "Os resultados serão divulgados só em conjunto" |
-| A liberdade | "Você pode parar quando quiser, sem prejuízo" |
+| Responsável e finalidade | "Pesquisa do curso de Administração sobre atendimento" |
+| Participação solicitada | "Responder a 12 perguntas" |
+| Risco | "Você pode se sentir desconfortável ao avaliar o chefe" |
+| Sigilo | "Os resultados serão divulgados somente em conjunto" |
+| Liberdade de participação | "Você pode parar quando quiser, sem prejuízo" |
 
 ::: {.destaque .atencao}
-Peça **só o que vai usar**. Se a análise não usa o CPF, ele não entra no formulário. Pesquisas com pessoas podem precisar de aprovação do Comitê de Ética.
+**Coleta mínima:** o formulário pede somente os dados usados na análise. Se o CPF não será analisado, ele não deve ser solicitado. Pesquisas com pessoas podem exigir aprovação de Comitê de Ética.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir da Resolução nº 510 (BRASIL, 2016) e da Lei nº 13.709 (BRASIL, 2018).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. "O preço e a qualidade estão bons?" Qual é o defeito?
-2. Uma pesquisa de satisfação por e-mail teve 3% de resposta. O que preocupa mais?
-3. O seu projeto usa dados do IBGE. Precisa de questionário?
+1. "O preço e a qualidade estão bons?" Que defeito há nessa pergunta?
+2. Uma pesquisa de satisfação por e-mail teve 3% de resposta. Qual é a principal limitação do resultado?
+3. Um projeto usa somente dados do IBGE. Ele precisa de questionário?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Pergunta duas coisas.** Quem acha o preço ruim e a qualidade boa não tem como responder.
-2. **Quem falta.** Os 97% que não responderam podem pensar diferente.
-3. **Não.** Mas o consentimento e a proteção de dados voltam quando você entrevistar alguém, no TCC ou no trabalho.
+1. **Pergunta dupla.** Quem considera o preço ruim e a qualidade boa não tem como responder.
+2. **A ausência de respostas.** Os 97% que não responderam podem ter opinião diferente.
+3. **Não.** O consentimento e a proteção de dados serão necessários quando houver entrevista ou questionário, como no TCC.
 
 </details>
 
-**No seu projeto:** escreva três perguntas que você faria a um gestor para explicar o resultado que espera encontrar.
+**Aplicação no projeto:** escreva três perguntas que você faria a um gestor para compreender o resultado que espera encontrar.
 
 ::: {.destaque}
-**Critério:** cada pergunta mede uma variável, não sugere a resposta e diz o período.
+**Critério:** cada pergunta mede uma variável, tem redação neutra e informa o período.
 :::
 
-**A seguir:** mesmo com a pergunta perfeita, os resultados variam. Quanto dessa variação é puro [acaso](acaso.qmd)?
+**Próximo capítulo:** a [probabilidade e a curva normal](acaso.qmd), que descrevem a variação produzida pelo acaso.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| Viés | O erro que empurra o resultado sempre para o mesmo lado |
-| Escala Likert | Afirmações respondidas em graus de concordância |
-| Item invertido | Afirmação em que concordar é ruim; ela é recontada ao contrário |
-| Teste prévio | Aplicar o questionário a poucas pessoas antes da coleta |
-| TCLE | O termo que informa a pessoa e registra o aceite dela |
+| Viés | Erro sistemático, que desloca o resultado sempre na mesma direção |
+| Escala Likert | Conjunto de afirmações respondidas em graus de concordância |
+| Item invertido | Afirmação em que a concordância indica avaliação negativa, recodificada antes da soma |
+| Teste prévio | Aplicação do questionário a poucas pessoas antes da coleta |
+| TCLE | Termo que informa a pessoa sobre a pesquisa e registra o aceite |
 
 ## Referências
 

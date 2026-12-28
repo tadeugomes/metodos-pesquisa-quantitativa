@@ -1,6 +1,6 @@
 ---
-title: "Atividade 13: gasolina, etanol e Petrobras"
-subtitle: "Prática do capítulo Duas quantidades"
+title: "Atividade 13: correlação e reta de regressão"
+subtitle: "Prática do capítulo Correlação e regressão linear simples"
 title-slide-attributes:
   data-background-image: ../midia/capas/relacao.jpg
   data-background-size: cover
@@ -14,72 +14,72 @@ capitulo: 13
 [Ler o capítulo](relacao.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| A reta e a previsão | As 12 lojas, passo a passo |
-| Um caso puxa | Receita e lucro, com e sem a Petrobras |
-| R² | Prever o preço do etanol pelo da gasolina |
-| Sair da faixa | O que a reta diz onde não há dados |
+| Reta de regressão e previsão | As 12 lojas, em etapas |
+| Efeito de um caso extremo | Receita e lucro, com e sem a Petrobras |
+| Interpretação do R² | Previsão do preço do etanol a partir do da gasolina |
+| Previsão fora da faixa observada | O resultado da reta em valores sem dados |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: a previsão
+## Teste 1: previsão com a reta
 
 A reta é: faturamento = 25 + 12,5 × anúncios.
 
 ::: {.destaque .decisao}
-**Preveja:** quanto fatura uma loja que anuncia R\$ 6 mil?
+**Previsão:** qual é o faturamento estimado de uma loja que gasta R\$ 6 mil em anúncios?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-**R\$ 100 mil**, a média da rede. Não é coincidência: 6 mil é a média dos anúncios, e a reta sempre passa pelo ponto das duas médias.
+**R\$ 100 mil**, valor igual à média da rede. O gasto de R\$ 6 mil é a média dos anúncios, e a reta sempre passa pelo ponto das duas médias.
 
 </details>
 
-## Teste 2: tire a Petrobras
+## Teste 2: correlação sem a Petrobras
 
-Entre receita e lucro de 449 companhias, *r* = 0,69.
+Entre a receita e o lucro das 449 companhias, *r* = 0,69.
 
 ::: {.destaque .decisao}
-**Preveja:** sem a Petrobras, *r* sobe ou cai?
+**Previsão:** sem a Petrobras, *r* aumenta ou diminui?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-**Cai para 0,57.** Uma companhia em 449 carregava boa parte da relação. Mostre os dois números.
+**Diminui para 0,57.** Uma única companhia, entre 449, respondia por boa parte da correlação. O relatório deve apresentar os dois valores.
 
 </details>
 
-## Teste 3: o preço do etanol
+## Teste 3: preço do etanol a partir do preço da gasolina
 
 ::: {.destaque .decisao}
-**Preveja:** num posto com gasolina a R\$ 6,00, quanto custa o etanol?
+**Previsão:** em um posto com gasolina a R\$ 6,00, qual é o preço estimado do etanol?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-0,84 + 0,67 × 6 = **R\$ 4,85**. Nos 148 postos, a reta erra em média **12 centavos**.
+0,84 + 0,67 × 6 = **R\$ 4,85**. Nos 148 postos, o erro médio da reta é de **12 centavos**.
 
 </details>
 
-## Teste 4: fora da faixa
+## Teste 4: previsão fora da faixa observada
 
 ::: {.destaque .decisao}
-**Preveja:** o que a reta diz de uma loja que anuncia R\$ 40 mil?
+**Previsão:** que faturamento a reta estima para uma loja que gasta R\$ 40 mil em anúncios?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-**R\$ 525 mil**, mais de três vezes a maior loja da rede. A conta sai sem aviso nenhum. Quem precisa avisar é você.
+**R\$ 525 mil**, mais de três vezes o faturamento da maior loja da rede. O programa não emite aviso, e cabe ao pesquisador informar que não há dados nessa faixa.
 
 </details>
 
@@ -89,7 +89,7 @@ Entre receita e lucro de 449 companhias, *r* = 0,69.
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A **frase de resultado** do teste 3, com inclinação, R² e casos.
-3. A **decisão**: o diretor quer dobrar os anúncios da maior loja, de 10 para 20 mil. O que você responde?
+3. A decisão de gestão: o diretor pretende dobrar os anúncios da maior loja, de 10 para 20 mil. Que resposta você daria?
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

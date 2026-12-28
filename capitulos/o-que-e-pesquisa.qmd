@@ -1,6 +1,6 @@
 ---
 title: "O que é pesquisa quantitativa"
-subtitle: "Como você sabe o que acha que sabe?"
+subtitle: "Senso comum, conhecimento científico e abordagem quantitativa"
 title-slide-attributes:
   data-background-image: ../midia/capas/o-que-e-pesquisa.jpg
   data-background-size: cover
@@ -13,54 +13,54 @@ capitulo: 1
 [Apresentar este capítulo](../apresentacao/capitulos/o-que-e-pesquisa.html){.botao}
 :::
 
-## Três frases que todo mundo já ouviu {#pesquisa-caso}
+## Três afirmações do senso comum sobre as empresas {#pesquisa-caso}
 
 ::: {.cartoes}
 ::: {}
 ![](../midia/icones/alerta.png){alt=""}
 
-"A maioria das empresas **fecha no primeiro ano**."
+"A maioria das empresas fecha no primeiro ano."
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/pessoa.png){alt=""}
 
-"Funcionário feliz **produz mais**."
+"Funcionário satisfeito produz mais."
 :::
 ::: {.c-ok}
 ![](../midia/icones/moedas.png){alt=""}
 
-"Propaganda em rede social **aumenta as vendas**."
+"Propaganda em rede social aumenta as vendas."
 :::
 :::
 
 ::: {.destaque .decisao}
-**Escolha uma delas.** Você acredita? O que precisaria ver para mudar de ideia?
+**Escolha uma das afirmações.** Você concorda com ela? Que evidência faria você mudar de opinião?
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## De onde vem a sua resposta?  {.pergunta background-color="#101a33"}
+## Origem das nossas certezas  {.pergunta background-color="#101a33"}
 
-Marque de onde veio a sua certeza sobre a frase que escolheu.
+Identifique de onde veio a sua opinião sobre a afirmação escolhida.
 
-| Fonte | Como costuma aparecer | O ponto fraco |
+| Origem | Como costuma aparecer | Limitação |
 |---|---|---|
-| **Experiência** | "Conheço um caso..." | Só alcança o que aconteceu com você |
-| **Autoridade** | "Um especialista disse..." | Depende de quem fala, não da evidência |
-| **Repetição** | "Todo mundo sabe..." | O que se repete parece verdade |
+| **Experiência** | "Conheço um caso..." | Alcança somente o que ocorreu com a própria pessoa |
+| **Autoridade** | "Um especialista disse..." | Depende de quem fala, sem apresentar a evidência |
+| **Repetição** | "Todo mundo sabe..." | A repetição faz a afirmação parecer verdadeira |
 
 <details>
-<summary>O que as três têm em comum</summary>
+<summary>O que as três origens têm em comum</summary>
 
-Ninguém precisou **definir** o que é fechar, ser feliz ou vender mais. E ninguém juntou os casos que contrariam a frase. Juntas, elas formam o **senso comum**: útil no dia a dia, arriscado para decidir por uma empresa inteira.
+Nenhuma delas define o que significa fechar, estar satisfeito ou vender mais, nem reúne os casos que contrariam a afirmação. Esse conjunto de crenças é o **senso comum**. Ele orienta a vida cotidiana, mas oferece pouca segurança para decisões que envolvem uma empresa inteira.
 
 </details>
 
-## O que os dados dizem da primeira frase
+## Sobrevivência das empresas nascidas em 2017
 
-O IBGE acompanhou **261.302 empresas** com empregados, nascidas no Brasil em 2017.
+O IBGE acompanhou 261.302 empresas com empregados, nascidas no Brasil em 2017.
 
 {{< include _pesquisa-fig-sobrevive.qmd >}}
 
@@ -69,44 +69,44 @@ Empresas ainda ativas, em porcentagem das nascidas em 2017. Fonte: IBGE, Demogra
 :::
 
 ::: {.destaque}
-No primeiro ano fechou **cerca de uma em cada quatro**. A maioria só tinha fechado no **terceiro** ano. A frase está errada como foi dita.
+No primeiro ano, fechou cerca de uma em cada quatro empresas. A proporção de fechamentos só passou da metade no terceiro ano. Os dados do IBGE não confirmam a primeira afirmação.
 :::
 
-## Por que o senso comum errou
+## Três razões para o erro do senso comum
 
 ::: {.fluxo}
 ::: {}
 ![](../midia/icones/pessoa.png){alt=""}
 
-**Poucos casos viram regra**
+**Generalização de poucos casos**
 
-"As lojas da minha rua fecharam"
+As lojas fechadas em uma rua são tomadas como regra para o país
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/bolha.png){alt=""}
 
-**Lembramos o que confirma**
+**Lembrança seletiva**
 
-A loja que segue aberta não vira conversa
+A loja que continua aberta chama menos atenção do que a que fechou
 :::
 ::: {.c-risco}
 ![](../midia/icones/lupa.png){alt=""}
 
-**Falta definição**
+**Falta de definição**
 
-Mudar de dono é fechar? E mudar de endereço?
+Não se esclarece se mudar de dono ou de endereço conta como fechamento
 :::
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** estoque, contratação e investimento decididos "pela experiência" repetem os três erros.
+**Na gestão:** decisões de estoque, contratação e investimento baseadas apenas na experiência estão sujeitas aos mesmos três erros.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Gil (2019).
 :::
 
-## O que torna um conhecimento científico
+## Características do conhecimento científico
 
 ::: {.destaque}
 **Conhecimento científico** é o que resulta de procedimentos sistemáticos e explícitos, que outra pessoa pode verificar e que podem ser corrigidos (adaptado de GIL, 2019).
@@ -116,23 +116,23 @@ Fonte: adaptado de Gil (2019).
 ::: {}
 ![](../midia/icones/folha.png){alt=""}
 
-**Define**
+**Definição dos termos**
 
-"Fechar" é deixar de ter registro ativo e empregados
+"Fechar" significa deixar de ter registro ativo e empregados
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/engrenagem.png){alt=""}
 
-**Coleta por um plano**
+**Coleta planejada**
 
-Todas as empresas nascidas em 2017, e não as da minha rua
+Foram acompanhadas todas as empresas com empregados nascidas em 2017
 :::
 ::: {.c-ok}
 ![](../midia/icones/escudo.png){alt=""}
 
-**Deixa conferir**
+**Possibilidade de verificação**
 
-A tabela é pública: qualquer pessoa refaz a conta
+A tabela é pública, e qualquer pessoa pode refazer o cálculo
 :::
 :::
 
@@ -140,148 +140,148 @@ A tabela é pública: qualquer pessoa refaz a conta
 Fonte: Elaboração própria, a partir de Gil (2019) e IBGE (2021).
 :::
 
-## A pesquisa quantitativa
+## Definição de pesquisa quantitativa
 
 ::: {.destaque}
-**Pesquisa quantitativa** transforma conceitos em características que se podem medir ou contar, coleta dados do mesmo jeito para todos os casos e os analisa com estatística (adaptado de HAIR JR. *et al.*, 2005).
+**Pesquisa quantitativa** é a que transforma conceitos em características mensuráveis ou contáveis, coleta os dados da mesma forma em todos os casos e os analisa com técnicas estatísticas (adaptado de HAIR JR. *et al.*, 2005).
 :::
 
-| O que ela faz | Exemplo numa rede de lojas |
+| Característica | Exemplo em uma rede de lojas |
 |---|---|
-| **Mede** | "Satisfação" vira uma nota de 1 a 5 |
-| **Padroniza** | Todos os clientes recebem a mesma pergunta |
-| **Generaliza** | Uma parte dos clientes, bem escolhida, informa sobre todos |
-| **Usa a estatística** | O resultado é um número, com o seu significado e o seu limite |
+| **Mensuração** | A satisfação é registrada em uma nota de 1 a 5 |
+| **Padronização** | Todos os clientes respondem à mesma pergunta |
+| **Generalização** | Uma parte dos clientes, bem selecionada, informa sobre o conjunto |
+| **Análise estatística** | O resultado é um número acompanhado do seu significado e do seu limite |
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Hair Jr. *et al.* (2005).
 :::
 
-## O que ela não faz
+## Abordagem quantitativa e abordagem qualitativa
 
 ::: {.versus}
 ::: {}
-**A quantitativa responde**
+**Perguntas da abordagem quantitativa**
 
-Quantos? Com que frequência? É diferente entre os grupos? Anda junto com o quê?
+Quantos são? Com que frequência ocorre? Há diferença entre os grupos? Que características variam juntas?
 
 "Que parcela dos funcionários pretende sair?"
 :::
 ::: {.lado-violeta}
-**A qualitativa responde**
+**Perguntas da abordagem qualitativa**
 
-Como? Por quê? O que isso significa para as pessoas?
+Como ocorre? Por que ocorre? Que significado tem para as pessoas?
 
 "Como os gerentes viveram a fusão das empresas?"
 :::
 :::
 
 ::: {.destaque}
-As duas se completam. Uma entrevista sugere motivos; um questionário mostra quantas pessoas têm cada motivo. **Quem escolhe é a pergunta**, e não o gosto de quem pesquisa.
+As duas abordagens são complementares. Uma entrevista identifica motivos, e um questionário mostra quantas pessoas têm cada motivo. A escolha depende da pergunta de pesquisa.
 :::
 
 ::: {.destaque .atencao}
-**O limite:** um número nunca é melhor que o dado de onde saiu, e não se explica sozinho.
+**Limite da abordagem quantitativa:** a qualidade do resultado depende da qualidade do dado, e todo número precisa de interpretação.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Cooper e Schindler (2016).
 :::
 
-## Quantitativa ou qualitativa?  {.pergunta background-color="#101a33"}
+## Classifique: quantitativa ou qualitativa?  {.pergunta background-color="#101a33"}
 
 1. A satisfação dos clientes é diferente entre as filiais?
 2. Como os feirantes percebem a concorrência dos aplicativos?
-3. Quantas empresas do Maranhão seguem abertas depois de cinco anos?
+3. Quantas empresas do Maranhão continuam abertas depois de cinco anos?
 4. Por que os clientes abandonam o carrinho de compras?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Quantitativa**: compara grupos com a mesma medida.
-2. **Qualitativa**: quer entender uma percepção.
-3. **Quantitativa**: pede uma contagem.
-4. **Depende.** Para descobrir motivos desconhecidos, qualitativa. Para medir a frequência de motivos já conhecidos, quantitativa.
+1. **Quantitativa.** A pergunta compara grupos com a mesma medida.
+2. **Qualitativa.** A pergunta busca compreender uma percepção.
+3. **Quantitativa.** A pergunta pede uma contagem.
+4. **Depende do objetivo.** A abordagem qualitativa serve para descobrir motivos desconhecidos, e a quantitativa, para medir a frequência de motivos já conhecidos.
 
 </details>
 
-## O caminho deste livro
+## Organização do livro
 
 ::: {.fluxo}
 ::: {}
 ![](../midia/icones/grafico.png){alt=""}
 
-**1. Descrever**
+**1. Descrição**
 
-O que os casos que eu tenho mostram?
+O que mostram os casos disponíveis?
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/lupa.png){alt=""}
 
 **2. Da parte ao todo**
 
-O que uma parte diz sobre todos?
+O que uma parte dos casos informa sobre o conjunto?
 :::
 ::: {.c-ok}
 ![](../midia/icones/balanca.png){alt=""}
 
-**3. Comparar e relacionar**
+**3. Comparação e relação**
 
-A diferença é real ou é acaso?
+A diferença observada pode ser atribuída ao acaso?
 :::
 :::
 
-**No caminho, um projeto seu:** uma pergunta de gestão, respondida com dados públicos. Cada capítulo acrescenta uma peça.
+Ao longo dos capítulos, você desenvolve um projeto próprio, com uma pergunta de gestão respondida por dados públicos. Cada capítulo acrescenta uma etapa.
 
 ::: {.destaque}
-**Você não vai escrever código nem fazer conta à mão.** O computador calcula. A você cabe escolher a conta certa, ler o resultado e decidir.
+O curso não exige programação nem cálculo manual, porque o computador executa as contas. O seu trabalho é escolher o cálculo adequado, interpretar o resultado e tomar a decisão.
 :::
 
-## Usar inteligência artificial sem perder o trabalho
+## Uso da inteligência artificial nas atividades
 
-| Quem | Faz o quê |
+| Responsável | Função |
 |---|---|
-| **A IA** | Explica um termo, sugere um caminho, revisa o texto |
-| **O notebook** | Calcula |
-| **Você** | Confere, decide e escreve |
+| **Assistente de IA** | Explica termos, sugere caminhos e revisa o texto |
+| **Notebook** | Executa os cálculos |
+| **Estudante** | Confere os resultados, decide e escreve |
 
 ::: {.destaque .atencao}
-**O risco:** um assistente pode inventar um número com a mesma segurança com que acerta. Nenhum número entra no relatório sem sair de uma célula executada e conferida.
+**Risco:** um assistente pode apresentar um número inventado com a mesma segurança de um número correto. Por isso, o relatório só recebe números produzidos por uma célula executada e conferida.
 :::
 
 ::: {.destaque .decisao}
-**O registro:** em cada atividade, anote o que você pediu e como conferiu. O registro não tira pontos; a omissão, sim.
+**Registro de uso:** em cada atividade, anote o que você pediu ao assistente e como conferiu a resposta. O uso declarado não reduz a nota. A omissão reduz.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. "Meu tio abriu uma loja e quebrou em seis meses; abrir empresa é furada." Que erro há aqui?
+1. "Meu tio abriu uma loja e quebrou em seis meses. Abrir empresa não compensa." Que erro há nessa conclusão?
 2. O que diferencia a ciência do senso comum: o assunto ou o procedimento?
-3. "Quantos clientes voltaram a comprar?" pede qual tipo de pesquisa?
+3. "Quantos clientes voltaram a comprar?" Que abordagem essa pergunta pede?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Um caso virou regra.** Além disso, faltam os casos que contrariam a frase.
+1. **Generalização de um único caso.** Também faltam os casos que contrariam a conclusão.
 2. **O procedimento.** Qualquer assunto pode ser estudado cientificamente.
 3. **Quantitativa.** A resposta é uma contagem.
 
 </details>
 
-**A seguir:** contar é fácil. Difícil é responder à pergunta que vem depois de toda porcentagem: [de quê?](porcentagem.qmd)
+**Próximo capítulo:** o cálculo de porcentagens e a escolha do [grupo de comparação](porcentagem.qmd).
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| Senso comum | O que sabemos por experiência, autoridade ou repetição |
-| Conhecimento científico | O que resulta de um procedimento explícito e pode ser conferido |
-| **Pesquisa quantitativa** | A que mede ou conta, do mesmo jeito para todos os casos, e analisa com estatística |
-| Pesquisa qualitativa | A que busca compreender significados e processos |
+| Senso comum | Conjunto de crenças formado por experiência, autoridade ou repetição |
+| Conhecimento científico | Conhecimento que resulta de procedimento explícito e pode ser verificado |
+| **Pesquisa quantitativa** | Pesquisa que mede ou conta da mesma forma em todos os casos e analisa os dados com técnicas estatísticas |
+| Pesquisa qualitativa | Pesquisa que busca compreender significados e processos |
 
 ## Referências
 

@@ -2,10 +2,10 @@
 <div class="sim" id="valp-sim" data-prevent-swipe>
   <div class="sim-modos">
     <label>Diferença observada: <input type="range" id="valp-d" min="0" max="6" step="1" value="2"> <b id="valp-dv"></b></label>
-    <label>Linha de corte: <select id="valp-a"><option value="10">10%</option><option value="5" selected>5%</option><option value="1">1%</option></select></label>
+    <label>Nível de significância: <select id="valp-a"><option value="10">10%</option><option value="5" selected>5%</option><option value="1">1%</option></select></label>
   </div>
-  <div class="rolo"><svg id="valp-svg" viewBox="0 0 1100 250" role="img" aria-label="Diferenças que o acaso faz, com as tão grandes quanto a observada em vermelho"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-risco">sorteios tão extremos<b id="valp-c"></b></div><div class="n-risco">valor-p<b id="valp-p"></b></div><div class="n-pessoa">decisão<b id="valp-h"></b></div></div>
+  <div class="rolo"><svg id="valp-svg" viewBox="0 0 1100 250" role="img" aria-label="Diferenças produzidas pelo acaso, com destaque em vermelho para as de tamanho igual ou maior que a observada"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-risco">divisões com essa diferença ou mais<b id="valp-c"></b></div><div class="n-risco">valor-p<b id="valp-p"></b></div><div class="n-pessoa">decisão<b id="valp-h"></b></div></div>
 </div>
 <p class="fonte">Os 924 modos de dividir as 12 lojas em dois grupos de 6. Dados fictícios. Elaboração própria.</p>
 <script>
@@ -29,7 +29,7 @@
     [...new Set([-d, d])].forEach(v => cria(svg, "line", { x1: X(v), x2: X(v), y1: 10, y2: CHAO, stroke: "var(--pessoa)", "stroke-width": 4, "stroke-dasharray": "9 6" }));
     const p = extremos / 924 * 100;
     $("#valp-dv").textContent = br(d) + (d === 1 ? " venda" : " vendas"); $("#valp-c").textContent = br(extremos) + " de 924";
-    $("#valp-p").textContent = p === 0 ? "menos de 0,1%" : br(p, 1) + "%"; $("#valp-h").textContent = p < a ? "rejeite H0" : "não rejeite";
+    $("#valp-p").textContent = p === 0 ? "menos de 0,1%" : br(p, 1) + "%"; $("#valp-h").textContent = p < a ? "rejeita-se H0" : "não se rejeita H0";
   }
   raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
   desenhar();

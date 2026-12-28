@@ -1,6 +1,6 @@
 ---
-title: "O centro: que número representa o grupo?"
-subtitle: "Média ou mediana?"
+title: "Medidas de tendência central"
+subtitle: "Média, mediana e média ponderada"
 title-slide-attributes:
   data-background-image: ../midia/capas/centro.jpg
   data-background-size: cover
@@ -12,32 +12,32 @@ ideias:
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/centro.jpg){.capa fig-alt="Uma gangorra em equilíbrio, com um peso distante numa das pontas."}
+![](../midia/capas/centro.jpg){.capa fig-alt="Uma gangorra em equilíbrio, com um peso distante em uma das extremidades."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/centro.html){.botao}
 [Atividade prática](atividade-03.qmd){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa a **tabela de frequência** e os **tipos de variável**. Responda sem consultar.
+Este capítulo usa a tabela de frequência e os tipos de variável. Responda sem consultar.
 
-1. Dá para somar os salários de uma equipe? E os cargos?
-2. Na rede de 12 lojas, qual porte aparece mais: 2 pequenas, 8 de porte médio ou 2 grandes?
-3. Ponha em ordem: 8, 3, 5. Qual fica no meio?
+1. É possível somar os salários de uma equipe? E os cargos?
+2. Na rede de 12 lojas, há 2 pequenas, 8 de porte médio e 2 grandes. Qual porte aparece mais?
+3. Coloque em ordem os valores 8, 3 e 5. Qual deles fica no meio?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Os salários, sim. Os cargos, não**: são nomes.
-2. **O porte médio**, com 8 lojas. A categoria mais frequente se chama **moda**, e já estava na sua tabela.
-3. **3, 5, 8.** O do meio é o 5.
+1. **Os salários podem ser somados.** Os cargos são nomes, e a soma não se aplica a eles.
+2. **O porte médio**, com 8 lojas. A categoria mais frequente é chamada de **moda** e pode ser lida na tabela de frequência.
+3. A ordem é 3, 5 e 8. O valor do meio é **5**.
 
 </details>
 
-## "Aqui se ganha 5 mil, em média" {#centro-caso}
+## O salário médio em um anúncio de vaga {#centro-caso}
 
-Um escritório anuncia uma vaga: "salário médio da equipe: **R\$ 5 mil**". Estes são os nove salários, em mil reais:
+Um escritório anuncia uma vaga com a frase "salário médio da equipe: R\$ 5 mil". Os nove salários, em mil reais, são estes:
 
 {{< include _centro-fig-salarios.qmd >}}
 
@@ -46,7 +46,7 @@ Fonte: salários fictícios. Elaboração própria.
 :::
 
 ::: {.destaque .decisao}
-A conta do anúncio está certa. **Você aceitaria a vaga esperando ganhar R\$ 5 mil?**
+O cálculo do anúncio está correto. O valor de R\$ 5 mil é uma boa previsão do salário de quem for contratado?
 :::
 
 ## Quantos ganham R\$ 5 mil ou mais?  {.pergunta background-color="#101a33"}
@@ -55,7 +55,7 @@ A conta do anúncio está certa. **Você aceitaria a vaga esperando ganhar R\$ 5
 ::: {}
 ![](../midia/icones/pessoa.png){alt=""}
 
-**Metade**
+**Cerca de metade**
 
 Quatro ou cinco pessoas
 :::
@@ -64,53 +64,53 @@ Quatro ou cinco pessoas
 
 **Quase todos**
 
-É o que se ganha ali
+Oito pessoas
 :::
 ::: {.c-ok}
 ![](../midia/icones/moedas.png){alt=""}
 
 **Uma pessoa**
 
-E é quem manda
+O diretor
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**Uma pessoa.** Só o diretor, com R\$ 25 mil. O segundo maior salário é R\$ 3,4 mil. O anúncio não mentiu na conta; escolheu o número errado para representar a equipe.
+**Uma pessoa.** Somente o diretor, com R\$ 25 mil. O segundo maior salário é de R\$ 3,4 mil. O cálculo está correto, mas a medida escolhida não representa a equipe.
 
 </details>
 
-## Veja a gangorra procurar o equilíbrio  {.palco background-color="#101a33"}
+## Animação: a média como ponto de equilíbrio  {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/gangorra-da-media.mp4" poster="../midia/gangorra-da-media.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Oito pesos iguais se equilibram no ponto 2,5. Chega um nono peso, em 25. A gangorra cai para o lado dele, e o apoio precisa ir até 5 para equilibrar de novo."></video>
 ```
 
-Cada peso é um salário, no lugar do seu valor. A **média** é o ponto de apoio que equilibra a gangorra. Um peso distante puxa o apoio para longe do grupo.
+Cada peso representa um salário e ocupa a posição do seu valor na régua. A média é o ponto de apoio que equilibra a gangorra. Um peso distante desloca o apoio na sua direção.
 
 ::: {.fonte}
-Pesos iguais; a régua está em mil reais. Fonte: salários fictícios. Elaboração própria.
+Pesos iguais, com a régua em mil reais. Fonte: salários fictícios. Elaboração própria.
 :::
 
-## Experimente: puxe o maior salário
+## Simulador: efeito de um valor extremo
 
-Arraste o ponto do diretor. **Qual dos dois números anda, e qual fica parado?**
+Arraste o ponto do diretor e compare o que acontece com a média e com a mediana.
 
 {{< include _centro-puxar.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-A **média** acompanha o diretor. A **mediana** não sai do 2,5, porque o meio da fila continua sendo a mesma pessoa. Ela só mudaria se o diretor passasse para a outra metade da fila.
+A média acompanha o salário do diretor. A mediana permanece em 2,5, porque a pessoa que ocupa o meio da ordem continua a mesma. Ela só mudaria se o diretor passasse para a outra metade da ordem.
 
 </details>
 
-## A mediana: o meio da fila
+## Definição de mediana
 
 ::: {.destaque}
-**Mediana** é o valor que fica no meio quando os casos estão em ordem: metade está abaixo ou igual e metade, acima ou igual (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Mediana** é o valor que ocupa a posição central quando os casos estão em ordem. Metade dos casos fica abaixo dela ou é igual a ela, e metade fica acima ou é igual (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
 | Posição | 1ª | 2ª | 3ª | 4ª | **5ª** | 6ª | 7ª | 8ª | 9ª |
@@ -121,76 +121,76 @@ A **média** acompanha o diretor. A **mediana** não sai do 2,5, porque o meio d
 ::: {}
 **Número ímpar de casos**
 
-Pegue o do meio. Com 9 pessoas, é a 5ª.
+A mediana é o valor do meio. Com 9 pessoas, é o da 5ª posição.
 :::
 ::: {.lado-violeta}
 **Número par de casos**
 
-Fique no ponto entre os dois do meio. Entre 90 e 110, é 100.
+A mediana é o ponto médio entre os dois valores centrais. Entre 90 e 110, é 100.
 :::
 :::
 
 ::: {.destaque}
-Basta que haja **ordem**. Por isso a mediana também serve para variável ordinal.
+O cálculo da mediana exige apenas ordem entre os valores, o que permite usá-la também em variáveis ordinais.
 :::
 
 ::: {.fonte}
 Fonte: salários fictícios. Elaboração própria.
 :::
 
-## A média: divide tudo por igual
+## Definição de média
 
 ::: {.destaque}
-**Média** é a soma dos valores dividida pelo número de casos: quanto cada um teria se o total fosse repartido por igual (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Média** é a soma dos valores dividida pelo número de casos. Ela informa quanto cada caso teria se o total fosse dividido igualmente (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
 | Passo | No escritório | Na fórmula |
 |---|---|---|
-| 1. Some todos os valores | 45,0 | $\sum x_i$ |
-| 2. Divida pelo número de casos | 45,0 ÷ 9 = **5,0** | $\div\, n$ |
+| 1. Somar todos os valores | 45,0 | $\sum x_i$ |
+| 2. Dividir pelo número de casos | 45,0 ÷ 9 = **5,0** | $\div\, n$ |
 
 $$\bar{x} = \frac{\sum x_i}{n}$$
 
-$x_i$ é cada valor, $\sum$ manda somar, $n$ é o número de casos e $\bar{x}$ (xis barra) é a média.
+$x_i$ é cada valor, $\sum$ indica a soma, $n$ é o número de casos e $\bar{x}$ (xis barra) é a média.
 
 ::: {.destaque}
-Como a média usa a soma, ela só vale para variável **quantitativa**.
+O cálculo da média usa a soma dos valores e, por isso, só se aplica a variáveis quantitativas.
 :::
 
 ::: {.fonte}
 Fonte: salários fictícios. Elaboração própria.
 :::
 
-## Qual das duas representa o grupo?
+## Critérios de escolha entre média e mediana
 
 ::: {.versus}
 ::: {}
 **Média**
 
-Quando os casos se agrupam em volta do centro, ou quando o **total** importa.
+Indicada quando os casos se concentram em torno do centro ou quando o total interessa à decisão.
 
-"Quanto a folha custa por pessoa?" R\$ 5 mil.
+O custo médio da folha por pessoa é de R\$ 5 mil.
 :::
 ::: {.lado-violeta}
 **Mediana**
 
-Quando poucos valores muito altos ou muito baixos puxam a média.
+Indicada quando poucos valores muito altos ou muito baixos deslocam a média.
 
-"Quanto ganha quem está no meio?" R\$ 2,5 mil.
+O salário da pessoa na posição central é de R\$ 2,5 mil.
 :::
 :::
 
 ::: {.destaque .decisao}
-**O sinal de alerta:** calcule as duas. Se ficarem perto, tanto faz. Se ficarem longe, há valores extremos: mostre as duas e explique.
+**Procedimento:** calcule as duas medidas. Se os valores forem próximos, qualquer uma representa o grupo. Se forem distantes, há valores extremos, e o relatório deve apresentar as duas medidas com a explicação da diferença.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## No mundo real: a receita das empresas abertas
+## Aplicação com dados reais: receita das companhias abertas
 
-São **449** companhias que publicam o balanço na CVM. Receita de 2024, em bilhões de reais:
+A base reúne 449 companhias que publicaram o balanço na CVM. A receita de 2024 está em bilhões de reais.
 
 ::: {.numeros}
 ::: {.c-ok}
@@ -212,23 +212,23 @@ bilhões
 
 [17%]{.numerao}
 
-das companhias: 77 de 449
+das companhias, ou 77 de 449
 :::
 :::
 
 ::: {.destaque}
-A Petrobras, sozinha, teve R\$ 491 bilhões. Poucas gigantes puxam a média para um valor que **83% das companhias não alcançam**.
+A Petrobras teve receita de R\$ 491 bilhões. Poucas companhias muito grandes elevam a média para um valor que 83% das companhias não alcançam.
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** para saber se a sua empresa é grande entre as listadas, compare com a mediana. Ficar "abaixo da média" é o comum.
+**Na gestão:** para avaliar o tamanho de uma empresa em relação às listadas, a mediana é a referência adequada, porque a maioria das companhias fica abaixo da média.
 :::
 
 ::: {.fonte}
 Fonte: CVM (2025). Elaboração própria.
 :::
 
-## Os casos pesam todos igual?  {.pergunta background-color="#101a33"}
+## Preço médio com quantidades diferentes  {.pergunta background-color="#101a33"}
 
 Uma frota abasteceu **900 litros** a R\$ 5,80 e **100 litros** a R\$ 6,80. Qual foi o preço médio do litro?
 
@@ -236,122 +236,122 @@ Uma frota abasteceu **900 litros** a R\$ 5,80 e **100 litros** a R\$ 6,80. Qual 
 ::: {}
 **R\$ 6,30**
 
-O meio entre os dois preços
+Ponto médio entre os dois preços
 :::
 ::: {.c-ok}
 **R\$ 5,90**
 
-Mais perto do preço de 900 litros
+Valor mais próximo do preço de 900 litros
 :::
 ::: {}
 **R\$ 6,80**
 
-O mais recente
+Preço do segundo abastecimento
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**R\$ 5,90.** Quase todo o combustível custou R\$ 5,80. O valor de 6,30 trataria os dois abastecimentos como se tivessem o mesmo tamanho.
+**R\$ 5,90.** A maior parte do combustível custou R\$ 5,80. O valor de R\$ 6,30 atribuiria a mesma importância aos dois abastecimentos, que têm quantidades diferentes.
 
 </details>
 
-## Média ponderada: cada valor com o seu peso
+## Definição de média ponderada
 
 ::: {.destaque}
-**Média ponderada** é a média em que cada valor conta conforme o seu peso, como a quantidade comprada (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Média ponderada** é a média em que cada valor participa do cálculo conforme o seu peso, como a quantidade comprada (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
-| Preço | Litros (o peso) | Gasto |
+| Preço | Litros (peso) | Gasto |
 |---|---|---|
 | R\$ 5,80 | 900 | R\$ 5.220 |
 | R\$ 6,80 | 100 | R\$ 680 |
 | **Total** | **1.000** | **R\$ 5.900** |
 
-Divida o gasto total pelo total de litros: 5.900 ÷ 1.000 = **R\$ 5,90**.
+A média ponderada é o gasto total dividido pelo total de litros: 5.900 ÷ 1.000 = **R\$ 5,90**.
 
 $$\bar{x}_p = \frac{\sum p_i\, x_i}{\sum p_i}$$
 
-$x_i$ é cada preço e $p_i$ é o seu peso: aqui, os litros.
+$x_i$ é cada preço e $p_i$ é o seu peso, que neste exemplo corresponde aos litros.
 
 ::: {.fonte}
 Fonte: valores fictícios. Elaboração própria.
 :::
 
-## A frase que vai para o relatório
+## Redação do resultado no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Esconde o grupo**
+**Somente a média**
 
 "As companhias abertas faturam, em média, R\$ 12,3 bilhões."
 :::
 ::: {.lado-ok}
-**Mostra os dois centros**
+**Média e mediana**
 
-"Em 2024, metade das 449 companhias abertas teve receita de até R\$ 2,1 bilhões. A média foi de R\$ 12,3 bilhões, puxada por poucas empresas muito grandes (CVM, 2025)."
+"Em 2024, metade das 449 companhias abertas teve receita de até R\$ 2,1 bilhões. A média foi de R\$ 12,3 bilhões, elevada por poucas empresas muito grandes (CVM, 2025)."
 :::
 :::
 
 ::: {.destaque .atencao}
-**O que a frase não diz:** que as grandes são mais lucrativas ou mais bem administradas. Receita mede tamanho.
+**O que a frase não permite concluir:** que as companhias maiores são mais lucrativas ou mais bem administradas. A receita mede apenas o tamanho.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da CVM (2025).
 :::
 
-## Atenção: três médias que enganam
+## Atenção: três usos inadequados da média
 
-| Erro | Por que acontece | O conserto |
+| Erro | Mecanismo | Correção |
 |---|---|---|
-| **Média de código** | A planilha soma qualquer algarismo | Olhe o tipo da variável antes |
-| **Média de médias** | A loja de 10 clientes pesa igual à de 1.000 | Pondere pelo número de clientes |
-| **Média com casos misturados** | Diretor e atendentes no mesmo cálculo | Separe os grupos, ou use a mediana |
+| **Média de código** | A planilha soma qualquer algarismo | Verificar antes o tipo da variável |
+| **Média de médias** | A loja de 10 clientes recebe o mesmo peso da loja de 1.000 | Ponderar pelo número de clientes |
+| **Média de grupos misturados** | Diretor e atendentes entram no mesmo cálculo | Separar os grupos ou usar a mediana |
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Prazos de entrega, em dias: 2, 2, 3, 3, 30. Qual número você daria a um cliente que pergunta "quanto demora"?
-2. Um concorrente compra uma mansão no bairro. O preço médio das casas sobe. O mediano também?
-3. A filial A tem nota 9, com 10 avaliações. A B tem nota 7, com 990. A nota da empresa é 8?
+1. Os prazos de entrega, em dias, foram 2, 2, 3, 3 e 30. Que medida você informaria a um cliente que pergunta quanto demora a entrega?
+2. Uma mansão é vendida em um bairro, e o preço médio das casas sobe. O preço mediano também sobe?
+3. A filial A tem nota 9, com 10 avaliações. A filial B tem nota 7, com 990. A nota da empresa é 8?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **A mediana, 3 dias.** A média é 8 e não descreve entrega nenhuma. Avise também que há atraso raro e longo.
-2. **Quase não muda.** O meio da fila anda, no máximo, uma posição.
-3. **Não.** É perto de 7: a B tem 99% das avaliações. A média ponderada dá **7,02**.
+1. **A mediana, de 3 dias.** A média é de 8 dias e não corresponde a nenhuma das entregas. Informe também que houve um atraso de 30 dias.
+2. **Quase não se altera.** A posição central se desloca, no máximo, um lugar.
+3. **Não.** A filial B tem 99% das avaliações, e a média ponderada é **7,02**.
 
 </details>
 
-Errou alguma? Volte ao [experimento](#experimente-puxe-o-maior-salário) antes de seguir.
+Em caso de erro, retome o [simulador](#simulador-efeito-de-um-valor-extremo) antes de continuar.
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
-Na [atividade prática](atividade-03.qmd), você tira a maior empresa da conta e vê o que acontece com cada medida.
+Na [atividade prática](atividade-03.qmd), você retira a maior empresa do cálculo e compara o efeito em cada medida.
 
-**No seu projeto:** calcule a média e a mediana da sua variável principal e diga qual representa melhor o grupo.
+**Aplicação no projeto:** calcule a média e a mediana da sua variável principal e indique qual representa melhor o grupo.
 
 ::: {.destaque}
-**Critério:** a frase traz a medida, a unidade, o número de casos, a fonte e o motivo da escolha.
+**Critério:** a frase informa a medida, a unidade, o número de casos, a fonte e o motivo da escolha.
 :::
 
-**A seguir:** duas turmas podem ter a mesma média e realidades opostas. Mas, antes de medir mais, é preciso saber [de onde vem o dado](fontes.qmd).
+**Próximo capítulo:** as [fontes de dados](fontes.qmd) e a verificação da sua qualidade, etapa anterior a qualquer nova medida.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| Moda | A categoria ou o valor que mais aparece |
-| **Mediana** | O valor do meio, com os casos em ordem |
-| **Média** | A soma dividida pelo número de casos; o ponto de equilíbrio |
-| **Média ponderada** | A média em que cada valor conta conforme o seu peso |
-| Valor extremo | Um valor muito distante dos demais |
+| Moda | Categoria ou valor que aparece com maior frequência |
+| **Mediana** | Valor da posição central, com os casos em ordem |
+| **Média** | Soma dos valores dividida pelo número de casos |
+| **Média ponderada** | Média em que cada valor participa conforme o seu peso |
+| Valor extremo | Valor muito distante dos demais |
 
 ## Referências
 

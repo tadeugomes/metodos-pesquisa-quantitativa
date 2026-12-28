@@ -2,13 +2,13 @@
 <div class="sim" id="cent-sim" data-prevent-swipe>
   <div class="sim-modos">
     <button type="button" id="cent-volta">Voltar aos salários do exemplo</button>
-    <label>Contratar mais diretores iguais: <input type="range" id="cent-d" min="1" max="6" value="1" style="width:7em"> <b id="cent-dv"></b></label>
+    <label>Número de diretores: <input type="range" id="cent-d" min="1" max="6" value="1" style="width:7em"> <b id="cent-dv"></b></label>
   </div>
   <div class="rolo"><svg id="cent-svg" viewBox="0 0 1100 230" role="group" aria-label="Salários numa régua de 0 a 30 mil reais, com a média e a mediana"></svg></div>
   <div class="sim-nums" aria-live="polite">
     <div class="n-ok">média<b id="cent-media"></b></div>
     <div class="n-violeta">mediana<b id="cent-mediana"></b></div>
-    <div class="n-pessoa">ganham menos que a média<b id="cent-abaixo"></b></div>
+    <div class="n-pessoa">salários abaixo da média<b id="cent-abaixo"></b></div>
   </div>
 </div>
 <p class="fonte">Arraste o ponto âmbar, ou use as setas do teclado. Em mil reais. Fonte: salários fictícios. Elaboração própria.</p>

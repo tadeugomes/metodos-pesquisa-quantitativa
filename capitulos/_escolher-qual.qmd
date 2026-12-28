@@ -10,28 +10,28 @@
 <script>
 (function () {
   const raiz = document.getElementById("qual-sim"), $ = s => raiz.querySelector(s);
-  const OP = ["Qui-quadrado", "Teste t", "Teste t pareado", "ANOVA", "Correlação e reta"];
+  const OP = ["Qui-quadrado", "Teste t", "Teste t pareado", "ANOVA", "Correlação e regressão"];
   const Q = [
-    ["O tempo de entrega difere entre duas transportadoras?", 1, "Tempo é quantidade; são dois grupos diferentes."],
-    ["A forma de pagamento preferida muda entre três lojas?", 0, "Pagamento é categoria. O qui-quadrado aceita três lojas ou mais."],
-    ["O ticket médio difere entre as cinco filiais?", 3, "Quantidade, com mais de dois grupos."],
-    ["Os mesmos 30 vendedores vendem mais depois do curso do que antes?", 2, "Cada vendedor é comparado consigo mesmo."],
-    ["Quanto mais tempo de casa, maior o salário?", 4, "Duas quantidades, medidas na mesma pessoa."],
-    ["Homens e mulheres pedem demissão na mesma proporção?", 0, "Pedir ou não demissão é categoria. Compare as duas porcentagens."],
-    ["O mesmo produto custa mais no aplicativo que na loja, em 40 mercados?", 2, "O par é o mercado: dois preços no mesmo lugar."],
-    ["O consumo de energia acompanha a produção da fábrica?", 4, "Duas quantidades."]
+    ["O tempo de entrega difere entre duas transportadoras?", 1, "O tempo é uma quantidade, e os dois grupos são formados por casos diferentes."],
+    ["A forma de pagamento preferida muda entre três lojas?", 0, "A forma de pagamento é uma categoria. O qui-quadrado se aplica a três lojas ou mais."],
+    ["O ticket médio difere entre as cinco filiais?", 3, "O ticket médio é uma quantidade, e há mais de dois grupos."],
+    ["Os mesmos 30 vendedores vendem mais depois do curso do que antes?", 2, "Cada vendedor é medido duas vezes, antes e depois do curso."],
+    ["O salário aumenta com o tempo de casa?", 4, "São duas quantidades, medidas na mesma pessoa."],
+    ["Homens e mulheres pedem demissão na mesma proporção?", 0, "Pedir ou não demissão é uma categoria. A comparação é entre duas porcentagens."],
+    ["O mesmo produto custa mais no aplicativo que na loja, em 40 mercados?", 2, "Cada mercado tem dois preços, que formam um par."],
+    ["O consumo de energia acompanha a produção da fábrica?", 4, "O consumo e a produção são duas quantidades."]
   ];
   let i, certas, tentou;
   const botoes = OP.map((o, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.addEventListener("click", () => escolher(k)); $("#qual-op").append(b); return b; });
-  const placar = () => { $("#qual-placar").textContent = certas + " certas de primeira"; };
+  const placar = () => { $("#qual-placar").textContent = certas + " acertos na primeira tentativa"; };
   function mostrar() {
-    tentou = false; $("#qual-n").textContent = "Pergunta " + (i + 1) + " de " + Q.length; $("#qual-t").textContent = Q[i][0]; $("#qual-fala").textContent = "O que se mede é quantidade ou categoria? Comparado com o quê?"; placar();
+    tentou = false; $("#qual-n").textContent = "Pergunta " + (i + 1) + " de " + Q.length; $("#qual-t").textContent = Q[i][0]; $("#qual-fala").textContent = "Identifique se a variável medida é quantidade ou categoria e qual é a comparação."; placar();
     botoes.forEach(b => b.classList.remove("ativo")); $("#qual-prox").disabled = i === Q.length - 1;
   }
   function escolher(k) {
     const ok = k === Q[i][1]; if (ok && !tentou) certas++; tentou = true; placar();
     botoes.forEach((b, j) => b.classList.toggle("ativo", j === k));
-    $("#qual-fala").innerHTML = ok ? "<strong class='ok'>Isso.</strong> " + Q[i][2] : "<strong class='risco'>Ainda não.</strong> Diga em voz alta o que se mede em cada caso e quantos grupos há.";
+    $("#qual-fala").innerHTML = ok ? "<strong class='ok'>Resposta correta.</strong> " + Q[i][2] : "<strong class='risco'>Resposta incorreta.</strong> Verifique o que se mede em cada caso e quantos grupos há.";
   }
   $("#qual-prox").addEventListener("click", () => { if (i < Q.length - 1) { i++; mostrar(); } });
   $("#qual-volta").addEventListener("click", () => { i = 0; certas = 0; mostrar(); });

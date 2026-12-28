@@ -17,11 +17,11 @@
   const raiz = document.getElementById("defe-sim"), $ = s => raiz.querySelector(s);
   const L = [
     ["M01", "São Luís", "9", "92", ""],
-    ["M02", "São Luís", "11", "108000", "Unidade: as outras estão em mil reais, e esta, em reais. São 108 mil."],
-    ["M03", "Imperatriz", "", "95", "Vazio: conte e declare. Não preencha por conta própria."],
+    ["M02", "São Luís", "11", "108000", "Unidade: as outras linhas estão em mil reais, e esta, em reais. O valor correto é 108 mil."],
+    ["M03", "Imperatriz", "", "95", "Valor ausente: contar e declarar, sem preencher."],
     ["M04", "Bacabal", "8", "81", ""],
-    ["M04", "Bacabal", "8", "81", "Repetição: a mesma loja digitada duas vezes."],
-    ["M05", "Imperatriz", "24", "240", "Alta, mas coerente: três vezes mais funcionários e três vezes mais vendas. É uma loja grande.", true]
+    ["M04", "Bacabal", "8", "81", "Repetição: a mesma loja foi digitada duas vezes."],
+    ["M05", "Imperatriz", "24", "240", "Valor alto e coerente: a loja tem três vezes mais funcionários e três vezes mais vendas.", true]
   ];
   let marcadas;
   function montar() {
@@ -42,7 +42,7 @@
       tr.className = defeito ? (m ? "certa" : "falta") : (m ? "marcada" : "");
       tr.lastElementChild.textContent = defeito || m ? L[i][4] || "Sem defeito aparente." : "";
     });
-    $("#defe-fala").innerHTML = "<strong>" + achados + " de 3 defeitos.</strong> " + (amais ? "Investigar a mais custa pouco; apagar sem investigar custa caro." : achados === 3 ? "A média com os defeitos daria 18.098 mil. Sem eles, 123 mil." : "Os que faltam estão em coral.");
+    $("#defe-fala").innerHTML = "<strong>" + achados + " de 3 defeitos.</strong> " + (amais ? "Você marcou também uma linha sem defeito. A verificação é válida, desde que a linha não seja apagada." : achados === 3 ? "Com os defeitos, a média seria de 18.098 mil. Sem eles, é de 123 mil." : "Os defeitos restantes aparecem em coral.");
   });
   $("#defe-volta").addEventListener("click", montar);
   montar();

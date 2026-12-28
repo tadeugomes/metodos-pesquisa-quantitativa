@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 13: gasolina, etanol e Petrobras</title>
+  <title>Atividade 13: correlação e reta de regressão</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/relacao.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 13: gasolina, etanol e Petrobras</h1>
-  <p class="subtitle">Prática do capítulo Duas quantidades</p>
+  <h1 class="title">Atividade 13: correlação e reta de regressão</h1>
+  <p class="subtitle">Prática do capítulo Correlação e regressão linear simples</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,86 +219,90 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A reta e a previsão</td>
-<td>As 12 lojas, passo a passo</td>
+<td>Reta de regressão e previsão</td>
+<td>As 12 lojas, em etapas</td>
 </tr>
 <tr class="even">
-<td>Um caso puxa</td>
+<td>Efeito de um caso extremo</td>
 <td>Receita e lucro, com e sem a Petrobras</td>
 </tr>
 <tr class="odd">
-<td>R²</td>
-<td>Prever o preço do etanol pelo da gasolina</td>
+<td>Interpretação do R²</td>
+<td>Previsão do preço do etanol a partir do da gasolina</td>
 </tr>
 <tr class="even">
-<td>Sair da faixa</td>
-<td>O que a reta diz onde não há dados</td>
+<td>Previsão fora da faixa observada</td>
+<td>O resultado da reta em valores sem dados</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-a-previsão" class="slide level2">
-<h2>Teste 1: a previsão</h2>
+<section id="teste-1-previsão-com-a-reta" class="slide level2">
+<h2>Teste 1: previsão com a reta</h2>
 <p>A reta é: faturamento = 25 + 12,5 × anúncios.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> quanto fatura uma loja que anuncia R$ 6 mil?</p>
+<p><strong>Previsão:</strong> qual é o faturamento estimado de uma loja que gasta R$ 6 mil em anúncios?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>R$ 100 mil</strong>, a média da rede. Não é coincidência: 6 mil é a média dos anúncios, e a reta sempre passa pelo ponto das duas médias.</p>
+<p><strong>R$ 100 mil</strong>, valor igual à média da rede. O gasto de R$ 6 mil é a média dos anúncios, e a reta sempre passa pelo ponto das duas médias.</p>
 </details>
 </section>
-<section id="teste-2-tire-a-petrobras" class="slide level2">
-<h2>Teste 2: tire a Petrobras</h2>
-<p>Entre receita e lucro de 449 companhias, <em>r</em> = 0,69.</p>
+<section id="teste-2-correlação-sem-a-petrobras" class="slide level2">
+<h2>Teste 2: correlação sem a Petrobras</h2>
+<p>Entre a receita e o lucro das 449 companhias, <em>r</em> = 0,69.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> sem a Petrobras, <em>r</em> sobe ou cai?</p>
+<p><strong>Previsão:</strong> sem a Petrobras, <em>r</em> aumenta ou diminui?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>Cai para 0,57.</strong> Uma companhia em 449 carregava boa parte da relação. Mostre os dois números.</p>
+<p><strong>Diminui para 0,57.</strong> Uma única companhia, entre 449, respondia por boa parte da correlação. O relatório deve apresentar os dois valores.</p>
 </details>
 </section>
-<section id="teste-3-o-preço-do-etanol" class="slide level2">
-<h2>Teste 3: o preço do etanol</h2>
+<section id="teste-3-preço-do-etanol-a-partir-do-preço-da-gasolina" class="slide level2">
+<h2>Teste 3: preço do etanol a partir do preço da gasolina</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> num posto com gasolina a R$ 6,00, quanto custa o etanol?</p>
+<p><strong>Previsão:</strong> em um posto com gasolina a R$ 6,00, qual é o preço estimado do etanol?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>0,84 + 0,67 × 6 = <strong>R$ 4,85</strong>. Nos 148 postos, a reta erra em média <strong>12 centavos</strong>.</p>
+<p>0,84 + 0,67 × 6 = <strong>R$ 4,85</strong>. Nos 148 postos, o erro médio da reta é de <strong>12 centavos</strong>.</p>
 </details>
 </section>
-<section id="teste-4-fora-da-faixa" class="slide level2">
-<h2>Teste 4: fora da faixa</h2>
+<section id="teste-4-previsão-fora-da-faixa-observada" class="slide level2">
+<h2>Teste 4: previsão fora da faixa observada</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> o que a reta diz de uma loja que anuncia R$ 40 mil?</p>
+<p><strong>Previsão:</strong> que faturamento a reta estima para uma loja que gasta R$ 40 mil em anúncios?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>R$ 525 mil</strong>, mais de três vezes a maior loja da rede. A conta sai sem aviso nenhum. Quem precisa avisar é você.</p>
+<p><strong>R$ 525 mil</strong>, mais de três vezes o faturamento da maior loja da rede. O programa não emite aviso, e cabe ao pesquisador informar que não há dados nessa faixa.</p>
 </details>
 </section>
 <section id="entrega" class="slide level2">
@@ -306,7 +312,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A <strong>frase de resultado</strong> do teste 3, com inclinação, R² e casos.</li>
-<li>A <strong>decisão</strong>: o diretor quer dobrar os anúncios da maior loja, de 10 para 20 mil. O que você responde?</li>
+<li>A decisão de gestão: o diretor pretende dobrar os anúncios da maior loja, de 10 para 20 mil. Que resposta você daria?</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -542,20 +548,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

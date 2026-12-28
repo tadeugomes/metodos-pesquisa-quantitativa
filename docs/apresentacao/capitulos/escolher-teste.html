@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Mais testes: três grupos, pares e pontas longas</title>
+  <title>ANOVA, amostras pareadas e testes não paramétricos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/escolher-teste.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Mais testes: três grupos, pares e pontas longas</h1>
-  <p class="subtitle">E quando o teste t não serve?</p>
+  <h1 class="title">ANOVA, amostras pareadas e testes não paramétricos</h1>
+  <p class="subtitle">Situações em que o teste t para dois grupos não se aplica</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,94 +219,94 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="para-que-serve-este-aprofundamento" class="slide level2">
-<h2>Para que serve este aprofundamento</h2>
-<p>O <a href="../capitulos/categorias.html#que-teste-para-que-pergunta">mapa do capítulo 12</a> resolve a maioria dos projetos. Três situações pedem outro teste, e uma quarta é quase o teste t que você já conhece: <a href="#/um-grupo-contra-um-valor-de-referência">um grupo contra um número</a>.</p>
+<section id="objetivo-do-capítulo" class="slide level2">
+<h2>Objetivo do capítulo</h2>
+<p>O <a href="../capitulos/categorias.html#escolha-do-teste-conforme-a-pergunta">quadro do capítulo 12</a> atende à maioria dos projetos. Este capítulo trata de três situações que exigem outro teste e da comparação de <a href="#/teste-t-de-uma-amostra">um grupo com um valor de referência</a>.</p>
 <div class="cartoes">
 <div>
 <p><strong>Três grupos ou mais</strong></p>
-<p>O preço em dez cidades</p>
+<p>Preço em dez cidades</p>
 </div>
 <div>
-<p><strong>O mesmo caso, medido duas vezes</strong></p>
-<p>Antes e depois</p>
+<p><strong>Mesmo caso medido duas vezes</strong></p>
+<p>Medidas antes e depois</p>
 </div>
 <div>
-<p><strong>Ponta longa e poucos casos</strong></p>
-<p>A média não representa</p>
+<p><strong>Cauda longa e poucos casos</strong></p>
+<p>Média alterada por valores extremos</p>
 </div>
 </div>
 </section>
-<section id="por-que-não-fazer-vários-testes-t" class="slide level2">
-<h2>Por que não fazer vários testes t</h2>
-<p>Dez cidades formam <strong>45 pares</strong>. Testar todos a 5%:</p>
+<section id="definição-de-anova" class="slide level2">
+<h2>Definição de ANOVA</h2>
+<p>Dez cidades formam 45 pares. Com um teste t para cada par, a 5% de significância, o resultado esperado é:</p>
 <div class="numeros">
 <div class="c-risco">
-<p><strong>Falsos achados esperados</strong></p>
+<p><strong>Diferenças falsas esperadas</strong></p>
 <p><span class="numerao">2</span></p>
-<p>mesmo que nenhuma cidade seja diferente</p>
+<p>mesmo que todas as médias sejam iguais</p>
 </div>
 </div>
 <div class="destaque">
-<p><strong>ANOVA</strong> faz um teste só: compara a variação <strong>entre</strong> os grupos com a variação <strong>dentro</strong> deles (adaptado de FÁVERO; BELFIORE, 2017). A hipótese nula é “todas as médias são iguais”.</p>
+<p><strong>ANOVA</strong> é a análise de variância. Em um único teste, compara a variação entre os grupos com a variação dentro deles (adaptado de FÁVERO; BELFIORE, 2017). A hipótese nula é “todas as médias são iguais”.</p>
 </div>
 <p><span class="math display">\[F = \frac{\text{variação entre os grupos}}{\text{variação dentro dos grupos}}\]</span></p>
-<p>Perto de 1, nada a mais que a variação comum. Bem acima de 1, há diferença.</p>
+<p>Valores de <em>F</em> próximos de 1 indicam que os grupos variam tanto quanto os casos dentro deles. Valores muito acima de 1 indicam diferença entre as médias.</p>
 <div class="fonte">
 <p>Fonte: Elaboração própria, a partir de Fávero e Belfiore (2017).</p>
 </div>
 </section>
-<section id="a-anova-nos-postos" class="slide level2">
-<h2>A ANOVA nos postos</h2>
-<p>São 235 postos, nas dez cidades com pelo menos 8 postos: <em>F</em> = <strong>117,7</strong>; <em>p</em> &lt; 0,001.</p>
+<section id="aplicação-com-dados-reais-preço-da-gasolina-em-dez-cidades" class="slide level2">
+<h2>Aplicação com dados reais: preço da gasolina em dez cidades</h2>
+<p>A análise reúne 235 postos das dez cidades com pelo menos 8 postos. O resultado foi <em>F</em> = <strong>117,7</strong> e <em>p</em> &lt; 0,001.</p>
 <div class="versus">
 <div class="lado-ok">
-<p><strong>O que se conclui</strong></p>
+<p><strong>Conclusão permitida</strong></p>
 <p>Pelo menos uma cidade tem preço médio diferente.</p>
 </div>
 <div class="lado-risco">
-<p><strong>O que não se conclui</strong></p>
-<p>Que todas diferem, nem <strong>quais</strong> diferem. Para isso há testes de pares com correção, como o de Tukey.</p>
+<p><strong>Conclusão que exige outro teste</strong></p>
+<p>A identificação das cidades que diferem. Para isso, usam-se testes de pares com correção, como o de Tukey.</p>
 </div>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> a ANOVA diz se vale a pena olhar cidade por cidade. A tabela das médias diz onde abastecer.</p>
+<p><strong>Na gestão:</strong> a ANOVA indica se há diferença entre as cidades. A tabela das médias mostra em quais delas o preço é menor.</p>
 </div>
 <div class="fonte">
 <p>Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="um-grupo-contra-um-valor-de-referência" class="slide level2">
-<h2>Um grupo contra um valor de referência</h2>
-<p>O orçamento da frota supõe gasolina a <strong>R$ 6,10</strong>. Nos 30 postos sorteados, a média foi R$ 5,93. O orçamento está errado?</p>
+<section id="teste-t-de-uma-amostra" class="slide level2">
+<h2>Teste t de uma amostra</h2>
+<p>O orçamento da frota supõe a gasolina a R$ 6,10. Nos 30 postos sorteados, a média foi de R$ 5,93. Essa diferença indica erro no orçamento ou decorre do sorteio?</p>
 <div class="destaque">
-<p>O <strong>teste t de uma amostra</strong> compara a média de um grupo com um número fixo. A hipótese nula é “a média verdadeira é igual a esse número”.</p>
+<p><strong>Teste t de uma amostra</strong> compara a média de um grupo com um valor fixo. A hipótese nula é “a média da população é igual a esse valor”.</p>
 </div>
-<p><em>t</em> = <strong>−2,5</strong>; <em>p</em> = <strong>0,02</strong>. Se a média verdadeira fosse R$ 6,10, uma amostra tão distante sairia em cerca de 2 a cada 100 sorteios.</p>
+<p>O teste resultou em <em>t</em> = <strong>−2,5</strong> e <em>p</em> = <strong>0,02</strong>. Se a média da população fosse R$ 6,10, uma amostra tão distante ocorreria em cerca de 2 a cada 100 sorteios.</p>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> o orçamento parece folgado em uns 17 centavos por litro. O número de referência vem <strong>antes</strong> de olhar os dados.</p>
+<p><strong>Na gestão:</strong> o orçamento supera o preço médio em cerca de 17 centavos por litro. O valor de referência deve ser definido antes da análise dos dados.</p>
 </div>
 <div class="fonte">
 <p>30 postos sorteados. Orçamento fictício. Fonte dos preços: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="quando-os-casos-vêm-em-pares" class="slide level2">
-<h2>Quando os casos vêm em pares</h2>
-<p>Quanto a gasolina custa a mais que o etanol, <strong>no mesmo posto</strong>?</p>
+<section id="teste-t-pareado" class="slide level2">
+<h2>Teste t pareado</h2>
+<p>A comparação entre gasolina e etanol usa os dois preços do mesmo posto.</p>
 <div class="destaque">
-<p>O <strong>teste t pareado</strong> calcula a diferença <strong>dentro de cada caso</strong> e testa se a média dessas diferenças é zero.</p>
+<p><strong>Teste t pareado</strong> calcula a diferença dentro de cada caso e testa se a média dessas diferenças é zero.</p>
 </div>
-<p>Nos 148 postos, a gasolina custa em média <strong>R$ 1,14 a mais</strong>; o desvio das diferenças é de só R$ 0,21.</p>
+<p>Nos 148 postos, a gasolina custa em média <strong>R$ 1,14 a mais</strong>, e o desvio padrão das diferenças é de R$ 0,21.</p>
 <div class="destaque atencao">
-<p><strong>Mecanismo do erro:</strong> tratar antes e depois como grupos separados mistura a diferença que interessa com a que já existe entre as pessoas. O teste perde força, e um efeito real passa despercebido.</p>
+<p><strong>Mecanismo do erro:</strong> quando as medidas de antes e depois são tratadas como grupos separados, a variação entre as pessoas se mistura à diferença de interesse. O teste perde poder e pode não detectar um efeito que existe.</p>
 </div>
 <div class="fonte">
 <p>Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="quando-a-média-não-representa" class="slide level2">
-<h2>Quando a média não representa</h2>
-<p>Poucos casos e uma ponta longa: um só valor extremo muda a média e o <em>t</em>. A saída é usar a <strong>posição na fila</strong>, e não o valor.</p>
+<section id="testes-não-paramétricos" class="slide level2">
+<h2>Testes não paramétricos</h2>
+<p>Quando há poucos casos e uma cauda longa, um único valor extremo altera a média e o valor de <em>t</em>. Os testes não paramétricos substituem os valores pela posição de cada caso na ordem crescente.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -314,8 +316,8 @@ Tadeu Gomes Teixeira
 <thead>
 <tr class="header">
 <th>Situação</th>
-<th>Com a média</th>
-<th>Com a posição</th>
+<th>Teste com a média</th>
+<th>Teste com a posição</th>
 </tr>
 </thead>
 <tbody>
@@ -342,14 +344,14 @@ Tadeu Gomes Teixeira
 </tbody>
 </table>
 <div class="destaque">
-<p>Entre receita e lucro das companhias abertas, Pearson dá 0,69 e muda para 0,57 sem a Petrobras. Spearman dá <strong>0,51</strong> e não depende dela.</p>
+<p>Entre receita e lucro das companhias abertas, a correlação de Pearson é 0,69 e passa a 0,57 sem a Petrobras. A de Spearman é <strong>0,51</strong> e quase não muda com a retirada desse caso.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Fávero e Belfiore (2017), com dados da CVM (2025).</p>
 </div>
 </section>
-<section id="experimente-qual-teste" class="slide level2">
-<h2>Experimente: qual teste?</h2>
+<section id="simulador-escolha-do-teste" class="slide level2">
+<h2>Simulador: escolha do teste</h2>
 <div class="sim" id="qual-sim" data-prevent-swipe="">
   <div class="sim-modos"><b id="qual-n"></b><span id="qual-placar" style="margin-left:auto"></span></div>
   <p id="qual-t" style="font-size:1.35em; font-weight:700; line-height:1.3; min-height:2.6em; margin:.3em 0"></p>
@@ -361,28 +363,28 @@ Tadeu Gomes Teixeira
 <script>
 (function () {
   const raiz = document.getElementById("qual-sim"), $ = s => raiz.querySelector(s);
-  const OP = ["Qui-quadrado", "Teste t", "Teste t pareado", "ANOVA", "Correlação e reta"];
+  const OP = ["Qui-quadrado", "Teste t", "Teste t pareado", "ANOVA", "Correlação e regressão"];
   const Q = [
-    ["O tempo de entrega difere entre duas transportadoras?", 1, "Tempo é quantidade; são dois grupos diferentes."],
-    ["A forma de pagamento preferida muda entre três lojas?", 0, "Pagamento é categoria. O qui-quadrado aceita três lojas ou mais."],
-    ["O ticket médio difere entre as cinco filiais?", 3, "Quantidade, com mais de dois grupos."],
-    ["Os mesmos 30 vendedores vendem mais depois do curso do que antes?", 2, "Cada vendedor é comparado consigo mesmo."],
-    ["Quanto mais tempo de casa, maior o salário?", 4, "Duas quantidades, medidas na mesma pessoa."],
-    ["Homens e mulheres pedem demissão na mesma proporção?", 0, "Pedir ou não demissão é categoria. Compare as duas porcentagens."],
-    ["O mesmo produto custa mais no aplicativo que na loja, em 40 mercados?", 2, "O par é o mercado: dois preços no mesmo lugar."],
-    ["O consumo de energia acompanha a produção da fábrica?", 4, "Duas quantidades."]
+    ["O tempo de entrega difere entre duas transportadoras?", 1, "O tempo é uma quantidade, e os dois grupos são formados por casos diferentes."],
+    ["A forma de pagamento preferida muda entre três lojas?", 0, "A forma de pagamento é uma categoria. O qui-quadrado se aplica a três lojas ou mais."],
+    ["O ticket médio difere entre as cinco filiais?", 3, "O ticket médio é uma quantidade, e há mais de dois grupos."],
+    ["Os mesmos 30 vendedores vendem mais depois do curso do que antes?", 2, "Cada vendedor é medido duas vezes, antes e depois do curso."],
+    ["O salário aumenta com o tempo de casa?", 4, "São duas quantidades, medidas na mesma pessoa."],
+    ["Homens e mulheres pedem demissão na mesma proporção?", 0, "Pedir ou não demissão é uma categoria. A comparação é entre duas porcentagens."],
+    ["O mesmo produto custa mais no aplicativo que na loja, em 40 mercados?", 2, "Cada mercado tem dois preços, que formam um par."],
+    ["O consumo de energia acompanha a produção da fábrica?", 4, "O consumo e a produção são duas quantidades."]
   ];
   let i, certas, tentou;
   const botoes = OP.map((o, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.addEventListener("click", () => escolher(k)); $("#qual-op").append(b); return b; });
-  const placar = () => { $("#qual-placar").textContent = certas + " certas de primeira"; };
+  const placar = () => { $("#qual-placar").textContent = certas + " acertos na primeira tentativa"; };
   function mostrar() {
-    tentou = false; $("#qual-n").textContent = "Pergunta " + (i + 1) + " de " + Q.length; $("#qual-t").textContent = Q[i][0]; $("#qual-fala").textContent = "O que se mede é quantidade ou categoria? Comparado com o quê?"; placar();
+    tentou = false; $("#qual-n").textContent = "Pergunta " + (i + 1) + " de " + Q.length; $("#qual-t").textContent = Q[i][0]; $("#qual-fala").textContent = "Identifique se a variável medida é quantidade ou categoria e qual é a comparação."; placar();
     botoes.forEach(b => b.classList.remove("ativo")); $("#qual-prox").disabled = i === Q.length - 1;
   }
   function escolher(k) {
     const ok = k === Q[i][1]; if (ok && !tentou) certas++; tentou = true; placar();
     botoes.forEach((b, j) => b.classList.toggle("ativo", j === k));
-    $("#qual-fala").innerHTML = ok ? "<strong class='ok'>Isso.</strong> " + Q[i][2] : "<strong class='risco'>Ainda não.</strong> Diga em voz alta o que se mede em cada caso e quantos grupos há.";
+    $("#qual-fala").innerHTML = ok ? "<strong class='ok'>Resposta correta.</strong> " + Q[i][2] : "<strong class='risco'>Resposta incorreta.</strong> Verifique o que se mede em cada caso e quantos grupos há.";
   }
   $("#qual-prox").addEventListener("click", () => { if (i < Q.length - 1) { i++; mostrar(); } });
   $("#qual-volta").addEventListener("click", () => { i = 0; certas = 0; mostrar(); });
@@ -390,21 +392,21 @@ Tadeu Gomes Teixeira
 })();
 </script>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>A ANOVA de quatro filiais deu <em>p</em> = 0,01. A filial 2 é diferente da 3?</li>
-<li>Pesou-se o mesmo pacote em duas balanças. Que teste usar?</li>
-<li>São 12 empresas, e uma fatura cem vezes mais que as outras. Média ou posição?</li>
+<li>A ANOVA de quatro filiais resultou em <em>p</em> = 0,01. A filial 2 é diferente da filial 3?</li>
+<li>O mesmo pacote foi pesado em duas balanças. Que teste usar?</li>
+<li>Entre 12 empresas, uma fatura cem vezes mais que as outras. O teste deve usar a média ou a posição?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Não se sabe.</strong> Só que alguma difere de alguma.</li>
+<li><strong>O teste não permite saber.</strong> Ele indica apenas que pelo menos uma filial difere das demais.</li>
 <li><strong>Teste t pareado.</strong></li>
-<li><strong>Posição</strong>: Mann-Whitney ou Kruskal-Wallis.</li>
+<li><strong>A posição</strong>, com o teste de Mann-Whitney ou o de Kruskal-Wallis.</li>
 </ol>
 </details>
 </section>
@@ -634,20 +636,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -1,6 +1,6 @@
 ---
-title: "A hipótese e o projeto amarrado"
-subtitle: "Todas as peças apontam para a mesma pergunta?"
+title: "Hipótese e matriz de amarração"
+subtitle: "Coerência entre problema, objetivos, variáveis, dados e análise"
 title-slide-attributes:
   data-background-image: ../midia/capas/projeto.jpg
   data-background-size: cover
@@ -13,35 +13,35 @@ capitulo: 5
 [Apresentar este capítulo](../apresentacao/capitulos/projeto.html){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo junta peças que você já tem. Responda sem consultar.
+Este capítulo reúne os elementos do projeto apresentados até aqui. Responda sem consultar.
 
 1. Qual é a diferença entre assunto e problema de pesquisa?
-2. Porte em faixas é uma variável de que tipo?
-3. Que verbo serve num objetivo específico: comparar ou conscientizar?
+2. O porte da empresa, registrado em faixas, é uma variável de que tipo?
+3. Que verbo é adequado a um objetivo específico: comparar ou conscientizar?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. O problema é uma **pergunta delimitada** que os dados podem responder.
+1. O problema é uma pergunta delimitada que os dados podem responder.
 2. **Ordinal.**
-3. **Comparar.** Conscientizar é intervir.
+3. **Comparar.** Conscientizar indica uma intervenção.
 
 </details>
 
-## A pesquisa que descobriu tarde demais {#projeto-caso}
+## Um defeito de planejamento percebido na análise {#projeto-caso}
 
-Um grupo quis saber se funcionários satisfeitos faltam menos. Aplicou 200 questionários de satisfação, **sem nome e sem matrícula**. As faltas estavam na folha de ponto.
+Um grupo quis saber se funcionários satisfeitos faltam menos. Aplicou 200 questionários de satisfação, sem nome e sem matrícula. As faltas estavam na folha de ponto.
 
 ::: {.destaque .decisao}
-Com as duas bases na mão, **como ligar a satisfação de cada pessoa às faltas dela?**
+Com as duas bases disponíveis, como relacionar a satisfação de cada pessoa às faltas dela?
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**Não dá mais.** Sem um código que una as duas, há 200 notas de um lado e 200 contagens do outro, sem par. O defeito nasceu no plano e só apareceu na análise, quando já não tinha conserto.
+**A relação não pode mais ser feita.** Sem um código comum às duas bases, há 200 notas de satisfação e 200 contagens de faltas, sem correspondência entre elas. O defeito é do planejamento e só foi percebido na análise, quando já não podia ser corrigido.
 
 </details>
 
@@ -49,9 +49,9 @@ Com as duas bases na mão, **como ligar a satisfação de cada pessoa às faltas
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## O que você espera encontrar?  {.pergunta background-color="#101a33"}
+## Qual resultado você espera?  {.pergunta background-color="#101a33"}
 
-Volte ao problema: **no comércio, as empresas maiores duram mais que as menores?** Antes de olhar o dado, aposte.
+O problema de pesquisa é este: no comércio, as empresas maiores duram mais que as menores? Registre a sua resposta antes de consultar os dados.
 
 ::: {.cartoes}
 ::: {}
@@ -67,38 +67,38 @@ Volte ao problema: **no comércio, as empresas maiores duram mais que as menores
 ::: {}
 ![](../midia/icones/balanca.png){alt=""}
 
-**Não faz diferença**
+**A duração é a mesma**
 :::
 :::
 
 <details>
-<summary>O que você acabou de fazer</summary>
+<summary>O que essa resposta representa</summary>
 
-Você formulou uma **hipótese**: uma resposta provisória, dada antes do dado. Ela pode estar errada, e é isso que a torna útil.
+A sua resposta é uma **hipótese**, ou seja, uma resposta provisória formulada antes da análise. Os dados podem confirmá-la ou contrariá-la.
 
 </details>
 
-## O nome: hipótese
+## Definição de hipótese e de variáveis dependente e independente
 
 ::: {.destaque}
 **Hipótese** é uma resposta provisória ao problema, que os dados podem contrariar (adaptado de GIL, 2022).
 :::
 
-| | Exemplo |
+| Tipo de hipótese | Exemplo |
 |---|---|
-| **Diz uma direção** | Quanto maior o porte, maior a sobrevivência |
-| **Só afirma diferença** | A sobrevivência é diferente entre os portes |
+| **Com direção** | Quanto maior o porte, maior a sobrevivência |
+| **Sem direção** | A sobrevivência é diferente entre os portes |
 
 ::: {.versus}
 ::: {}
 **Variável independente**
 
-A que você acha que influencia: o **porte**
+A que se supõe que influencia a outra. No exemplo, o porte.
 :::
 ::: {.lado-violeta}
 **Variável dependente**
 
-A que você acha que é influenciada: a **sobrevivência**
+A que se supõe que é influenciada. No exemplo, a sobrevivência.
 :::
 :::
 
@@ -106,7 +106,7 @@ A que você acha que é influenciada: a **sobrevivência**
 Fonte: Elaboração própria, a partir de Gil (2022).
 :::
 
-## O dado pode dizer não
+## Confronto da hipótese com os dados
 
 {{< include _projeto-fig-porte.qmd >}}
 
@@ -115,76 +115,76 @@ Empresas do comércio nascidas em 2018 no Brasil e ainda ativas três anos depoi
 :::
 
 ::: {.destaque}
-O salto é da primeira para a segunda faixa. De 10 pessoas em diante, a sobrevivência quase não muda.
+A sobrevivência aumenta da primeira para a segunda faixa. A partir de 10 pessoas, quase não se altera.
 :::
 
 ::: {.destaque .decisao}
-**Hipótese contrariada não é pesquisa perdida.** "O porte só separa as muito pequenas das demais" é uma resposta melhor que o palpite inicial.
+**Interpretação:** os dados contrariam em parte a hipótese de que a sobrevivência cresce sempre com o porte. A diferença ocorre entre as empresas de até 9 pessoas e as demais, resultado mais preciso que a resposta inicial.
 :::
 
-## Uma boa hipótese passa por quatro testes
+## Quatro critérios para avaliar uma hipótese
 
-| Teste | Reprovada | Aprovada |
+| Critério | Formulação inadequada | Formulação adequada |
 |---|---|---|
-| **Pode dar errado?** | "O porte pode ou não influenciar" | "As maiores duram mais" |
-| **Tem duas variáveis?** | "A maioria é do comércio" | "O comércio dura menos que a indústria" |
-| **Está livre de juízo?** | "A empresa deveria inovar" | "As que inovam faturam mais" |
-| **Há dado para testar?** | Sobre o humor dos donos | Sobre porte e tempo de vida |
+| **Pode ser contrariada** | "O porte pode ou não influenciar" | "As maiores duram mais" |
+| **Relaciona duas variáveis** | "A maioria é do comércio" | "O comércio dura menos que a indústria" |
+| **Evita juízo de valor** | "A empresa deveria inovar" | "As que inovam faturam mais" |
+| **Pode ser testada com dados** | Hipótese sobre o humor dos donos | Hipótese sobre porte e tempo de vida |
 
 ::: {.destaque .atencao}
-Com uma variável só, a frase é uma descrição. **Pesquisa descritiva é legítima e não precisa de hipótese**; precisa de um objetivo claro.
+Uma frase com uma única variável é uma descrição. A pesquisa descritiva dispensa a hipótese e exige um objetivo claro.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Gil (2022).
 :::
 
-## De onde ela vem
+## Origens da hipótese
 
 ::: {.fluxo}
 ::: {}
 ![](../midia/icones/lupa.png){alt=""}
 
-**Do que se observa**
+**Observação**
 
 As lojas do shopping parecem fechar menos
 :::
 ::: {}
 ![](../midia/icones/pasta.png){alt=""}
 
-**Do que já foi pesquisado**
+**Pesquisas anteriores**
 
-Outro estado achou isso; vale aqui?
+O resultado de outro estado pode ser testado neste
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/engrenagem.png){alt=""}
 
-**De uma teoria**
+**Teoria**
 
-Empresa maior tem mais acesso a crédito
+Empresas maiores têm mais acesso a crédito
 :::
 :::
 
 ::: {.destaque .decisao}
-**Escreva o porquê:** por qual caminho o porte afetaria a sobrevivência? Se não consegue dizer, leia o que já foi publicado antes de fechar a hipótese.
+**Justificativa da hipótese:** o projeto deve explicar por que o porte afetaria a sobrevivência. Se você ainda não consegue explicar, consulte a literatura publicada antes de concluir a formulação.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Gil (2022).
 :::
 
-## A matriz de amarração
+## Definição de matriz de amarração
 
 ::: {.destaque}
-**Matriz de amarração** é uma tabela em que cada linha liga o problema, um objetivo, a hipótese, as variáveis, a base e a análise. Se um elo falta, o buraco aparece antes da coleta.
+**Matriz de amarração** é uma tabela em que cada linha relaciona o problema, um objetivo, a hipótese, as variáveis, a base e a análise. Ela permite identificar a ausência de um elemento antes da coleta.
 :::
 
-| Peça | No exemplo |
+| Elemento | Exemplo |
 |---|---|
 | **Problema** | No comércio, as empresas maiores duram mais que as menores? |
 | **Objetivo específico** | Comparar a sobrevivência em três anos entre as faixas de porte |
 | **Hipótese** | Quanto maior a faixa, maior a sobrevivência |
-| **Variáveis** | Porte (ordinal); sobrevivência, em porcentagem (quantitativa) |
+| **Variáveis** | Porte (ordinal) e sobrevivência em porcentagem (quantitativa) |
 | **Base** | IBGE, Demografia das Empresas, tabela 9949 |
 | **Análise** | Comparação das porcentagens entre as três faixas |
 
@@ -192,43 +192,43 @@ Fonte: Elaboração própria, a partir de Gil (2022).
 Fonte: Elaboração própria. Base: IBGE (2021).
 :::
 
-## Experimente: qual elo está solto?
+## Simulador: identificação de incoerências no projeto
 
-Cada projeto abaixo tem **um** defeito. Clique na peça que não combina com as outras.
+Cada projeto tem um defeito. Clique no elemento incoerente com os demais.
 
 {{< include _projeto-matriz.qmd >}}
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. "A propaganda pode aumentar as vendas ou não." É uma hipótese?
+1. "A propaganda pode aumentar as vendas ou não." Essa frase é uma hipótese?
 2. Em "lojas com mais funcionários faturam mais", qual é a variável independente?
-3. O objetivo é comparar o salário de homens e mulheres. A base traz só o salário total por empresa. Que elo quebrou?
+3. O objetivo é comparar o salário de homens e mulheres. A base informa somente o salário total por empresa. Que elemento da matriz está inadequado?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Não.** Nenhum resultado a contraria.
-2. **O número de funcionários.** O faturamento é a dependente.
-3. **A base.** Ela não tem a variável que o objetivo pede. Troque a base ou o objetivo.
+1. **Não.** Nenhum resultado poderia contrariá-la.
+2. **O número de funcionários.** O faturamento é a variável dependente.
+3. **A base.** Ela não contém a variável exigida pelo objetivo. É necessário trocar a base ou reformular o objetivo.
 
 </details>
 
-**No seu projeto:** preencha uma linha da matriz para cada objetivo específico.
+**Aplicação no projeto:** preencha uma linha da matriz para cada objetivo específico.
 
 ::: {.destaque}
-**Critério:** nenhuma célula vazia, e cada análise só usa variáveis que a sua base tem.
+**Critério:** todas as células estão preenchidas, e cada análise usa somente variáveis disponíveis na base.
 :::
 
-**A seguir:** antes de comparar grupos, olhe o desenho dos dados. Dois grupos com o mesmo centro e o mesmo desvio podem ter [formas diferentes](forma.qmd).
+**Próximo capítulo:** a [forma da distribuição](forma.qmd), que pode diferir entre grupos com o mesmo centro e o mesmo desvio padrão.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| **Hipótese** | A resposta provisória que o dado pode contrariar |
-| Variável independente | A que se supõe que influencia |
-| Variável dependente | A que se supõe que é influenciada |
-| **Matriz de amarração** | A tabela que mostra se as peças do projeto combinam |
+| **Hipótese** | Resposta provisória ao problema, que os dados podem contrariar |
+| Variável independente | Variável que se supõe influenciar outra |
+| Variável dependente | Variável que se supõe ser influenciada |
+| **Matriz de amarração** | Tabela que mostra a coerência entre os elementos do projeto |
 
 ## Referências
 

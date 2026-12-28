@@ -1,6 +1,6 @@
 ---
-title: "Atividade 3: média ou mediana?"
-subtitle: "Prática do capítulo O centro"
+title: "Atividade 3: escolha entre média e mediana"
+subtitle: "Prática do capítulo Medidas de tendência central"
 title-slide-attributes:
   data-background-image: ../midia/capas/centro.jpg
   data-background-size: cover
@@ -8,79 +8,79 @@ capitulo: 3
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/centro.jpg){.capa fig-alt="Uma gangorra em equilíbrio, com um peso distante numa das pontas."}
+![](../midia/capas/centro.jpg){.capa fig-alt="Uma gangorra em equilíbrio, com um peso distante em uma das extremidades."}
 
 [Apresentar esta atividade](../apresentacao/capitulos/atividade-03.html){.botao}
 [Ler o capítulo](centro.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| A média anda e a mediana fica | O diretor sai da conta |
-| Poucos gigantes puxam a média | As 449 companhias abertas, com e sem as dez maiores |
-| Cada valor com o seu peso | O preço do litro da frota |
-| Escolher e justificar | Um setor da CVM que você escolhe, numa frase |
+| A média é sensível a valores extremos | Os salários sem o do diretor |
+| Poucos casos muito altos elevam a média | As 449 companhias abertas, com e sem as dez maiores |
+| Média ponderada | O preço médio do litro comprado pela frota |
+| Escolha e justificativa da medida | Um setor da CVM à sua escolha, em uma frase |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: o diretor sai da conta
+## Teste 1: média e mediana sem o salário do diretor
 
-Os nove salários têm média 5,0 e mediana 2,5 mil reais.
+Os nove salários têm média de 5,0 e mediana de 2,5 mil reais.
 
 ::: {.destaque .decisao}
-**Preveja:** sem o diretor, para quanto vai a média? E a mediana?
+**Previsão:** qual será a média sem o salário do diretor? E a mediana?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-A média cai de 5,0 para **2,5**. A mediana continua em **2,5**. Uma pessoa em nove segurava metade da média.
+A média cai de 5,0 para **2,5** mil reais. A mediana continua em **2,5**. Um único salário entre nove respondia por metade do valor da média.
 
 </details>
 
-## Teste 2: sem as dez maiores
+## Teste 2: receita sem as dez maiores companhias
 
-A receita média das companhias abertas é de R\$ 12,3 bilhões; a mediana, de R\$ 2,1 bilhões.
+A receita média das companhias abertas é de R\$ 12,3 bilhões, e a mediana é de R\$ 2,1 bilhões.
 
 ::: {.destaque .decisao}
-**Preveja:** retiradas as dez maiores, qual das duas cai mais?
+**Previsão:** sem as dez maiores companhias, qual das duas medidas cai mais?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-A média cai de **12,3** para **7,1** bilhões. A mediana passa de **2,11** para **2,06**. Dez empresas em 449 somavam **44%** de toda a receita.
+A média cai de **12,3** para **7,1** bilhões. A mediana passa de **2,11** para **2,06** bilhões. As dez maiores, entre 449 companhias, reuniam **44%** de toda a receita.
 
 </details>
 
-## Teste 3: o preço do litro
+## Teste 3: preço médio ponderado do litro
 
 A frota comprou 900 litros a R\$ 5,80 e 100 litros a R\$ 6,80.
 
 ::: {.destaque .decisao}
-**Preveja:** se a compra mais cara passar para 900 litros também, qual será o preço médio?
+**Previsão:** se a compra mais cara também passar para 900 litros, qual será o preço médio?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Vai de R\$ 5,90 para **R\$ 6,30**. Com pesos iguais, a média ponderada volta a ser a média comum.
+O preço médio passa de R\$ 5,90 para **R\$ 6,30**. Com pesos iguais, a média ponderada é igual à média simples.
 
 </details>
 
-## Teste 4: um setor, uma frase
+## Teste 4: medida adequada a um setor
 
 Escolha um setor. A célula mostra o número de companhias, a média e a mediana da receita.
 
 ::: {.destaque .decisao}
-**Preveja:** as duas medidas ficarão perto ou longe uma da outra?
+**Previsão:** as duas medidas terão valores próximos ou distantes?
 :::
 
-Depois escreva a frase do relatório e diga qual medida representa melhor o setor.
+Depois, escreva a frase do relatório e informe qual medida representa melhor o setor.
 
 ## Entrega
 
@@ -88,7 +88,7 @@ Depois escreva a frase do relatório e diga qual medida representa melhor o seto
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A frase do teste 4, com a medida escolhida e o motivo.
-3. A **decisão**: que valor você usaria para dizer se uma empresa é grande nesse setor?
+3. A decisão de gestão: que valor você usaria como referência para classificar uma empresa desse setor como grande?
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

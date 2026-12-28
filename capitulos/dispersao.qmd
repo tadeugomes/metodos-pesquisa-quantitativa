@@ -1,6 +1,6 @@
 ---
-title: "Dispersão: o que a média esconde"
-subtitle: "Os casos são parecidos entre si?"
+title: "Medidas de dispersão"
+subtitle: "Amplitude, desvio padrão e coeficiente de variação"
 title-slide-attributes:
   data-background-image: ../midia/capas/dispersao.jpg
   data-background-size: cover
@@ -12,32 +12,32 @@ ideias:
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/dispersao.jpg){.capa fig-alt="Dois grupos de bolinhas presos ao mesmo centro: um espalhado, outro junto."}
+![](../midia/capas/dispersao.jpg){.capa fig-alt="Dois grupos de pontos com o mesmo centro, um disperso e outro concentrado."}
 
 [Apresentar este capítulo](../apresentacao/capitulos/dispersao.html){.botao}
 [Atividade prática](atividade-04.qmd){.botao}
 :::
 
-## Antes de começar {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios {.pergunta background-color="#101a33"}
 
-Este capítulo usa uma ideia que você já tem: a **média**. Responda sem consultar.
+Este capítulo usa a média, apresentada no capítulo 3. Responda sem consultar.
 
 1. Quatro lojas venderam 10, 20, 30 e 40. Qual é a média?
-2. Se a loja de 40 passar a vender 80, a média muda? E a mediana?
-3. A média de um grupo é 5. Isso garante que alguém do grupo tenha 5?
+2. Se a loja de 40 passar a vender 80, a média se altera? E a mediana?
+3. A média de um grupo é 5. Pode-se afirmar que alguém do grupo tem o valor 5?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **25**: 100 dividido por 4.
-2. A média sobe para **35**. A mediana continua em **25**, porque o meio da lista não mudou.
-3. **Não.** Metade pode ter 0 e metade, 10. É desse ponto que o capítulo parte.
+1. **25**, que é o resultado de 100 dividido por 4.
+2. A média passa para **35**. A mediana continua em **25**, porque a posição central da lista não se altera.
+3. **Não.** Metade do grupo pode ter o valor 0 e a outra metade, o valor 10. Este capítulo mostra como medir essa diferença entre os casos.
 
 </details>
 
-## Duas turmas, a mesma média {#dispersao-caso}
+## Duas turmas com a mesma média {#dispersao-caso}
 
-Uma empresa treinou duas turmas de atendentes, com oito pessoas cada. Na prova final, as duas tiveram **média 5**.
+Uma empresa treinou duas turmas de atendentes, com oito pessoas cada. Na prova final, as duas tiveram média 5.
 
 ::: {.numeros}
 ::: {.c-ok}
@@ -57,16 +57,16 @@ notas 4, 4,5, 5, 5, 5, 5, 5,5 e 6
 :::
 
 ::: {.destaque .decisao}
-O relatório diz: "as turmas aprenderam igual; um reforço único serve para as duas". **Você assinaria?**
+O relatório conclui que as turmas aprenderam igualmente e que um único reforço atende às duas. As notas sustentam essa conclusão?
 :::
 
 ::: {.fonte}
 Fonte: notas fictícias, em escala de 0 a 10. Elaboração própria.
 :::
 
-## O reforço único erra mais em qual turma? {.pergunta background-color="#101a33"}
+## Em qual turma o reforço único é menos adequado? {.pergunta background-color="#101a33"}
 
-O reforço será preparado para quem tirou **5**. Aposte antes de seguir.
+O reforço será preparado para quem tirou nota 5. Registre a sua previsão antes de continuar.
 
 ::: {.cartoes}
 ::: {}
@@ -82,45 +82,45 @@ O reforço será preparado para quem tirou **5**. Aposte antes de seguir.
 ::: {.c-ok}
 ![](../midia/icones/balanca.png){alt=""}
 
-**Igual nas duas**
+**Nas duas igualmente**
 
-A média é a mesma
+As médias são iguais
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**Turma A.** O reforço é difícil demais para quem tirou 0 e inútil para quem tirou 10. Na turma B, todos estão perto de 5. A média é igual; o que muda é **quanto as pessoas se afastam dela**.
+**Turma A.** O reforço é difícil para quem tirou 0 e desnecessário para quem tirou 10. Na turma B, todas as notas estão próximas de 5. As médias são iguais, e a diferença entre as turmas está na distância das notas em relação à média.
 
 </details>
 
-## Veja a distância virar um número {.palco background-color="#101a33"}
+## Animação: da distância ao quadrado médio {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/distancias-viram-quadrados.mp4" poster="../midia/distancias-viram-quadrados.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Oito notas se afastam da média 5. Cada distância vira um quadrado. O quadrado médio tem área 8,75 e lado 2,96."></video>
 ```
 
-As oito notas da turma A se afastam da média. Cada distância vira um quadrado. O lado do **quadrado médio** é 2,96: uma distância típica.
+As oito notas da turma A se afastam da média, e cada distância forma um quadrado. O lado do quadrado médio mede 2,96 e representa uma distância típica até a média.
 
 ::: {.fonte}
 Régua e quadrados na mesma escala. Fonte: notas fictícias da turma A. Elaboração própria.
 :::
 
-## Experimente: espalhe as notas
+## Simulador: espalhamento das notas
 
-Arraste as notas. **Qual é o maior espalhamento possível sem tirar a média do 5?**
+Arraste as notas e procure o maior espalhamento possível com a média mantida em 5.
 
 {{< include _dispersao-espalhar.qmd >}}
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**5,00**, com quatro notas 0 e quatro notas 10. Todos ficam a 5 pontos da média. O menor é **zero**, quando todas as notas são iguais.
+**5,00**, com quatro notas 0 e quatro notas 10, situação em que todas ficam a 5 pontos da média. O menor valor é **zero**, quando todas as notas são iguais.
 
 </details>
 
-## Primeira tentativa: a maior menos a menor
+## Amplitude: a diferença entre o maior e o menor valor
 
 ::: {.versus}
 ::: {}
@@ -135,23 +135,23 @@ Arraste as notas. **Qual é o maior espalhamento possível sem tirar a média do
 :::
 :::
 
-Essa diferença se chama **amplitude**. Ela separa as duas turmas, e a conta é imediata.
+**Amplitude** é a diferença entre o maior e o menor valor. O cálculo é simples e distingue as duas turmas.
 
 ::: {.destaque .atencao}
-**O defeito:** ela olha só para duas pessoas. Se quem tirou 10 faltasse à prova, a amplitude da turma A cairia de 10 para 8, sem que nenhuma outra nota mudasse.
+**Limite da amplitude:** ela usa apenas dois valores. Se a pessoa que tirou 10 faltasse à prova, a amplitude da turma A passaria de 10 para 8, sem alteração nas demais notas.
 :::
 
 ::: {.destaque .decisao}
-Precisamos de uma medida que ouça **todas** as pessoas da turma.
+As próximas medidas incluem no cálculo as notas de todas as pessoas da turma.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Anderson, Sweeney e Williams (2013). Notas fictícias.
 :::
 
-## Segunda tentativa: a distância até a média
+## Desvio e desvio médio
 
-A distância de cada nota até a média se chama **desvio**. Na turma A:
+**Desvio** é a distância entre um valor e a média, com o sinal. Os desvios da turma A são estes:
 
 | Nota | 0 | 2 | 4 | 5 | 5 | 6 | 8 | 10 | Soma |
 |---|---|---|---|---|---|---|---|---|---|
@@ -160,29 +160,29 @@ A distância de cada nota até a média se chama **desvio**. Na turma A:
 
 ::: {.versus}
 ::: {.lado-risco}
-**Somar os desvios não serve**
+**Soma dos desvios**
 
-Dá zero em qualquer grupo: quem está abaixo cancela quem está acima.
+O resultado é zero em qualquer grupo, porque os valores negativos cancelam os positivos.
 :::
 ::: {.lado-violeta}
-**Sem o sinal, funciona**
+**Média das distâncias sem o sinal**
 
-18 ÷ 8 = **2,25**. Em média, cada pessoa está a 2,25 pontos da média. É o **desvio médio**.
+18 ÷ 8 = **2,25**. As notas estão, em média, a 2,25 pontos da média. Essa medida é o **desvio médio**.
 :::
 :::
 
 ::: {.destaque}
-O desvio médio é fácil de entender e pouco usado. Há outro jeito de tirar o sinal, que combina melhor com as contas dos próximos capítulos: **elevar ao quadrado**.
+O desvio médio é pouco usado. A medida mais comum elimina o sinal por outro procedimento, que é elevar cada desvio ao quadrado. Ela é a base dos cálculos dos próximos capítulos.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Anderson, Sweeney e Williams (2013). Notas fictícias.
 :::
 
-## O nome: desvio padrão
+## Definição de desvio padrão
 
 ::: {.destaque}
-**Desvio padrão** é a raiz quadrada da média dos quadrados dos desvios. Ele diz, na unidade dos dados, quanto os casos costumam se afastar da média (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Desvio padrão** é a raiz quadrada da média dos quadrados dos desvios. Ele informa, na unidade dos dados, quanto os casos costumam se afastar da média (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
 ::: {.numeros}
@@ -202,46 +202,46 @@ ponto: notas parecidas
 :::
 :::
 
-É o "espalhamento" que você mexeu no experimento. **Quanto menor, mais parecidos são os casos.** Se todos forem iguais, ele é zero.
+O espalhamento medido no simulador é o desvio padrão. Quanto menor o seu valor, mais parecidos são os casos. Ele é igual a zero quando todos os valores são iguais.
 
 ::: {.destaque .decisao}
-**Na gestão:** a turma B pode receber um reforço único. A turma A precisa ser dividida em níveis.
+**Na gestão:** a turma B pode receber um reforço único. A turma A deve ser dividida por nível de conhecimento.
 :::
 
 ::: {.fonte}
 Fonte: notas fictícias. Elaboração própria.
 :::
 
-## A conta aberta, passo a passo
+## Simulador: cálculo do desvio padrão por etapas
 
-Avance um passo por vez. Depois troque de turma e veja a mesma conta dar outro resultado.
+Avance uma etapa por vez. Depois, troque de turma e compare os resultados.
 
 {{< include _dispersao-conta.qmd >}}
 
 ::: {.destaque}
-O passo 3 tem nome próprio: **variância**. É um degrau; no relatório, use o desvio padrão.
+O resultado da etapa 3 é a **variância**. O relatório apresenta o desvio padrão, que está na mesma unidade dos dados.
 :::
 
-## A fórmula resume o que você já fez
+## Fórmula do desvio padrão
 
 $$\sigma = \sqrt{\frac{\sum (x_i - \mu)^2}{N}}$$
 
-| Passo | Na turma A | Na fórmula |
+| Etapa | Na turma A | Na fórmula |
 |---|---|---|
 | 1. Distância de cada nota até a média | 0 − 5 = −5, e assim por diante | $x_i - \mu$ |
 | 2. Elevar ao quadrado e somar | 25 + 9 + 1 + 0 + 0 + 1 + 9 + 25 = 70 | $\sum (\;\;)^2$ |
 | 3. Dividir pelo número de casos | 70 ÷ 8 = 8,75 | $\div\, N$ |
 | 4. Tirar a raiz | 2,96 | $\sqrt{\;\;}$ |
 
-$x_i$ é cada nota, $\mu$ (mi) é a média, $N$ é o número de casos, $\sum$ (sigma maiúsculo) manda somar e $\sigma$ (sigma) é o desvio padrão.
+$x_i$ é cada nota, $\mu$ (mi) é a média, $N$ é o número de casos, $\sum$ (sigma maiúsculo) indica a soma e $\sigma$ (sigma) é o desvio padrão.
 
 ::: {.fonte}
 Fonte: adaptado de Anderson, Sweeney e Williams (2013).
 :::
 
-## Uma meta só para doze lojas?
+## Exemplo de gestão: meta única para doze lojas
 
-Uma rede tem seis lojas na capital e seis no interior. Média mensal das duas: **R\$ 100 mil**.
+Uma rede tem seis lojas na capital e seis no interior. O faturamento mensal médio das duas regiões é de R\$ 100 mil.
 
 {{< include _dispersao-fig-lojas.qmd >}}
 
@@ -250,12 +250,12 @@ Um ponto por loja, em mil reais. Traço verde: média. Faixa violeta: um desvio 
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** a meta única serve ao interior, onde o desvio é de R\$ 6,5 mil. Na capital, com desvio de R\$ 39,2 mil, ela não serve: a menor loja fatura R\$ 40 mil e a maior, R\$ 160 mil. Ali, a meta precisa ser por loja.
+**Na gestão:** a meta única é adequada ao interior, com desvio de R\$ 6,5 mil. Na capital, com desvio de R\$ 39,2 mil e lojas que faturam de R\$ 40 mil a R\$ 160 mil, a meta deve ser definida por loja.
 :::
 
-## O que varia mais? {.pergunta background-color="#101a33"}
+## Comparação de dispersões em unidades diferentes {.pergunta background-color="#101a33"}
 
-Nas mesmas doze lojas, considerando a rede inteira:
+O quadro apresenta duas variáveis das doze lojas da rede.
 
 ::: {.numeros}
 ::: {.c-violeta}
@@ -276,16 +276,16 @@ média de 10 pessoas
 :::
 :::
 
-O faturamento varia dez vezes mais que o número de funcionários?
+Pode-se concluir que o faturamento varia dez vezes mais que o número de funcionários?
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**Não.** Um número está em mil reais e o outro, em pessoas: não se comparam. Em proporção da média, os dois variam quase o mesmo, cerca de **28%**.
+**Não.** Um desvio está em mil reais e o outro, em pessoas, o que impede a comparação direta. Em proporção da média, as duas variáveis têm dispersão semelhante, de cerca de **28%**.
 
 </details>
 
-## Coeficiente de variação: a dispersão em proporção
+## Definição de coeficiente de variação
 
 ::: {.destaque style="font-size:.95em"}
 **Coeficiente de variação (CV)** é o desvio padrão dividido pela média, em porcentagem. Ele compara a dispersão de grandezas com unidades ou médias diferentes (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
@@ -300,20 +300,20 @@ O faturamento varia dez vezes mais que o número de funcionários?
 :::
 :::
 
-| Para comparar | Use |
+| Situação | Medida indicada |
 |---|---|
-| A mesma grandeza, com médias próximas | Desvio padrão |
-| Unidades diferentes, ou médias muito diferentes | Coeficiente de variação |
+| Mesma grandeza, com médias próximas | Desvio padrão |
+| Unidades diferentes ou médias muito diferentes | Coeficiente de variação |
 
 ::: {.destaque .atencao}
-O CV só vale quando zero quer dizer "nada": reais, pessoas, quilos. Graus Celsius não servem, porque zero grau não é ausência de temperatura.
+**Condição de uso:** o CV exige uma variável em que zero indique ausência, como reais, pessoas e quilos. Ele não se aplica a graus Celsius, porque zero grau não indica ausência de temperatura.
 :::
 
 ::: {.fonte}
 Funcionários: 2,83 ÷ 10, com o desvio sem arredondar. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## No mundo real: vale a pena pesquisar o preço?
+## Aplicação com dados reais: preço da gasolina em duas cidades
 
 {{< include _dispersao-fig-postos.qmd >}}
 
@@ -321,38 +321,38 @@ Funcionários: 2,83 ÷ 10, com o desvio sem arredondar. Fonte: rede fictícia de
 Preço médio da gasolina comum em 2025, em reais por litro. Um ponto por posto: 101 postos em São Luís e 27 em Imperatriz. Fonte: ANP (2025).
 :::
 
-As médias são diferentes, então o **CV** decide a comparação: **2,1%** em São Luís e **5,2%** em Imperatriz.
+As médias das duas cidades são diferentes, e a comparação usa o CV: **2,1%** em São Luís e **5,2%** em Imperatriz.
 
 ::: {.destaque .decisao}
-**Na gestão:** para uma frota em Imperatriz, escolher o posto faz mais diferença: ali os preços variam mais que o dobro, em proporção da média.
+**Na gestão:** a escolha do posto tem maior efeito sobre o custo de uma frota em Imperatriz, onde os preços variam mais que o dobro, em proporção da média.
 :::
 
-## A frase que vai para o relatório
+## Redação do resultado no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Não diz o bastante**
+**Somente a média**
 
 "O preço médio da gasolina em Imperatriz foi de R\$ 6,35."
 
-Quem lê imagina que todos os postos cobram perto disso.
+O leitor não sabe se os postos cobram valores próximos ou distantes da média.
 :::
 ::: {.lado-ok}
-**Centro e dispersão juntos**
+**Média e desvio padrão**
 
 "Em 2025, o preço médio da gasolina nos 27 postos pesquisados em Imperatriz foi de R\$ 6,35, com desvio padrão de R\$ 0,33 (ANP, 2025)."
 :::
 :::
 
 ::: {.destaque .atencao}
-**O que a frase não diz:** que a gasolina está cara, nem por que os preços diferem. Desvio alto mostra que há diferença; a causa pede outra investigação.
+**O que a frase não permite concluir:** que a gasolina está cara ou por que os preços diferem. O desvio padrão mede a diferença entre os preços, e a causa exige outra investigação.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Atenção: desvio alto não é defeito
+## Atenção: o desvio alto depende do contexto
 
 ::: {.cartoes}
 ::: {.c-risco}
@@ -360,35 +360,35 @@ Fonte: Elaboração própria, com dados da ANP (2025).
 
 **Peso do pacote de café**
 
-Desvio alto é problema: o cliente paga por 500 g e leva 470 g.
+O desvio alto é um problema, porque o cliente paga por 500 g e pode levar 470 g.
 :::
 ::: {.c-ok}
 ![](../midia/icones/moedas.png){alt=""}
 
 **Preço entre postos**
 
-Desvio alto é oportunidade: pesquisar compensa.
+O desvio alto indica que a pesquisa de preços reduz o custo.
 :::
 ::: {.c-pessoa}
 ![](../midia/icones/pessoa.png){alt=""}
 
 **Salários da empresa**
 
-Desvio alto pede pergunta: são cargos diferentes ou pessoas no mesmo cargo?
+O desvio alto exige verificar se a diferença ocorre entre cargos ou dentro do mesmo cargo.
 :::
 :::
 
 ::: {.destaque .atencao}
-**Mecanismo do erro:** o desvio padrão mede diferença, e não qualidade. Quem decide se a diferença é boa ou ruim é a pergunta de gestão.
+**Mecanismo do erro:** o desvio padrão mede a diferença entre os casos, sem informar se ela é favorável. Essa avaliação depende da pergunta de gestão.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Atenção: a planilha tem duas funções
+## Atenção: duas funções de desvio padrão na planilha
 
-No Excel, as notas da turma A dão dois resultados:
+No Excel, as notas da turma A produzem dois resultados, conforme a função escolhida.
 
 ::: {.numeros}
 ::: {.c-ok}
@@ -396,56 +396,56 @@ No Excel, as notas da turma A dão dois resultados:
 
 [2,96]{.numerao}
 
-os dados são o **grupo inteiro**\
-divide por 8
+os dados são o grupo inteiro\
+divisão por 8
 :::
 ::: {.c-pessoa}
 **`DESVPAD.A`**
 
 [3,16]{.numerao}
 
-os dados são **uma parte** do grupo\
-divide por 7
+os dados são uma parte do grupo\
+divisão por 7
 :::
 :::
 
-As oito notas são a turma toda, então vale a primeira. O motivo da segunda aparece quando estudarmos o que uma parte diz sobre o todo.
+As oito notas correspondem à turma inteira, e a função adequada é a primeira. O capítulo 8 explica por que a segunda divide por um caso a menos.
 
 ::: {.destaque .decisao}
-**Antes de clicar, pergunte:** tenho todos os casos ou só uma parte deles? Escreva no relatório qual função usou.
+**Antes do cálculo:** verifique se os dados incluem todos os casos ou somente uma parte deles. O relatório deve informar a função usada.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com as notas fictícias da turma A.
 :::
 
-## Posso seguir? {.pergunta background-color="#101a33"}
+## Questões de verificação {.pergunta background-color="#101a33"}
 
-1. Dois fornecedores entregam em 10 dias, em média. O desvio do primeiro é de 1 dia; o do segundo, de 6. Qual você escolhe para um item que não pode faltar?
-2. Todos os vendedores bateram exatamente 50 vendas. Qual é o desvio padrão?
-3. O desvio do salário é de R\$ 800 e o da idade, de 9 anos. O salário varia mais?
+1. Dois fornecedores entregam em 10 dias, em média. O desvio padrão do primeiro é de 1 dia, e o do segundo, de 6 dias. Qual deles é mais adequado para um item que não pode faltar no estoque?
+2. Todos os vendedores fizeram exatamente 50 vendas. Qual é o desvio padrão?
+3. O desvio padrão do salário é de R\$ 800, e o da idade, de 9 anos. O salário varia mais?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **O primeiro.** A média é igual, mas ele é previsível: os prazos ficam perto de 10 dias.
-2. **Zero.** Ninguém se afasta da média.
-3. **Não dá para dizer.** As unidades são diferentes. Divida cada desvio pela sua média e compare os CVs.
+1. **O primeiro.** As médias são iguais, mas os prazos do primeiro ficam próximos de 10 dias, o que facilita o planejamento do estoque.
+2. **Zero.** Nenhum valor se afasta da média.
+3. **Os dados não permitem afirmar.** As unidades são diferentes. Divida cada desvio pela sua média e compare os coeficientes de variação.
 
 </details>
 
-Errou alguma? Volte ao [experimento](#experimente-espalhe-as-notas) ou à [conta aberta](#a-conta-aberta-passo-a-passo) antes de seguir.
+Em caso de erro, retome o [simulador das notas](#simulador-espalhamento-das-notas) ou o [cálculo por etapas](#simulador-cálculo-do-desvio-padrão-por-etapas) antes de continuar.
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
 ::: {.lado}
 ::: {}
-Na [atividade prática](atividade-04.qmd), você testa as três ideias no Colab, sem escrever código: prevê, executa e confere.
+Na [atividade prática](atividade-04.qmd), você aplica as três medidas no Colab, com o código já escrito. A sequência é prever, executar e conferir.
 
-**No seu projeto:** escolha uma variável numérica da sua base, calcule a média e o desvio padrão e escreva a frase com os dois juntos.
+**Aplicação no projeto:** escolha uma variável numérica da sua base, calcule a média e o desvio padrão e escreva a frase que apresenta as duas medidas.
 
 ::: {.destaque}
-**Critério:** a frase traz a média, o desvio padrão, a unidade, o número de casos e a fonte.
+**Critério:** a frase informa a média, o desvio padrão, a unidade, o número de casos e a fonte.
 :::
 :::
 ::: {}
@@ -453,19 +453,19 @@ Na [atividade prática](atividade-04.qmd), você testa as três ideias no Colab,
 :::
 :::
 
-**A seguir:** o desvio padrão diz *quanto* os casos se espalham. Falta ver *como*: juntos num lado, com uma ponta longa, em dois blocos. É a forma dos dados.
+**Próximo capítulo:** a hipótese e a [matriz de amarração do projeto](projeto.qmd), que ligam a pergunta, os dados e a análise.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| Dispersão | Quanto os casos se afastam uns dos outros e do centro |
-| Amplitude | O maior valor menos o menor |
-| Desvio | A distância de um caso até a média, com sinal |
-| Desvio médio | A média das distâncias, sem o sinal |
-| Variância | A média dos quadrados dos desvios |
-| **Desvio padrão** | A raiz da variância; uma distância típica até a média, na unidade dos dados |
-| **Coeficiente de variação** | O desvio padrão dividido pela média, em porcentagem |
+| Dispersão | Grau de afastamento dos casos entre si e em relação ao centro |
+| Amplitude | Diferença entre o maior e o menor valor |
+| Desvio | Distância entre um caso e a média, com sinal |
+| Desvio médio | Média das distâncias, sem o sinal |
+| Variância | Média dos quadrados dos desvios |
+| **Desvio padrão** | Raiz quadrada da variância, na unidade dos dados |
+| **Coeficiente de variação** | Desvio padrão dividido pela média, em porcentagem |
 
 ## Referências
 

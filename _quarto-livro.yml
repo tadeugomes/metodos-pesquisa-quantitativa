@@ -9,7 +9,7 @@ book:
   author: "Tadeu Gomes Teixeira"
   chapters:
     - index.qmd
-    - part: "Descrever o que se tem"
+    - part: "Descrição dos dados"
       chapters:
         - capitulos/o-que-e-pesquisa.qmd
         - capitulos/porcentagem.qmd
@@ -28,13 +28,13 @@ book:
         - capitulos/amostra.qmd
         - capitulos/margem.qmd
         - capitulos/hipotese.qmd
-    - part: "Comparar, relacionar e comunicar"
+    - part: "Comparação, relação e comunicação"
       chapters:
         - capitulos/comparar.qmd
         - capitulos/categorias.qmd
         - capitulos/relacao.qmd
         - capitulos/comunicar.qmd
-    - part: "Para ir além"
+    - part: "Aprofundamento"
       chapters:
         - capitulos/outros-delineamentos.qmd
         - capitulos/escolher-teste.qmd

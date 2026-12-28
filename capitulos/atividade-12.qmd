@@ -1,6 +1,6 @@
 ---
-title: "Atividade 12: porte, lucro e cupom"
-subtitle: "Prática do capítulo Comparar contagens e escolher o teste"
+title: "Atividade 12: qui-quadrado e poder do teste"
+subtitle: "Prática do capítulo Comparação de contagens e escolha do teste"
 title-slide-attributes:
   data-background-image: ../midia/capas/categorias.jpg
   data-background-size: cover
@@ -14,42 +14,42 @@ capitulo: 12
 [Ler o capítulo](categorias.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| Contagem esperada | A tabela do cupom, célula por célula |
-| Qui-quadrado | Porte e lucro em 449 companhias |
-| Erros tipo I e II | Mil pesquisas com e sem efeito |
-| Que teste usar | Seis perguntas para classificar |
+| Contagem esperada | A tabela do cupom, em cada célula |
+| Qui-quadrado | Porte e lucro de 449 companhias |
+| Erros tipo I e tipo II | Mil pesquisas com e sem efeito |
+| Escolha do teste | Seis perguntas para classificar |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: a tabela do cupom
+## Teste 1: qui-quadrado com uma diferença menor
 
 ::: {.destaque .decisao}
-**Preveja:** se 55 voltassem com cupom e 45 sem, o qui-quadrado cairia de 8 para quanto?
+**Previsão:** se 55 clientes voltassem com o cupom e 45 sem ele, o qui-quadrado cairia de 8 para quanto?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Para **2**, e não para 4. A distância caiu pela metade (de 10 para 5), mas ela entra **ao quadrado**. Com *p* = 0,16, não se rejeita H0.
+Para **2**. A distância entre o observado e o esperado cai pela metade (de 10 para 5), e o cálculo a eleva ao quadrado, o que divide o resultado por quatro. Com *p* = 0,16, não se rejeita H0.
 
 </details>
 
-## Teste 2: porte e lucro
+## Teste 2: lucro por faixa de receita
 
-Agora as companhias estão em **quatro** faixas de receita, com cerca de 112 em cada.
+Neste teste, as companhias estão em quatro faixas de receita, com cerca de 112 em cada uma.
 
 ::: {.destaque .decisao}
-**Preveja:** a parte que teve lucro sobe a cada faixa?
+**Previsão:** a proporção de companhias com lucro aumenta a cada faixa?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
 | Faixa de receita | Tiveram lucro |
 |---|---|
@@ -58,35 +58,35 @@ Agora as companhias estão em **quatro** faixas de receita, com cerca de 112 em 
 | 3ª | 79% |
 | 4ª, a maior | 81% |
 
-O salto está na **primeira** faixa. Depois dela, quase não muda. χ² = 39,6; *p* < 0,001.
+O maior aumento ocorre da primeira para a segunda faixa. Nas demais, a proporção quase não muda. O teste resultou em χ² = 39,6 e *p* < 0,001.
 
 </details>
 
-## Teste 3: quantas pesquisas erram?
+## Teste 3: efeitos não detectados
 
-Na verdade, o cupom traz 10 pontos a mais.
+Na simulação, o cupom aumenta o retorno em 10 pontos percentuais.
 
 ::: {.destaque .decisao}
-**Preveja:** de mil pesquisas com 100 clientes por grupo, quantas não percebem?
+**Previsão:** entre mil pesquisas com 100 clientes por grupo, quantas não detectam o efeito?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Perto de **700**. Com 400 clientes por grupo, cerca de 190. Uma pesquisa pequena pode enterrar uma boa ideia.
+Cerca de **700**. Com 400 clientes por grupo, são cerca de 190. Uma pesquisa com poucos casos pode levar ao abandono de uma ação que funciona.
 
 </details>
 
-## Teste 4: escolha o teste
+## Teste 4: escolha do teste
 
 ::: {.destaque .decisao}
-**Preveja:** qual destas pede qui-quadrado? "O tempo de entrega difere entre duas transportadoras?" ou "A forma de pagamento difere entre duas lojas?"
+**Previsão:** qual das perguntas exige o qui-quadrado? "O tempo de entrega difere entre duas transportadoras?" ou "A forma de pagamento difere entre duas lojas?"
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-**A segunda.** Forma de pagamento é categoria. Tempo é quantidade: teste t.
+**A segunda**, porque a forma de pagamento é uma categoria. O tempo de entrega é uma quantidade e exige o teste t.
 
 </details>
 
@@ -96,7 +96,7 @@ Perto de **700**. Com 400 clientes por grupo, cerca de 190. Uma pesquisa pequena
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A **frase de resultado** do teste 2, com porcentagens, χ² e *p*.
-3. A **decisão**: a loja abandonou o cupom depois de uma pesquisa com 50 clientes por grupo. O que você diria ao gerente?
+3. A decisão de gestão: a loja abandonou o cupom depois de uma pesquisa com 50 clientes por grupo. Que orientação você daria ao gerente?
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

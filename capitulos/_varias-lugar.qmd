@@ -1,11 +1,11 @@
 ```{=html}
 <div class="sim" id="varias-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <label>De cada 100 postos de rede, no interior: <input type="range" id="varias-s" min="0" max="100" step="1" value="41"> <b id="varias-sv"></b></label>
-    <button type="button" id="varias-volta">Voltar aos dados</button>
+    <label>Postos de rede no interior, em cada 100: <input type="range" id="varias-s" min="0" max="100" step="1" value="41"> <b id="varias-sv"></b></label>
+    <button type="button" id="varias-volta">Retomar os dados observados</button>
   </div>
-  <div class="rolo"><svg id="varias-svg" viewBox="0 0 1100 250" role="img" aria-label="Preço médio dos postos de bandeira branca e de rede, na Ilha, no interior e com tudo junto"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-maquina">diferença em cada lugar<b id="varias-d"></b></div><div class="n-pessoa">diferença com tudo junto<b id="varias-t"></b></div></div>
+  <div class="rolo"><svg id="varias-svg" viewBox="0 0 1100 250" role="img" aria-label="Preço médio dos postos de bandeira branca e de rede, na Ilha, no interior e no conjunto"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-maquina">diferença em cada região<b id="varias-d"></b></div><div class="n-pessoa">diferença no conjunto<b id="varias-t"></b></div></div>
   <p class="sim-fala" id="varias-fala" aria-live="polite"></p>
 </div>
 <p class="fonte">Postos de bandeira branca: 48 de cada 100 no interior. Fonte dos preços: ANP (2025). Elaboração própria.</p>
@@ -27,16 +27,16 @@
     limpar(svg);
     linha(40, "Na Ilha", BASE, BASE + REDE);
     linha(95, "No interior", BASE + INTERIOR, BASE + INTERIOR + REDE);
-    linha(150, "Tudo junto", branca, rede);
+    linha(150, "Conjunto", branca, rede);
     Sim.eixo(svg, X, [5.6, 5.8, 6, 6.2, 6.4], 185, 2, 20);
     cria(svg, "circle", { cx: 262, cy: 236, r: 9, fill: "var(--maquina)" }); cria(svg, "text", { x: 280, y: 243, "font-size": 20, fill: "currentColor" }, "bandeira branca");
     cria(svg, "rect", { x: 480, y: 227, width: 18, height: 18, rx: 4, fill: "var(--pessoa)" }); cria(svg, "text", { x: 506, y: 243, "font-size": 20, fill: "currentColor" }, "de rede");
     $("#varias-sv").textContent = br(100 * s);
     $("#varias-d").textContent = "+5 centavos";
     $("#varias-t").textContent = (dif > 0 ? "+" : "") + br(dif) + (Math.abs(dif) === 1 ? " centavo" : " centavos");
-    $("#varias-fala").textContent = dif < 0 ? "Tudo junto, a rede parece mais barata. Em cada lugar, ela continua 5 centavos mais cara."
-      : dif > 6 ? "Tudo junto, a rede parece bem mais cara. É o interior que é caro, e não a marca."
-      : dif >= 4 ? "Com os dois tipos nos mesmos lugares, as duas contas coincidem." : "Tudo junto, a diferença quase some. Em cada lugar, ela continua lá.";
+    $("#varias-fala").textContent = dif < 0 ? "No conjunto, os postos de rede parecem mais baratos. Em cada região, eles continuam 5 centavos mais caros."
+      : dif > 6 ? "No conjunto, os postos de rede parecem muito mais caros. A maior parte da diferença decorre da localização no interior."
+      : dif >= 4 ? "Com os dois tipos de posto distribuídos da mesma forma, as duas diferenças coincidem." : "No conjunto, a diferença quase desaparece. Em cada região, ela continua em 5 centavos.";
   }
   $("#varias-s").addEventListener("input", desenhar);
   $("#varias-volta").addEventListener("click", () => { $("#varias-s").value = 41; desenhar(); });

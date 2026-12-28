@@ -1,6 +1,6 @@
 /*-- scss:defaults --*/
-$presentation-font-size-root: 30px;
-$presentation-h2-font-size: 1.6em;
+$presentation-font-size-root: 28px;
+$presentation-h2-font-size: 1.38em;
 $presentation-h1-font-size: 2.6em;
 
 /*-- scss:rules --*/
@@ -9,6 +9,7 @@ $presentation-h1-font-size: 2.6em;
 }
 .reveal .slides section { text-align: left; }
 .reveal table { font-size: .9em; }
+.reveal table col { width: auto !important; } /* a coluna acompanha o texto, e a linha quebra menos */
 .reveal ul, .reveal ol { display: block; }
 .reveal video.cena { max-height: 440px; width: auto; max-width: 100%; margin: 0 auto; }
 .reveal .apenas-livro { display: none; }

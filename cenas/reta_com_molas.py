@@ -57,6 +57,6 @@ for i in range(PASSOS + 1):
     b = B * f * f * (3 - 2 * f)
     visivel(rotulo(t, f"soma dos quadrados: {soma(b):,.0f}".replace(",", "."), 2.4, -1.75, 0.46, "violeta"), de, ate)
 legenda(t, "cada mola é a distância de uma loja até a reta", 0, GIRA, "violeta")
-legenda(t, "a reta gira, e as molas encolhem", GIRA, PARA)
-legenda(t, "aqui a soma dos quadrados é a menor possível", PARA, None, "pessoa")
+legenda(t, "a reta gira, e as distâncias diminuem", GIRA, PARA)
+legenda(t, "nesta posição, a soma dos quadrados é a menor possível", PARA, None, "pessoa")
 fim()

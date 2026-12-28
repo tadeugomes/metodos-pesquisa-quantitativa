@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 222" role="img" aria-label="Quatro nuvens de pontos, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 222" role="img" aria-label="Quatro gráficos de dispersão, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="12" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"/>
 <circle cx="108.4" cy="122.9" r="6" fill="var(--maquina)" />
 <circle cx="80.5" cy="141.6" r="6" fill="var(--maquina)" />

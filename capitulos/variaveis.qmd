@@ -1,6 +1,6 @@
 ---
-title: "Variáveis: o que cada coluna permite"
-subtitle: "Posso somar esta coluna?"
+title: "Variáveis e tabela de frequência"
+subtitle: "Tipos de variável e cálculos que cada tipo permite"
 title-slide-attributes:
   data-background-image: ../midia/capas/variaveis.jpg
   data-background-size: cover
@@ -18,26 +18,26 @@ ideias:
 [Atividade prática](atividade-02.qmd){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa a **contagem** e a **porcentagem**. Responda sem consultar.
+Este capítulo usa a contagem e a porcentagem. Responda sem consultar.
 
-1. Das 12 lojas da rede, 6 são da capital e 2 delas são grandes. Que parte das lojas **da capital** é grande?
+1. Das 12 lojas da rede, 6 são da capital e 2 delas são grandes. Que parte das lojas da capital é grande?
 2. O que cada linha de uma tabela representa?
-3. "Oitenta por cento aprovaram." O que falta na frase?
+3. "Oitenta por cento aprovaram." Que informação falta nessa frase?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **33,3%**: 2 dividido por 6.
-2. **Um caso**: uma loja, um cliente, um pedido.
-3. **O denominador**: 80% de quem, e de quantos?
+1. **33,3%**, que é o resultado de 2 dividido por 6.
+2. **Um caso**, como uma loja, um cliente ou um pedido.
+3. **O denominador.** A frase não informa a que grupo se referem os 80%, nem o tamanho dele.
 
 </details>
 
-## A planilha somou tudo {#variaveis-caso}
+## A soma de códigos em uma planilha {#variaveis-caso}
 
-A rede digitou a região como código: **1** para capital e **2** para interior. Depois, pediu à planilha a soma de cada coluna:
+A rede registrou a região das lojas com um código, sendo 1 para capital e 2 para interior. Depois, pediu à planilha a soma de cada coluna:
 
 ::: {.numeros}
 ::: {}
@@ -64,16 +64,16 @@ soma dos códigos
 :::
 
 ::: {.destaque .decisao}
-A planilha não avisou nada. **Qual das três somas você levaria para a reunião?**
+A planilha calculou as três somas sem emitir aviso. Quais delas têm significado para a gestão da rede?
 :::
 
 ::: {.fonte}
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## Todo número aceita conta?  {.pergunta background-color="#101a33"}
+## Em quais colunas a soma tem significado?  {.pergunta background-color="#101a33"}
 
-Aposte: em quais destas colunas a soma quer dizer alguma coisa?
+Indique as colunas em que a soma dos valores produz uma informação útil.
 
 ::: {.cartoes .quatro}
 ::: {}
@@ -101,106 +101,106 @@ R\$ 89,90
 <details>
 <summary>Abrir a resposta</summary>
 
-**Itens e valor.** Três itens mais dois são cinco itens. O CEP é um nome feito de algarismos: somar dois CEPs não dá lugar nenhum. A nota fica no meio do caminho: 4 é melhor que 2, mas ninguém garante que seja "o dobro da satisfação".
+**Itens comprados e valor da compra.** Três itens mais dois são cinco itens. O CEP é um código escrito com algarismos, e a soma de dois CEPs não identifica lugar algum. A nota de satisfação tem ordem, porque 4 é maior que 2, mas não há garantia de que 4 represente o dobro da satisfação.
 
 </details>
 
-## A coluna tem nome: variável
+## Definição de variável e classificação por tipo
 
 ::: {.destaque}
 **Variável** é uma característica que pode ter valores diferentes de um caso para outro (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
-Para saber o que ela permite, faça duas perguntas, **nesta ordem**:
+A classificação de uma variável depende de duas perguntas, feitas nesta ordem:
 
 ::: {.fluxo}
 ::: {}
 **1. O valor é uma quantidade?**
 
-Conta ou mede alguma coisa?
+O número conta ou mede alguma coisa?
 
-**Sim:** é **quantitativa**
+Se sim, a variável é **quantitativa**
 :::
 ::: {.c-pessoa}
-**2. Se não, há uma ordem?**
+**2. As categorias têm ordem?**
 
-Dá para pôr do menor para o maior?
+É possível dispô-las da menor para a maior?
 
-**Sim:** é **ordinal**
+Se sim, a variável é **ordinal**
 :::
 ::: {.c-ok}
 **Sem quantidade e sem ordem**
 
-É só um nome
+O valor apenas nomeia a categoria
 
-É **nominal**
+A variável é **nominal**
 :::
 :::
 
 ::: {.destaque .atencao}
-**Não olhe para os algarismos.** A pergunta é o que o número quer dizer.
+**Atenção:** a presença de algarismos não torna a variável quantitativa. A classificação depende do que o número representa.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Fávero e Belfiore (2017).
 :::
 
-## Os três tipos na mesma rede
+## Operações permitidas em cada tipo de variável
 
-| Tipo | Exemplo na rede | Posso contar? | Posso ordenar? | Posso somar? |
+| Tipo | Exemplo na rede | Contagem | Ordenação | Soma |
 |---|---|---|---|---|
 | **Nominal** | Região: capital, interior | sim | não | não |
 | **Ordinal** | Porte: pequeno, médio, grande | sim | sim | não |
 | **Quantitativa** | Funcionários: 4, 7, 9, 16 | sim | sim | sim |
 
 ::: {.destaque}
-Cada degrau permite tudo o que o anterior permite, e mais uma coisa.
+Cada tipo permite as operações do tipo anterior e acrescenta uma.
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** guarde o número de funcionários, e não só a faixa de porte. Da quantidade se chega à faixa; da faixa não se volta à quantidade.
+**Na gestão:** registre o número de funcionários, além da faixa de porte. A quantidade permite obter a faixa, mas a faixa não permite recuperar a quantidade.
 :::
 
 ::: {.fonte}
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## Experimente: leve cada variável ao seu tipo
+## Simulador: classificação de variáveis
 
-Escolha o tipo de cada variável. **Repare em quais gráficos aparecem para cada uma.**
+Escolha o tipo de cada variável e observe os gráficos adequados a ela.
 
 {{< include _variaveis-classificar.qmd >}}
 
-## Atenção: quatro casos que enganam
+## Atenção: quatro variáveis de classificação difícil
 
-| Parece | É | Por quê |
+| Variável | Tipo | Justificativa |
 |---|---|---|
-| **CEP, CNPJ, matrícula** | Nominal | O número só identifica |
-| **Nota de 1 a 5** | Ordinal | A distância entre 1 e 2 pode não ser a mesma que entre 4 e 5 |
-| **Salário por faixa** | Ordinal | O valor exato se perdeu ao formar a faixa |
-| **Ano de fundação** | Quantitativa, sem "o dobro" | O ano zero é uma convenção, e não ausência de tempo |
+| **CEP, CNPJ, matrícula** | Nominal | O número apenas identifica |
+| **Nota de 1 a 5** | Ordinal | A distância entre 1 e 2 pode diferir da distância entre 4 e 5 |
+| **Salário por faixa** | Ordinal | O valor exato se perdeu na formação da faixa |
+| **Ano de fundação** | Quantitativa, sem cálculo de proporção | O ano zero é uma convenção do calendário |
 
 ::: {.destaque .atencao}
-**O teste do zero:** zero quer dizer "nada"? Em reais, sim: R\$ 200 são o dobro de R\$ 100 (**escala de razão**). Em graus Celsius, não: 40 °C não é o dobro do calor de 20 °C (**escala de intervalo**).
+**Significado do zero:** em reais, zero indica ausência de valor, e R\$ 200 são o dobro de R\$ 100 (**escala de razão**). Em graus Celsius, zero é um ponto convencionado, e 40 °C não representam o dobro do calor de 20 °C (**escala de intervalo**).
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Fávero e Belfiore (2017).
 :::
 
-## Veja as fichas virarem uma tabela  {.palco background-color="#101a33"}
+## Animação: construção da tabela de frequência  {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/fichas-viram-tabela.mp4" poster="../midia/fichas-viram-tabela.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Doze fichas de lojas caem em três caixas, uma por porte. As caixas ficam com 2, 8 e 2 fichas, que viram as linhas da tabela."></video>
 ```
 
-Cada ficha é uma loja e cai na caixa do seu porte. Contar as fichas de cada caixa é montar a **tabela de frequência**.
+Cada ficha representa uma loja e cai na caixa do seu porte. A contagem das fichas de cada caixa forma a tabela de frequência.
 
 ::: {.fonte}
 Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## A tabela de frequência
+## Definição de tabela de frequência
 
 ::: {.destaque}
 **Tabela de frequência** é a lista das categorias de uma variável com a contagem e a porcentagem de cada uma (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
@@ -215,24 +215,24 @@ Fonte: rede fictícia de 12 lojas. Elaboração própria.
 
 ::: {.versus}
 ::: {}
-**Confira sempre**
+**Conferência**
 
-A soma das contagens é o total de casos, e a das porcentagens é 100%.
+A soma das contagens é igual ao total de casos, e a das porcentagens é igual a 100%.
 :::
 ::: {.lado-violeta}
-**A acumulada responde "até"**
+**Porcentagem acumulada**
 
-Até o porte médio: 83,3% das lojas. Só existe quando há ordem.
+Até o porte médio estão 83,3% das lojas. Só se calcula em variáveis com ordem.
 :::
 :::
 
 ::: {.fonte}
-A soma das porcentagens arredondadas pode dar 99,9% ou 100,1%. Fonte: rede fictícia de 12 lojas. Elaboração própria.
+A soma das porcentagens arredondadas pode resultar em 99,9% ou 100,1%. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## No mundo real: com que tamanho nasce uma empresa?
+## Aplicação com dados reais: porte das empresas ao nascer
 
-Em 2021 nasceram **337.330** empresas com empregados no Brasil.
+Em 2021 nasceram 337.330 empresas com empregados no Brasil.
 
 {{< include _variaveis-fig-nascimentos.qmd >}}
 
@@ -241,126 +241,126 @@ Fonte: IBGE, Demografia das Empresas (2021).
 :::
 
 ::: {.destaque}
-O tamanho está em faixas, então a variável é **ordinal**. Por isso cabe a acumulada: **99,3%** nasceram com até 49 pessoas.
+O tamanho está registrado em faixas, o que torna a variável ordinal e permite a porcentagem acumulada: 99,3% das empresas nasceram com até 49 pessoas.
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** quem vende serviço para empresa nova deve desenhar o produto para equipes de 1 a 9 pessoas. São 93 em cada 100.
+**Na gestão:** uma empresa que presta serviços a negócios recém-abertos atende sobretudo equipes de 1 a 9 pessoas, que correspondem a 93 em cada 100 nascimentos.
 :::
 
-## Comparar duas porcentagens: 41% e 27%
+## Comparação entre duas porcentagens
 
 {{< include _variaveis-fig-comercio.qmd >}}
 
 ::: {.fonte}
-Parte das empresas que é do comércio. Fonte: IBGE, CEMPRE (2024).
+Participação do comércio no total de empresas. Fonte: IBGE, CEMPRE (2024).
 :::
 
 ::: {.versus}
 ::: {.lado-ok}
-**A diferença, em pontos**
+**Diferença em pontos percentuais**
 
 41,4 − 27,4 = **14 pontos percentuais**
 :::
 ::: {.lado-pessoa}
-**A diferença, em proporção**
+**Diferença em proporção**
 
-41,4 ÷ 27,4 = 1,51: a parte é **51% maior**
+41,4 ÷ 27,4 = 1,51, ou seja, participação **51% maior**
 :::
 :::
 
 ::: {.destaque}
-**Ponto percentual** é a diferença simples entre duas porcentagens. Os dois resultados estão certos e respondem a perguntas diferentes.
+**Ponto percentual** é a unidade da diferença simples entre duas porcentagens. Os dois resultados estão corretos e respondem a perguntas diferentes.
 :::
 
 ::: {.fonte}
-Contas feitas com os valores sem arredondar. Elaboração própria.
+Cálculos feitos com os valores sem arredondamento. Elaboração própria.
 :::
 
-## Atenção: "a taxa subiu 2%"
+## Atenção: variação de uma taxa em porcentagem
 
-A inadimplência de uma loja passou de **4%** para **6%**.
+A inadimplência de uma loja passou de 4% para 6%.
 
 ::: {.versus}
 ::: {.lado-risco}
 **"Subiu 2%"**
 
-Errado. Dois por cento de 4% é 0,08. A taxa teria ido para 4,08%.
+Incorreto. Dois por cento de 4% são 0,08, e a taxa teria passado para 4,08%.
 :::
 ::: {.lado-ok}
 **"Subiu 2 pontos percentuais"**
 
-Certo. Também está certo dizer que subiu **50%**: de 4 para 6.
+Correto. Em proporção, também se pode dizer que a taxa subiu 50%.
 :::
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** "subiu 2 pontos" parece pouco e "subiu 50%" parece muito. Escreva os dois valores, de 4% para 6%, e ninguém é levado ao engano.
+**Na gestão:** "subiu 2 pontos" sugere uma variação pequena, e "subiu 50%", uma variação grande. O relatório deve informar os dois valores, de 4% para 6%, para que o leitor avalie a mudança.
 :::
 
 ::: {.fonte}
 Fonte: números fictícios. Elaboração própria.
 :::
 
-## Do conceito à variável
+## Operacionalização de conceitos
 
-"Desempenho" não é uma coluna. Transformar uma ideia em algo que se mede chama-se **operacionalizar** (GIL, 2022).
+Um conceito como "desempenho" não aparece pronto em uma coluna. **Operacionalizar** é definir como o conceito será medido (GIL, 2022).
 
-| Conceito | Variáveis possíveis | O que cada escolha muda |
+| Conceito | Variáveis possíveis | Consequência da escolha |
 |---|---|---|
-| **Desempenho da loja** | Faturamento; lucro; clientes atendidos | Faturar muito não é lucrar |
-| **Porte** | Funcionários; faixa de porte; receita | A faixa perde detalhe |
-| **Satisfação** | Nota de 1 a 5; voltou a comprar | A nota é opinião; a volta é comportamento |
+| **Desempenho da loja** | Faturamento, lucro, clientes atendidos | O faturamento não informa o lucro |
+| **Porte** | Funcionários, faixa de porte, receita | A faixa tem menos detalhe que a quantidade |
+| **Satisfação** | Nota de 1 a 5, retorno à loja | A nota registra opinião, e o retorno registra comportamento |
 
 ::: {.destaque .decisao}
-**A escolha é sua e muda o resultado.** Por isso vai escrita no relatório: "neste trabalho, desempenho é o faturamento mensal da loja".
+**No relatório:** a escolha da medida altera o resultado e precisa ser declarada, como em "neste trabalho, desempenho é o faturamento mensal da loja".
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Gil (2022).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Forma de pagamento, com 1 para dinheiro, 2 para cartão e 3 para Pix: que tipo é?
-2. A tabela mostra os clientes por bairro. Cabe porcentagem acumulada?
-3. A participação da loja no mercado foi de 10% para 15%. De quanto foi o aumento?
+1. A forma de pagamento foi registrada com 1 para dinheiro, 2 para cartão e 3 para Pix. Qual é o tipo da variável?
+2. Uma tabela mostra os clientes por bairro. A porcentagem acumulada é adequada?
+3. A participação da loja no mercado passou de 10% para 15%. De quanto foi o aumento?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Nominal.** O código só dá nome à forma de pagamento.
-2. **Não.** Bairro não tem ordem, então "até o Centro" não quer dizer nada.
+1. **Nominal.** O código apenas nomeia a forma de pagamento.
+2. **Não.** Os bairros não têm ordem, e a expressão "até o Centro" não teria significado.
 3. **5 pontos percentuais**, ou 50% em proporção.
 
 </details>
 
-Errou alguma? Volte às [duas perguntas](#a-coluna-tem-nome-variável) antes de seguir.
+Em caso de erro, retome a [classificação das variáveis](#definição-de-variável-e-classificação-por-tipo) antes de continuar.
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
-Na [atividade prática](atividade-02.qmd), você monta tabelas de frequência e vê o que o computador aceita fazer com um código, mesmo sem sentido.
+Na [atividade prática](atividade-02.qmd), você monta tabelas de frequência e verifica que o computador soma códigos mesmo quando a soma não tem significado.
 
-**No seu projeto:** escolha o conceito principal do seu assunto e escreva como ele será medido.
+**Aplicação no projeto:** escolha o conceito principal do seu assunto e escreva como ele será medido.
 
 ::: {.destaque}
-**Critério:** a frase diz o conceito, a variável, o tipo dela e a fonte. Exemplo: "porte será o número de pessoas ocupadas (quantitativa), do IBGE".
+**Critério:** a frase informa o conceito, a variável, o tipo e a fonte. Exemplo: "porte será o número de pessoas ocupadas (quantitativa), do IBGE".
 :::
 
-**A seguir:** com a característica definida, falta a pergunta que ela vai responder. É o [problema de pesquisa](problema.qmd).
+**Próximo capítulo:** a formulação do [problema de pesquisa](problema.qmd) a partir das variáveis escolhidas.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| Variável | A característica que muda de um caso para outro; uma coluna |
-| **Nominal** | Nomes sem ordem: região, setor |
-| **Ordinal** | Categorias com ordem: porte, faixa de salário |
-| **Quantitativa** | Contagem ou medida: funcionários, reais |
-| **Tabela de frequência** | Categorias, contagens e porcentagens |
-| Acumulada | A soma das porcentagens até uma categoria; só com ordem |
-| **Ponto percentual** | A diferença simples entre duas porcentagens |
-| Operacionalizar | Dizer como um conceito será medido |
+| Variável | Característica que pode mudar de um caso para outro, registrada em uma coluna |
+| **Nominal** | Variável formada por nomes sem ordem, como região e setor |
+| **Ordinal** | Variável formada por categorias com ordem, como porte e faixa de salário |
+| **Quantitativa** | Variável que registra contagem ou medida, como funcionários e reais |
+| **Tabela de frequência** | Lista das categorias com a contagem e a porcentagem de cada uma |
+| Porcentagem acumulada | Soma das porcentagens até uma categoria, em variáveis com ordem |
+| **Ponto percentual** | Unidade da diferença simples entre duas porcentagens |
+| Operacionalizar | Definir como um conceito será medido |
 
 ## Referências
 

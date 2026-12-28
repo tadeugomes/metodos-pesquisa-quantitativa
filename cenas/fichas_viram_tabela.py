@@ -26,7 +26,7 @@ for i, p in enumerate(PORTE):
     chave(f, sai + 0.8, b)
 for p in ORDEM:
     visivel(rotulo(t, str(n[p]), CX[p], 1.75, 1.1, "pessoa"), 7.6)
-legenda(t, "doze lojas, cada uma com o seu porte", 0, 1.6)
-legenda(t, "cada ficha cai na caixa da sua categoria", 1.6, 7.6)
-legenda(t, "contar cada caixa: esta é a tabela de frequência", 7.6, None, "pessoa")
+legenda(t, "doze lojas, classificadas pelo porte", 0, 1.6)
+legenda(t, "cada ficha vai para a caixa da sua categoria", 1.6, 7.6)
+legenda(t, "a contagem das caixas forma a tabela de frequência", 7.6, None, "pessoa")
 fim()

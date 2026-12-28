@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Fontes e qualidade do dado</title>
+  <title>Fontes e qualidade dos dados</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/fontes.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Fontes e qualidade do dado</h1>
-  <p class="subtitle">Posso confiar neste número?</p>
+  <h1 class="title">Fontes e qualidade dos dados</h1>
+  <p class="subtitle">Dados primários, dados secundários e verificação da base</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,12 +219,12 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa o <strong>problema de pesquisa</strong> e a <strong>mediana</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa o problema de pesquisa e a mediana. Responda sem consultar.</p>
 <ol type="1">
-<li>Qual é o teste mais rápido para saber se um problema está pronto?</li>
-<li>Poucos valores muito altos puxam a média ou a mediana?</li>
+<li>Por qual critério começa a avaliação de um problema de pesquisa?</li>
+<li>Poucos valores muito altos deslocam a média ou a mediana?</li>
 <li>O que é uma definição operacional?</li>
 </ol>
 <details>
@@ -230,15 +232,15 @@ Tadeu Gomes Teixeira
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Dizer <strong>que tabela responderia</strong> à pergunta. É dela que este capítulo trata.</li>
+<li>Pela existência de uma base que responda à pergunta. Este capítulo trata dessa base.</li>
 <li><strong>A média.</strong></li>
-<li>A que diz <strong>como o conceito é medido</strong>.</li>
+<li>A informação sobre como o conceito será medido.</li>
 </ol>
 </details>
 </section>
 <section id="fontes-caso" class="slide level2">
-<h2>A joalheria maior que a Petrobras</h2>
-<p>Um analista juntou os balanços de 2024 das companhias abertas e fez a lista das maiores receitas:</p>
+<h2>Uma ordenação incorreta das companhias abertas</h2>
+<p>Um analista reuniu os balanços de 2024 das companhias abertas e ordenou as maiores receitas:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -249,86 +251,86 @@ Abrir as respostas
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>1ª</strong></td>
-<td>Vivara, uma rede de joalherias</td>
+<td>1ª</td>
+<td>Vivara, rede de joalherias</td>
 <td>2.577.113.000</td>
 </tr>
 <tr class="even">
 <td>2ª</td>
-<td>Pettenati, uma indústria têxtil</td>
+<td>Pettenati, indústria têxtil</td>
 <td>746.450.300</td>
 </tr>
 <tr class="odd">
 <td>3ª</td>
-<td>Metisa, uma metalúrgica</td>
+<td>Metisa, indústria metalúrgica</td>
 <td>506.964.300</td>
 </tr>
 <tr class="even">
 <td>4ª</td>
-<td><strong>Petrobras</strong></td>
+<td>Petrobras</td>
 <td>490.829.000</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque decisao">
-<p>A planilha não deu erro nenhum. <strong>O que está errado aqui?</strong></p>
+<p>A planilha não apresentou mensagem de erro. Por que uma rede de joalherias aparece com receita maior que a da Petrobras?</p>
 </div>
 <div class="fonte">
 <p>Valores da tabela arredondados na centena. Fonte: CVM (2025).</p>
 </div>
 </section>
-<section id="onde-está-o-defeito" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Onde está o defeito?</h2>
+<section id="qual-é-a-origem-do-erro" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Qual é a origem do erro?</h2>
 <div class="cartoes">
 <div>
 <p><img data-src="../midia/icones/grafico.png" alt=""></p>
-<p><strong>Na conta</strong></p>
+<p><strong>O cálculo</strong></p>
 <p>A ordenação falhou</p>
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/balanca.png" alt=""></p>
-<p><strong>Na unidade</strong></p>
-<p>Os números não estão na mesma medida</p>
+<p><strong>A unidade de medida</strong></p>
+<p>Os valores não estão na mesma unidade</p>
 </div>
 <div>
 <p><img data-src="../midia/icones/folha.png" alt=""></p>
-<p><strong>No balanço</strong></p>
-<p>As empresas informaram errado</p>
+<p><strong>O balanço</strong></p>
+<p>As empresas informaram valores incorretos</p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>Na unidade.</strong> Das 451 companhias, 444 publicam em <strong>milhares</strong> de reais e 7, em <strong>reais</strong>. A receita da Petrobras é de R$ 491 <strong>bilhões</strong>; a da Vivara, de R$ 2,6 bilhões. A informação está na própria base, numa coluna que o analista não leu.</p>
+<p><strong>A unidade de medida.</strong> Das 451 companhias, 444 publicam os valores em milhares de reais e 7, em reais. A receita da Petrobras é de R$ 491 bilhões, e a da Vivara, de R$ 2,6 bilhões. A própria base informa a unidade em uma coluna que o analista não consultou.</p>
 </details>
 </section>
-<section id="de-onde-vêm-os-dados" class="slide level2">
-<h2>De onde vêm os dados</h2>
+<section id="dados-primários-e-dados-secundários" class="slide level2">
+<h2>Dados primários e dados secundários</h2>
 <div class="versus">
 <div>
 <p><strong>Dado primário</strong></p>
-<p>Você coleta, para a sua pergunta: questionário, experimento, observação.</p>
-<p><strong>Ganha:</strong> mede exatamente o que você quer.<br>
-<strong>Paga:</strong> tempo, dinheiro e acesso às pessoas.</p>
+<p>O pesquisador coleta os dados para a sua pergunta, por questionário, experimento ou observação.</p>
+<p><strong>Vantagem:</strong> a medida corresponde à pergunta.<br>
+<strong>Custo:</strong> tempo, dinheiro e acesso às pessoas.</p>
 </div>
 <div class="lado-violeta">
 <p><strong>Dado secundário</strong></p>
-<p>Outra instituição coletou, para outro fim: IBGE, Banco Central, ANP, CVM.</p>
-<p><strong>Ganha:</strong> cobre o país inteiro, de graça, e qualquer um confere.<br>
-<strong>Paga:</strong> aceita as definições dos outros.</p>
+<p>Outra instituição coletou os dados com outra finalidade, como IBGE, Banco Central, ANP e CVM.</p>
+<p><strong>Vantagem:</strong> cobertura nacional, acesso gratuito e possibilidade de conferência.<br>
+<strong>Custo:</strong> as definições são as da instituição.</p>
 </div>
 </div>
 <div class="destaque">
-<p>O projeto deste livro usa <strong>dados secundários</strong>. Você terá material suficiente sem depender de ninguém responder.</p>
+<p>O projeto deste livro usa dados secundários, que estão disponíveis sem depender da resposta de participantes.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Hair Jr.&nbsp;<em>et al.</em> (2005).</p>
 </div>
 </section>
-<section id="a-origem-decide-o-que-dá-para-concluir" class="slide level2">
-<h2>A origem decide o que dá para concluir</h2>
-<p>Uma rede de supermercados perde funcionários demais e quer saber o que fazer.</p>
+<section id="relação-entre-a-origem-do-dado-e-a-conclusão" class="slide level2">
+<h2>Relação entre a origem do dado e a conclusão</h2>
+<p>Uma rede de supermercados tem alta rotatividade de funcionários e precisa decidir o que fazer.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -337,16 +339,16 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th></th>
+<th>Aspecto</th>
 <th>Secundário: registro oficial de admissões e desligamentos</th>
 <th>Primário: questionário com os funcionários</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Mede</strong></td>
-<td>Quantos entram e saem no varejo da cidade</td>
-<td>O que cada um pensa e se pretende sair</td>
+<td><strong>Medida</strong></td>
+<td>Entradas e saídas no varejo da cidade</td>
+<td>Opinião e intenção de sair de cada pessoa</td>
 </tr>
 <tr class="even">
 <td><strong>Custo</strong></td>
@@ -354,21 +356,21 @@ Abrir a resposta
 <td>Semanas de trabalho</td>
 </tr>
 <tr class="odd">
-<td><strong>Responde</strong></td>
-<td>A rede perde <strong>mais que as outras</strong>?</td>
-<td><strong>Por que</strong> eles saem?</td>
+<td><strong>Pergunta respondida</strong></td>
+<td>A rotatividade da rede é maior que a das outras?</td>
+<td>Por que os funcionários saem?</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> comece pelo secundário. Se a rede perde tanto quanto as outras, o problema é do mercado de trabalho. Se perde mais, o problema está nas lojas, e aí vale perguntar aos funcionários.</p>
+<p><strong>Na gestão:</strong> a análise começa pelo dado secundário. Se a rotatividade for igual à das outras redes, a causa provável está no mercado de trabalho. Se for maior, a causa provável está nas lojas, e o questionário se justifica.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="quem-publica-o-quê" class="slide level2">
-<h2>Quem publica o quê</h2>
+<section id="principais-fontes-públicas-de-dados" class="slide level2">
+<h2>Principais fontes públicas de dados</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -378,20 +380,20 @@ Abrir a resposta
 <thead>
 <tr class="header">
 <th>Fonte</th>
-<th>O que oferece</th>
-<th>Cada linha é</th>
+<th>Conteúdo</th>
+<th>Unidade registrada em cada linha</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>IBGE, CEMPRE</strong></td>
 <td>Empresas por setor, porte e lugar</td>
-<td>Um setor num lugar</td>
+<td>Um setor em um lugar</td>
 </tr>
 <tr class="even">
 <td><strong>IBGE, Demografia das Empresas</strong></td>
 <td>Nascimento e sobrevivência</td>
-<td>Um grupo de empresas num ano</td>
+<td>Um grupo de empresas em um ano</td>
 </tr>
 <tr class="odd">
 <td><strong>Banco Central, SGS</strong></td>
@@ -401,24 +403,24 @@ Abrir a resposta
 <tr class="even">
 <td><strong>ANP</strong></td>
 <td>Preço de combustíveis</td>
-<td>Uma coleta num posto</td>
+<td>Uma coleta em um posto</td>
 </tr>
 <tr class="odd">
 <td><strong>CVM</strong></td>
 <td>Balanços das companhias abertas</td>
-<td>Uma companhia num ano</td>
+<td>Uma companhia em um ano</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Leia a última coluna antes de contar.</strong> Na ANP, um posto aparece até 53 vezes no ano. Contar linhas dá 4.816 coletas de gasolina, e não 4.816 postos: são <strong>236</strong>.</p>
+<p><strong>Atenção à unidade de cada linha:</strong> na base da ANP, um posto aparece até 53 vezes no ano. A contagem de linhas resulta em 4.816 coletas de gasolina, feitas em <strong>236</strong> postos.</p>
 </div>
 <div class="fonte">
 <p>Coletas e postos de gasolina comum no Maranhão, em 2025. Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="seis-perguntas-para-escolher-uma-fonte" class="slide level2">
-<h2>Seis perguntas para escolher uma fonte</h2>
+<section id="seis-critérios-para-escolher-uma-fonte" class="slide level2">
+<h2>Seis critérios para escolher uma fonte</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -426,100 +428,100 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th>Pergunte</th>
-<th>No exemplo do preço da gasolina</th>
+<th>Critério</th>
+<th>Exemplo: preço da gasolina</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. <strong>Tempo:</strong> de quanto em quanto é atualizada?</td>
-<td>Toda semana</td>
+<td>1. <strong>Atualização:</strong> com que frequência é publicada?</td>
+<td>Semanal</td>
 </tr>
 <tr class="even">
-<td>2. <strong>Detalhe:</strong> o que é cada linha?</td>
-<td>Uma coleta num posto</td>
+<td>2. <strong>Detalhe:</strong> o que cada linha representa?</td>
+<td>Uma coleta em um posto</td>
 </tr>
 <tr class="odd">
 <td>3. <strong>Cobertura:</strong> que lugares e anos existem?</td>
-<td>11 cidades do Maranhão, e não as 217</td>
+<td>11 das 217 cidades do Maranhão</td>
 </tr>
 <tr class="even">
-<td>4. <strong>Manual:</strong> quem produz e como?</td>
-<td>ANP, com o método publicado</td>
+<td>4. <strong>Metadados:</strong> quem produz e com que método?</td>
+<td>ANP, com método publicado</td>
 </tr>
 <tr class="odd">
-<td>5. <strong>Uso:</strong> posso publicar? Como cito?</td>
+<td>5. <strong>Licença:</strong> o uso é permitido e como se cita?</td>
 <td>Dado aberto, com citação da fonte</td>
 </tr>
 <tr class="even">
-<td>6. <strong>Acesso:</strong> como se baixa?</td>
+<td>6. <strong>Acesso:</strong> como se obtém?</td>
 <td>Arquivo aberto</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>O mais esquecido é o 4.</strong> Número sem origem não entra em relatório.</p>
+<p><strong>Critério mais omitido:</strong> o quarto. Um número sem origem conhecida não pode ser usado em um relatório.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="baixar-o-arquivo-ou-pedir-a-uma-api" class="slide level2">
-<h2>Baixar o arquivo ou pedir a uma API</h2>
+<section id="acesso-por-arquivo-e-acesso-por-api" class="slide level2">
+<h2>Acesso por arquivo e acesso por API</h2>
 <div class="versus">
 <div>
-<p><strong>Baixar o arquivo</strong></p>
-<p>Você entra no site, baixa e abre. O arquivo fica como estava <strong>naquele dia</strong>.</p>
+<p><strong>Arquivo</strong></p>
+<p>O usuário baixa o arquivo no site do órgão. O conteúdo permanece como estava na data em que foi baixado.</p>
 </div>
 <div>
-<p><strong>Pedir a uma API</strong></p>
-<p>O programa consulta um endereço e recebe os dados <strong>na hora</strong>, já em tabela.</p>
+<p><strong>API</strong></p>
+<p>Um programa consulta um endereço e recebe os dados atualizados, em formato de tabela.</p>
 </div>
 </div>
 <div class="destaque">
-<p><strong>API</strong> é um endereço feito para programas: você diz o que quer (série, período, lugar) e ele devolve os dados. IBGE, Banco Central e IPEA têm APIs abertas, sem senha.</p>
+<p><strong>API</strong> (interface de programação de aplicações) é um endereço de consulta destinado a programas. O pedido informa a série, o período e o lugar, e a resposta traz os dados. IBGE, Banco Central e IPEA oferecem APIs abertas, sem senha.</p>
 </div>
 <div class="destaque atencao">
-<p><strong>Guarde uma cópia com a data.</strong> A API pode cair, e o órgão pode corrigir a série. Sem a cópia, ninguém repete a sua conta.</p>
+<p><strong>Guarde uma cópia com a data da consulta.</strong> A API pode ficar indisponível e o órgão pode revisar a série. Sem a cópia, não é possível repetir o cálculo.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="quatro-defeitos-que-não-dão-aviso" class="slide level2">
-<h2>Quatro defeitos que não dão aviso</h2>
+<section id="quatro-defeitos-comuns-em-bases-de-dados" class="slide level2">
+<h2>Quatro defeitos comuns em bases de dados</h2>
 <div class="cartoes quatro">
 <div class="c-risco">
-<p><strong>Vazio</strong></p>
+<p><strong>Valor ausente</strong></p>
 <p>35 das 451 companhias não têm setor</p>
-<p><em>Conte e declare; não invente</em></p>
+<p><em>Contar e declarar, sem preencher</em></p>
 </div>
 <div class="c-risco">
-<p><strong>Unidade misturada</strong></p>
+<p><strong>Unidades misturadas</strong></p>
 <p>444 em milhares, 7 em reais</p>
-<p><em>Converta antes da conta</em></p>
+<p><em>Converter antes do cálculo</em></p>
 </div>
 <div class="c-risco">
 <p><strong>Repetição</strong></p>
 <p>O mesmo posto em várias linhas</p>
-<p><em>Decida o que é um caso</em></p>
+<p><em>Definir o que é um caso</em></p>
 </div>
 <div class="c-risco">
-<p><strong>Número que virou texto</strong></p>
-<p>“6,29” com vírgula onde se esperava ponto</p>
-<p><em>Confira se a soma funciona</em></p>
+<p><strong>Número gravado como texto</strong></p>
+<p>“6,29” com vírgula em lugar de ponto</p>
+<p><em>Verificar se a soma funciona</em></p>
 </div>
 </div>
 <div class="destaque decisao">
-<p><strong>O teste do absurdo:</strong> o computador calcula com qualquer um deles. Antes de usar uma base, olhe o maior valor, o menor e a contagem de casos. Faz sentido?</p>
+<p><strong>Verificação inicial:</strong> o computador calcula mesmo com esses defeitos. Antes de usar uma base, consulte o maior valor, o menor valor e o número de casos, e avalie se são plausíveis.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025) e da CVM (2025).</p>
 </div>
 </section>
-<section id="experimente-ache-o-que-está-errado" class="slide level2">
-<h2>Experimente: ache o que está errado</h2>
-<p>São seis linhas de uma planilha de lojas. <strong>Clique nas que você investigaria antes de calcular a média.</strong></p>
+<section id="simulador-identificação-de-defeitos-em-uma-planilha" class="slide level2">
+<h2>Simulador: identificação de defeitos em uma planilha</h2>
+<p>A planilha tem seis linhas, uma por loja. Clique nas linhas que você verificaria antes de calcular a média.</p>
 <style>
 #defe-sim table { width: 100%; border-collapse: collapse; margin: 0; }
 #defe-sim th, #defe-sim td { padding: .22em .5em; border: 0; border-bottom: 2px solid var(--linha); text-align: left; }
@@ -538,11 +540,11 @@ Abrir a resposta
   const raiz = document.getElementById("defe-sim"), $ = s => raiz.querySelector(s);
   const L = [
     ["M01", "São Luís", "9", "92", ""],
-    ["M02", "São Luís", "11", "108000", "Unidade: as outras estão em mil reais, e esta, em reais. São 108 mil."],
-    ["M03", "Imperatriz", "", "95", "Vazio: conte e declare. Não preencha por conta própria."],
+    ["M02", "São Luís", "11", "108000", "Unidade: as outras linhas estão em mil reais, e esta, em reais. O valor correto é 108 mil."],
+    ["M03", "Imperatriz", "", "95", "Valor ausente: contar e declarar, sem preencher."],
     ["M04", "Bacabal", "8", "81", ""],
-    ["M04", "Bacabal", "8", "81", "Repetição: a mesma loja digitada duas vezes."],
-    ["M05", "Imperatriz", "24", "240", "Alta, mas coerente: três vezes mais funcionários e três vezes mais vendas. É uma loja grande.", true]
+    ["M04", "Bacabal", "8", "81", "Repetição: a mesma loja foi digitada duas vezes."],
+    ["M05", "Imperatriz", "24", "240", "Valor alto e coerente: a loja tem três vezes mais funcionários e três vezes mais vendas.", true]
   ];
   let marcadas;
   function montar() {
@@ -563,23 +565,23 @@ Abrir a resposta
       tr.className = defeito ? (m ? "certa" : "falta") : (m ? "marcada" : "");
       tr.lastElementChild.textContent = defeito || m ? L[i][4] || "Sem defeito aparente." : "";
     });
-    $("#defe-fala").innerHTML = "<strong>" + achados + " de 3 defeitos.</strong> " + (amais ? "Investigar a mais custa pouco; apagar sem investigar custa caro." : achados === 3 ? "A média com os defeitos daria 18.098 mil. Sem eles, 123 mil." : "Os que faltam estão em coral.");
+    $("#defe-fala").innerHTML = "<strong>" + achados + " de 3 defeitos.</strong> " + (amais ? "Você marcou também uma linha sem defeito. A verificação é válida, desde que a linha não seja apagada." : achados === 3 ? "Com os defeitos, a média seria de 18.098 mil. Sem eles, é de 123 mil." : "Os defeitos restantes aparecem em coral.");
   });
   $("#defe-volta").addEventListener("click", montar);
   montar();
 })();
 </script>
 </section>
-<section id="defeito-declarado-não-estraga-a-pesquisa" class="slide level2">
-<h2>Defeito declarado não estraga a pesquisa</h2>
+<section id="declaração-dos-defeitos-no-relatório" class="slide level2">
+<h2>Declaração dos defeitos no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Escondido</strong></p>
+<p><strong>Defeito omitido</strong></p>
 <p>“Analisamos as companhias por setor.”</p>
-<p>Quem refizer a conta não chega ao mesmo número e desconfia de tudo.</p>
+<p>Quem repetir o cálculo chegará a outro número, sem saber a causa da diferença.</p>
 </div>
 <div class="lado-ok">
-<p><strong>Declarado</strong></p>
+<p><strong>Defeito declarado</strong></p>
 <p>“Das 451 companhias, 35 não informam o setor e ficaram fora desta tabela. Sete valores foram convertidos de reais para milhares.”</p>
 </div>
 </div>
@@ -587,11 +589,11 @@ Abrir a resposta
 <p>Fonte: Elaboração própria, com dados da CVM (2025).</p>
 </div>
 </section>
-<section id="retirar-o-nome-pode-não-bastar" class="slide level2">
-<h2>Retirar o nome pode não bastar</h2>
-<p>Uma tabela pública mostra: <em>cidade pequena, setor de hotelaria, 5 a 9 funcionários, salário de R$ 3.200</em>.</p>
+<section id="risco-de-identificação-em-dados-sem-nome" class="slide level2">
+<h2>Risco de identificação em dados sem nome</h2>
+<p>Uma tabela pública informa: <em>cidade pequena, setor de hotelaria, 5 a 9 funcionários, salário de R$ 3.200</em>.</p>
 <div class="destaque decisao">
-<p><strong>Se só há um hotel na cidade, de quem é esse salário?</strong></p>
+<p>Se a cidade tem um único hotel, a tabela permite saber em que empresa esse salário é pago.</p>
 </div>
 <table class="caption-top">
 <colgroup>
@@ -600,22 +602,22 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th>O que fazer</th>
-<th>Por quê</th>
+<th>Medida de proteção</th>
+<th>Justificativa</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Juntar categorias quando a contagem é muito pequena</td>
-<td>O caso raro se identifica sozinho</td>
+<td>Juntar categorias com contagem muito pequena</td>
+<td>Um caso raro pode ser identificado pela própria descrição</td>
 </tr>
 <tr class="even">
-<td>Não cruzar bases para “completar” um registro</td>
-<td>O cruzamento devolve o nome que foi tirado</td>
+<td>Evitar o cruzamento de bases para completar um registro</td>
+<td>O cruzamento pode recuperar o nome retirado</td>
 </tr>
 <tr class="odd">
-<td>Guardar só o que a pergunta exige</td>
-<td>O que não foi guardado não vaza</td>
+<td>Guardar somente os dados exigidos pela pergunta</td>
+<td>O dado não armazenado não pode vazar</td>
 </tr>
 </tbody>
 </table>
@@ -623,31 +625,31 @@ Abrir a resposta
 <p>Fonte: Elaboração própria, a partir da Lei nº 13.709 (BRASIL, 2018).</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Para saber <strong>por que</strong> os clientes deixaram a loja, o dado secundário basta?</li>
-<li>Numa base de vendas, a média de idade dos clientes deu 214 anos. O que você faz?</li>
-<li>Faltam 8 de 300 respostas. Você preenche com a média?</li>
+<li>O dado secundário é suficiente para explicar por que os clientes deixaram a loja?</li>
+<li>Em uma base de vendas, a média de idade dos clientes foi de 214 anos. Que providência você toma?</li>
+<li>Faltam 8 de 300 respostas. O correto é preencher com a média?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Em geral, não.</strong> O registro mostra quem saiu e quando. O motivo pede uma pergunta à pessoa.</li>
-<li><strong>Procura o valor absurdo</strong>: talvez um ano de nascimento digitado no lugar da idade.</li>
-<li><strong>Não, neste curso.</strong> Calcule com as 292 e escreva que faltaram 8.</li>
+<li><strong>Em geral, não.</strong> O registro mostra quem saiu e quando. O motivo exige perguntar à pessoa.</li>
+<li><strong>Localizar o valor implausível.</strong> Uma causa possível é um ano de nascimento digitado no campo da idade.</li>
+<li><strong>Não, neste curso.</strong> O cálculo usa as 292 respostas, e o relatório informa que faltaram 8.</li>
 </ol>
 </details>
-<p><strong>No seu projeto:</strong> escolha a base e responda às seis perguntas sobre ela.</p>
+<p><strong>Aplicação no projeto:</strong> escolha a base e avalie-a pelos seis critérios.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> está escrito o que é cada linha, quantos casos há e que defeito você encontrou.</p>
+<p><strong>Critério:</strong> o texto informa o que é cada linha, quantos casos há e que defeito foi encontrado.</p>
 </div>
-<p><strong>A seguir:</strong> com um dado confiável e o seu centro, falta saber se os casos são <a href="../capitulos/dispersao.html">parecidos entre si</a>.</p>
+<p><strong>Próximo capítulo:</strong> as <a href="../capitulos/dispersao.html">medidas de dispersão</a>, que mostram se os casos são parecidos entre si.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -655,34 +657,34 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Dado primário</td>
-<td>O que você coleta para a sua pergunta</td>
+<td>Dado coletado pelo pesquisador para a sua pergunta</td>
 </tr>
 <tr class="even">
 <td>Dado secundário</td>
-<td>O que outra instituição coletou e publicou</td>
+<td>Dado coletado e publicado por outra instituição</td>
 </tr>
 <tr class="odd">
-<td>Manual da base</td>
-<td>O documento que diz quem produziu o dado e como; também se chama metadado</td>
+<td>Metadados</td>
+<td>Documentação que informa quem produziu o dado e com que método</td>
 </tr>
 <tr class="even">
 <td>API</td>
-<td>Endereço que um programa consulta para receber os dados na hora</td>
+<td>Endereço que um programa consulta para receber dados atualizados</td>
 </tr>
 <tr class="odd">
 <td>Valor ausente</td>
-<td>Uma célula sem informação</td>
+<td>Célula sem informação</td>
 </tr>
 <tr class="even">
-<td>Reidentificar</td>
-<td>Descobrir de quem é um registro sem nome</td>
+<td>Reidentificação</td>
+<td>Descoberta da pessoa ou empresa a que se refere um registro sem nome</td>
 </tr>
 </tbody>
 </table>
@@ -914,20 +916,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

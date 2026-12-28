@@ -1,6 +1,6 @@
 ---
-title: "Comparar dois grupos"
-subtitle: "A diferença é grande para o acaso?"
+title: "Comparação de dois grupos"
+subtitle: "Valor-p, nível de significância e teste t"
 title-slide-attributes:
   data-background-image: ../midia/capas/comparar.jpg
   data-background-size: cover
@@ -18,223 +18,223 @@ ideias:
 [Atividade prática](atividade-11.qmd){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa a **hipótese nula** e o **erro padrão**. Responda sem consultar.
+Este capítulo usa a hipótese nula e o erro padrão. Responda sem consultar.
 
 1. O que a hipótese nula afirma?
 2. O que mede o erro padrão?
-3. O que acontece com ele quando a amostra cresce?
+3. O que ocorre com o erro padrão quando a amostra aumenta?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. Que **não há diferença**: o que se vê é acaso.
-2. Quanto a **média da amostra** costuma errar.
+1. Que **não há diferença** e que o valor observado decorre do acaso.
+2. A distância típica entre a **média da amostra** e a média da população.
 3. Ele **diminui**. Com quatro vezes mais casos, cai pela metade.
 
 </details>
 
-## Raro para quem? {#comparar-caso}
+## Critério para considerar um resultado raro {#comparar-caso}
 
-A vitrine nova vendeu 5 a mais, e o acaso raramente faz isso. Na reunião:
+As lojas com a vitrine nova venderam 5 unidades a mais, e o acaso raramente produz essa diferença. Na reunião, houve duas avaliações:
 
 ::: {.versus}
 ::: {}
 **Diretora de vendas**
 
-"Acontece em menos de 1 a cada 100. É raro. Troquem todas."
+"O acaso produz isso em menos de 1 a cada 100 sorteios. É raro. Vamos trocar todas."
 :::
 ::: {.lado-pessoa}
 **Diretor financeiro**
 
-"Para mim, raro é 1 a cada 1.000. Esperem."
+"Para mim, raro é 1 a cada 1.000 sorteios. Vamos esperar."
 :::
 :::
 
 ::: {.destaque .decisao}
-**Quem tem razão?** Se cada um escolhe o que é raro depois de ver o resultado, o teste não decide nada.
+Os dois usam o mesmo dado com critérios diferentes, definidos depois do resultado. Para que o teste oriente a decisão, o critério precisa ser fixado antes.
 :::
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## O que quer dizer 0,6%?  {.pergunta background-color="#101a33"}
+## Como interpretar a proporção de 0,6%?  {.pergunta background-color="#101a33"}
 
-O acaso faz uma diferença de 5 ou mais, para qualquer lado, em **0,6%** dos sorteios. Que frase está certa?
+O acaso produz uma diferença de 5 ou mais, em qualquer direção, em 0,6% dos sorteios. Qual interpretação está correta?
 
 ::: {.cartoes}
 ::: {}
-**A vitrine tem 0,6% de chance de não funcionar**
+**A probabilidade de a vitrine não funcionar é de 0,6%**
 :::
 ::: {}
-**A vitrine vende 0,6% a mais**
+**A vitrine aumenta as vendas em 0,6%**
 :::
 ::: {.c-ok}
-**Se a vitrine não fizesse nada, só 0,6% dos sorteios dariam isso**
+**Se a vitrine não tivesse efeito, 0,6% dos sorteios dariam esse resultado**
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**A terceira.** O número parte de uma suposição, a de que a vitrine não faz nada, e conta quanto o dado combina com ela. Ele não dá a chance de a suposição ser verdadeira.
+**A terceira.** O cálculo supõe que a vitrine não tem efeito e mede quanto o dado é compatível com essa suposição. Ele não informa a probabilidade de a suposição ser verdadeira.
 
 </details>
 
-## O nome: valor-p
+## Definição de valor-p
 
 ::: {.destaque}
-**Valor-p** é a probabilidade de obter um resultado tão extremo quanto o observado, ou mais, se a hipótese nula for verdadeira (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Valor-p** é a probabilidade de obter um resultado tão extremo quanto o observado, ou mais extremo, se a hipótese nula for verdadeira (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
-| Na vitrine | Conta |
+| No caso da vitrine | Cálculo |
 |---|---|
 | Modos de dividir as 12 lojas em dois grupos de 6 | 924 |
-| Modos com diferença de 5 ou mais, para qualquer lado | 6 |
+| Modos com diferença de 5 ou mais, em qualquer direção | 6 |
 | **Valor-p** | 6 ÷ 924 = **0,006** |
 
-**Leia assim:** *p* pequeno, o acaso sozinho dificilmente faria isto. *p* grande, o acaso faz isto com frequência.
+**Interpretação:** quando *p* é pequeno, o acaso dificilmente produziria o resultado. Quando *p* é grande, o acaso o produz com frequência.
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## Experimente: até onde o acaso vai?
+## Simulador: valor-p para cada diferença
 
-Aumente a diferença. **Com quantas vendas a mais você passa a duvidar do acaso?**
+Aumente a diferença observada e verifique a partir de que valor a hipótese nula é rejeitada.
 
 {{< include _comparar-valorp.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-Com **3** vendas a mais, *p* = 15%: comum. Com **4**, 4,1%: rejeita-se a 5%, mas não a 1%. A mesma diferença muda de decisão conforme a linha. Por isso a linha vem **antes** do dado.
+Com **3** vendas a mais, *p* = 15% e não se rejeita H0. Com **4**, *p* = 4,1%, e a decisão depende do critério, pois se rejeita a 5% e não se rejeita a 1%. Por isso, o critério é definido antes da análise dos dados.
 
 </details>
 
-## O nome: nível de significância
+## Definição de nível de significância
 
 ::: {.destaque}
-**Nível de significância** (α, alfa) é a linha de corte do valor-p, escolhida **antes** de olhar o resultado. Se *p* ficar abaixo dela, rejeita-se H0 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Nível de significância** (α, alfa) é o limite do valor-p definido antes da análise. Se *p* for menor que α, rejeita-se H0 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
-| α | Quando usar |
+| α | Situação de uso |
 |---|---|
-| **5%** | O costume em administração |
-| **1%** | Quando agir à toa custa caro: parar uma fábrica, demitir |
-| **10%** | Quando deixar passar custa mais: um primeiro teste, barato |
+| **5%** | Valor usual em pesquisas de administração |
+| **1%** | Decisões em que o alarme falso custa caro, como parar uma fábrica |
+| **10%** | Estudos iniciais, em que deixar passar um efeito custa mais |
 
 ::: {.destaque .atencao}
-**"Significativo" não quer dizer importante.** Quer dizer só que *p* ficou abaixo da linha.
+**Uso do termo "significativo":** em estatística, ele indica somente que *p* ficou abaixo de α. A relevância prática depende do tamanho da diferença.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).
 :::
 
-## O atalho: comparar com o erro padrão
+## Definição de teste t
 
-Embaralhar mil vezes funciona. Há um caminho mais curto, usado em todo programa de estatística:
+As redistribuições ao acaso exigem muitas repetições. Os programas de estatística usam um cálculo direto, com o erro padrão:
 
 ::: {.fluxo}
 ::: {}
-**A diferença**
+**Diferença entre as médias**
 
 5 vendas
 :::
 ::: {}
-**O erro padrão dela**
+**Erro padrão da diferença**
 
 1,29 venda
 :::
 ::: {.c-ok}
-**Quantas vezes cabe**
+**Razão entre as duas**
 
 5 ÷ 1,29 = **3,9**
 :::
 :::
 
 ::: {.destaque}
-**Teste t** é o que compara a diferença entre duas médias com o erro padrão dessa diferença (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
+**Teste t** é o teste que compara a diferença entre duas médias com o erro padrão dessa diferença (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
 :::
 
-A diferença é **3,9 vezes** o erro que se espera do sorteio. Acima de 2, em geral, *p* fica abaixo de 5%.
+No exemplo, a diferença é 3,9 vezes o erro padrão. Em geral, valores de *t* acima de 2 correspondem a *p* abaixo de 5%.
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## A conta do t
+## Cálculo do teste t
 
-| Passo | Nova | Antiga | Na fórmula |
+| Etapa | Nova | Antiga | Na fórmula |
 |---|---|---|---|
-| 1. Desvio ao quadrado (a variância) | 6 | 4 | $s_1^2,\ s_2^2$ |
-| 2. Divida pelo número de lojas | 6 ÷ 6 = 1 | 4 ÷ 6 = 0,67 | $\div\ n_1,\ \div\ n_2$ |
-| 3. Some e tire a raiz | √1,67 = **1,29** |  | erro padrão |
-| 4. Diferença ÷ erro padrão | 5 ÷ 1,29 = **3,9** |  | $t$ |
+| 1. Calcular a variância, que é o desvio padrão ao quadrado | 6 | 4 | $s_1^2,\ s_2^2$ |
+| 2. Dividir pelo número de lojas | 6 ÷ 6 = 1 | 4 ÷ 6 = 0,67 | $\div\ n_1,\ \div\ n_2$ |
+| 3. Somar e tirar a raiz | √1,67 = **1,29** |  | erro padrão |
+| 4. Dividir a diferença pelo erro padrão | 5 ÷ 1,29 = **3,9** |  | $t$ |
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## A fórmula do t
+## Fórmula do teste t
 
 $$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$$
 
 ::: {.destaque}
-**Em cima:** a diferença entre as médias. **Embaixo:** quanto essa diferença costuma errar, somando a incerteza dos dois grupos.
+O **numerador** é a diferença entre as médias. O **denominador** é o erro padrão dessa diferença, que reúne a incerteza dos dois grupos.
 :::
 
 ::: {.destaque .decisao}
-**Antes de calcular, estime:** a diferença é maior que o dobro do erro padrão? Se for, o resultado dificilmente é acaso.
+**Verificação rápida:** se a diferença for maior que o dobro do erro padrão, o acaso dificilmente a explica.
 :::
 
-O programa transforma *t* em valor-p: aqui, **0,003**. Embaralhando deu 0,006. Os dois dizem o mesmo: raro.
+O programa converte *t* em valor-p. No exemplo, *p* = **0,003**. As redistribuições ao acaso deram 0,006. Os dois métodos levam à mesma decisão, a rejeição de H0.
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## Experimente: o que faz o t crescer?
+## Simulador: fatores que alteram o valor de t
 
 {{< include _comparar-t.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-Três coisas aumentam *t* e diminuem *p*: diferença **maior**, lojas **mais parecidas** entre si e **mais lojas**. Com desvio 12 e 6 lojas, nem 10 vendas a mais convencem.
+O valor de *t* aumenta, e o de *p* diminui, quando a diferença é maior, quando as lojas são mais parecidas entre si e quando há mais lojas. Com desvio padrão 12 e 6 lojas por grupo, uma diferença de 10 vendas não é suficiente para rejeitar H0.
 
 </details>
 
-## No mundo real: a bandeira, outra vez
+## Aplicação com dados reais: a bandeira do posto
 
-| Postos | De rede | Branca | Diferença | *t* | *p* |
+| Postos | De rede | Bandeira branca | Diferença | *t* | *p* |
 |---|---|---|---|---|---|
 | **São Luís** (101) | 5,74 | 5,69 | 5 centavos | 2,3 | **0,02** |
 | **Maranhão** (236) | 5,98 | 5,97 | 1 centavo | 0,2 | **0,86** |
 
-Com mais postos, a diferença **sumiu**. Por quê?
+Com mais postos, a diferença quase desapareceu. O que explica essa mudança?
 
 <details>
-<summary>Pense e abra</summary>
+<summary>Abrir a explicação</summary>
 
-O estado mistura dois mercados. A Ilha é mais barata e tem mais postos de rede (69 de 131); o interior é mais caro e tem menos (48 de 105). A bandeira ficou misturada com o lugar. **Compare o comparável:** dentro da mesma cidade.
+O conjunto do estado reúne dois mercados. Na Ilha, o preço é menor e há mais postos de rede (69 de 131). No interior, o preço é maior e há menos postos de rede (48 de 105). O efeito da localização se mistura ao da bandeira. A comparação adequada é entre postos da mesma cidade.
 
 </details>
 
 ::: {.destaque .decisao}
-**Na gestão:** em São Luís, os postos de rede cobram 5 centavos a mais, e isso dificilmente é acaso. Não houve sorteio: o teste não diz que a bandeira é a causa.
+**Na gestão:** em São Luís, os postos de rede cobram 5 centavos a mais, e o acaso dificilmente explica essa diferença. Como não houve sorteio, o teste não permite afirmar que a bandeira é a causa.
 :::
 
 ::: {.fonte}
 Preço médio de 2025, em reais por litro. Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Atenção: p pequeno não é diferença grande
+## Atenção: valor-p e tamanho da diferença
 
-Um site testa uma página nova. O gasto médio sobe **50 centavos**, com desvio de R\$ 10:
+Um site testa uma página nova. O gasto médio aumenta 50 centavos, com desvio padrão de R\$ 10:
 
 | Visitantes em cada grupo | *t* | *p* | Decisão a 5% |
 |---|---|---|---|
@@ -243,93 +243,93 @@ Um site testa uma página nova. O gasto médio sobe **50 centavos**, com desvio 
 | **10.000** | 3,5 | **< 0,001** | **Rejeita** |
 
 ::: {.destaque .atencao}
-**Mecanismo do erro:** a diferença é a mesma nas três linhas. Só a amostra cresceu. Com gente suficiente, até centavos dão *p* pequeno.
+**Mecanismo do erro:** a diferença é a mesma nas três linhas, e somente a amostra aumentou. Em amostras muito grandes, até uma diferença de centavos resulta em *p* pequeno.
 :::
 
 ::: {.destaque .decisao}
-O valor-p responde "**existe?**". A diferença, em reais, responde "**importa?**". Mostre sempre as duas.
+**Na gestão:** o valor-p indica se há evidência de diferença. A decisão depende do valor dessa diferença, em reais. O relatório deve apresentar os dois números.
 :::
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## Três leituras erradas do valor-p
+## Erros de interpretação do valor-p
 
-| Disseram | Por que está errado |
+| Afirmação | Erro |
 |---|---|
-| "*p* = 0,02: há 2% de chance de H0 ser verdadeira" | O valor-p já **supõe** que H0 é verdadeira |
-| "*p* = 0,86: está provado que é igual" | Só não se achou diferença **com estes dados** |
-| "Testei 20 variáveis e achei uma com *p* < 0,05!" | Com 20 testes, uma sai por acaso |
+| "*p* = 0,02, então há 2% de chance de H0 ser verdadeira" | O cálculo do valor-p já supõe que H0 é verdadeira |
+| "*p* = 0,86, então está provado que os grupos são iguais" | Os dados apenas não foram suficientes para rejeitar H0 |
+| "Testei 20 variáveis e encontrei uma com *p* < 0,05" | Em 20 testes, espera-se um resultado desses por acaso |
 
 ::: {.destaque .atencao}
-Quem testa tudo e conta só o que "deu certo" está publicando acaso. **Diga quantos testes fez.**
+**Relato dos testes:** o relatório informa quantos testes foram feitos, inclusive os que não rejeitaram H0.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Anderson, Sweeney e Williams (2013).
 :::
 
-## A frase que vai para o relatório
+## Redação do resultado no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Só o p**
+**Somente o valor-p**
 
 "A diferença entre as bandeiras é significativa (p < 0,05)."
 :::
 ::: {.lado-ok}
-**Tamanho, casos, teste**
+**Médias, casos e teste**
 
-"Em São Luís, os 56 postos de rede cobraram em média R\$ 5,74 e os 45 de bandeira branca, R\$ 5,69: 5 centavos a mais (t = 2,35; p = 0,02) (ANP, 2025)."
+"Em São Luís, os 56 postos de rede cobraram em média R\$ 5,74 e os 45 de bandeira branca, R\$ 5,69: 5 centavos a mais (t = 2,35 e p = 0,02) (ANP, 2025)."
 :::
 :::
 
 ::: {.destaque .atencao}
-**O que a frase não diz:** que a bandeira é a causa, nem que os 5 centavos valem para outras cidades.
+**O que a frase não permite concluir:** que a bandeira é a causa da diferença ou que os 5 centavos se aplicam a outras cidades.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Um teste deu *p* = 0,30, com α = 5%. O que se decide?
-2. A diferença é de 8 e o erro padrão, de 2. Quanto vale *t*? O acaso explica?
-3. "Diferença significativa: p = 0,001." O que falta para decidir?
+1. Um teste resultou em *p* = 0,30, com α = 5%. Qual é a decisão?
+2. A diferença entre as médias é 8, e o erro padrão é 2. Qual é o valor de *t*? O acaso explica a diferença?
+3. "Diferença significativa: p = 0,001." Que informação falta para a decisão?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Não rejeitar H0.** O acaso faz isso em 30 de cada 100 vezes.
-2. ***t* = 4.** Dificilmente: a diferença é quatro vezes o erro esperado.
-3. **O tamanho da diferença**, na unidade do problema, e o que ela custa.
+1. **Não rejeitar H0.** O acaso produz esse resultado em 30 de cada 100 vezes.
+2. ***t* = 4.** O acaso dificilmente a explica, porque a diferença é quatro vezes o erro padrão.
+3. **O tamanho da diferença**, na unidade do problema, e o custo da decisão.
 
 </details>
 
-Errou alguma? Volte ao [experimento do valor-p](#experimente-até-onde-o-acaso-vai).
+Em caso de erro, retome o [simulador do valor-p](#simulador-valor-p-para-cada-diferença).
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
-Na [atividade prática](atividade-11.qmd), você testa a bandeira cidade por cidade e vê o que acontece quando se testa demais.
+Na [atividade prática](atividade-11.qmd), você testa a diferença entre as bandeiras em cada cidade e examina o efeito de fazer muitos testes.
 
-**No seu projeto:** se a sua pergunta compara a média de dois grupos, faça o teste t.
+**Aplicação no projeto:** se a sua pergunta compara a média de dois grupos, faça o teste t.
 
 ::: {.destaque}
-**Critério:** a frase traz as duas médias, a diferença na unidade certa, os casos de cada grupo, *t* e *p*. O α foi escrito antes.
+**Critério:** a frase informa as duas médias, a diferença na unidade da variável, o número de casos de cada grupo, *t* e *p*. O valor de α foi definido antes da análise.
 :::
 
-**A seguir:** e quando não há média, só "sim" e "não"? O teste [conta categorias](categorias.qmd).
+**Próximo capítulo:** a [comparação de contagens](categorias.qmd), usada quando a variável é uma categoria, como "voltou" e "não voltou".
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| **Valor-p** | A chance de um resultado tão extremo, se a hipótese nula for verdadeira |
-| **Nível de significância (α)** | A linha de corte do valor-p, escolhida antes |
-| **Teste t** | A diferença entre duas médias dividida pelo erro padrão dela |
-| Significativo | Com *p* abaixo de α; não quer dizer importante |
+| **Valor-p** | Probabilidade de um resultado tão extremo quanto o observado, ou mais, se H0 for verdadeira |
+| **Nível de significância (α)** | Limite do valor-p, definido antes da análise |
+| **Teste t** | Teste que divide a diferença entre duas médias pelo erro padrão dessa diferença |
+| Significativo | Resultado com *p* menor que α, sem indicar relevância prática |
 
 ## Referências
 

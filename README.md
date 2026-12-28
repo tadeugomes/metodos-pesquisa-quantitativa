@@ -10,56 +10,75 @@ Administração (Bacharelado) da Universidade Federal do Maranhão (UFMA).
 - **Programa da disciplina:** [`Programa_Metodos_Tecnicas_Pesquisa_Quantitativa.docx`](Programa_Metodos_Tecnicas_Pesquisa_Quantitativa.docx)
 - **Template do projeto:** [`Template_Projeto_Pesquisa_Quantitativa.docx`](Template_Projeto_Pesquisa_Quantitativa.docx)
 
-## O livro, aula a aula
+## Capítulos por aula
 
-Cada capítulo é lido como livro e projetado como apresentação (botão "Apresentar este capítulo").
-Todos têm uma atividade prática, com previsão antes de ver o resultado.
+Cada capítulo pode ser lido como livro ou projetado como apresentação (botão "Apresentar este
+capítulo"). As atividades práticas pedem uma previsão antes da execução de cada teste.
 
-| Aula | Capítulos | Ao sair, o estudante responde | Caderno |
+| Aula | Capítulos | Pergunta que o estudante deve responder | Notebook |
 |---|---|---|---|
-| 1 | [O que é pesquisa quantitativa](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/o-que-e-pesquisa.html); [Porcentagem](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/porcentagem.html) | "30% de quê?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-01/capitulo01.ipynb) |
-| 2 | [Do conceito à variável](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/variaveis.html) | "Que tabela esta variável permite?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-02/capitulo02.ipynb) |
-| 3 | [Problema e objetivos](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/problema.html); [Média e mediana](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/centro.html) | "Qual das duas representa o grupo?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb) |
-| 4 | [Fontes e qualidade do dado](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/fontes.html); [Dispersão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/dispersao.html) | "Os casos são parecidos entre si?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-04/capitulo04.ipynb) |
-| 5 | [Hipóteses e matriz de amarração](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/projeto.html); [Forma da distribuição](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/forma.html) | "Onde este caso está no conjunto?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb) |
-| 6 | [Delineamentos](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/delineamentos.html) | "Este desenho autoriza falar em causa?" | **[AV1](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb)**, na primeira metade |
-| 7 | [Questionário e ética](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/questionario.html); [Probabilidade, curva normal e escore z](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/acaso.html) | "Isto é comum ou raro?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb) |
-| 8 | [Amostra e sorteio](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/amostra.html) | "Por que duas amostras dão números diferentes?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb) |
-| 9 | [Margem de erro e tamanho da amostra](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/margem.html) | "Qual é a margem deste número?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-09/capitulo09.ipynb) |
-| 10 | [A lógica do teste](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/hipotese.html) | "O que eu veria se não houvesse diferença?" | **[AV2](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb)**, na primeira metade |
-| 11 | [Valor-p e teste t](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/comparar.html) | "O acaso explicaria esta diferença?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-11/capitulo11.ipynb) |
-| 12 | [Qui-quadrado, erros I e II e mapa de escolha](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/categorias.html) | "Que teste responde à minha pergunta?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb) |
-| 13 | [Correlação e reta de regressão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/relacao.html) | "Quanto y muda quando x aumenta 1?" | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb) |
-| 14 | [Do número à decisão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/comunicar.html) | "O que o meu dado autoriza dizer?" | **[AV3](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/av3.ipynb)** |
+| 1 | [O que é pesquisa quantitativa](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/o-que-e-pesquisa.html) e [Porcentagem e denominador](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/porcentagem.html) | Qual é o denominador da porcentagem? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-01/capitulo01.ipynb) |
+| 2 | [Variáveis e tabela de frequência](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/variaveis.html) | Que tabela é adequada ao tipo da variável? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-02/capitulo02.ipynb) |
+| 3 | [Do assunto ao problema de pesquisa](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/problema.html) e [Medidas de tendência central](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/centro.html) | A média ou a mediana representa melhor o grupo? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb) |
+| 4 | [Fontes e qualidade dos dados](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/fontes.html) e [Medidas de dispersão](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/dispersao.html) | Qual é a dispersão dos casos em torno da média? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-04/capitulo04.ipynb) |
+| 5 | [Hipótese e matriz de amarração](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/projeto.html) e [Forma da distribuição](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/forma.html) | Qual é a posição de um caso na distribuição? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb) |
+| 6 | [Delineamentos de pesquisa](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/delineamentos.html) | O delineamento permite concluir causa? | **[AV1](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb)**, na primeira metade |
+| 7 | [Elaboração do questionário](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/questionario.html) e [Probabilidade e curva normal](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/acaso.html) | O valor é comum ou raro no grupo? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb) |
+| 8 | [População e amostra](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/amostra.html) | Por que duas amostras resultam em estimativas diferentes? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-08/capitulo08.ipynb) |
+| 9 | [Erro padrão, margem de erro e intervalo de confiança](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/margem.html) | Qual é a margem de erro da estimativa? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-09/capitulo09.ipynb) |
+| 10 | [Lógica do teste de hipóteses](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/hipotese.html) | Que diferenças o acaso produziria se H0 fosse verdadeira? | **[AV2](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb)**, na primeira metade |
+| 11 | [Comparação de dois grupos](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/comparar.html) | O teste rejeita a hipótese de igualdade entre os grupos? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-11/capitulo11.ipynb) |
+| 12 | [Comparação de contagens e escolha do teste](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/categorias.html) | Que teste é adequado à pergunta? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-12/capitulo12.ipynb) |
+| 13 | [Correlação e regressão linear simples](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/relacao.html) | Quanto y varia quando x aumenta uma unidade? | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-13/capitulo13.ipynb) |
+| 14 | [Comunicação dos resultados](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/comunicar.html) | Que conclusão os dados permitem? | **[AV3](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/av3.ipynb)** |
 | 15 | Prova final | | [Parte B](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/prova-final.ipynb) |
 
-**Para ir além**, quando o projeto pedir: [coorte e caso-controle](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/outros-delineamentos.html),
-[ANOVA, teste pareado e testes de posição](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/escolher-teste.html), [regressão múltipla](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/varias-explicacoes.html),
-[regressão logística](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/prever-saida.html) e [validade e alfa de Cronbach](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/medir-bem.html). As avaliações
-cobram só os capítulos 1 a 14.
+**Capítulos de aprofundamento**, para os projetos que precisarem deles: [Estudos de coorte e de caso-controle](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/outros-delineamentos.html),
+[ANOVA, amostras pareadas e testes não paramétricos](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/escolher-teste.html), [Regressão múltipla](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/varias-explicacoes.html),
+[Regressão logística](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/prever-saida.html) e [Validade e confiabilidade das medidas](https://tadeugomes.github.io/metodos-pesquisa-quantitativa/docs/capitulos/medir-bem.html). As avaliações
+abrangem os capítulos 1 a 14.
 
-## As regras da progressão
+## Regras de progressão do conteúdo
 
-1. No máximo **três ideias novas** por capítulo.
-2. **Nada é usado antes de ser ensinado.** Um programa confere isso a cada geração do livro.
-3. **Primeiro ver, depois nomear, por último a fórmula.** A animação mostra o mecanismo, o simulador
-   deixa testar, e só então vêm o nome, a conta aberta e a notação.
-4. **Primeiro a base pequena** (doze lojas de uma rede fictícia), **depois a real** (ANP, CVM, IBGE).
-5. O estudante **não escreve código** e não faz conta à mão: preenche campos, executa e escreve frases.
+1. Cada capítulo apresenta no máximo três conceitos novos.
+2. Todo termo é definido antes de ser usado. O programa `ferramentas/verificar.py` confere essa regra a
+   cada geração do livro.
+3. Cada conceito segue a mesma sequência: animação do mecanismo, simulador, definição, cálculo por
+   etapas e fórmula.
+4. O conceito é aplicado primeiro à base de doze lojas de uma rede fictícia e depois a dados reais (ANP,
+   CVM e IBGE).
+5. As atividades não exigem programação nem cálculo manual. O estudante preenche campos, executa células
+   e escreve frases.
 
-## Estudo de caso — People Analytics
+## Regras de escrita
+
+O texto do livro, dos simuladores, dos notebooks e dos documentos segue as regras abaixo. O programa
+`ferramentas/auditar_escrita.py` lista os trechos que precisam de revisão.
+
+1. Os títulos descrevem o conteúdo da seção, sem frase de efeito, pergunta de impacto ou metáfora.
+2. As frases são completas, técnicas e objetivas, com predomínio da terceira pessoa. O imperativo fica
+   restrito às instruções de exercícios, simuladores e notebooks.
+3. Todo termo técnico tem definição, com a fonte, seguida de um exemplo de gestão com números.
+4. O texto não usa travessão. O ponto e vírgula aparece somente entre autores, nas citações e
+   nas referências.
+5. O texto afirma diretamente o que descreve, sem construções de contraste por negação.
+6. O texto evita adjetivos sem critério verificável, bordões e linguagem promocional.
+7. O negrito marca o termo definido, os rótulos e as respostas.
+8. Todo gráfico, tabela e quadro com dados informa a fonte.
+
+## Estudo de caso: People Analytics
 
 | Estudo de caso | Pergunta | Técnicas | Notebook |
 |---|---|---|---|
-| **People Analytics: rotatividade voluntária** | Por que as pessoas pedem demissão, e o que a gestão pode fazer a respeito? | Regressão logística, árvore de decisão, avaliação fora da amostra | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/people-analytics/people_analytics_rotatividade.ipynb) |
+| **People Analytics: rotatividade voluntária** | Que fatores estão associados ao pedido de demissão, e que decisões de gestão eles orientam? | Regressão logística, árvore de decisão, avaliação fora da amostra | [Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/people-analytics/people_analytics_rotatividade.ipynb) |
 
 Aplicação completa da regressão logística a uma base de recursos humanos com 23.058 registros e 30
-variáveis, em 106 células com explicação item a item: do conceito de People Analytics ao
-dicionário das variáveis, da limpeza e da engenharia de atributos à regressão logística com
-razões de chances, e desta à decisão de RH, com o custo da rotatividade e os limites éticos e de
-LGPD. Serve como modelo de relatório para o projeto final e como exercício de leitura crítica:
-a base tem 64,5% de linhas repetidas, e o notebook mostra o que isso faz com cada tipo de modelo.
-A pasta tem [README próprio](notebooks/people-analytics/README.md), com a estrutura das 13 partes
+variáveis, em 237 células com explicação item a item. O notebook apresenta o conceito de People
+Analytics, o dicionário das variáveis, a limpeza e a engenharia de atributos, a regressão logística
+com razões de chances e a decisão de RH, com o custo da rotatividade e os limites éticos e de LGPD.
+Serve como modelo de relatório para o projeto final e como exercício de leitura crítica. A base tem
+64,5% de linhas repetidas, e o notebook mostra o efeito dessa repetição em cada tipo de modelo.
+A pasta tem [README próprio](notebooks/people-analytics/README.md), com a estrutura das partes 0 a 14
 e os 11 exercícios.
 
 ## Avaliação
@@ -69,51 +88,50 @@ Três atividades individuais, todas no Colab, e a prova final para quem não alc
 | Aula | Atividade |
 |---|---|
 | 6 | **AV1** (capítulos 1 a 5): conceitos (35), análise descritiva do lucro das companhias abertas (35) e 1ª entrega do projeto (30) |
-| 10 | **AV2** (capítulos 1 a 9): descrever uma base (40), planejar a amostra (35), sortear e dar a margem (25) |
-| 14 | **AV3**: relatório final, caderno reprodutível e apresentação do projeto |
-| 15 | **Prova final**: Parte A conceitual, sem consulta; Parte B prática, com consulta |
+| 10 | **AV2** (capítulos 1 a 9): descrição de uma base (40), planejamento da amostra (35), sorteio e margem de erro (25) |
+| 14 | **AV3**: relatório final, notebook reprodutível e apresentação do projeto |
+| 15 | **Prova final**: Parte A conceitual, sem consulta, e Parte B prática, com consulta |
 
 ### Uso de IA generativa
 
 A disciplina **permite e incentiva** o uso de assistentes nas aulas, no projeto e nas
-avaliações, com uma exigência: **o registro do pedido feito ao assistente e da checagem da
-resposta**, na célula própria do notebook. O registro não desconta pontos; a omissão é falta de
-honestidade acadêmica. O uso é vedado apenas na Parte A da prova final.
+avaliações, com a exigência de **registro do pedido feito ao assistente e da verificação da
+resposta** na célula própria do notebook. O registro não reduz a nota, e a omissão é falta de
+integridade acadêmica. O uso é vedado somente na Parte A da prova final.
 
 | Contexto | Regra |
 |---|---|
 | Aulas e projeto individual | Permitida |
 | AV1, AV2 e AV3, em todas as partes | Permitida, com registro |
-| Prova final, Parte A | Não permitida: material fechado |
+| Prova final, Parte A | Não permitida (prova sem consulta) |
 | Prova final, Parte B | Permitida, com registro |
 
-A regra de ouro, impressa em todos os notebooks:
+A regra de uso, válida para todas as atividades:
 
 > **A IA explica, o código calcula e o estudante confere e escreve.**
 
-Nenhum número vai para o relatório sem ter saído de uma célula executada e conferida. Nos três
-modos de uso (*Pergunta*, *Encomenda* e *Leitura de um resultado errado*) há sempre uma
-verificação, e ela é parte da nota.
+Todo número do relatório tem origem em uma célula executada e conferida. A verificação da resposta do
+assistente faz parte da nota nos três modos de uso (*Pergunta*, *Encomenda* e *Interpretação*).
 
-### O template do projeto
+### Template do projeto
 
-As três avaliações cobram o mesmo projeto, em três versões. O documento
+O projeto é desenvolvido em três versões, uma por avaliação. O documento
 [`Template_Projeto_Pesquisa_Quantitativa.docx`](Template_Projeto_Pesquisa_Quantitativa.docx) é
 o formulário que o estudante preenche ao longo do semestre: **18 etapas e 4 anexos**, da
-escolha do tema à apresentação final. Cada seção traz três caixas, sempre na mesma ordem: o que
-entra ali, um exemplo preenchido com dado real das bases da disciplina e o campo em branco.
+escolha do tema à apresentação final. Cada seção traz a orientação de preenchimento, um exemplo com
+dados reais das bases da disciplina e o campo de resposta.
 
-| Etapas | Conteúdo | Cobrado na |
+| Etapas | Conteúdo | Avaliação |
 |---|---|---|
 | 0 a 5 | Tema, problema, justificativa, objetivos, hipóteses, variáveis e níveis de mensuração | **AV1** |
-| 6 a 10 | Delineamento, fonte e qualidade do dado, ética, população e amostra, instrumento, matriz de amarração | **AV2** |
+| 6 a 10 | Delineamento, fonte e qualidade dos dados, ética, população e amostra, instrumento, matriz de amarração | **AV2** |
 | 11 a 17 | Plano de análise, resultados, discussão e limitações, cronograma, referências, registro de IA, apresentação | **AV3** |
-| Anexos A a D | Checklist final, configuração do notebook, rubrica da AV3 e glossário | |
+| Anexos A a D | Lista de verificação final, configuração do notebook, critérios de avaliação da AV3 e glossário | |
 
 ## Fontes de dados
 
 As práticas usam dados empresariais e econômicos de fontes oficiais brasileiras. O livro usa IBGE, Banco
-Central, CVM e ANP; as demais servem aos projetos e ao material anterior. O mapa completo, com separador,
+Central, CVM e ANP. As demais fontes atendem aos projetos e ao material anterior. O mapa completo, com separador,
 codificação, tamanho e data de validação de cada chamada, está em
 [`dados/FONTES.md`](dados/FONTES.md).
 
@@ -123,12 +141,12 @@ codificação, tamanho e data de validação de cada chamada, está em
 | Banco Central | SGS: IPCA, inadimplência PJ, crédito PJ | URL direta da API do SGS |
 | IPEA | Ipeadata | API `ipeadatapy` |
 | CVM | Demonstrações financeiras de companhias abertas | CSV abertos com `pandas` |
-| ANP | Preços de revenda de combustíveis; processamento de petróleo | CSV abertos |
+| ANP | Preços de revenda de combustíveis e processamento de petróleo | CSV abertos |
 | ANTT e DNIT | Catálogos abertos CKAN | API pública, sem chave |
 | Receita Federal | Base CNPJ: municípios e CNAEs | WebDAV com token público |
 
-Os cadernos do livro leem as cópias guardadas em [`dados/`](dados/), para que a aula não dependa de um
-serviço externo. O caderno do capítulo 4 mostra uma consulta à API do Banco Central.
+Os notebooks do livro leem as cópias guardadas em [`dados/`](dados/), para que a aula não dependa de um
+serviço externo. O notebook do capítulo 4 mostra uma consulta à API do Banco Central.
 
 ## Organização do repositório
 
@@ -137,30 +155,31 @@ serviço externo. O caderno do capítulo 4 mostra uma consulta à API do Banco C
 ├── docs/                      # o livro e a apresentação gerados
 ├── cenas/                     # animações e capas em Blender
 ├── midia/                     # vídeos, figuras e capas
-├── tema/                      # visual do livro e peças comuns dos simuladores
+├── tema/                      # visual do livro e componentes comuns dos simuladores
 ├── ferramentas/               # figuras e conferências (escrita, números, telas e simuladores)
 ├── notebooks/
-│   ├── capitulo-NN/           # cadernos do livro e avaliações, pré-executados
+│   ├── capitulo-NN/           # notebooks do livro e avaliações, pré-executados
 │   ├── people-analytics/      # o estudo de caso de rotatividade, com README próprio
-│   ├── geradores/             # scripts Python que geram os cadernos e o template
+│   ├── geradores/             # scripts Python que geram os notebooks e o template
 │   └── encontro-NN/, modulo-I/   # material anterior
-├── slides/                    # material anterior: os decks por encontro
+├── slides/                    # material anterior, com as apresentações por encontro
 ├── dados/                     # bases, o FONTES.md e o gerador das bases do livro
 └── TUTORIAL_MARKDOWN.md       # Markdown para as células de texto do Colab
 ```
 
-Edite a fonte e gere de novo, em vez de editar o arquivo gerado:
+As alterações são feitas nos arquivos-fonte. Depois, gere novamente os arquivos derivados:
 
+- `python ferramentas/auditar_escrita.py [--linhas] [arquivos]`: lista os trechos fora das regras de escrita.
 - `python renderizar.py`: confere a escrita e os números e gera o livro e a apresentação em `docs/`.
 - `python notebooks/geradores/gera_capitulos.py [n]`, `gera_capitulo04.py` e `gera_avaliacoes.py [av1 av2 av3 prova]`:
-  geram e executam os cadernos (rode de dentro de `notebooks/geradores`).
-- `python notebooks/geradores/confere_saidas.py arquivos`: mostra se algum caderno saiu com erro.
+  geram e executam os notebooks (execute a partir de `notebooks/geradores`).
+- `python notebooks/geradores/confere_saidas.py arquivos`: indica os notebooks com erro.
 - `python cenas/renderizar.py <cena>` ou `capas <nome>`: animações e capas (exige Blender e ffmpeg).
 - `python dados/gerar_bases_do_livro.py`: as bases derivadas usadas no livro.
 
 ### Material anterior
 
-Os decks (`slides/`) e os cadernos por encontro (`notebooks/encontro-NN/` e `notebooks/modulo-I/`)
+As apresentações (`slides/`) e os notebooks por encontro (`notebooks/encontro-NN/` e `notebooks/modulo-I/`)
 continuam no repositório e nos mesmos endereços. A numeração deles segue o programa antigo.
 
 ## Bibliografia
@@ -197,11 +216,11 @@ continuam no repositório e nos mesmos endereços. A numeração deles segue o p
   2021. Acesso aberto.
 - VIEIRA, Sonia. **Elementos de estatística**. 4. ed. São Paulo: Atlas, 2003.
 
-> Os arquivos das obras não são versionados neste repositório: a bibliografia é protegida por
-> direitos autorais e deve ser obtida pelos canais da biblioteca da UFMA ou pelas editoras.
+> Os arquivos das obras não estão neste repositório. A bibliografia é protegida por direitos autorais
+> e deve ser obtida na biblioteca da UFMA ou nas editoras.
 
-## Como usar no Google Colab
+## Uso no Google Colab
 
 1. Clique no link **Colab** da aula na tabela acima, ou na página da atividade no livro.
 2. Salve uma cópia no seu Drive (`Arquivo → Salvar uma cópia no Drive`) antes de começar.
-3. Escreva a sua previsão, execute a célula (`Shift+Enter`) e escreva o que viu. O código já vem pronto.
+3. Registre a previsão, execute a célula (`Shift+Enter`) e escreva o resultado observado. O código está pronto.

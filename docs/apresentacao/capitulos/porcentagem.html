@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Porcentagem: de quê?</title>
+  <title>Porcentagem e denominador</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/porcentagem.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Porcentagem: de quê?</h1>
-  <p class="subtitle">O mesmo número, três respostas</p>
+  <h1 class="title">Porcentagem e denominador</h1>
+  <p class="subtitle">Contagem, porcentagem e escolha do grupo de comparação</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,13 +219,13 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo parte do zero. Três perguntas para aquecer:</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo não exige conhecimento prévio de estatística. Responda às três perguntas antes de continuar.</p>
 <ol type="1">
-<li>Uma turma tem 40 alunos e 10 faltaram. Que parte faltou?</li>
-<li>Outra turma tem 20 alunos e também faltaram 10. O problema é do mesmo tamanho?</li>
-<li>“Metade dos clientes reclamou.” O que falta saber?</li>
+<li>Uma turma tem 40 alunos e 10 faltaram. Que parte da turma faltou?</li>
+<li>Outra turma tem 20 alunos e também faltaram 10. As duas situações são equivalentes?</li>
+<li>“Metade dos clientes reclamou.” Que informação falta nessa frase?</li>
 </ol>
 <details>
 <summary>
@@ -231,14 +233,14 @@ Abrir as respostas
 </summary>
 <ol type="1">
 <li><strong>Um quarto</strong>, ou 25%.</li>
-<li><strong>Não.</strong> Faltaram 10 nas duas, mas aqui é a metade. O mesmo número pesa mais.</li>
-<li><strong>Metade de quantos?</strong> Se eram 2 clientes, foi uma pessoa.</li>
+<li><strong>Não.</strong> Faltaram 10 alunos nas duas turmas, mas na segunda eles correspondem à metade do total.</li>
+<li><strong>O total de clientes.</strong> Se eram 2 clientes, a metade corresponde a uma pessoa.</li>
 </ol>
 </details>
 </section>
 <section id="porcentagem-caso" class="slide level2">
-<h2>Duas lojas grandes</h2>
-<p>Uma rede tem 12 lojas. <strong>Duas são grandes</strong>, e as duas ficam na capital. Três gerentes escreveram:</p>
+<h2>Três porcentagens para as mesmas duas lojas</h2>
+<p>Uma rede tem 12 lojas. Duas são grandes, e ambas ficam na capital. Três gerentes escreveram:</p>
 <div class="numeros">
 <div>
 <p><strong>Gerente 1</strong></p>
@@ -257,41 +259,41 @@ Abrir as respostas
 </div>
 </div>
 <div class="destaque decisao">
-<p><strong>Quem errou a conta?</strong></p>
+<p>Algum dos gerentes errou o cálculo?</p>
 </div>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="quem-errou" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Quem errou?</h2>
+<section id="qual-dos-gerentes-errou-o-cálculo" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Qual dos gerentes errou o cálculo?</h2>
 <div class="cartoes">
 <div>
 <p><img data-src="../midia/icones/pessoa.png" alt=""></p>
 <p><strong>Os gerentes 2 e 3</strong></p>
-<p>Só 16,7% é 2 em 12</p>
+<p>Somente 16,7% corresponde a 2 em 12</p>
 </div>
 <div>
 <p><img data-src="../midia/icones/pessoa.png" alt=""></p>
-<p><strong>Todos</strong></p>
-<p>A conta certa é outra</p>
+<p><strong>Os três</strong></p>
+<p>O cálculo correto é outro</p>
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/balanca.png" alt=""></p>
-<p><strong>Ninguém errou a conta</strong></p>
-<p>O problema é outro</p>
+<p><strong>Nenhum deles</strong></p>
+<p>O cálculo está correto nas três frases</p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>Ninguém errou a conta.</strong> Duas em 12 lojas da rede são 16,7%. Duas em 6 lojas da capital são 33,3%. E as 2 lojas grandes, todas, ficam na capital: 100%. O que falta nas três frases é dizer <strong>de quê</strong>.</p>
+<p><strong>Nenhum deles.</strong> Duas em 12 lojas da rede são 16,7%. Duas em 6 lojas da capital são 33,3%. As 2 lojas grandes ficam na capital, o que resulta em 100%. As três frases omitem o grupo ao qual a porcentagem se refere.</p>
 </details>
 </section>
-<section id="primeiro-saiba-o-que-é-uma-linha" class="slide level2">
-<h2>Primeiro, saiba o que é uma linha</h2>
-<p>As 12 lojas cabem inteiras numa tabela. Aqui estão quatro delas:</p>
+<section id="linhas-e-colunas-de-uma-tabela-de-dados" class="slide level2">
+<h2>Linhas e colunas de uma tabela de dados</h2>
+<p>A tabela completa tem 12 linhas, uma para cada loja. O quadro apresenta quatro delas.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -336,23 +338,23 @@ Abrir a resposta
 <div class="versus">
 <div>
 <p><strong>Cada linha é um caso</strong></p>
-<p>Aqui, uma loja. Contar lojas é contar linhas.</p>
+<p>Nesta tabela, o caso é uma loja. Contar lojas equivale a contar linhas.</p>
 </div>
 <div class="lado-violeta">
 <p><strong>Cada coluna é uma característica</strong></p>
-<p>A mesma informação, para todos os casos.</p>
+<p>A mesma informação é registrada para todos os casos.</p>
 </div>
 </div>
 <div class="destaque decisao">
-<p><strong>Antes de qualquer conta, complete a frase:</strong> “cada linha desta tabela é um(a) ____”.</p>
+<p>Antes de qualquer cálculo, complete a frase: “cada linha desta tabela é um(a) ____”.</p>
 </div>
 <div class="fonte">
 <p>Fonte: <a href="https://github.com/tadeugomes/metodos-pesquisa-quantitativa/blob/main/dados/rede_12_lojas.csv">rede fictícia de 12 lojas</a>.</p>
 </div>
 </section>
-<section id="contar-é-o-primeiro-resultado" class="slide level2">
-<h2>Contar é o primeiro resultado</h2>
-<p>Contar quantos casos há em cada categoria dá a <strong>contagem</strong>, ou frequência absoluta (ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<section id="contagem-ou-frequência-absoluta" class="slide level2">
+<h2>Contagem, ou frequência absoluta</h2>
+<p>A <strong>contagem</strong>, ou frequência absoluta, é o número de casos em cada categoria (ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -388,18 +390,18 @@ Abrir a resposta
 </tbody>
 </table>
 <div class="destaque">
-<p>A tabela já mostra os três totais em disputa: <strong>12</strong> lojas na rede, <strong>6</strong> na capital, <strong>2</strong> grandes.</p>
+<p>A tabela mostra os três totais usados pelos gerentes: 12 lojas na rede, 6 na capital e 2 grandes.</p>
 </div>
 <div class="destaque atencao">
-<p><strong>A contagem sozinha engana na comparação.</strong> “Dez reclamações” é muito numa loja com 50 clientes e pouco numa com 5.000.</p>
+<p><strong>Limite da contagem:</strong> ela não permite comparar grupos de tamanhos diferentes. Dez reclamações são muitas em uma loja com 50 clientes e poucas em uma loja com 5.000.</p>
 </div>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-troque-o-de-quê" class="slide level2">
-<h2>Experimente: troque o “de quê”</h2>
-<p>As lojas marcadas são sempre as mesmas. <strong>Mude o grupo de comparação e veja só a porcentagem mudar.</strong></p>
+<section id="simulador-efeito-do-grupo-de-comparação" class="slide level2">
+<h2>Simulador: efeito do grupo de comparação</h2>
+<p>As lojas contadas são sempre as mesmas. Mude o grupo de comparação e observe a porcentagem.</p>
 <div class="sim" id="porc-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Contar as lojas: <select id="porc-cima"><option value="grande">grandes</option><option value="pequena">pequenas</option><option value="media">de porte médio na capital</option></select></label>
@@ -408,7 +410,7 @@ Abrir a resposta
     <button type="button" data-base="capital">da capital</button>
     <button type="button" data-base="porte">desse porte</button>
   </div>
-  <div class="rolo"><svg id="porc-svg" viewbox="0 0 1100 200" role="img" aria-label="Doze lojas; as do grupo de comparação ficam com contorno e as contadas, preenchidas"></svg></div>
+  <div class="rolo"><svg id="porc-svg" viewbox="0 0 1100 200" role="img" aria-label="Doze lojas. As do grupo de comparação têm contorno, e as contadas estão preenchidas."></svg></div>
   <div class="sim-nums" aria-live="polite">
     <div class="n-pessoa">contadas<b id="porc-n"></b></div>
     <div class="n-maquina">grupo de comparação<b id="porc-t"></b></div>
@@ -453,11 +455,11 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>O número de cima não muda. Quando o grupo de baixo encolhe, a mesma contagem vira uma parte maior.</p>
+<p>A contagem não se altera. Quando o grupo de comparação diminui, a mesma contagem passa a representar uma parte maior dele.</p>
 </details>
 </section>
-<section id="o-nome-porcentagem-e-denominador" class="slide level2">
-<h2>O nome: porcentagem e denominador</h2>
+<section id="definição-de-porcentagem-e-de-denominador" class="slide level2">
+<h2>Definição de porcentagem e de denominador</h2>
 <div class="destaque">
 <p><strong>Porcentagem</strong> é a contagem de uma categoria dividida pelo total do grupo de comparação, vezes 100. Esse total é o <strong>denominador</strong> (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
@@ -476,22 +478,22 @@ O que observar
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Conte os casos de interesse</td>
+<td>1. Contar os casos de interesse</td>
 <td>2 lojas grandes</td>
 <td>2 lojas grandes</td>
 </tr>
 <tr class="even">
-<td>2. Conte o grupo de comparação</td>
+<td>2. Contar o grupo de comparação</td>
 <td>12 lojas da rede</td>
 <td>6 lojas da capital</td>
 </tr>
 <tr class="odd">
-<td>3. Divida</td>
+<td>3. Dividir</td>
 <td>2 ÷ 12 = 0,167</td>
 <td>2 ÷ 6 = 0,333</td>
 </tr>
 <tr class="even">
-<td>4. Multiplique por 100</td>
+<td>4. Multiplicar por 100</td>
 <td><strong>16,7%</strong></td>
 <td><strong>33,3%</strong></td>
 </tr>
@@ -503,47 +505,45 @@ O que observar
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="a-pergunta-que-evita-o-erro" class="slide level2">
-<h2>A pergunta que evita o erro</h2>
-<div class="frase">
-<p>Antes de dividir, responda: entre quem?</p>
-</div>
+<section id="escolha-do-denominador" class="slide level2">
+<h2>Escolha do denominador</h2>
+<p>O denominador é definido pela pergunta. Antes de dividir, identifique o grupo ao qual ela se refere.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>A pergunta</th>
-<th>O denominador</th>
-<th>O resultado</th>
+<th>Pergunta</th>
+<th>Denominador</th>
+<th>Resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Entre as lojas <strong>da rede</strong>, quantas são grandes?</td>
+<td>Entre as lojas da rede, quantas são grandes?</td>
 <td>12</td>
 <td>16,7%</td>
 </tr>
 <tr class="even">
-<td>Entre as lojas <strong>da capital</strong>, quantas são grandes?</td>
+<td>Entre as lojas da capital, quantas são grandes?</td>
 <td>6</td>
 <td>33,3%</td>
 </tr>
 <tr class="odd">
-<td>Entre as lojas <strong>grandes</strong>, quantas são da capital?</td>
+<td>Entre as lojas grandes, quantas são da capital?</td>
 <td>2</td>
 <td>100%</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Repare na segunda e na terceira:</strong> “das lojas da capital, 33,3% são grandes” e “das lojas grandes, 100% são da capital” usam as mesmas duas lojas e dizem coisas diferentes.</p>
+<p><strong>Diferença entre a segunda e a terceira linha:</strong> “33,3% das lojas da capital são grandes” e “100% das lojas grandes são da capital” descrevem as mesmas duas lojas e trazem informações diferentes.</p>
 </div>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-o-comércio-no-maranhão" class="slide level2">
-<h2>No mundo real: o comércio no Maranhão</h2>
-<p>O IBGE contou <strong>69.518</strong> empresas de comércio no Maranhão. Quanto isso representa?</p>
+<section id="aplicação-com-dados-reais-comércio-no-maranhão" class="slide level2">
+<h2>Aplicação com dados reais: comércio no Maranhão</h2>
+<p>O IBGE registrou 69.518 empresas de comércio no Maranhão. O gráfico mostra três formas de expressar esse número em porcentagem.</p>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 198" role="img" aria-label="As mesmas 69.518 empresas em três denominadores: 41,4% do Maranhão, 2,4% do comércio do Brasil e 0,7% do Brasil." style="width:100%;height:auto;display:block" fill="currentColor">
 <text x="326.0" y="44.0" font-size="23" text-anchor="end" font-weight="400">das empresas do Maranhão</text>
 <rect x="340.0" y="12.0" width="437.4" height="48.0" fill="var(--maquina)" rx="4"></rect>
@@ -559,19 +559,19 @@ O que observar
 <p>Fonte: IBGE, CEMPRE (2024).</p>
 </div>
 <div class="destaque">
-<p>As três contas estão certas. A primeira fala da <strong>economia do Maranhão</strong>; as outras duas, do <strong>peso do estado no país</strong>.</p>
+<p>Os três cálculos estão corretos. O primeiro descreve a composição da economia do Maranhão. Os outros dois descrevem a participação do estado no país.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> quem vai vender sistema para lojas no estado usa a primeira. Quem decide em que estado abrir a operação usa a segunda.</p>
+<p><strong>Na gestão:</strong> uma empresa que vende sistemas para lojas no estado usa a primeira porcentagem. Uma empresa que escolhe em que estado abrir a operação usa a segunda.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
 <p><strong>Sem denominador</strong></p>
 <p>“41,4% das empresas são do comércio.”</p>
-<p>Quais empresas? Onde? Quando?</p>
+<p>A frase não informa quais empresas, em que lugar e em que ano.</p>
 </div>
 <div class="lado-ok">
 <p><strong>Completa</strong></p>
@@ -579,68 +579,68 @@ O que observar
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que o comércio é o setor mais importante do estado. Ela conta empresas. Faturamento e emprego são outras contagens.</p>
+<p><strong>O que a frase não permite concluir:</strong> que o comércio é o maior setor do estado em faturamento ou em emprego. O dado se refere ao número de empresas.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados do IBGE (2024).</p>
 </div>
 </section>
-<section id="atenção-porcentagem-de-grupo-pequeno" class="slide level2">
-<h2>Atenção: porcentagem de grupo pequeno</h2>
+<section id="atenção-porcentagem-calculada-em-grupo-pequeno" class="slide level2">
+<h2>Atenção: porcentagem calculada em grupo pequeno</h2>
 <div class="numeros">
 <div class="c-risco">
 <p><strong>Loja nova</strong></p>
 <p><span class="numerao">100%</span></p>
 <p>dos clientes aprovaram<br>
-eram 3 clientes</p>
+de um total de 3 clientes</p>
 </div>
 <div class="c-ok">
 <p><strong>Loja antiga</strong></p>
 <p><span class="numerao">84%</span></p>
 <p>dos clientes aprovaram<br>
-eram 500 clientes</p>
+de um total de 500 clientes</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>Mecanismo do erro:</strong> com 3 clientes, cada pessoa vale 33 pontos. Uma única reprovação levaria a loja nova de 100% para 67%.</p>
+<p><strong>Mecanismo do erro:</strong> com 3 clientes, cada pessoa corresponde a 33 pontos percentuais. Uma única reprovação reduziria o resultado da loja nova de 100% para 67%.</p>
 </div>
 <div class="destaque decisao">
-<p>Em grupo pequeno, escreva a contagem: “3 dos 3 clientes aprovaram”.</p>
+<p><strong>Na redação:</strong> em grupo pequeno, informe a contagem, como em “3 dos 3 clientes aprovaram”.</p>
 </div>
 <div class="fonte">
 <p>Fonte: números fictícios. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Numa planilha de vendas, cada linha é um pedido. Um cliente fez 5 pedidos. Contar linhas dá o número de clientes?</li>
-<li>Das 50 reclamações do mês, 30 vieram da filial A. A filial A é a pior?</li>
-<li>“20% dos funcionários faltaram.” O que você pergunta?</li>
+<li>Numa planilha de vendas, cada linha é um pedido. Um cliente fez 5 pedidos. A contagem de linhas informa o número de clientes?</li>
+<li>Das 50 reclamações do mês, 30 vieram da filial A. Pode-se concluir que ela tem o pior atendimento?</li>
+<li>“20% dos funcionários faltaram.” Que informações faltam nessa frase?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Não.</strong> Dá o número de pedidos. O caso é o pedido, e não o cliente.</li>
-<li><strong>Não dá para dizer.</strong> Falta o denominador: quantos clientes cada filial atende?</li>
-<li><strong>Vinte por cento de quem, e em que período?</strong> Da empresa, do setor, do turno?</li>
+<li><strong>Não.</strong> A contagem informa o número de pedidos, porque o caso registrado em cada linha é o pedido.</li>
+<li><strong>Não.</strong> Falta o denominador, que é o número de clientes atendidos em cada filial.</li>
+<li><strong>O grupo e o período.</strong> A frase não informa se a porcentagem se refere à empresa, ao setor ou ao turno.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#/experimente-troque-o-de-quê">experimento</a> antes de seguir.</p>
+<p>Em caso de erro, retome o <a href="#/simulador-efeito-do-grupo-de-comparação">simulador</a> antes de continuar.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-01.html">atividade prática</a>, você abre o seu primeiro notebook e troca o denominador em dados do IBGE.</p>
-<p><strong>No seu projeto:</strong> escreva um assunto de gestão que interessa a você e uma porcentagem que gostaria de conhecer sobre ele.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-01.html">atividade prática</a>, você abre o primeiro notebook e altera o denominador em dados do IBGE.</p>
+<p><strong>Aplicação no projeto:</strong> escreva um assunto de gestão do seu interesse e uma porcentagem que gostaria de conhecer sobre ele.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a porcentagem está escrita com o seu “de quê”. Exemplo: “das empresas de São Luís, quantas são do comércio?”.</p>
+<p><strong>Critério:</strong> a porcentagem está escrita com o grupo a que se refere. Exemplo: “porcentagem de empresas de São Luís que são do comércio”.</p>
 </div>
-<p><strong>A seguir:</strong> contamos lojas por porte e por região. Dá para contar qualquer característica assim? E somar? Depende do tipo de cada coluna.</p>
+<p><strong>Próximo capítulo:</strong> os tipos de <a href="../capitulos/variaveis.html">variável</a> e os cálculos que cada tipo permite.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -648,26 +648,26 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Caso</td>
-<td>O que cada linha representa: uma loja, um cliente, um pedido</td>
+<td>O que cada linha da tabela representa, como uma loja, um cliente ou um pedido</td>
 </tr>
 <tr class="even">
 <td><strong>Contagem</strong></td>
-<td>Quantos casos há em cada categoria; também se chama frequência absoluta</td>
+<td>Número de casos em cada categoria, também chamado de frequência absoluta</td>
 </tr>
 <tr class="odd">
 <td><strong>Porcentagem</strong></td>
-<td>A contagem dividida pelo total do grupo de comparação, vezes 100</td>
+<td>Contagem dividida pelo total do grupo de comparação, multiplicada por 100</td>
 </tr>
 <tr class="even">
 <td><strong>Denominador</strong></td>
-<td>O total que fica embaixo na divisão: responde “de quê?”</td>
+<td>Total do grupo de comparação, pelo qual a contagem é dividida</td>
 </tr>
 </tbody>
 </table>
@@ -897,20 +897,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

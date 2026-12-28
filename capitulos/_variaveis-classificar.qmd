@@ -28,17 +28,17 @@
   const raiz = document.getElementById("vari-sim"), $ = s => raiz.querySelector(s), svg = $("#vari-svg"), { cria, limpar } = Sim;
   const TIPOS = { n: "nominal", o: "ordinal", q: "quantitativa" };
   const ITENS = [
-    ["Forma de pagamento", "dinheiro, cartão, Pix", "n", "São nomes, e nenhum vem antes do outro.", "Pix é uma quantidade? Tem um lugar numa fila do menor para o maior?"],
-    ["Faixa de renda", "até 2 mil, 2 a 5 mil, mais de 5 mil", "o", "Há ordem, mas dentro da faixa o valor exato se perdeu.", "Dá para ordenar as faixas. Mas quanto é a soma de duas delas?"],
-    ["Distância da entrega", "em quilômetros", "q", "É uma medida: 10 km são o dobro de 5 km.", "Dez quilômetros medem alguma coisa. Pense na soma."],
-    ["CNPJ do fornecedor", "14 algarismos", "n", "Os algarismos só identificam a empresa.", "Somar dois CNPJs dá o quê?"],
-    ["Avaliação do curso", "ruim, regular, bom, ótimo", "o", "Há ordem de ruim a ótimo, sem uma distância medida.", "Ótimo vem depois de bom. Mas ótimo menos bom é quanto?"],
-    ["Pedidos por cliente", "0, 1, 2, 3...", "q", "É uma contagem, e contagens se somam.", "Três pedidos mais dois são cinco. O que isso indica?"]
+    ["Forma de pagamento", "dinheiro, cartão, Pix", "n", "São nomes sem ordem entre si.", "Verifique se Pix é uma quantidade ou se tem posição em uma ordem do menor para o maior."],
+    ["Faixa de renda", "até 2 mil, 2 a 5 mil, mais de 5 mil", "o", "As faixas têm ordem, mas o valor exato dentro de cada uma se perdeu.", "As faixas podem ser ordenadas. Verifique se a soma de duas delas tem significado."],
+    ["Distância da entrega", "em quilômetros", "q", "É uma medida, e 10 km são o dobro de 5 km.", "Dez quilômetros são uma medida. Verifique se a soma tem significado."],
+    ["CNPJ do fornecedor", "14 algarismos", "n", "Os algarismos só identificam a empresa.", "Verifique se a soma de dois CNPJs tem significado."],
+    ["Avaliação do curso", "ruim, regular, bom, ótimo", "o", "Há ordem de ruim a ótimo, sem distância medida entre as categorias.", "As categorias têm ordem. Verifique se a diferença entre ótimo e bom pode ser calculada."],
+    ["Pedidos por cliente", "0, 1, 2, 3...", "q", "É uma contagem, e contagens podem ser somadas.", "Três pedidos mais dois são cinco. Considere o que essa soma indica."]
   ];
   const GRAFICO = {
-    n: "Serve: barras, em qualquer ordem.",
-    o: "Serve: barras, sempre na ordem das categorias, e a acumulada.",
-    q: "Serve: um ponto por caso numa régua, com distâncias que valem."
+    n: "Gráfico adequado: barras, em qualquer ordem.",
+    o: "Gráfico adequado: barras na ordem das categorias, com a porcentagem acumulada.",
+    q: "Gráfico adequado: um ponto por caso em uma régua, na qual as distâncias têm significado."
   };
   function grafico(t) {
     limpar(svg);
@@ -67,7 +67,7 @@
           const ok = t === certo;
           b.className = ok ? "certo" : "errado";
           respostas[i] = ok;
-          $("#vari-fala").innerHTML = "<strong>" + nome + (ok ? ": " + rotulo + ".</strong> " + sim + " " + GRAFICO[t] : ": pense de novo.</strong> " + nao);
+          $("#vari-fala").innerHTML = "<strong>" + nome + (ok ? ": " + rotulo + ".</strong> " + sim + " " + GRAFICO[t] : ": resposta incorreta.</strong> " + nao);
           if (ok) grafico(t); else limpar(svg);
           placar();
         });

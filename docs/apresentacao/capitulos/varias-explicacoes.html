@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Várias explicações ao mesmo tempo</title>
+  <title>Regressão múltipla</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/varias-explicacoes.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Várias explicações ao mesmo tempo</h1>
-  <p class="subtitle">É a bandeira ou é o lugar?</p>
+  <h1 class="title">Regressão múltipla</h1>
+  <p class="subtitle">Efeito de cada variável, com as demais mantidas constantes</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,25 +219,25 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="para-que-serve-este-aprofundamento" class="slide level2">
-<h2>Para que serve este aprofundamento</h2>
-<p>A <a href="../capitulos/relacao.html">reta</a> explica um resultado com <strong>uma</strong> variável. Mas o preço de um posto depende da bandeira, da cidade, da estrada…</p>
+<section id="objetivo-do-capítulo" class="slide level2">
+<h2>Objetivo do capítulo</h2>
+<p>A <a href="../capitulos/relacao.html">regressão simples</a> relaciona um resultado a uma única variável. O preço de um posto pode depender da bandeira, da cidade e da distância até o terminal, entre outros fatores.</p>
 <div class="destaque">
-<p>Leia se o seu projeto tem <strong>mais de uma explicação possível</strong> para o mesmo resultado.</p>
+<p><strong>Quando consultar:</strong> se o seu projeto tem mais de uma explicação possível para o mesmo resultado.</p>
 </div>
 </section>
-<section id="posto-de-rede-cobra-mais" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posto de rede cobra mais?</h2>
-<p>Nos 236 postos do Maranhão, os de rede cobram, em média, <strong>1 centavo</strong> a mais que os de bandeira branca. Então a marca não muda o preço?</p>
+<section id="o-preço-dos-postos-de-rede-é-maior" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>O preço dos postos de rede é maior?</h2>
+<p>Nos 236 postos do Maranhão, os de rede cobram, em média, 1 centavo a mais que os de bandeira branca. Esse resultado permite concluir que a bandeira não tem relação com o preço?</p>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p>Ainda não dá para dizer. Os dois tipos de posto não ficam nos <strong>mesmos lugares</strong>, e o lugar muda muito o preço.</p>
+<p><strong>Não.</strong> Os dois tipos de posto se distribuem de forma diferente entre a Ilha e o interior, e a localização tem forte relação com o preço.</p>
 </details>
 </section>
-<section id="compare-dentro-do-mesmo-lugar" class="slide level2">
-<h2>Compare dentro do mesmo lugar</h2>
+<section id="comparação-dentro-da-mesma-região" class="slide level2">
+<h2>Comparação dentro da mesma região</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -259,28 +261,28 @@ Abrir a resposta
 <td><strong>5 centavos</strong></td>
 </tr>
 <tr class="odd">
-<td><strong>Tudo junto</strong></td>
+<td><strong>Todos os postos</strong></td>
 <td>R$ 5,97</td>
 <td>R$ 5,98</td>
 <td><strong>1 centavo</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Em cada lugar, a rede cobra 5 centavos a mais. Ao juntar, quase tudo some: 59% dos postos de rede estão na Ilha, onde é mais barato, contra 52% dos de bandeira branca.</p>
+<p>Em cada região, os postos de rede cobram 5 centavos a mais. No conjunto, a diferença quase desaparece, porque 59% dos postos de rede estão na Ilha, onde o preço é menor, e 52% dos de bandeira branca estão nela.</p>
 <div class="fonte">
 <p>236 postos, 2025. Ilha: São Luís e São José de Ribamar. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-mude-só-o-lugar" class="slide level2">
-<h2>Experimente: mude só o lugar</h2>
-<p>Dentro de cada lugar, a rede cobra <strong>sempre 5 centavos a mais</strong>. Mude apenas onde os postos de rede ficam.</p>
+<section id="simulador-efeito-da-localização-sobre-a-diferença-média" class="slide level2">
+<h2>Simulador: efeito da localização sobre a diferença média</h2>
+<p>Em cada região, os postos de rede cobram 5 centavos a mais. Altere a proporção de postos de rede no interior e observe a diferença no conjunto.</p>
 <div class="sim" id="varias-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>De cada 100 postos de rede, no interior: <input type="range" id="varias-s" min="0" max="100" step="1" value="41"> <b id="varias-sv"></b></label>
-    <button type="button" id="varias-volta">Voltar aos dados</button>
+    <label>Postos de rede no interior, em cada 100: <input type="range" id="varias-s" min="0" max="100" step="1" value="41"> <b id="varias-sv"></b></label>
+    <button type="button" id="varias-volta">Retomar os dados observados</button>
   </div>
-  <div class="rolo"><svg id="varias-svg" viewbox="0 0 1100 250" role="img" aria-label="Preço médio dos postos de bandeira branca e de rede, na Ilha, no interior e com tudo junto"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-maquina">diferença em cada lugar<b id="varias-d"></b></div><div class="n-pessoa">diferença com tudo junto<b id="varias-t"></b></div></div>
+  <div class="rolo"><svg id="varias-svg" viewbox="0 0 1100 250" role="img" aria-label="Preço médio dos postos de bandeira branca e de rede, na Ilha, no interior e no conjunto"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-maquina">diferença em cada região<b id="varias-d"></b></div><div class="n-pessoa">diferença no conjunto<b id="varias-t"></b></div></div>
   <p class="sim-fala" id="varias-fala" aria-live="polite"></p>
 </div>
 <p class="fonte">Postos de bandeira branca: 48 de cada 100 no interior. Fonte dos preços: ANP (2025). Elaboração própria.</p>
@@ -302,16 +304,16 @@ Abrir a resposta
     limpar(svg);
     linha(40, "Na Ilha", BASE, BASE + REDE);
     linha(95, "No interior", BASE + INTERIOR, BASE + INTERIOR + REDE);
-    linha(150, "Tudo junto", branca, rede);
+    linha(150, "Conjunto", branca, rede);
     Sim.eixo(svg, X, [5.6, 5.8, 6, 6.2, 6.4], 185, 2, 20);
     cria(svg, "circle", { cx: 262, cy: 236, r: 9, fill: "var(--maquina)" }); cria(svg, "text", { x: 280, y: 243, "font-size": 20, fill: "currentColor" }, "bandeira branca");
     cria(svg, "rect", { x: 480, y: 227, width: 18, height: 18, rx: 4, fill: "var(--pessoa)" }); cria(svg, "text", { x: 506, y: 243, "font-size": 20, fill: "currentColor" }, "de rede");
     $("#varias-sv").textContent = br(100 * s);
     $("#varias-d").textContent = "+5 centavos";
     $("#varias-t").textContent = (dif > 0 ? "+" : "") + br(dif) + (Math.abs(dif) === 1 ? " centavo" : " centavos");
-    $("#varias-fala").textContent = dif < 0 ? "Tudo junto, a rede parece mais barata. Em cada lugar, ela continua 5 centavos mais cara."
-      : dif > 6 ? "Tudo junto, a rede parece bem mais cara. É o interior que é caro, e não a marca."
-      : dif >= 4 ? "Com os dois tipos nos mesmos lugares, as duas contas coincidem." : "Tudo junto, a diferença quase some. Em cada lugar, ela continua lá.";
+    $("#varias-fala").textContent = dif < 0 ? "No conjunto, os postos de rede parecem mais baratos. Em cada região, eles continuam 5 centavos mais caros."
+      : dif > 6 ? "No conjunto, os postos de rede parecem muito mais caros. A maior parte da diferença decorre da localização no interior."
+      : dif >= 4 ? "Com os dois tipos de posto distribuídos da mesma forma, as duas diferenças coincidem." : "No conjunto, a diferença quase desaparece. Em cada região, ela continua em 5 centavos.";
   }
   $("#varias-s").addEventListener("input", desenhar);
   $("#varias-volta").addEventListener("click", () => { $("#varias-s").value = 41; desenhar(); });
@@ -319,19 +321,19 @@ Abrir a resposta
 })();
 </script>
 </section>
-<section id="o-nome-regressão-múltipla" class="slide level2">
-<h2>O nome: regressão múltipla</h2>
+<section id="definição-de-regressão-múltipla" class="slide level2">
+<h2>Definição de regressão múltipla</h2>
 <div class="destaque">
-<p><strong>Regressão múltipla</strong> explica um resultado com duas ou mais variáveis. Cada número diz quanto o resultado muda com <strong>aquela</strong> variável, entre casos <strong>iguais nas outras</strong> (adaptado de FÁVERO; BELFIORE, 2017).</p>
+<p><strong>Regressão múltipla</strong> relaciona um resultado a duas ou mais variáveis. Cada coeficiente indica quanto o resultado varia com uma delas, entre casos iguais nas demais (adaptado de FÁVERO; BELFIORE, 2017).</p>
 </div>
 <p><span class="math display">\[\text{preço} = 5{,}68 + 0{,}05 \times \text{rede} + 0{,}61 \times \text{interior}\]</span></p>
-<p>“Rede” e “interior” valem 1 para sim e 0 para não. Um posto <strong>de rede no interior</strong>: 5,68 + 0,05 + 0,61 = <strong>R$ 6,34</strong>.</p>
+<p>As variáveis “rede” e “interior” valem 1 para sim e 0 para não. Para um posto de rede no interior, o preço estimado é 5,68 + 0,05 + 0,61 = <strong>R$ 6,34</strong>.</p>
 <div class="fonte">
 <p>236 postos, 2025. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="como-se-lê-o-resultado" class="slide level2">
-<h2>Como se lê o resultado</h2>
+<section id="interpretação-dos-coeficientes" class="slide level2">
+<h2>Interpretação dos coeficientes</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -342,9 +344,9 @@ Abrir a resposta
 <thead>
 <tr class="header">
 <th>Variável</th>
-<th>Quanto muda</th>
+<th>Coeficiente</th>
 <th>Valor-p</th>
-<th>Leitura</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
@@ -352,61 +354,61 @@ Abrir a resposta
 <td><strong>Rede</strong></td>
 <td>+ 5 centavos</td>
 <td>0,08</td>
-<td>Entre postos do mesmo lugar, a diferença ainda pode ser acaso</td>
+<td>Entre postos da mesma região, a diferença pode decorrer do acaso, ao nível de 5%</td>
 </tr>
 <tr class="even">
 <td><strong>Interior</strong></td>
 <td>+ 61 centavos</td>
 <td>&lt; 0,001</td>
-<td>Entre postos do mesmo tipo, o lugar pesa muito</td>
+<td>Entre postos do mesmo tipo, o preço é maior no interior</td>
 </tr>
 </tbody>
 </table>
-<p><strong>R² = 0,66:</strong> as duas juntas explicam 66% da variação dos preços.</p>
+<p>O modelo tem <strong>R² = 0,66</strong>, ou seja, as duas variáveis estão associadas a 66% da variação dos preços.</p>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> para abastecer mais barato, escolha primeiro <strong>onde</strong>, e só depois a bandeira.</p>
+<p><strong>Na gestão:</strong> para reduzir o custo de abastecimento, a escolha da região tem mais efeito que a escolha da bandeira.</p>
 </div>
 <div class="fonte">
 <p>Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-iguais-nas-outras-só-vale-para-o-que-entrou" class="slide level2">
-<h2>Atenção: “iguais nas outras” só vale para o que entrou</h2>
+<section id="atenção-variáveis-que-ficaram-fora-do-modelo" class="slide level2">
+<h2>Atenção: variáveis que ficaram fora do modelo</h2>
 <div class="versus">
 <div class="lado-ok">
-<p><strong>O que se pode dizer</strong></p>
-<p>“Entre postos do mesmo lugar, os de rede cobram 5 centavos a mais (<em>p</em> = 0,08).”</p>
+<p><strong>Conclusão permitida</strong></p>
+<p>“Entre postos da mesma região, os de rede cobram 5 centavos a mais (<em>p</em> = 0,08).”</p>
 </div>
 <div class="lado-risco">
-<p><strong>O que não se pode dizer</strong></p>
-<p>“A marca <strong>causa</strong> 5 centavos.” O aluguel do ponto e o movimento da avenida ficaram de fora da conta.</p>
+<p><strong>Conclusão não permitida</strong></p>
+<p>“A bandeira <strong>causa</strong> um aumento de 5 centavos.” O aluguel do ponto e o movimento da avenida não foram incluídos no modelo.</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>Não coloque tudo.</strong> Variáveis demais em poucos casos acham padrão no acaso. Uma regra prática é ter ao menos 10 a 20 casos para cada variável, e escolher cada uma por um motivo.</p>
+<p><strong>Mecanismo do erro:</strong> com muitas variáveis e poucos casos, o modelo se ajusta a variações do acaso. Como regra prática, use de 10 a 20 casos para cada variável e justifique a inclusão de cada uma.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Quem faz hora extra ganha mais e também tem mais tempo de casa. Como separar as duas explicações?</li>
-<li>salário = 1.800 + 90 × anos de casa + 400 × chefia. Quanto ganha um chefe com 10 anos de casa?</li>
-<li>Com 30 empresas, cabem 12 variáveis no modelo?</li>
+<li>Quem faz hora extra ganha mais e tem mais tempo de casa. Como separar as duas explicações?</li>
+<li>O modelo é salário = 1.800 + 90 × anos de casa + 400 × chefia. Qual é o salário estimado de um chefe com 10 anos de casa?</li>
+<li>Uma base com 30 empresas permite incluir 12 variáveis no modelo?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Compare pessoas com o <strong>mesmo tempo de casa</strong>. É o que a regressão múltipla faz.</li>
+<li>Com a comparação de pessoas que têm o <strong>mesmo tempo de casa</strong>, como faz a regressão múltipla.</li>
 <li>1.800 + 900 + 400 = <strong>R$ 3.100</strong>.</li>
-<li><strong>Não.</strong> Com 30 casos, fique em duas ou três, escolhidas pelo seu problema.</li>
+<li><strong>Não.</strong> Com 30 casos, o modelo comporta duas ou três variáveis, escolhidas conforme o problema de pesquisa.</li>
 </ol>
 </details>
-<p>Quando o resultado é de sim ou não, use a <a href="../capitulos/prever-saida.html">regressão logística</a>.</p>
+<p>Quando o resultado é do tipo sim ou não, usa-se a <a href="../capitulos/prever-saida.html">regressão logística</a>.</p>
 </section>
 <section id="referências" class="slide level2">
 <h2>Referências</h2>
@@ -633,20 +635,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

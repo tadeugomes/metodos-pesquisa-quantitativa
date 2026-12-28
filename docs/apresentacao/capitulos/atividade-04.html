@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 4: medir o que a média esconde</title>
+  <title>Atividade 4: desvio padrão e coeficiente de variação</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/dispersao.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 4: medir o que a média esconde</h1>
-  <p class="subtitle">Prática do capítulo Dispersão</p>
+  <h1 class="title">Atividade 4: desvio padrão e coeficiente de variação</h1>
+  <p class="subtitle">Prática do capítulo Medidas de dispersão</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,8 +219,8 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -226,35 +228,35 @@ Tadeu Gomes Teixeira
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A distância até a média muda sem a média mudar</td>
-<td>Duas notas extremas entram na turma B</td>
+<td>A dispersão pode mudar sem alterar a média</td>
+<td>Duas notas extremas na turma B</td>
 </tr>
 <tr class="even">
 <td>O desvio padrão orienta uma decisão</td>
-<td>Quantas lojas ficam perto da meta única</td>
+<td>Número de lojas próximas da meta única</td>
 </tr>
 <tr class="odd">
 <td>O CV compara grandezas de médias diferentes</td>
 <td>Gasolina e etanol nos postos do Maranhão</td>
 </tr>
 <tr class="even">
-<td>Centro e dispersão andam juntos</td>
-<td>Duas cidades que você escolhe, numa frase</td>
+<td>Média e dispersão são informadas juntas</td>
+<td>Duas cidades à sua escolha, em uma frase</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Em cada teste, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Em cada teste, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="preparar" class="slide level2">
-<h2>Preparar</h2>
+<section id="preparação-do-notebook" class="slide level2">
+<h2>Preparação do notebook</h2>
 <div class="fluxo">
 <div>
 <p><img data-src="../midia/icones/computador.png" alt=""></p>
@@ -268,54 +270,54 @@ Arquivo, Salvar uma cópia no Drive</p>
 </div>
 <div class="c-pessoa">
 <p><img data-src="../midia/icones/folha.png" alt=""></p>
-<p><strong>Preveja</strong><br>
-Preencha “Previ” antes de executar</p>
+<p><strong>Registre a previsão</strong><br>
+Preencha o campo “Previ” antes de executar</p>
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/escudo.png" alt=""></p>
 <p><strong>Confira</strong><br>
-A célula responde <code>[ok]</code> ou diz o que rever</p>
+A célula responde <code>[ok]</code> ou indica o que revisar</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p>O notebook já vem com os resultados salvos. Escreva a sua previsão <strong>antes</strong> de descer a página: depois de ver o número, todo palpite parece óbvio.</p>
+<p><strong>Resultados salvos:</strong> o notebook já traz os resultados. Registre a previsão antes de avançar na página, porque o resultado influencia a resposta.</p>
 </div>
 </section>
-<section id="teste-1-duas-notas-extremas" class="slide level2">
-<h2>Teste 1: duas notas extremas</h2>
-<p>Na turma B, quem tirou 4 passa a ter <strong>0</strong>, e quem tirou 6 passa a ter <strong>10</strong>.</p>
+<section id="teste-1-efeito-de-duas-notas-extremas" class="slide level2">
+<h2>Teste 1: efeito de duas notas extremas</h2>
+<p>Na turma B, a nota 4 passa a ser <strong>0</strong>, e a nota 6 passa a ser <strong>10</strong>.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a média muda? E o desvio padrão, que era 0,56?</p>
+<p><strong>Previsão:</strong> a média muda? E o desvio padrão, que era 0,56?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>A média continua <strong>5,00</strong> e o desvio padrão sobe de <strong>0,56</strong> para <strong>2,51</strong>. Duas pessoas em oito bastaram: ao quadrado, quem está longe pesa mais.</p>
+<p>A média continua em <strong>5,00</strong>, e o desvio padrão passa de <strong>0,56</strong> para <strong>2,51</strong>. Duas notas em oito causam esse aumento, porque o cálculo eleva as distâncias ao quadrado e dá mais peso às maiores.</p>
 </details>
 </section>
-<section id="teste-2-a-meta-única" class="slide level2">
-<h2>Teste 2: a meta única</h2>
+<section id="teste-2-lojas-dentro-da-faixa-da-meta-única" class="slide level2">
+<h2>Teste 2: lojas dentro da faixa da meta única</h2>
 <p>A rede quer uma meta de R$ 100 mil para todas as lojas e aceita uma diferença de até R$ 10 mil para mais ou para menos.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> quantas das 6 lojas da capital ficam dentro dessa faixa? E das 6 do interior?</p>
+<p><strong>Previsão:</strong> quantas das 6 lojas da capital ficam dentro dessa faixa? E das 6 do interior?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Na capital, <strong>2 de 6</strong>. No interior, <strong>6 de 6</strong>. As médias são iguais; o desvio padrão já avisava, com 39,2 contra 6,5 mil reais.</p>
+<p>Na capital, <strong>2 de 6</strong>. No interior, <strong>6 de 6</strong>. As médias são iguais, e os desvios padrão, de 39,2 e 6,5 mil reais, já indicavam essa diferença.</p>
 </details>
 </section>
-<section id="teste-3-gasolina-ou-etanol" class="slide level2">
-<h2>Teste 3: gasolina ou etanol?</h2>
-<p>São os preços médios de 2025 em cada posto do Maranhão. O etanol é mais barato que a gasolina.</p>
+<section id="teste-3-variação-dos-preços-da-gasolina-e-do-etanol" class="slide level2">
+<h2>Teste 3: variação dos preços da gasolina e do etanol</h2>
+<p>Os dados são os preços médios de 2025 em cada posto do Maranhão. O etanol tem preço menor que o da gasolina.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> em qual dos dois o preço varia mais de um posto para outro, em proporção da média?</p>
+<p><strong>Previsão:</strong> em qual dos dois o preço varia mais entre os postos, em proporção da média?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
 <table class="caption-top">
 <thead>
@@ -344,18 +346,18 @@ Confira depois de executar
 </tr>
 </tbody>
 </table>
-<p>Em reais, a gasolina varia um pouco mais. Em proporção, os dois variam <strong>o mesmo</strong>. Fonte: ANP (2025).</p>
+<p>Em reais, a gasolina varia um pouco mais. Em proporção da média, a variação é a mesma. Fonte: ANP (2025).</p>
 </details>
 </section>
-<section id="teste-4-duas-cidades-uma-frase" class="slide level2">
-<h2>Teste 4: duas cidades, uma frase</h2>
+<section id="teste-4-comparação-de-duas-cidades" class="slide level2">
+<h2>Teste 4: comparação de duas cidades</h2>
 <p>Escolha duas cidades na lista do notebook. A célula mostra os postos, a média, o desvio padrão e o CV de cada uma.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> em qual delas os postos cobram preços mais parecidos?</p>
+<p><strong>Previsão:</strong> em qual delas os preços dos postos são mais parecidos?</p>
 </div>
-<p>Depois escreva a frase do relatório, com média, desvio padrão, unidade, número de postos e fonte.</p>
+<p>Depois, escreva a frase do relatório com a média, o desvio padrão, a unidade, o número de postos e a fonte.</p>
 <div class="destaque atencao">
-<p><strong>Atenção ao número de postos.</strong> Amarante do Maranhão tem um só. O desvio padrão dá zero, e não é porque o mercado seja igual: com um caso, não há com quem comparar.</p>
+<p><strong>Atenção ao número de postos:</strong> Amarante do Maranhão tem um único posto, e o desvio padrão resulta em zero. Com um só caso, não é possível medir a variação dos preços.</p>
 </div>
 </section>
 <section id="entrega" class="slide level2">
@@ -365,7 +367,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A frase do teste 4.</li>
-<li>A <strong>decisão</strong>: em qual das duas cidades você mandaria pesquisar o preço antes de abastecer, e por quê.</li>
+<li>A decisão de gestão: em qual das duas cidades é mais útil pesquisar o preço antes de abastecer? Justifique.</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -600,20 +602,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

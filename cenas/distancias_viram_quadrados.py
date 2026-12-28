@@ -64,7 +64,7 @@ for n in NOTAS:
     chave(elastico, CHEGADA, (X(n) / 2, y, 0.1), (d, 1, 1))
 
 legenda("oito notas de um treinamento", 0, SAIDA)
-legenda("cada nota se afasta da média: umas pouco, outras muito", SAIDA, 4.6)
+legenda("a distância até a média varia de uma nota para outra", SAIDA, 4.6)
 
 # cada distância vira um quadrado, na mesma escala da régua
 fora = [n for n in NOTAS if n != MEDIA]
@@ -85,9 +85,9 @@ for k, (n, lado) in enumerate(zip(fora, lados)):
     visivel(numero, t + 1.0, 8.4)
     esq += lado + VAO
 
-legenda("cada distância vira um quadrado", 4.6, 6.8, "violeta")
+legenda("cada distância é elevada ao quadrado", 4.6, 6.8, "violeta")
 soma = sum((n - MEDIA) ** 2 for n in NOTAS)
-legenda(f"somados: {br(soma, 0)}. Divididos pelas 8 notas: {br(VARIANCIA)}", 6.8, 9.4)
+legenda(f"soma de {br(soma, 0)}, dividida pelas 8 notas: {br(VARIANCIA)}", 6.8, 9.4)
 
 # o quadrado médio e o seu lado
 L = DESVIO * U
@@ -99,6 +99,6 @@ mover(lado, 10.0, (0, centro_y + L / 2, 0.12))
 mover(lado, 11.0, (L / 2, Y_REGUA, 0.3))
 visivel(lado, 9.4)
 visivel(rotulo(br(DESVIO), L / 2 + 0.05, Y_REGUA - 0.42, 0.5), 11.0)
-legenda(f"o lado do quadrado médio é {br(DESVIO)}: uma distância típica", 9.4)
+legenda(f"a raiz de {br(VARIANCIA)} é {br(DESVIO)}, o desvio padrão", 9.4)
 
 renderizar(os.environ["SAIDA"])

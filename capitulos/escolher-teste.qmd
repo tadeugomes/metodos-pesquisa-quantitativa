@@ -1,6 +1,6 @@
 ---
-title: "Mais testes: três grupos, pares e pontas longas"
-subtitle: "E quando o teste t não serve?"
+title: "ANOVA, amostras pareadas e testes não paramétricos"
+subtitle: "Situações em que o teste t para dois grupos não se aplica"
 title-slide-attributes:
   data-background-image: ../midia/capas/escolher-teste.jpg
   data-background-size: cover
@@ -8,7 +8,7 @@ capitulo: 16
 ideias:
   - ANOVA
   - teste t pareado
-  - testes que usam posições
+  - testes baseados em posições
 ---
 
 ::: {.content-visible unless-format="revealjs"}
@@ -17,120 +17,120 @@ ideias:
 [Apresentar este capítulo](../apresentacao/capitulos/escolher-teste.html){.botao}
 :::
 
-## Para que serve este aprofundamento
+## Objetivo do capítulo
 
-O [mapa do capítulo 12](categorias.qmd#que-teste-para-que-pergunta) resolve a maioria dos projetos. Três situações pedem outro teste, e uma quarta é quase o teste t que você já conhece: [um grupo contra um número](#um-grupo-contra-um-valor-de-referência).
+O [quadro do capítulo 12](categorias.qmd#escolha-do-teste-conforme-a-pergunta) atende à maioria dos projetos. Este capítulo trata de três situações que exigem outro teste e da comparação de [um grupo com um valor de referência](#teste-t-de-uma-amostra).
 
 ::: {.cartoes}
 ::: {}
 **Três grupos ou mais**
 
-O preço em dez cidades
+Preço em dez cidades
 :::
 ::: {}
-**O mesmo caso, medido duas vezes**
+**Mesmo caso medido duas vezes**
 
-Antes e depois
+Medidas antes e depois
 :::
 ::: {}
-**Ponta longa e poucos casos**
+**Cauda longa e poucos casos**
 
-A média não representa
+Média alterada por valores extremos
 :::
 :::
 
-## Por que não fazer vários testes t
+## Definição de ANOVA
 
-Dez cidades formam **45 pares**. Testar todos a 5%:
+Dez cidades formam 45 pares. Com um teste t para cada par, a 5% de significância, o resultado esperado é:
 
 ::: {.numeros}
 ::: {.c-risco}
-**Falsos achados esperados**
+**Diferenças falsas esperadas**
 
 [2]{.numerao}
 
-mesmo que nenhuma cidade seja diferente
+mesmo que todas as médias sejam iguais
 :::
 :::
 
 ::: {.destaque}
-**ANOVA** faz um teste só: compara a variação **entre** os grupos com a variação **dentro** deles (adaptado de FÁVERO; BELFIORE, 2017). A hipótese nula é "todas as médias são iguais".
+**ANOVA** é a análise de variância. Em um único teste, compara a variação entre os grupos com a variação dentro deles (adaptado de FÁVERO; BELFIORE, 2017). A hipótese nula é "todas as médias são iguais".
 :::
 
 $$F = \frac{\text{variação entre os grupos}}{\text{variação dentro dos grupos}}$$
 
-Perto de 1, nada a mais que a variação comum. Bem acima de 1, há diferença.
+Valores de *F* próximos de 1 indicam que os grupos variam tanto quanto os casos dentro deles. Valores muito acima de 1 indicam diferença entre as médias.
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir de Fávero e Belfiore (2017).
 :::
 
-## A ANOVA nos postos
+## Aplicação com dados reais: preço da gasolina em dez cidades
 
-São 235 postos, nas dez cidades com pelo menos 8 postos: *F* = **117,7**; *p* < 0,001.
+A análise reúne 235 postos das dez cidades com pelo menos 8 postos. O resultado foi *F* = **117,7** e *p* < 0,001.
 
 ::: {.versus}
 ::: {.lado-ok}
-**O que se conclui**
+**Conclusão permitida**
 
 Pelo menos uma cidade tem preço médio diferente.
 :::
 ::: {.lado-risco}
-**O que não se conclui**
+**Conclusão que exige outro teste**
 
-Que todas diferem, nem **quais** diferem. Para isso há testes de pares com correção, como o de Tukey.
+A identificação das cidades que diferem. Para isso, usam-se testes de pares com correção, como o de Tukey.
 :::
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** a ANOVA diz se vale a pena olhar cidade por cidade. A tabela das médias diz onde abastecer.
+**Na gestão:** a ANOVA indica se há diferença entre as cidades. A tabela das médias mostra em quais delas o preço é menor.
 :::
 
 ::: {.fonte}
 Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Um grupo contra um valor de referência
+## Teste t de uma amostra
 
-O orçamento da frota supõe gasolina a **R\$ 6,10**. Nos 30 postos sorteados, a média foi R\$ 5,93. O orçamento está errado?
+O orçamento da frota supõe a gasolina a R\$ 6,10. Nos 30 postos sorteados, a média foi de R\$ 5,93. Essa diferença indica erro no orçamento ou decorre do sorteio?
 
 ::: {.destaque}
-O **teste t de uma amostra** compara a média de um grupo com um número fixo. A hipótese nula é "a média verdadeira é igual a esse número".
+**Teste t de uma amostra** compara a média de um grupo com um valor fixo. A hipótese nula é "a média da população é igual a esse valor".
 :::
 
-*t* = **−2,5**; *p* = **0,02**. Se a média verdadeira fosse R\$ 6,10, uma amostra tão distante sairia em cerca de 2 a cada 100 sorteios.
+O teste resultou em *t* = **−2,5** e *p* = **0,02**. Se a média da população fosse R\$ 6,10, uma amostra tão distante ocorreria em cerca de 2 a cada 100 sorteios.
 
 ::: {.destaque .decisao}
-**Na gestão:** o orçamento parece folgado em uns 17 centavos por litro. O número de referência vem **antes** de olhar os dados.
+**Na gestão:** o orçamento supera o preço médio em cerca de 17 centavos por litro. O valor de referência deve ser definido antes da análise dos dados.
 :::
 
 ::: {.fonte}
 30 postos sorteados. Orçamento fictício. Fonte dos preços: ANP (2025). Elaboração própria.
 :::
 
-## Quando os casos vêm em pares
+## Teste t pareado
 
-Quanto a gasolina custa a mais que o etanol, **no mesmo posto**?
+A comparação entre gasolina e etanol usa os dois preços do mesmo posto.
 
 ::: {.destaque}
-O **teste t pareado** calcula a diferença **dentro de cada caso** e testa se a média dessas diferenças é zero.
+**Teste t pareado** calcula a diferença dentro de cada caso e testa se a média dessas diferenças é zero.
 :::
 
-Nos 148 postos, a gasolina custa em média **R\$ 1,14 a mais**; o desvio das diferenças é de só R\$ 0,21.
+Nos 148 postos, a gasolina custa em média **R\$ 1,14 a mais**, e o desvio padrão das diferenças é de R\$ 0,21.
 
 ::: {.destaque .atencao}
-**Mecanismo do erro:** tratar antes e depois como grupos separados mistura a diferença que interessa com a que já existe entre as pessoas. O teste perde força, e um efeito real passa despercebido.
+**Mecanismo do erro:** quando as medidas de antes e depois são tratadas como grupos separados, a variação entre as pessoas se mistura à diferença de interesse. O teste perde poder e pode não detectar um efeito que existe.
 :::
 
 ::: {.fonte}
 Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Quando a média não representa
+## Testes não paramétricos
 
-Poucos casos e uma ponta longa: um só valor extremo muda a média e o *t*. A saída é usar a **posição na fila**, e não o valor.
+Quando há poucos casos e uma cauda longa, um único valor extremo altera a média e o valor de *t*. Os testes não paramétricos substituem os valores pela posição de cada caso na ordem crescente.
 
-| Situação | Com a média | Com a posição |
+| Situação | Teste com a média | Teste com a posição |
 |---|---|---|
 | 2 grupos | Teste t | **Mann-Whitney** |
 | 3 grupos ou mais | ANOVA | **Kruskal-Wallis** |
@@ -138,29 +138,29 @@ Poucos casos e uma ponta longa: um só valor extremo muda a média e o *t*. A sa
 | Duas quantidades | Correlação de Pearson | **Correlação de Spearman** |
 
 ::: {.destaque}
-Entre receita e lucro das companhias abertas, Pearson dá 0,69 e muda para 0,57 sem a Petrobras. Spearman dá **0,51** e não depende dela.
+Entre receita e lucro das companhias abertas, a correlação de Pearson é 0,69 e passa a 0,57 sem a Petrobras. A de Spearman é **0,51** e quase não muda com a retirada desse caso.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Fávero e Belfiore (2017), com dados da CVM (2025).
 :::
 
-## Experimente: qual teste?
+## Simulador: escolha do teste
 
 {{< include _escolher-qual.qmd >}}
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. A ANOVA de quatro filiais deu *p* = 0,01. A filial 2 é diferente da 3?
-2. Pesou-se o mesmo pacote em duas balanças. Que teste usar?
-3. São 12 empresas, e uma fatura cem vezes mais que as outras. Média ou posição?
+1. A ANOVA de quatro filiais resultou em *p* = 0,01. A filial 2 é diferente da filial 3?
+2. O mesmo pacote foi pesado em duas balanças. Que teste usar?
+3. Entre 12 empresas, uma fatura cem vezes mais que as outras. O teste deve usar a média ou a posição?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Não se sabe.** Só que alguma difere de alguma.
+1. **O teste não permite saber.** Ele indica apenas que pelo menos uma filial difere das demais.
 2. **Teste t pareado.**
-3. **Posição**: Mann-Whitney ou Kruskal-Wallis.
+3. **A posição**, com o teste de Mann-Whitney ou o de Kruskal-Wallis.
 
 </details>
 

@@ -1,13 +1,13 @@
 ```{=html}
 <div class="sim" id="erro-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <label>O cupom, na verdade: <select id="erro-d"><option value="0">não faz nada</option><option value="10" selected>traz 10 pontos a mais</option><option value="20">traz 20 pontos a mais</option></select></label>
+    <label>Efeito real do cupom: <select id="erro-d"><option value="0">nenhum</option><option value="10" selected>10 pontos a mais</option><option value="20">20 pontos a mais</option></select></label>
     <label>Clientes por grupo: <select id="erro-n"><option>50</option><option selected>100</option><option>400</option></select></label>
     <label>α: <select id="erro-a"><option value="3.841" selected>5%</option><option value="6.635">1%</option></select></label>
     <button type="button" class="pessoa-b" id="erro-vai">Repetir cem pesquisas</button>
   </div>
-  <div class="rolo"><svg id="erro-svg" viewBox="0 0 1100 210" role="img" aria-label="Cem quadrados, um por pesquisa; os errados em vermelho"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-ok">acertaram<b id="erro-ok"></b></div><div class="n-risco"><span id="erro-nome"></span><b id="erro-x"></b></div></div>
+  <div class="rolo"><svg id="erro-svg" viewBox="0 0 1100 210" role="img" aria-label="Cem quadrados, um para cada pesquisa, com os erros em vermelho"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">decisões corretas<b id="erro-ok"></b></div><div class="n-risco"><span id="erro-nome"></span><b id="erro-x"></b></div></div>
   <p class="sim-fala" id="erro-fala" aria-live="polite"></p>
 </div>
 <p class="fonte">Cada quadrado é uma pesquisa completa, com clientes novos. Sem cupom, 40% voltam. Simulação. Elaboração própria.</p>
@@ -24,10 +24,10 @@
       cria(svg, "rect", { x, y, width: 34, height: 42, rx: 6, fill: !res ? "var(--linha)" : errou ? "var(--risco)" : "var(--ok)" });
       if (res) cria(svg, "text", { x: x + 17, y: y + 30, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "var(--folha)" }, errou ? "✕" : "✓");
     }
-    $("#erro-nome").textContent = semEfeito ? "alarmes falsos (tipo I)" : "efeitos perdidos (tipo II)";
+    $("#erro-nome").textContent = semEfeito ? "alarmes falsos (tipo I)" : "efeitos não detectados (tipo II)";
     $("#erro-ok").textContent = res ? 100 - erros : "–"; $("#erro-x").textContent = res ? erros : "–";
-    $("#erro-fala").textContent = !res ? "Aposte: quantas das cem pesquisas vão errar?"
-      : semEfeito ? "O cupom não faz nada, e estas pesquisas anunciaram um efeito." : "O cupom funciona, e estas pesquisas não perceberam.";
+    $("#erro-fala").textContent = !res ? "Registre a sua previsão: quantas das cem pesquisas vão errar?"
+      : semEfeito ? "O cupom não tem efeito, e estas pesquisas indicaram que tem." : "O cupom tem efeito, e estas pesquisas não o detectaram.";
   }
   $("#erro-vai").addEventListener("click", () => {
     const d = +$("#erro-d").value / 100, n = +$("#erro-n").value, corte = +$("#erro-a").value;

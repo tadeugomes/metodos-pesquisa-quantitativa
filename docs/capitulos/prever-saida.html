@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Prever um sim ou não – Métodos de pesquisa quantitativa</title>
+<title>Regressão logística – Métodos de pesquisa quantitativa</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,7 +75,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
 <script>
 // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
 window.Sim = (function () {
@@ -327,7 +329,7 @@ window.Sim = (function () {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/outros-delineamentos.html">Para ir além</a></li><li class="breadcrumb-item"><a href="../capitulos/prever-saida.html"><span class="chapter-title">Prever um sim ou não</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/outros-delineamentos.html">Aprofundamento</a></li><li class="breadcrumb-item"><a href="../capitulos/prever-saida.html"><span class="chapter-title">Regressão logística</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -367,7 +369,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Descrever o que se tem</span></a>
+ <span class="menu-text">Descrição dos dados</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -380,12 +382,12 @@ window.Sim = (function () {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem: de quê?</span></a>
+  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem e denominador</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis: o que cada coluna permite</span></a>
+  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -395,32 +397,32 @@ window.Sim = (function () {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O centro: que número representa o grupo?</span></a>
+  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de tendência central</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade do dado</span></a>
+  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade dos dados</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dispersão: o que a média esconde</span></a>
+  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de dispersão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A hipótese e o projeto amarrado</span></a>
+  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hipótese e matriz de amarração</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A forma: como os casos se distribuem</span></a>
+  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forma da distribuição</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O desenho da pesquisa: quando se pode falar em causa</span></a>
+  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delineamentos de pesquisa</span></a>
   </div>
 </li>
       </ul>
@@ -436,27 +438,27 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></a>
+  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Elaboração do questionário</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O acaso tem forma</span></a>
+  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probabilidade e curva normal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a>
+  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">População e amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></a>
+  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Erro padrão, margem de erro e intervalo de confiança</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">É real ou é acaso?</span></a>
+  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lógica do teste de hipóteses</span></a>
   </div>
 </li>
       </ul>
@@ -464,7 +466,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Comparar, relacionar e comunicar</span></a>
+ <span class="menu-text">Comparação, relação e comunicação</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -472,22 +474,22 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar dois grupos</span></a>
+  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de dois grupos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar contagens e escolher o teste</span></a>
+  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de contagens e escolha do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Duas quantidades: correlação e reta</span></a>
+  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlação e regressão linear simples</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do número à decisão</span></a>
+  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comunicação dos resultados</span></a>
   </div>
 </li>
       </ul>
@@ -495,7 +497,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Para ir além</span></a>
+ <span class="menu-text">Aprofundamento</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -503,27 +505,27 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Outros delineamentos: coorte e caso-controle</span></a>
+  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estudos de coorte e de caso-controle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mais testes: três grupos, pares e pontas longas</span></a>
+  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ANOVA, amostras pareadas e testes não paramétricos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Várias explicações ao mesmo tempo</span></a>
+  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão múltipla</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Prever um sim ou não</span></a>
+  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Regressão logística</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medir bem: validade e confiabilidade</span></a>
+  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Validade e confiabilidade das medidas</span></a>
   </div>
 </li>
       </ul>
@@ -539,62 +541,62 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: a porcentagem de quê?</span></a>
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: cálculo e redação de porcentagens</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: o tipo decide a conta</span></a>
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: tipos de variável e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: média ou mediana?</span></a>
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: escolha entre média e mediana</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></a>
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: desvio padrão e coeficiente de variação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: ler a forma</span></a>
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></a>
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: delineamento e conclusão permitida</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: raro ou comum?</span></a>
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: probabilidade e escore z</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sortear postos</span></a>
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sorteio de amostras e viés</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: a margem da sua amostra</span></a>
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: margem de erro e tamanho da amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: a bandeira do posto</span></a>
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: teste t e valor-p</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: porte, lucro e cupom</span></a>
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: qui-quadrado e poder do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: gasolina, etanol e Petrobras</span></a>
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: correlação e reta de regressão</span></a>
   </div>
 </li>
       </ul>
@@ -609,14 +611,14 @@ window.Sim = (function () {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#para-que-serve-este-aprofundamento" id="toc-para-que-serve-este-aprofundamento" class="nav-link active" data-scroll-target="#para-que-serve-este-aprofundamento">Para que serve este aprofundamento</a></li>
-  <li><a href="#por-que-a-reta-não-serve" id="toc-por-que-a-reta-não-serve" class="nav-link" data-scroll-target="#por-que-a-reta-não-serve">Por que a reta não serve?</a></li>
-  <li><a href="#o-nome-regressão-logística" id="toc-o-nome-regressão-logística" class="nav-link" data-scroll-target="#o-nome-regressão-logística">O nome: regressão logística</a></li>
-  <li><a href="#escala-log-contar-em-vezes" id="toc-escala-log-contar-em-vezes" class="nav-link" data-scroll-target="#escala-log-contar-em-vezes">Escala log: contar em vezes</a></li>
-  <li><a href="#como-se-lê-o-resultado" id="toc-como-se-lê-o-resultado" class="nav-link" data-scroll-target="#como-se-lê-o-resultado">Como se lê o resultado</a></li>
-  <li><a href="#da-probabilidade-à-decisão" id="toc-da-probabilidade-à-decisão" class="nav-link" data-scroll-target="#da-probabilidade-à-decisão">Da probabilidade à decisão</a></li>
-  <li><a href="#quem-vai-pedir-demissão" id="toc-quem-vai-pedir-demissão" class="nav-link" data-scroll-target="#quem-vai-pedir-demissão">Quem vai pedir demissão?</a></li>
-  <li><a href="#posso-seguir" id="toc-posso-seguir" class="nav-link" data-scroll-target="#posso-seguir">Posso seguir?</a></li>
+  <li><a href="#objetivo-do-capítulo" id="toc-objetivo-do-capítulo" class="nav-link active" data-scroll-target="#objetivo-do-capítulo">Objetivo do capítulo</a></li>
+  <li><a href="#por-que-a-regressão-linear-não-se-aplica-a-esse-caso" id="toc-por-que-a-regressão-linear-não-se-aplica-a-esse-caso" class="nav-link" data-scroll-target="#por-que-a-regressão-linear-não-se-aplica-a-esse-caso">Por que a regressão linear não se aplica a esse caso?</a></li>
+  <li><a href="#definição-de-regressão-logística" id="toc-definição-de-regressão-logística" class="nav-link" data-scroll-target="#definição-de-regressão-logística">Definição de regressão logística</a></li>
+  <li><a href="#definição-de-escala-logarítmica" id="toc-definição-de-escala-logarítmica" class="nav-link" data-scroll-target="#definição-de-escala-logarítmica">Definição de escala logarítmica</a></li>
+  <li><a href="#interpretação-do-resultado" id="toc-interpretação-do-resultado" class="nav-link" data-scroll-target="#interpretação-do-resultado">Interpretação do resultado</a></li>
+  <li><a href="#simulador-limite-de-decisão" id="toc-simulador-limite-de-decisão" class="nav-link" data-scroll-target="#simulador-limite-de-decisão">Simulador: limite de decisão</a></li>
+  <li><a href="#aplicação-hora-extra-e-pedido-de-demissão" id="toc-aplicação-hora-extra-e-pedido-de-demissão" class="nav-link" data-scroll-target="#aplicação-hora-extra-e-pedido-de-demissão">Aplicação: hora extra e pedido de demissão</a></li>
+  <li><a href="#questões-de-verificação" id="toc-questões-de-verificação" class="nav-link" data-scroll-target="#questões-de-verificação">Questões de verificação</a></li>
   <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
 </nav>
@@ -625,10 +627,10 @@ window.Sim = (function () {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/outros-delineamentos.html">Para ir além</a></li><li class="breadcrumb-item"><a href="../capitulos/prever-saida.html"><span class="chapter-title">Prever um sim ou não</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/outros-delineamentos.html">Aprofundamento</a></li><li class="breadcrumb-item"><a href="../capitulos/prever-saida.html"><span class="chapter-title">Regressão logística</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Prever um sim ou não</span></h1>
-<p class="subtitle lead">Qual a chance de acontecer?</p>
+<h1 class="title"><span class="chapter-title">Regressão logística</span></h1>
+<p class="subtitle lead">Previsão de resultados do tipo sim ou não</p>
 </div>
 
 
@@ -647,27 +649,27 @@ window.Sim = (function () {
 
 <p><img src="../midia/capas/prever-saida.jpg" class="capa img-fluid" alt="Uma curva em forma de S separa dois grupos de pessoas."></p>
 <p><a href="../apresentacao/capitulos/prever-saida.html" class="botao">Apresentar este capítulo</a></p>
-<section id="para-que-serve-este-aprofundamento" class="level2">
-<h2 class="anchored" data-anchor-id="para-que-serve-este-aprofundamento">Para que serve este aprofundamento</h2>
-<p>A <a href="../capitulos/relacao.html">reta</a> prevê uma quantidade. Muitas perguntas de gestão são de <strong>sim ou não</strong>: o cliente vai pagar? O funcionário vai sair? A empresa vai ter prejuízo?</p>
+<section id="objetivo-do-capítulo" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo-do-capítulo">Objetivo do capítulo</h2>
+<p>A <a href="../capitulos/relacao.html">regressão linear</a> prevê uma quantidade. Muitas perguntas de gestão têm resposta do tipo sim ou não, como a inadimplência de um cliente, a saída de um funcionário ou o prejuízo de uma empresa.</p>
 <div class="destaque">
-<p>Leia se o que você quer explicar tem <strong>só duas respostas</strong>.</p>
+<p><strong>Quando consultar:</strong> se o resultado que você pretende explicar tem apenas duas categorias.</p>
 </div>
 </section>
-<section id="por-que-a-reta-não-serve" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="por-que-a-reta-não-serve">Por que a reta não serve?</h2>
-<p>Um gerente usou uma reta para prever a chance de prejuízo pela receita. Para a maior companhia do país, a reta respondeu <strong>−5%</strong>. O que há de errado?</p>
+<section id="por-que-a-regressão-linear-não-se-aplica-a-esse-caso" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="por-que-a-regressão-linear-não-se-aplica-a-esse-caso">Por que a regressão linear não se aplica a esse caso?</h2>
+<p>Um gerente usou uma reta para prever a probabilidade de prejuízo a partir da receita. Para a maior companhia do país, o resultado foi −5%. Qual é o erro?</p>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p>Probabilidade não passa de 0 nem de 1. A reta não sabe disso: ela sobe e desce sem parar. É preciso uma linha que <strong>se dobre</strong> perto dos limites.</p>
+<p>A probabilidade varia entre 0 e 1, e a reta não respeita esses limites. O modelo adequado usa uma curva que se aproxima de 0 e de 1 sem ultrapassá-los.</p>
 </details>
 </section>
-<section id="o-nome-regressão-logística" class="level2">
-<h2 class="anchored" data-anchor-id="o-nome-regressão-logística">O nome: regressão logística</h2>
+<section id="definição-de-regressão-logística" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-regressão-logística">Definição de regressão logística</h2>
 <div class="destaque">
-<p><strong>Regressão logística</strong> prevê a probabilidade de um resultado de sim ou não, com uma curva que nunca passa de 0 nem de 1 (adaptado de FÁVERO; BELFIORE, 2017).</p>
+<p><strong>Regressão logística</strong> estima a probabilidade de um resultado do tipo sim ou não por meio de uma curva limitada entre 0 e 1 (adaptado de FÁVERO; BELFIORE, 2017).</p>
 </div>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 254" role="img" aria-label="Curva que desce: a probabilidade de prejuízo cai de 67% com receita de 10 milhões para 18% com 10 bilhões." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="110.0" y1="210.0" x2="1060.0" y2="210.0" stroke="var(--linha)" stroke-width="2"></line>
@@ -1153,9 +1155,9 @@ Abrir a resposta
 <p>449 companhias abertas, 2024. Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="escala-log-contar-em-vezes" class="level2">
-<h2 class="anchored" data-anchor-id="escala-log-contar-em-vezes">Escala log: contar em vezes</h2>
-<p>As receitas vão de R$ 300 mil a R$ 491 bilhões. Numa régua comum, 96% das companhias se espremem nos primeiros 50 bilhões. Na <strong>escala log</strong>, cada passo <strong>multiplica por 10</strong>:</p>
+<section id="definição-de-escala-logarítmica" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-escala-logarítmica">Definição de escala logarítmica</h2>
+<p>As receitas vão de R$ 300 mil a R$ 491 bilhões. Em uma escala comum, 96% das companhias ficam concentradas nos primeiros R$ 50 bilhões. Na <strong>escala logarítmica</strong>, cada unidade equivale a multiplicar por 10:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -1190,17 +1192,17 @@ Abrir a resposta
 </tbody>
 </table>
 <div class="destaque">
-<p>Use a escala log quando o que importa é <strong>quantas vezes maior</strong>, e não quantos reais a mais. A curva deste capítulo usa a receita assim.</p>
+<p><strong>Uso da escala logarítmica:</strong> ela é adequada quando interessa saber quantas vezes um valor é maior que outro. A curva deste capítulo usa a receita nessa escala.</p>
 </div>
 <div class="destaque atencao">
-<p>Zero e valores negativos <strong>não existem</strong> nessa escala. O lucro, que pode ser prejuízo, não cabe nela.</p>
+<p><strong>Limite:</strong> o logaritmo não existe para zero e valores negativos. Por isso, a escala não se aplica ao lucro, que pode ser negativo.</p>
 </div>
 <div class="fonte">
 <p>449 companhias abertas, 2024. Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="como-se-lê-o-resultado" class="level2">
-<h2 class="anchored" data-anchor-id="como-se-lê-o-resultado">Como se lê o resultado</h2>
+<section id="interpretação-do-resultado" class="level2">
+<h2 class="anchored" data-anchor-id="interpretação-do-resultado">Interpretação do resultado</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1209,46 +1211,46 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th>O que o programa mostra</th>
+<th>Resultado do programa</th>
 <th>Valor</th>
-<th>Leitura</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Razão de chances</strong></td>
 <td>0,48</td>
-<td>Com receita <strong>10 vezes maior</strong>, a chance de prejuízo cai a cerca de <strong>metade</strong></td>
+<td>Com receita <strong>10 vezes maior</strong>, a chance de prejuízo é cerca de <strong>metade</strong></td>
 </tr>
 <tr class="even">
 <td><strong>Valor-p</strong></td>
 <td>&lt; 0,001</td>
-<td>Dificilmente é acaso</td>
+<td>O acaso dificilmente explica a relação</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Chance não é probabilidade.</strong> Com receita de 100 milhões, a probabilidade é 50% e a chance, 50 para 50, ou 1. Com 1 bilhão, 32 para 68, ou 0,47. A <strong>chance</strong> caiu à metade; a <strong>probabilidade</strong>, de 50% para 32%.</p>
+<p><strong>Diferença entre chance e probabilidade:</strong> com receita de R$ 100 milhões, a probabilidade é de 50%, e a chance é 50 ÷ 50 = 1. Com R$ 1 bilhão, a probabilidade é de 32%, e a chance é 32 ÷ 68 = 0,47. A chance cai pela metade, e a probabilidade passa de 50% para 32%.</p>
 </div>
 <div class="destaque decisao">
-<p>No relatório, prefira a <strong>probabilidade prevista</strong> para casos concretos. Todo mundo entende.</p>
+<p><strong>No relatório:</strong> apresente a probabilidade prevista para casos concretos, porque ela é mais fácil de interpretar que a razão de chances.</p>
 </div>
 <div class="fonte">
 <p>Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="da-probabilidade-à-decisão" class="level2">
-<h2 class="anchored" data-anchor-id="da-probabilidade-à-decisão">Da probabilidade à decisão</h2>
-<p>O modelo diz 35%. Pedir mais garantias? Falta uma <strong>linha de corte</strong>, e a conta não a dá.</p>
+<section id="simulador-limite-de-decisão" class="level2">
+<h2 class="anchored" data-anchor-id="simulador-limite-de-decisão">Simulador: limite de decisão</h2>
+<p>O modelo estima 35% de probabilidade de prejuízo para uma empresa. A decisão de pedir mais garantias depende de um limite, definido por quem conhece o custo de cada erro.</p>
 <div class="sim" id="limi-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>Avisar quando a probabilidade passar de: <input type="range" id="limi-c" min="10" max="65" step="1" value="50"> <b id="limi-cv"></b></label>
+    <label>Emitir aviso quando a probabilidade passar de: <input type="range" id="limi-c" min="10" max="65" step="1" value="50"> <b id="limi-cv"></b></label>
   </div>
-  <div class="rolo"><svg id="limi-svg" viewbox="0 0 1100 230" role="img" aria-label="Companhias em ordem de probabilidade de prejuízo, separadas pela linha de corte"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-ok">prejuízos avisados<b id="limi-vp"></b></div><div class="n-risco">prejuízos perdidos<b id="limi-fn"></b></div><div class="n-pessoa">avisos à toa<b id="limi-fp"></b></div></div>
+  <div class="rolo"><svg id="limi-svg" viewbox="0 0 1100 230" role="img" aria-label="Companhias em ordem de probabilidade de prejuízo, separadas pelo limite de decisão"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">prejuízos identificados<b id="limi-vp"></b></div><div class="n-risco">prejuízos não identificados<b id="limi-fn"></b></div><div class="n-pessoa">avisos falsos<b id="limi-fp"></b></div></div>
   <p class="sim-fala" id="limi-fala" aria-live="polite"></p>
 </div>
-<p class="fonte">Cada bolinha é uma companhia: em cima, as 131 que não tiveram lucro; embaixo, as 318 que tiveram. Fonte: CVM (2025). Elaboração própria.</p>
+<p class="fonte">Cada ponto é uma companhia. Na parte superior, as 131 que não tiveram lucro. Na inferior, as 318 que tiveram. Fonte: CVM (2025). Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("limi-sim"), $ = s => raiz.querySelector(s), svg = $("#limi-svg"), { cria, limpar, sorteio } = Sim;
@@ -1266,7 +1268,7 @@ Abrir a resposta
     cria(svg, "line", { x1: X(c), x2: X(c), y1: 4, y2: 190, stroke: "var(--pessoa)", "stroke-width": 5 });
     [.1, .2, .3, .4, .5, .6, .7, .8].forEach(p => cria(svg, "text", { x: X(p), y: 220, "text-anchor": "middle", "font-size": 22, fill: "var(--fraco)" }, Math.round(p * 100) + "%"));
     $("#limi-cv").textContent = Math.round(c * 100) + "%"; $("#limi-vp").textContent = vp + " de 131"; $("#limi-fn").textContent = fn; $("#limi-fp").textContent = fp;
-    $("#limi-fala").textContent = fn > 2 * vp ? "Linha alta: poucos avisos à toa, e a maioria dos prejuízos passa em silêncio." : fp > 2 * vp ? "Linha baixa: quase nenhum prejuízo passa, mas o analista confere muita empresa saudável." : "No meio: os dois erros aparecem. Qual custa mais ao seu negócio?";
+    $("#limi-fala").textContent = fn > 2 * vp ? "Limite alto, com poucos avisos falsos e a maioria dos prejuízos não identificada." : fp > 2 * vp ? "Limite baixo, com quase todos os prejuízos identificados e muitas empresas saudáveis para conferir." : "Limite intermediário, com os dois tipos de erro. A escolha depende do custo de cada um.";
   }
   $("#limi-c").addEventListener("input", desenhar);
   desenhar();
@@ -1276,12 +1278,12 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Com corte em 50%, o modelo avisa <strong>16</strong> dos 131 prejuízos. Com 30%, avisa 74, ao custo de 103 avisos à toa. São os <a href="../capitulos/categorias.html#os-nomes-erro-tipo-i-e-erro-tipo-ii">erros tipo I e tipo II</a> com outros nomes.</p>
+<p>Com limite de 50%, o modelo identifica 16 dos 131 prejuízos. Com 30%, identifica 74 e emite 103 avisos falsos. Esses erros correspondem ao <a href="../capitulos/categorias.html#definição-de-erro-tipo-i-e-de-erro-tipo-ii">tipo I e ao tipo II</a>.</p>
 </details>
 </section>
-<section id="quem-vai-pedir-demissão" class="level2">
-<h2 class="anchored" data-anchor-id="quem-vai-pedir-demissão">Quem vai pedir demissão?</h2>
-<p>Numa base de exercício de recursos humanos, com 8.176 registros distintos:</p>
+<section id="aplicação-hora-extra-e-pedido-de-demissão" class="level2">
+<h2 class="anchored" data-anchor-id="aplicação-hora-extra-e-pedido-de-demissão">Aplicação: hora extra e pedido de demissão</h2>
+<p>Os dados vêm de uma base de exercício de recursos humanos, com 8.176 registros distintos:</p>
 <div class="numeros">
 <div class="c-risco">
 <p><strong>Fazem hora extra</strong></p>
@@ -1289,7 +1291,7 @@ O que observar
 <p>saíram</p>
 </div>
 <div>
-<p><strong>Não fazem</strong></p>
+<p><strong>Não fazem hora extra</strong></p>
 <p><span class="numerao">13%</span></p>
 <p>saíram</p>
 </div>
@@ -1299,28 +1301,28 @@ O que observar
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>Previsão sobre pessoas exige cuidado.</strong> O modelo aprende o que já aconteceu, com as injustiças que houver. “Vai sair” não é motivo para negar promoção. Use para rever a <strong>hora extra</strong>, e não para marcar o <strong>funcionário</strong>.</p>
+<p><strong>Previsão sobre pessoas:</strong> o modelo reproduz os padrões dos dados, inclusive as desigualdades existentes. A probabilidade de saída não justifica negar uma promoção. O resultado pode orientar a revisão da política de hora extra.</p>
 </div>
 <p>O estudo completo está no <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/people-analytics/people_analytics_rotatividade.ipynb">notebook de People Analytics</a>.</p>
 <div class="fonte">
 <p>Fonte: base fictícia de People Analytics, sem as linhas repetidas. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="posso-seguir">Posso seguir?</h2>
+<section id="questões-de-verificação" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="questões-de-verificação">Questões de verificação</h2>
 <ol type="1">
-<li>A pergunta é “quanto o cliente vai gastar?”. Reta ou logística?</li>
-<li>A razão de chances de “pagar em dia” para quem tem emprego fixo é 3. Quem tem emprego paga três vezes mais?</li>
-<li>Perder um cliente inadimplente custa dez vezes mais que recusar um bom. A linha de corte sobe ou desce?</li>
+<li>A pergunta é “quanto o cliente vai gastar?”. O modelo adequado é a regressão linear ou a logística?</li>
+<li>A razão de chances de “pagar em dia” para quem tem emprego fixo é 3. A probabilidade de pagar em dia é três vezes maior?</li>
+<li>Aprovar um cliente inadimplente custa dez vezes mais que recusar um bom pagador. O limite para emitir o aviso deve subir ou descer?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Reta.</strong> É quantidade.</li>
-<li><strong>Não.</strong> A <strong>chance</strong> é três vezes maior; a probabilidade sobe menos.</li>
-<li><strong>Desce</strong>: é melhor avisar mais, mesmo à toa.</li>
+<li><strong>Regressão linear</strong>, porque o gasto é uma quantidade.</li>
+<li><strong>Não.</strong> A <strong>chance</strong> é três vezes maior, e a probabilidade aumenta em proporção menor.</li>
+<li><strong>Descer</strong>, porque o aviso falso custa menos que a inadimplência não identificada.</li>
 </ol>
 </details>
 </section>
@@ -1336,20 +1338,35 @@ Abrir as respostas
 
 </main> <!-- /main -->
 <script>
+
 // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
 (function () {
+
   const videos = [...document.querySelectorAll("video.cena")];
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     videos.forEach(v => v.removeAttribute("data-autoplay"));
+
     return;
+
   }
+
   if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
   const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
     if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
   }), { threshold: 0.5 });
+
   videos.forEach(v => olho.observe(v));
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1770,13 +1787,13 @@ Abrir as respostas
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../capitulos/varias-explicacoes.html" class="pagination-link" aria-label="Várias explicações ao mesmo tempo">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Várias explicações ao mesmo tempo</span></span>
+      <a href="../capitulos/varias-explicacoes.html" class="pagination-link" aria-label="Regressão múltipla">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Regressão múltipla</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../capitulos/medir-bem.html" class="pagination-link" aria-label="Medir bem: validade e confiabilidade">
-        <span class="nav-page-text"><span class="chapter-title">Medir bem: validade e confiabilidade</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../capitulos/medir-bem.html" class="pagination-link" aria-label="Validade e confiabilidade das medidas">
+        <span class="nav-page-text"><span class="chapter-title">Validade e confiabilidade das medidas</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

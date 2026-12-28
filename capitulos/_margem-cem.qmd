@@ -6,10 +6,10 @@
     <button type="button" class="pessoa-b" id="cemi-100">Cem amostras</button>
     <button type="button" id="cemi-volta">Limpar</button>
   </div>
-  <div class="rolo"><svg id="cemi-svg" viewBox="0 0 1100 330" role="img" aria-label="Intervalos de confiança de até cem amostras e a média verdadeira"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>amostras<b id="cemi-t"></b></div><div class="n-ok">contêm o valor verdadeiro<b id="cemi-a"></b></div><div class="n-risco">erram o alvo<b id="cemi-e"></b></div><div class="n-pessoa">margem típica<b id="cemi-m"></b></div></div>
+  <div class="rolo"><svg id="cemi-svg" viewBox="0 0 1100 330" role="img" aria-label="Intervalos de confiança de até cem amostras e a média da população"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>amostras<b id="cemi-t"></b></div><div class="n-ok">contêm a média da população<b id="cemi-a"></b></div><div class="n-risco">não contêm a média<b id="cemi-e"></b></div><div class="n-pessoa">margem típica<b id="cemi-m"></b></div></div>
 </div>
-<p class="fonte">Verde: média da população. O posto sorteado volta à urna. Fonte: ANP (2025). Elaboração própria.</p>
+<p class="fonte">Verde: média da população. O sorteio é feito com reposição. Fonte: ANP (2025). Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("cemi-sim"), $ = s => raiz.querySelector(s), svg = $("#cemi-svg"), { br, cria, limpar, media, desvio, soma, eixo, POSTOS } = Sim;

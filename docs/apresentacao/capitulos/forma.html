@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>A forma: como os casos se distribuem</title>
+  <title>Forma da distribuição</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/forma.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">A forma: como os casos se distribuem</h1>
-  <p class="subtitle">Onde este caso está no conjunto?</p>
+  <h1 class="title">Forma da distribuição</h1>
+  <p class="subtitle">Histograma, quartis, boxplot e assimetria</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,40 +219,40 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa a <strong>mediana</strong>, a <strong>média</strong> e o <strong>desvio padrão</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a mediana, a média e o desvio padrão. Responda sem consultar.</p>
 <ol type="1">
 <li>O que a mediana divide em duas partes iguais?</li>
-<li>Média muito maior que a mediana: o que isso sugere?</li>
-<li>Dois grupos têm a mesma média e o mesmo desvio padrão. São iguais?</li>
+<li>O que indica uma média muito maior que a mediana?</li>
+<li>Dois grupos têm a mesma média e o mesmo desvio padrão. Pode-se afirmar que são iguais?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>O grupo</strong>, com os casos em ordem: metade antes, metade depois.</li>
-<li><strong>Poucos valores muito altos</strong>, que puxam a média.</li>
-<li><strong>Não necessariamente.</strong> O desvio diz <em>quanto</em> se espalham, e não <em>como</em>.</li>
+<li><strong>O grupo</strong>, com os casos em ordem. Metade fica antes dela e metade, depois.</li>
+<li><strong>A presença de poucos valores muito altos</strong>, que elevam a média.</li>
+<li><strong>Não.</strong> O desvio padrão mede o grau de afastamento, sem informar como os casos se distribuem.</li>
 </ol>
 </details>
 </section>
 <section id="forma-caso" class="slide level2">
-<h2>R$ 5,97 é o preço de quem?</h2>
-<p>O preço médio da gasolina nos <strong>236 postos</strong> pesquisados no Maranhão em 2025 foi de <strong>R$ 5,97</strong>, com desvio padrão de R$ 0,37.</p>
+<h2>O preço médio da gasolina no Maranhão</h2>
+<p>O preço médio da gasolina nos 236 postos pesquisados no Maranhão em 2025 foi de R$ 5,97, com desvio padrão de R$ 0,37.</p>
 <p>Uma transportadora usa esse valor para calcular o custo de todas as suas rotas no estado.</p>
 <div class="destaque decisao">
-<p><strong>Há muitos postos cobrando perto de R$ 5,97?</strong></p>
+<p>O preço de R$ 5,97 é comum entre os postos pesquisados?</p>
 </div>
 <div class="fonte">
 <p>Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="aposte-no-desenho" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Aposte no desenho</h2>
-<p>Se você empilhasse os 236 postos por preço, que desenho apareceria?</p>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 226" role="img" aria-label="Quatro desenhos possíveis: um morro no meio, tudo igual, dois morros e uma ladeira." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="qual-é-a-distribuição-dos-preços" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Qual é a distribuição dos preços?</h2>
+<p>Suponha que os 236 postos sejam empilhados por faixa de preço. Escolha o desenho que você espera encontrar.</p>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 226" role="img" aria-label="Quatro formas possíveis: um pico central, uniforme, dois picos e decrescente." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="10.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="37.0" y="135.0" width="25.0" height="45.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="64.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"></rect>
@@ -261,7 +263,7 @@ Abrir as respostas
 <rect x="199.0" y="135.0" width="25.0" height="45.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="226.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"></rect>
 <line x1="6.0" y1="180.0" x2="256.0" y2="180.0" stroke="var(--linha)" stroke-width="3"></line>
-<text x="131.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">1. Um morro no meio</text>
+<text x="131.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">1. Um pico central</text>
 <rect x="285.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="312.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="339.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"></rect>
@@ -272,7 +274,7 @@ Abrir as respostas
 <rect x="474.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="501.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"></rect>
 <line x1="281.0" y1="180.0" x2="531.0" y2="180.0" stroke="var(--linha)" stroke-width="3"></line>
-<text x="406.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">2. Tudo igual</text>
+<text x="406.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">2. Uniforme</text>
 <rect x="560.0" y="150.0" width="25.0" height="30.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="587.0" y="75.0" width="25.0" height="105.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="614.0" y="30.0" width="25.0" height="150.0" fill="var(--maquina)" rx="2"></rect>
@@ -283,7 +285,7 @@ Abrir as respostas
 <rect x="749.0" y="135.0" width="25.0" height="45.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="776.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"></rect>
 <line x1="556.0" y1="180.0" x2="806.0" y2="180.0" stroke="var(--linha)" stroke-width="3"></line>
-<text x="681.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">3. Dois morros</text>
+<text x="681.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">3. Dois picos</text>
 <rect x="835.0" y="30.0" width="25.0" height="150.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="862.0" y="75.0" width="25.0" height="105.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="889.0" y="105.0" width="25.0" height="75.0" fill="var(--maquina)" rx="2"></rect>
@@ -294,46 +296,46 @@ Abrir as respostas
 <rect x="1024.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="1051.0" y="169.5" width="25.0" height="10.5" fill="var(--maquina)" rx="2"></rect>
 <line x1="831.0" y1="180.0" x2="1081.0" y2="180.0" stroke="var(--linha)" stroke-width="3"></line>
-<text x="956.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">4. Uma ladeira</text>
+<text x="956.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">4. Decrescente</text>
 </svg></div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>O desenho 3: dois morros.</strong> Um perto de R$ 5,70 e outro perto de R$ 6,25. O preço médio cai no <strong>vale</strong> entre os dois, onde há poucos postos. Você vai ver esse desenho nas próximas telas.</p>
+<p><strong>O desenho 3, com dois picos.</strong> Um pico está próximo de R$ 5,70 e o outro, de R$ 6,25. O preço médio fica entre os dois, em uma faixa com poucos postos. As próximas telas apresentam esse gráfico.</p>
 </details>
 </section>
-<section id="veja-os-blocos-formarem-o-desenho" class="slide level2 palco" data-background-color="#101a33">
-<h2>Veja os blocos formarem o desenho</h2>
+<section id="animação-construção-do-histograma" class="slide level2 palco" data-background-color="#101a33">
+<h2>Animação: construção do histograma</h2>
 <video class="cena" src="../midia/blocos-formam-histograma.mp4" poster="../midia/blocos-formam-histograma.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Doze blocos, um por loja, caem em faixas de faturamento de 20 mil reais. As pilhas formam um histograma mais alto no centro."></video>
-<p>Cada bloco é uma loja e cai na faixa do seu faturamento. A altura da pilha mostra <strong>quantas lojas</strong> há em cada faixa.</p>
+<p>Cada bloco representa uma loja e cai na faixa do seu faturamento. A altura da pilha indica o número de lojas em cada faixa.</p>
 <div class="fonte">
 <p>Faixas de R$ 20 mil. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-nome-histograma" class="slide level2">
-<h2>O nome: histograma</h2>
+<section id="definição-de-histograma" class="slide level2">
+<h2>Definição de histograma</h2>
 <div class="destaque">
 <p><strong>Histograma</strong> é o gráfico que divide uma variável quantitativa em faixas iguais e mostra quantos casos há em cada uma (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <div class="versus">
 <div>
 <p><strong>Gráfico de barras</strong></p>
-<p>Para categorias: região, porte. As barras ficam separadas e podem trocar de lugar.</p>
+<p>Usado para categorias, como região e porte. As barras ficam separadas e podem mudar de posição.</p>
 </div>
 <div class="lado-violeta">
 <p><strong>Histograma</strong></p>
-<p>Para quantidades: preço, renda. As colunas se encostam, porque uma faixa começa onde a outra termina.</p>
+<p>Usado para quantidades, como preço e renda. As colunas são contíguas, porque cada faixa começa onde a anterior termina.</p>
 </div>
 </div>
-<p><strong>Leia nesta ordem:</strong> onde está a parte mais alta? Quantos morros há? Alguma ponta se estica?</p>
+<p><strong>Ordem de leitura:</strong> a posição da parte mais alta, o número de picos e a existência de uma cauda longa em um dos lados.</p>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-mude-o-tamanho-das-faixas" class="slide level2">
-<h2>Experimente: mude o tamanho das faixas</h2>
-<p>São os 236 postos. <strong>Com que largura de faixa os dois morros somem?</strong></p>
+<section id="simulador-efeito-da-largura-das-faixas" class="slide level2">
+<h2>Simulador: efeito da largura das faixas</h2>
+<p>O gráfico reúne os 236 postos. Identifique a largura de faixa em que os dois picos deixam de aparecer.</p>
 <div class="sim" id="faix-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Largura da faixa: <input type="range" id="faix-l" min="0" max="5" value="3"> <b id="faix-lv"></b></label>
@@ -362,8 +364,8 @@ Abrir a resposta
     eixo(svg, X, [5.2, 5.4, 5.6, 5.8, 6, 6.2, 6.4, 6.6, 6.8, 7, 7.2], CHAO, 2);
     cria(svg, "text", { x: 1050, y: 30, "text-anchor": "end", "font-size": 23, fill: "var(--fraco)" }, "coluna mais alta: " + topo + " postos");
     $("#faix-lv").textContent = l + " centavos";
-    $("#faix-fala").innerHTML = (l >= 40 ? "Poucas faixas: <strong>um morro só</strong>. O vale ficou escondido dentro de uma coluna."
-      : l >= 10 ? "<strong>Dois morros</strong>, com um vale perto de 6,00." : "Muitas faixas: os dentes aparecem porque há poucos postos em cada coluna.") + (cores ? " <span class='maquina'>Azul: Ilha.</span> <span class='pessoa'>Âmbar: continente.</span>" : "");
+    $("#faix-fala").innerHTML = (l >= 40 ? "Com poucas faixas, aparece <strong>um único pico</strong>. Os dois grupos ficaram na mesma coluna."
+      : l >= 10 ? "O gráfico mostra <strong>dois picos</strong>, com poucos postos perto de 6,00." : "Com muitas faixas, as oscilações aparecem porque há poucos postos em cada coluna.") + (cores ? " <span class='maquina'>Azul: Ilha.</span> <span class='pessoa'>Âmbar: continente.</span>" : "");
   }
   raiz.querySelectorAll("input").forEach(e => e.addEventListener("input", desenhar));
   $("#faix-volta").addEventListener("click", () => { $("#faix-l").value = 3; $("#faix-g").checked = false; desenhar(); });
@@ -374,12 +376,12 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Com faixas de 40 centavos, sobra um morro só: o vale desapareceu dentro de uma coluna. Com faixas de 2 centavos, o desenho vira uma serra de dentes. <strong>Teste pelo menos três larguras</strong> antes de descrever a forma.</p>
+<p>Com faixas de 40 centavos, o gráfico mostra um único pico, porque os dois grupos ficam na mesma coluna. Com faixas de 2 centavos, aparecem muitas oscilações pequenas. A descrição da forma exige testar pelo menos três larguras.</p>
 </details>
 </section>
-<section id="dois-morros-costumam-ser-dois-grupos" class="slide level2">
-<h2>Dois morros costumam ser dois grupos</h2>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 258" role="img" aria-label="Histograma dos 236 postos: um morro perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="dois-picos-e-a-presença-de-dois-grupos" class="slide level2">
+<h2>Dois picos e a presença de dois grupos</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 258" role="img" aria-label="Histograma dos 236 postos, com um pico perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="61.0" y="216.2" width="53.6" height="3.8" fill="var(--maquina)" rx="2"></rect>
 <rect x="172.1" y="140.2" width="53.6" height="79.8" fill="var(--maquina)" rx="2"></rect>
 <rect x="227.7" y="30.0" width="53.6" height="190.0" fill="var(--maquina)" rx="2"></rect>
@@ -420,13 +422,13 @@ O que observar
 <p>Postos por faixa de 10 centavos. Ilha: São Luís e São José de Ribamar. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> a transportadora precisa de <strong>dois</strong> valores: R$ 5,70 para as rotas da Ilha de São Luís e R$ 6,31 para as do continente. Usar R$ 5,97 erra em quase todas.</p>
+<p><strong>Na gestão:</strong> a transportadora precisa de dois valores, R$ 5,70 para as rotas da Ilha de São Luís e R$ 6,31 para as do continente. O valor de R$ 5,97 subestima o custo no continente e superestima o custo na Ilha.</p>
 </div>
 </section>
-<section id="onde-está-cada-caso-corte-a-fila-em-quatro" class="slide level2">
-<h2>Onde está cada caso? Corte a fila em quatro</h2>
-<p>A mediana corta a fila ao meio. Corte cada metade ao meio outra vez: são os <strong>quartis</strong>. Nas 12 lojas, por faturamento:</p>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 150" role="img" aria-label="As doze lojas em ordem de faturamento, cortadas em quatro grupos de três: Q1 90, mediana 100 e Q3 110." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="definição-de-quartis" class="slide level2">
+<h2>Definição de quartis</h2>
+<p>A mediana divide os casos ordenados em duas metades. Os <strong>quartis</strong> dividem os casos em quatro partes iguais. O exemplo usa o faturamento das 12 lojas.</p>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 150" role="img" aria-label="As doze lojas em ordem de faturamento, divididas em quatro grupos de três: Q1 90, mediana 100 e Q3 110." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="10.0" y="40.0" width="76.0" height="54.0" fill="var(--maquina)" rx="10"></rect>
 <text x="48" y="76" font-size="27" font-weight="800" text-anchor="middle" fill="var(--folha)">40</text>
 <rect x="98.0" y="40.0" width="76.0" height="54.0" fill="var(--maquina)" rx="10"></rect>
@@ -459,11 +461,16 @@ O que observar
 <text x="826.0" y="138.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--distancia)">Q3 = 110</text>
 </svg></div>
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Corte</th>
+<th>Quartil</th>
 <th>Valor</th>
-<th>Leitura</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
@@ -475,25 +482,25 @@ O que observar
 <tr class="even">
 <td><strong>2º quartil</strong></td>
 <td>100</td>
-<td>Metade fatura até 100: é a <strong>mediana</strong></td>
+<td>Metade das lojas fatura até 100, valor da mediana</td>
 </tr>
 <tr class="odd">
 <td><strong>3º quartil</strong> (Q3)</td>
 <td>110</td>
-<td>Três quartos faturam até 110</td>
+<td>Três quartos das lojas faturam até 110</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>A metade central das lojas está entre 90 e 110. Essa distância, <strong>20</strong>, é o <strong>intervalo interquartil</strong> (IQR).</p>
+<p>A metade central das lojas está entre 90 e 110. A distância entre esses valores, igual a <strong>20</strong>, é o <strong>intervalo interquartil</strong> (IQR).</p>
 </div>
 <div class="fonte">
 <p>Em mil reais por mês. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-boxplot-cinco-números-num-desenho" class="slide level2">
-<h2>O boxplot: cinco números num desenho</h2>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 158" role="img" aria-label="Boxplot do faturamento: caixa de 90 a 110, mediana 100, hastes de 70 a 130 e pontos soltos em 40 e 160." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="leitura-do-boxplot" class="slide level2">
+<h2>Leitura do boxplot</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 158" role="img" aria-label="Boxplot do faturamento: caixa de 90 a 110, mediana 100, hastes de 70 a 130 e pontos isolados em 40 e 160." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="340.0" y1="70.0" x2="480.0" y2="70.0" stroke="var(--distancia)" stroke-width="5"></line>
 <line x1="620.0" y1="70.0" x2="760.0" y2="70.0" stroke="var(--distancia)" stroke-width="5"></line>
 <line x1="340.0" y1="48.0" x2="340.0" y2="92.0" stroke="var(--distancia)" stroke-width="5"></line>
@@ -520,16 +527,20 @@ O que observar
 <p>Mesmas 12 lojas, em mil reais. Fonte: rede fictícia. Elaboração própria.</p>
 </div>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Parte</th>
+<th>Elemento</th>
 <th>O que mostra</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Caixa</strong></td>
-<td>Do 1º ao 3º quartil: a metade central</td>
+<td>Do 1º ao 3º quartil, que reúnem a metade central dos casos</td>
 </tr>
 <tr class="even">
 <td><strong>Traço na caixa</strong></td>
@@ -537,24 +548,24 @@ O que observar
 </tr>
 <tr class="odd">
 <td><strong>Hastes</strong></td>
-<td>Até o último caso a no máximo 1,5 caixa de distância</td>
+<td>O último caso a uma distância de até 1,5 vez o tamanho da caixa</td>
 </tr>
 <tr class="even">
-<td><strong>Pontos soltos</strong></td>
-<td>Casos distantes: 40 e 160</td>
+<td><strong>Pontos isolados</strong></td>
+<td>Casos distantes, como 40 e 160</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Ponto solto não é erro.</strong> É um caso para olhar de perto. L01 é uma loja pequena e L06, uma grande: nenhuma das duas deve ser apagada.</p>
+<p><strong>Interpretação do ponto isolado:</strong> ele indica um caso que precisa ser verificado. L01 é uma loja pequena e L06 é uma loja grande, ambas com dados corretos, e nenhuma deve ser retirada da base.</p>
 </div>
 </section>
-<section id="experimente-estique-a-ponta" class="slide level2">
-<h2>Experimente: estique a ponta</h2>
-<p>Mova o controle. <strong>Veja o histograma, a caixa, a média e a mediana mudarem juntos.</strong></p>
+<section id="simulador-efeito-da-assimetria" class="slide level2">
+<h2>Simulador: efeito da assimetria</h2>
+<p>Mova o controle e observe a mudança no histograma, no boxplot, na média e na mediana.</p>
 <div class="sim" id="caud-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>Ponta à esquerda <input type="range" id="caud-k" min="-10" max="10" value="0"> à direita</label>
+    <label>Cauda à esquerda <input type="range" id="caud-k" min="-10" max="10" value="0"> à direita</label>
     <button type="button" id="caud-volta">Simétrica</button>
   </div>
   <div class="rolo"><svg id="caud-svg" viewbox="0 0 1100 300" role="img" aria-label="Histograma e boxplot de duzentos casos"></svg></div>
@@ -564,7 +575,7 @@ O que observar
     <div>média menos mediana<b id="caud-d"></b></div>
   </div>
 </div>
-<p class="fonte">Duzentos valores fictícios, numa escala de 0 a 100. Elaboração própria.</p>
+<p class="fonte">Duzentos valores fictícios, em escala de 0 a 100. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("caud-sim"), $ = s => raiz.querySelector(s), svg = $("#caud-svg"), { br, cria, limpar, eixo, media, quantil, area } = Sim;
@@ -593,38 +604,38 @@ O que observar
 })();
 </script>
 </section>
-<section id="assimetria-para-que-lado-o-dado-se-estica" class="slide level2">
-<h2>Assimetria: para que lado o dado se estica</h2>
+<section id="definição-de-assimetria" class="slide level2">
+<h2>Definição de assimetria</h2>
 <div class="cartoes">
 <div class="c-pessoa">
-<p><strong>Ponta à esquerda</strong></p>
-<p>A média fica <strong>abaixo</strong> da mediana</p>
-<p><em>Notas de uma prova fácil</em></p>
+<p><strong>Cauda à esquerda</strong></p>
+<p>A média é menor que a mediana</p>
+<p><em>Exemplo: notas de uma prova fácil</em></p>
 </div>
 <div class="c-ok">
-<p><strong>Simétrica</strong></p>
-<p>As duas ficam <strong>juntas</strong></p>
-<p><em>Peso de pacotes da mesma máquina</em></p>
+<p><strong>Distribuição simétrica</strong></p>
+<p>A média e a mediana são próximas</p>
+<p><em>Exemplo: peso de pacotes da mesma máquina</em></p>
 </div>
 <div class="c-risco">
-<p><strong>Ponta à direita</strong></p>
-<p>A média fica <strong>acima</strong> da mediana</p>
-<p><em>Renda, receita, tempo de espera</em></p>
+<p><strong>Cauda à direita</strong></p>
+<p>A média é maior que a mediana</p>
+<p><em>Exemplos: renda, receita, tempo de espera</em></p>
 </div>
 </div>
 <div class="destaque">
-<p><strong>Assimetria</strong> é a falta de equilíbrio entre os dois lados da distribuição: uma ponta é mais longa que a outra (adaptado de FÁVERO; BELFIORE, 2017).</p>
+<p><strong>Assimetria</strong> é a falta de equilíbrio entre os dois lados da distribuição, com uma cauda mais longa que a outra (adaptado de FÁVERO; BELFIORE, 2017).</p>
 </div>
 <div class="destaque atencao">
-<p>O nome vem da <strong>ponta</strong>, e não do morro. “Assimetria à direita” tem o morro à esquerda.</p>
+<p><strong>Convenção:</strong> o nome se refere ao lado da cauda. Na assimetria à direita, a maior parte dos casos está à esquerda.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-as-companhias-abertas" class="slide level2">
-<h2>No mundo real: as companhias abertas</h2>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 246" role="img" aria-label="Histograma da receita das 449 companhias: quase todas perto de zero e uma ponta longa à direita." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="aplicação-com-dados-reais-receita-das-companhias-abertas" class="slide level2">
+<h2>Aplicação com dados reais: receita das companhias abertas</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 246" role="img" aria-label="Histograma da receita das 449 companhias: a maior parte perto de zero e uma cauda longa à direita." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="61.0" y="30.0" width="36.5" height="180.0" fill="var(--maquina)" rx="2"></rect>
 <rect x="99.5" y="150.6" width="36.5" height="59.4" fill="var(--maquina)" rx="2"></rect>
 <rect x="137.9" y="186.9" width="36.5" height="23.1" fill="var(--maquina)" rx="2"></rect>
@@ -664,64 +675,64 @@ O que observar
 <text x="1056.0" y="168.0" font-size="22" text-anchor="end" font-weight="400" fill="var(--fraco)">19 companhias acima de 50</text>
 </svg></div>
 <div class="fonte">
-<p>Receita de 2024 de 449 companhias, em bilhões de reais. A última coluna reúne as que passam de 50. Fonte: CVM (2025).</p>
+<p>Receita de 2024 de 449 companhias, em bilhões de reais. A última coluna reúne as que têm mais de 50. Fonte: CVM (2025).</p>
 </div>
 <div class="destaque">
-<p>Assimetria forte à direita: metade fatura até <strong>2,1 bilhões</strong>, e a média é de <strong>12,3</strong>. Pelo critério do boxplot, <strong>55</strong> companhias ficam soltas acima de 18,5 bilhões.</p>
+<p>A assimetria à direita é acentuada. Metade das companhias tem receita de até <strong>2,1 bilhões</strong>, e a média é de <strong>12,3 bilhões</strong>. Pelo critério do boxplot, <strong>55</strong> companhias aparecem como pontos isolados, acima de 18,5 bilhões.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> para descrever este grupo, use a <strong>mediana</strong> e os <strong>quartis</strong>. Média e desvio padrão descrevem bem quando há um morro só, sem ponta longa.</p>
+<p><strong>Na gestão:</strong> a descrição desse grupo deve usar a mediana e os quartis. A média e o desvio padrão são adequados a distribuições com um único pico e sem cauda longa.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Esconde a forma</strong></p>
+<p><strong>Somente a média geral</strong></p>
 <p>“O preço médio da gasolina no Maranhão foi de R$ 5,97.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Conta o que o desenho mostrou</strong></p>
-<p>“Os preços formam dois grupos: na Ilha de São Luís, os 131 postos cobraram em média R$ 5,70; nos 105 do continente, a média foi de R$ 6,31 (ANP, 2025).”</p>
+<p><strong>Descrição da forma</strong></p>
+<p>“Os preços formam dois grupos. Na Ilha de São Luís, os 131 postos cobraram em média R$ 5,70. Nos 105 do continente, a média foi de R$ 6,31 (ANP, 2025).”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> o motivo da diferença. Frete, imposto e concorrência são explicações possíveis, e nenhuma foi medida aqui.</p>
+<p><strong>O que a frase não permite concluir:</strong> o motivo da diferença. Frete, imposto e concorrência são explicações possíveis que não foram medidas nesta análise.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Sua loja está no 3º quartil de vendas da rede. Isso é bom?</li>
-<li>O histograma dos tempos de entrega tem dois morros. O que investigar?</li>
-<li>O boxplot mostra um ponto solto. Você apaga esse caso?</li>
+<li>As vendas de uma loja estão no 3º quartil da rede. O que isso informa?</li>
+<li>O histograma dos tempos de entrega tem dois picos. O que deve ser investigado?</li>
+<li>O boxplot mostra um ponto isolado. O caso deve ser apagado?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Sim, se vender mais é o objetivo.</strong> Três quartos das lojas vendem o mesmo ou menos.</li>
-<li><strong>Se há dois grupos misturados</strong>: dois bairros, dois turnos, duas transportadoras.</li>
-<li><strong>Não.</strong> Primeiro descubra se é erro de digitação ou um caso raro e verdadeiro.</li>
+<li><strong>Três quartos das lojas vendem o mesmo que ela ou menos.</strong></li>
+<li><strong>A presença de dois grupos misturados</strong>, como dois bairros, dois turnos ou duas transportadoras.</li>
+<li><strong>Não.</strong> Antes é necessário verificar se houve erro de digitação ou se o caso é raro e verdadeiro.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte aos <a href="#/onde-está-cada-caso-corte-a-fila-em-quatro">quartis</a> ou ao <a href="#/experimente-mude-o-tamanho-das-faixas">experimento</a>.</p>
+<p>Em caso de erro, retome os <a href="#/definição-de-quartis">quartis</a> ou o <a href="#/simulador-efeito-da-largura-das-faixas">simulador das faixas</a>.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-05.html">atividade prática</a>, você separa os postos em grupos e lê o histograma de um setor. Depois, a <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb">primeira avaliação</a> reúne os capítulos 1 a 5 e recebe a primeira entrega do projeto.</p>
-<p><strong>No seu projeto:</strong> faça o histograma da sua variável principal com três larguras de faixa e descreva a forma em uma frase.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-05.html">atividade prática</a>, você separa os postos em grupos e interpreta o histograma de um setor. Em seguida, a <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb">primeira avaliação</a> reúne os capítulos 1 a 5 e recebe a primeira entrega do projeto.</p>
+<p><strong>Aplicação no projeto:</strong> faça o histograma da sua variável principal com três larguras de faixa e descreva a forma em uma frase.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase diz quantos morros há, para que lado a ponta se estica e qual medida de centro você usará por causa disso.</p>
+<p><strong>Critério:</strong> a frase informa o número de picos, o lado da cauda mais longa e a medida de centro adequada a essa forma.</p>
 </div>
-<p><strong>A seguir:</strong> você já sabe descrever. Mas quando se pode dizer que uma coisa <strong>causa</strong> a outra? Depende de como a pesquisa foi <a href="../capitulos/delineamentos.html">desenhada</a>.</p>
+<p><strong>Próximo capítulo:</strong> os <a href="../capitulos/delineamentos.html">delineamentos de pesquisa</a> e as condições para afirmar uma relação de causa.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -729,30 +740,30 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Histograma</strong></td>
-<td>Colunas que mostram quantos casos há em cada faixa de uma quantidade</td>
+<td>Gráfico de colunas com o número de casos em cada faixa de uma quantidade</td>
 </tr>
 <tr class="even">
 <td><strong>Quartis</strong></td>
-<td>Os três valores que cortam a fila em quatro partes iguais</td>
+<td>Três valores que dividem os casos ordenados em quatro partes iguais</td>
 </tr>
 <tr class="odd">
 <td>Intervalo interquartil (IQR)</td>
-<td>A distância do 1º ao 3º quartil; a largura da metade central</td>
+<td>Distância entre o 1º e o 3º quartil</td>
 </tr>
 <tr class="even">
 <td><strong>Boxplot</strong></td>
-<td>O desenho dos quartis, com hastes e pontos soltos</td>
+<td>Gráfico dos quartis, com hastes e pontos isolados</td>
 </tr>
 <tr class="odd">
 <td><strong>Assimetria</strong></td>
-<td>Uma ponta mais longa que a outra</td>
+<td>Diferença de comprimento entre as duas caudas da distribuição</td>
 </tr>
 </tbody>
 </table>
@@ -984,20 +995,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

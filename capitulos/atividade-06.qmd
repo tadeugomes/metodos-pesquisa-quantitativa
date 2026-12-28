@@ -1,6 +1,6 @@
 ---
-title: "Atividade 6: o que a pesquisa autoriza dizer"
-subtitle: "Prática do capítulo O desenho da pesquisa"
+title: "Atividade 6: delineamento e conclusão permitida"
+subtitle: "Prática do capítulo Delineamentos de pesquisa"
 title-slide-attributes:
   data-background-image: ../midia/capas/delineamentos.jpg
   data-background-size: cover
@@ -14,23 +14,23 @@ capitulo: 6
 [Ler o capítulo](delineamentos.qmd){.botao}
 :::
 
-## O que você vai fazer
+## Conteúdo da atividade
 
-Esta atividade é feita aqui mesmo, sem notebook.
+A atividade é realizada nesta página, sem notebook.
 
-| Ideia do capítulo | O que você faz |
+| Conteúdo do capítulo | Tarefa |
 |---|---|
-| Quatro desenhos | Classifica dez pesquisas |
-| O verbo segue o desenho | Corrige três manchetes |
-| O desenho do seu projeto | Escreve a frase mais forte permitida |
+| Quatro delineamentos | Classificar dez pesquisas |
+| Escolha do verbo conforme o delineamento | Corrigir três manchetes |
+| Delineamento do projeto | Escrever a conclusão que ele permite |
 
-## Parte 1: qual é o desenho?
+## Parte 1: classificação do delineamento
 
 {{< include _delineamentos-classificar.qmd >}}
 
-## Parte 2: conserte a manchete
+## Parte 2: correção de manchetes
 
-Reescreva cada frase para que ela diga só o que o desenho permite.
+Reescreva cada frase de modo que ela afirme somente o que o delineamento permite.
 
 1. "Tomar café **aumenta** a produtividade, mostra pesquisa com 500 funcionários de um banco."
 2. "Loja com som ambiente **faz** o cliente gastar mais." *(as lojas com som ficam nos shoppings)*
@@ -39,24 +39,24 @@ Reescreva cada frase para que ela diga só o que o desenho permite.
 <details>
 <summary>Abrir uma resposta possível</summary>
 
-1. "Funcionários que tomam mais café **relatam** maior produtividade." Ninguém sorteou o café.
-2. "Lojas com som ambiente **têm** gasto médio maior; elas também ficam nos shoppings."
-3. **Está correta.** Houve sorteio.
+1. "Funcionários que tomam mais café **relatam** maior produtividade." O consumo de café não foi sorteado.
+2. "Lojas com som ambiente **têm** gasto médio maior e ficam nos shoppings, o que também pode explicar o resultado."
+3. **A frase está correta**, porque houve sorteio.
 
 </details>
 
-## Parte 3: o seu projeto
+## Parte 3: delineamento do seu projeto
 
-Complete e guarde no arquivo do projeto:
+Preencha o quadro e guarde-o no arquivo do projeto:
 
-| Pergunta | A sua resposta |
+| Pergunta | Sua resposta |
 |---|---|
 | Há comparação entre grupos ou características? | |
-| Alguém interveio? O sorteio formou os grupos? | |
-| O desenho é... | |
-| A frase mais forte que ele autoriza é... | |
-| Uma terceira coisa que explicaria o mesmo resultado é... | |
+| Houve intervenção? Os grupos foram formados por sorteio? | |
+| Qual é o delineamento? | |
+| Que conclusão ele permite? | |
+| Que outra variável poderia explicar o mesmo resultado? | |
 
 ::: {.destaque .conferido}
-**Critério:** a frase não usa verbo de causa, a menos que tenha havido sorteio, e a terceira explicação é possível de verdade.
+**Critério:** a frase usa verbo de causa somente se houve sorteio, e a explicação alternativa é plausível no caso estudado.
 :::

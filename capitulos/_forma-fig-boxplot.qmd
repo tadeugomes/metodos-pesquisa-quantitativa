@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 158" role="img" aria-label="Boxplot do faturamento: caixa de 90 a 110, mediana 100, hastes de 70 a 130 e pontos soltos em 40 e 160." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 158" role="img" aria-label="Boxplot do faturamento: caixa de 90 a 110, mediana 100, hastes de 70 a 130 e pontos isolados em 40 e 160." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="340.0" y1="70.0" x2="480.0" y2="70.0" stroke="var(--distancia)" stroke-width="5" />
 <line x1="620.0" y1="70.0" x2="760.0" y2="70.0" stroke="var(--distancia)" stroke-width="5" />
 <line x1="340.0" y1="48.0" x2="340.0" y2="92.0" stroke="var(--distancia)" stroke-width="5" />

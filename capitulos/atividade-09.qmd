@@ -1,6 +1,6 @@
 ---
-title: "Atividade 9: a margem da sua amostra"
-subtitle: "Prática do capítulo A margem de erro"
+title: "Atividade 9: margem de erro e tamanho da amostra"
+subtitle: "Prática do capítulo Erro padrão, margem de erro e intervalo de confiança"
 title-slide-attributes:
   data-background-image: ../midia/capas/margem.jpg
   data-background-size: cover
@@ -8,75 +8,75 @@ capitulo: 9
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/margem.jpg){.capa fig-alt="Oito intervalos horizontais cruzam uma linha verde; um deles não a alcança."}
+![](../midia/capas/margem.jpg){.capa fig-alt="Oito intervalos horizontais cruzam uma linha verde, e um deles não a alcança."}
 
 [Apresentar esta atividade](../apresentacao/capitulos/atividade-09.html){.botao}
 [Ler o capítulo](margem.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| A conta do erro padrão | A amostra de 30 postos, passo a passo |
-| 95 de cada 100 | Mil amostras e os intervalos que erram |
-| O preço da raiz | O que se ganha ao quadruplicar a amostra |
-| Planejar | Uma pesquisa com orçamento |
+| Cálculo do erro padrão | A amostra de 30 postos, em etapas |
+| Interpretação dos 95% de confiança | Mil amostras e os intervalos que não contêm a média |
+| Relação entre margem e tamanho da amostra | Uma amostra quatro vezes maior |
+| Planejamento da pesquisa | Uma pesquisa com orçamento definido |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-09/capitulo09.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-09/capitulo09.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: a conta
+## Teste 1: intervalo de confiança de uma amostra
 
-Uma amostra sorteada de 30 postos tem média de R\$ 5,93 e desvio de R\$ 0,37.
+Uma amostra sorteada de 30 postos tem média de R\$ 5,93 e desvio padrão de R\$ 0,37.
 
 ::: {.destaque .decisao}
-**Preveja:** o intervalo de confiança vai conter o valor verdadeiro, 5,97?
+**Previsão:** o intervalo de confiança conterá a média da população, de R\$ 5,97?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-O erro padrão é 0,07 e a margem, 0,14. O intervalo vai de **5,79 a 6,07** e contém 5,97.
+O erro padrão é 0,07, e a margem é 0,14. O intervalo vai de **5,79 a 6,07** e contém 5,97.
 
 </details>
 
-## Teste 2: mil amostras
+## Teste 2: intervalos de mil amostras
 
 ::: {.destaque .decisao}
-**Preveja:** de mil intervalos de 95%, quantos não conterão 5,97?
+**Previsão:** entre mil intervalos de 95% de confiança, quantos não conterão R\$ 5,97?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Perto de **50**, ou um pouco menos: como 30 postos já são uma boa parte dos 236, a amostra erra menos do que a fórmula supõe.
+Cerca de **50**, ou um pouco menos. A amostra de 30 postos é uma parte considerável dos 236, e o erro real é menor que o calculado pela fórmula.
 
 </details>
 
-## Teste 3: quatro vezes mais
+## Teste 3: margem de uma amostra quatro vezes maior
 
 ::: {.destaque .decisao}
-**Preveja:** ouvindo 400 pessoas em vez de 100, a margem de uma porcentagem cai de 10 pontos para quanto?
+**Previsão:** se a amostra passar de 100 para 400 pessoas, a margem de 10 pontos cairá para quanto?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Para **5 pontos**: a metade. Para chegar a 2,5 seriam 1.600 pessoas.
+Para **5 pontos**, a metade. Uma margem de 2,5 pontos exigiria 1.600 pessoas.
 
 </details>
 
-## Teste 4: o seu orçamento
+## Teste 4: planejamento com orçamento definido
 
-Cada entrevista custa R\$ 15. Escolha a margem que quer e veja a amostra e o custo.
+Cada entrevista custa R\$ 15. Escolha a margem de erro e consulte o tamanho da amostra e o custo.
 
 ::: {.destaque .decisao}
-**Preveja:** com R\$ 6 mil, que margem você consegue?
+**Previsão:** que margem é possível obter com R\$ 6 mil?
 :::
 
-Depois escreva a frase do plano: quantas pessoas, sorteadas de que lista, com que margem e a que custo.
+Depois, escreva a frase do plano com o número de pessoas, a lista usada no sorteio, a margem e o custo.
 
 ## Entrega
 
@@ -84,7 +84,7 @@ Depois escreva a frase do plano: quantas pessoas, sorteadas de que lista, com qu
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A frase do teste 4.
-3. A **decisão**: vale a pena pagar quatro vezes mais por metade da margem? Em que caso?
+3. A decisão de gestão: em que situação se justifica pagar quatro vezes mais para reduzir a margem pela metade?
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

@@ -1,6 +1,6 @@
 ---
-title: "Atividade 5: ler a forma"
-subtitle: "Prática do capítulo A forma"
+title: "Atividade 5: histograma, quartis e assimetria"
+subtitle: "Prática do capítulo Forma da distribuição"
 title-slide-attributes:
   data-background-image: ../midia/capas/forma.jpg
   data-background-size: cover
@@ -14,76 +14,76 @@ capitulo: 5
 [Ler o capítulo](forma.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| A largura da faixa muda o desenho | Os 236 postos com três larguras |
-| Dois morros, dois grupos | A Ilha de São Luís separada do continente |
-| Os quartis localizam um caso | Onde caem as lojas da rede |
-| A ponta puxa a média | Uma cidade ou um setor que você escolhe |
+| A largura da faixa altera o histograma | Os 236 postos com três larguras |
+| Dois picos podem indicar dois grupos | A Ilha de São Luís separada do continente |
+| Os quartis localizam um caso no grupo | A posição de cada loja da rede |
+| A cauda longa desloca a média | Uma cidade ou um setor à sua escolha |
 
 ::: {.destaque}
-Você **não escreve código**. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Abra o [notebook no Colab](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb), salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Teste 1: três larguras
+## Teste 1: histograma com três larguras de faixa
 
 ::: {.destaque .decisao}
-**Preveja:** com faixas de 40 centavos, quantos morros o histograma dos postos terá? E com 10 centavos?
+**Previsão:** quantos picos terá o histograma dos postos com faixas de 40 centavos? E com faixas de 10 centavos?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Com 40 centavos, **um**. Com 10 centavos, **dois**. Os dados são os mesmos; mudou a lente.
+Com 40 centavos, **um** pico. Com 10 centavos, **dois** picos. Os dados são os mesmos, e somente a largura das faixas mudou.
 
 </details>
 
-## Teste 2: separar os grupos
+## Teste 2: desvio padrão dentro de cada grupo
 
 O desvio padrão dos 236 postos é de R\$ 0,37.
 
 ::: {.destaque .decisao}
-**Preveja:** dentro da Ilha, o desvio será maior ou menor que 0,37? E no continente?
+**Previsão:** dentro da Ilha, o desvio padrão será maior ou menor que R\$ 0,37? E no continente?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
 | Grupo | Postos | Média | Desvio padrão |
 |---|---|---|---|
 | Ilha de São Luís | 131 | R\$ 5,70 | R\$ 0,12 |
 | Continente | 105 | R\$ 6,31 | R\$ 0,30 |
 
-Os dois ficam **menores**. Parte do espalhamento era a distância entre os grupos.
+Os dois desvios são **menores** que o do conjunto. Parte da dispersão total decorria da distância entre os grupos.
 
 </details>
 
-## Teste 3: em que quarto está a loja?
+## Teste 3: posição de uma loja entre os quartis
 
 Os quartis do faturamento são 90, 100 e 110 mil reais.
 
 ::: {.destaque .decisao}
-**Preveja:** a loja L08 fatura 95 mil. Em que quarto da fila ela está?
+**Previsão:** a loja L08 fatura 95 mil reais. Em que quarto da distribuição ela está?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-No **segundo** quarto: entre 90 e 100. Fatura mais que um quarto da rede e menos que a metade de cima.
+No **segundo** quarto, entre 90 e 100 mil reais. Ela fatura mais que o quarto inferior da rede e menos que a metade superior.
 
 </details>
 
-## Teste 4: a sua escolha
+## Teste 4: distribuição de um setor à sua escolha
 
 Escolha um setor da CVM. A célula mostra o histograma, os quartis, a média e a mediana.
 
 ::: {.destaque .decisao}
-**Preveja:** a ponta se estica para que lado?
+**Previsão:** a cauda longa ficará à direita ou à esquerda?
 :::
 
-Depois escreva a frase: quantas companhias, qual centro, entre que valores está a metade central.
+Depois, escreva a frase com o número de companhias, a medida de tendência central e os limites da metade central.
 
 ## Entrega
 
@@ -91,7 +91,7 @@ Depois escreva a frase: quantas companhias, qual centro, entre que valores está
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A frase do teste 4.
-3. A **decisão**: para a transportadora, um preço de referência ou dois? Por quê?
+3. A decisão de gestão: a transportadora deve usar um ou dois preços de referência? Justifique.
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

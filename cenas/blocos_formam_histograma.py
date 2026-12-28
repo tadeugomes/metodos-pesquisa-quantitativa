@@ -27,6 +27,6 @@ FIM = 0.7 + len(FAT) * 0.55 + 0.4
 for i, n in enumerate(pilha):
     if n:
         visivel(rotulo(t, str(n), X(INICIO + (i + .5) * FAIXA), BASE + n * H + 0.4, 0.6, "pessoa"), FIM)
-legenda(t, "cada bloco é uma loja e cai na faixa do seu faturamento", 0, FIM)
-legenda(t, "a altura da pilha é o número de lojas na faixa", FIM, None, "pessoa")
+legenda(t, "cada bloco é uma loja, na faixa do seu faturamento", 0, FIM)
+legenda(t, "a altura da coluna é o número de lojas da faixa", FIM, None, "pessoa")
 fim()

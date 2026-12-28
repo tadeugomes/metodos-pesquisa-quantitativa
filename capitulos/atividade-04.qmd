@@ -1,6 +1,6 @@
 ---
-title: "Atividade 4: medir o que a média esconde"
-subtitle: "Prática do capítulo Dispersão"
+title: "Atividade 4: desvio padrão e coeficiente de variação"
+subtitle: "Prática do capítulo Medidas de dispersão"
 title-slide-attributes:
   data-background-image: ../midia/capas/dispersao.jpg
   data-background-size: cover
@@ -8,26 +8,26 @@ capitulo: 4
 ---
 
 ::: {.content-visible unless-format="revealjs"}
-![](../midia/capas/dispersao.jpg){.capa fig-alt="Dois grupos de bolinhas presos ao mesmo centro: um espalhado, outro junto."}
+![](../midia/capas/dispersao.jpg){.capa fig-alt="Dois grupos de pontos com o mesmo centro, um disperso e outro concentrado."}
 
 [Apresentar esta atividade](../apresentacao/capitulos/atividade-04.html){.botao}
 [Ler o capítulo](dispersao.qmd){.botao}
 :::
 
-## O que você vai testar
+## Conteúdo da atividade
 
-| Ideia do capítulo | O que verá no Colab |
+| Conteúdo do capítulo | Teste no Colab |
 |---|---|
-| A distância até a média muda sem a média mudar | Duas notas extremas entram na turma B |
-| O desvio padrão orienta uma decisão | Quantas lojas ficam perto da meta única |
+| A dispersão pode mudar sem alterar a média | Duas notas extremas na turma B |
+| O desvio padrão orienta uma decisão | Número de lojas próximas da meta única |
 | O CV compara grandezas de médias diferentes | Gasolina e etanol nos postos do Maranhão |
-| Centro e dispersão andam juntos | Duas cidades que você escolhe, numa frase |
+| Média e dispersão são informadas juntas | Duas cidades à sua escolha, em uma frase |
 
 ::: {.destaque}
-Você **não escreve código**. Em cada teste, registre a previsão, execute a célula e escreva o que viu.
+A atividade não exige programação. Em cada teste, registre a previsão, execute a célula e escreva o que observou.
 :::
 
-## Preparar
+## Preparação do notebook
 
 ::: {.fluxo}
 ::: {}
@@ -45,83 +45,83 @@ Arquivo, Salvar uma cópia no Drive
 ::: {.c-pessoa}
 ![](../midia/icones/folha.png){alt=""}
 
-**Preveja**\
-Preencha "Previ" antes de executar
+**Registre a previsão**\
+Preencha o campo "Previ" antes de executar
 :::
 ::: {.c-ok}
 ![](../midia/icones/escudo.png){alt=""}
 
 **Confira**\
-A célula responde `[ok]` ou diz o que rever
+A célula responde `[ok]` ou indica o que revisar
 :::
 :::
 
 ::: {.destaque .atencao}
-O notebook já vem com os resultados salvos. Escreva a sua previsão **antes** de descer a página: depois de ver o número, todo palpite parece óbvio.
+**Resultados salvos:** o notebook já traz os resultados. Registre a previsão antes de avançar na página, porque o resultado influencia a resposta.
 :::
 
-## Teste 1: duas notas extremas
+## Teste 1: efeito de duas notas extremas
 
-Na turma B, quem tirou 4 passa a ter **0**, e quem tirou 6 passa a ter **10**.
+Na turma B, a nota 4 passa a ser **0**, e a nota 6 passa a ser **10**.
 
 ::: {.destaque .decisao}
-**Preveja:** a média muda? E o desvio padrão, que era 0,56?
+**Previsão:** a média muda? E o desvio padrão, que era 0,56?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-A média continua **5,00** e o desvio padrão sobe de **0,56** para **2,51**. Duas pessoas em oito bastaram: ao quadrado, quem está longe pesa mais.
+A média continua em **5,00**, e o desvio padrão passa de **0,56** para **2,51**. Duas notas em oito causam esse aumento, porque o cálculo eleva as distâncias ao quadrado e dá mais peso às maiores.
 
 </details>
 
-## Teste 2: a meta única
+## Teste 2: lojas dentro da faixa da meta única
 
 A rede quer uma meta de R\$ 100 mil para todas as lojas e aceita uma diferença de até R\$ 10 mil para mais ou para menos.
 
 ::: {.destaque .decisao}
-**Preveja:** quantas das 6 lojas da capital ficam dentro dessa faixa? E das 6 do interior?
+**Previsão:** quantas das 6 lojas da capital ficam dentro dessa faixa? E das 6 do interior?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
-Na capital, **2 de 6**. No interior, **6 de 6**. As médias são iguais; o desvio padrão já avisava, com 39,2 contra 6,5 mil reais.
+Na capital, **2 de 6**. No interior, **6 de 6**. As médias são iguais, e os desvios padrão, de 39,2 e 6,5 mil reais, já indicavam essa diferença.
 
 </details>
 
-## Teste 3: gasolina ou etanol?
+## Teste 3: variação dos preços da gasolina e do etanol
 
-São os preços médios de 2025 em cada posto do Maranhão. O etanol é mais barato que a gasolina.
+Os dados são os preços médios de 2025 em cada posto do Maranhão. O etanol tem preço menor que o da gasolina.
 
 ::: {.destaque .decisao}
-**Preveja:** em qual dos dois o preço varia mais de um posto para outro, em proporção da média?
+**Previsão:** em qual dos dois o preço varia mais entre os postos, em proporção da média?
 :::
 
 <details>
-<summary>Confira depois de executar</summary>
+<summary>Abrir o resultado após a execução</summary>
 
 | Produto | Postos | Média | Desvio padrão | CV |
 |---|---|---|---|---|
 | Gasolina | 236 | R\$ 5,97 | R\$ 0,37 | 6,3% |
 | Etanol | 148 | R\$ 4,82 | R\$ 0,31 | 6,3% |
 
-Em reais, a gasolina varia um pouco mais. Em proporção, os dois variam **o mesmo**. Fonte: ANP (2025).
+Em reais, a gasolina varia um pouco mais. Em proporção da média, a variação é a mesma. Fonte: ANP (2025).
 
 </details>
 
-## Teste 4: duas cidades, uma frase
+## Teste 4: comparação de duas cidades
 
 Escolha duas cidades na lista do notebook. A célula mostra os postos, a média, o desvio padrão e o CV de cada uma.
 
 ::: {.destaque .decisao}
-**Preveja:** em qual delas os postos cobram preços mais parecidos?
+**Previsão:** em qual delas os preços dos postos são mais parecidos?
 :::
 
-Depois escreva a frase do relatório, com média, desvio padrão, unidade, número de postos e fonte.
+Depois, escreva a frase do relatório com a média, o desvio padrão, a unidade, o número de postos e a fonte.
 
 ::: {.destaque .atencao}
-**Atenção ao número de postos.** Amarante do Maranhão tem um só. O desvio padrão dá zero, e não é porque o mercado seja igual: com um caso, não há com quem comparar.
+**Atenção ao número de postos:** Amarante do Maranhão tem um único posto, e o desvio padrão resulta em zero. Com um só caso, não é possível medir a variação dos preços.
 :::
 
 ## Entrega
@@ -130,7 +130,7 @@ Depois escreva a frase do relatório, com média, desvio padrão, unidade, núme
 ::: {}
 1. As quatro previsões e os quatro resultados preenchidos.
 2. A frase do teste 4.
-3. A **decisão**: em qual das duas cidades você mandaria pesquisar o preço antes de abastecer, e por quê.
+3. A decisão de gestão: em qual das duas cidades é mais útil pesquisar o preço antes de abastecer? Justifique.
 
 ::: {.destaque .conferido}
 **Critério:** a última célula responde `Registro completo`, e todas as conferências mostram `[ok]`.

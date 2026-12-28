@@ -1,13 +1,13 @@
 ```{=html}
 <div class="sim" id="limi-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <label>Avisar quando a probabilidade passar de: <input type="range" id="limi-c" min="10" max="65" step="1" value="50"> <b id="limi-cv"></b></label>
+    <label>Emitir aviso quando a probabilidade passar de: <input type="range" id="limi-c" min="10" max="65" step="1" value="50"> <b id="limi-cv"></b></label>
   </div>
-  <div class="rolo"><svg id="limi-svg" viewBox="0 0 1100 230" role="img" aria-label="Companhias em ordem de probabilidade de prejuízo, separadas pela linha de corte"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-ok">prejuízos avisados<b id="limi-vp"></b></div><div class="n-risco">prejuízos perdidos<b id="limi-fn"></b></div><div class="n-pessoa">avisos à toa<b id="limi-fp"></b></div></div>
+  <div class="rolo"><svg id="limi-svg" viewBox="0 0 1100 230" role="img" aria-label="Companhias em ordem de probabilidade de prejuízo, separadas pelo limite de decisão"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">prejuízos identificados<b id="limi-vp"></b></div><div class="n-risco">prejuízos não identificados<b id="limi-fn"></b></div><div class="n-pessoa">avisos falsos<b id="limi-fp"></b></div></div>
   <p class="sim-fala" id="limi-fala" aria-live="polite"></p>
 </div>
-<p class="fonte">Cada bolinha é uma companhia: em cima, as 131 que não tiveram lucro; embaixo, as 318 que tiveram. Fonte: CVM (2025). Elaboração própria.</p>
+<p class="fonte">Cada ponto é uma companhia. Na parte superior, as 131 que não tiveram lucro. Na inferior, as 318 que tiveram. Fonte: CVM (2025). Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("limi-sim"), $ = s => raiz.querySelector(s), svg = $("#limi-svg"), { cria, limpar, sorteio } = Sim;
@@ -25,7 +25,7 @@
     cria(svg, "line", { x1: X(c), x2: X(c), y1: 4, y2: 190, stroke: "var(--pessoa)", "stroke-width": 5 });
     [.1, .2, .3, .4, .5, .6, .7, .8].forEach(p => cria(svg, "text", { x: X(p), y: 220, "text-anchor": "middle", "font-size": 22, fill: "var(--fraco)" }, Math.round(p * 100) + "%"));
     $("#limi-cv").textContent = Math.round(c * 100) + "%"; $("#limi-vp").textContent = vp + " de 131"; $("#limi-fn").textContent = fn; $("#limi-fp").textContent = fp;
-    $("#limi-fala").textContent = fn > 2 * vp ? "Linha alta: poucos avisos à toa, e a maioria dos prejuízos passa em silêncio." : fp > 2 * vp ? "Linha baixa: quase nenhum prejuízo passa, mas o analista confere muita empresa saudável." : "No meio: os dois erros aparecem. Qual custa mais ao seu negócio?";
+    $("#limi-fala").textContent = fn > 2 * vp ? "Limite alto, com poucos avisos falsos e a maioria dos prejuízos não identificada." : fp > 2 * vp ? "Limite baixo, com quase todos os prejuízos identificados e muitas empresas saudáveis para conferir." : "Limite intermediário, com os dois tipos de erro. A escolha depende do custo de cada um.";
   }
   $("#limi-c").addEventListener("input", desenhar);
   desenhar();

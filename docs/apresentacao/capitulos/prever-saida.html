@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Prever um sim ou não</title>
+  <title>Regressão logística</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/prever-saida.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Prever um sim ou não</h1>
-  <p class="subtitle">Qual a chance de acontecer?</p>
+  <h1 class="title">Regressão logística</h1>
+  <p class="subtitle">Previsão de resultados do tipo sim ou não</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,27 +219,27 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="para-que-serve-este-aprofundamento" class="slide level2">
-<h2>Para que serve este aprofundamento</h2>
-<p>A <a href="../capitulos/relacao.html">reta</a> prevê uma quantidade. Muitas perguntas de gestão são de <strong>sim ou não</strong>: o cliente vai pagar? O funcionário vai sair? A empresa vai ter prejuízo?</p>
+<section id="objetivo-do-capítulo" class="slide level2">
+<h2>Objetivo do capítulo</h2>
+<p>A <a href="../capitulos/relacao.html">regressão linear</a> prevê uma quantidade. Muitas perguntas de gestão têm resposta do tipo sim ou não, como a inadimplência de um cliente, a saída de um funcionário ou o prejuízo de uma empresa.</p>
 <div class="destaque">
-<p>Leia se o que você quer explicar tem <strong>só duas respostas</strong>.</p>
+<p><strong>Quando consultar:</strong> se o resultado que você pretende explicar tem apenas duas categorias.</p>
 </div>
 </section>
-<section id="por-que-a-reta-não-serve" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Por que a reta não serve?</h2>
-<p>Um gerente usou uma reta para prever a chance de prejuízo pela receita. Para a maior companhia do país, a reta respondeu <strong>−5%</strong>. O que há de errado?</p>
+<section id="por-que-a-regressão-linear-não-se-aplica-a-esse-caso" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Por que a regressão linear não se aplica a esse caso?</h2>
+<p>Um gerente usou uma reta para prever a probabilidade de prejuízo a partir da receita. Para a maior companhia do país, o resultado foi −5%. Qual é o erro?</p>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p>Probabilidade não passa de 0 nem de 1. A reta não sabe disso: ela sobe e desce sem parar. É preciso uma linha que <strong>se dobre</strong> perto dos limites.</p>
+<p>A probabilidade varia entre 0 e 1, e a reta não respeita esses limites. O modelo adequado usa uma curva que se aproxima de 0 e de 1 sem ultrapassá-los.</p>
 </details>
 </section>
-<section id="o-nome-regressão-logística" class="slide level2">
-<h2>O nome: regressão logística</h2>
+<section id="definição-de-regressão-logística" class="slide level2">
+<h2>Definição de regressão logística</h2>
 <div class="destaque">
-<p><strong>Regressão logística</strong> prevê a probabilidade de um resultado de sim ou não, com uma curva que nunca passa de 0 nem de 1 (adaptado de FÁVERO; BELFIORE, 2017).</p>
+<p><strong>Regressão logística</strong> estima a probabilidade de um resultado do tipo sim ou não por meio de uma curva limitada entre 0 e 1 (adaptado de FÁVERO; BELFIORE, 2017).</p>
 </div>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 254" role="img" aria-label="Curva que desce: a probabilidade de prejuízo cai de 67% com receita de 10 milhões para 18% com 10 bilhões." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="110.0" y1="210.0" x2="1060.0" y2="210.0" stroke="var(--linha)" stroke-width="2"></line>
@@ -723,9 +725,9 @@ Abrir a resposta
 <p>449 companhias abertas, 2024. Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="escala-log-contar-em-vezes" class="slide level2">
-<h2>Escala log: contar em vezes</h2>
-<p>As receitas vão de R$ 300 mil a R$ 491 bilhões. Numa régua comum, 96% das companhias se espremem nos primeiros 50 bilhões. Na <strong>escala log</strong>, cada passo <strong>multiplica por 10</strong>:</p>
+<section id="definição-de-escala-logarítmica" class="slide level2">
+<h2>Definição de escala logarítmica</h2>
+<p>As receitas vão de R$ 300 mil a R$ 491 bilhões. Em uma escala comum, 96% das companhias ficam concentradas nos primeiros R$ 50 bilhões. Na <strong>escala logarítmica</strong>, cada unidade equivale a multiplicar por 10:</p>
 <table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 14%">
@@ -760,17 +762,17 @@ Abrir a resposta
 </tbody>
 </table>
 <div class="destaque">
-<p>Use a escala log quando o que importa é <strong>quantas vezes maior</strong>, e não quantos reais a mais. A curva deste capítulo usa a receita assim.</p>
+<p><strong>Uso da escala logarítmica:</strong> ela é adequada quando interessa saber quantas vezes um valor é maior que outro. A curva deste capítulo usa a receita nessa escala.</p>
 </div>
 <div class="destaque atencao">
-<p>Zero e valores negativos <strong>não existem</strong> nessa escala. O lucro, que pode ser prejuízo, não cabe nela.</p>
+<p><strong>Limite:</strong> o logaritmo não existe para zero e valores negativos. Por isso, a escala não se aplica ao lucro, que pode ser negativo.</p>
 </div>
 <div class="fonte">
 <p>449 companhias abertas, 2024. Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="como-se-lê-o-resultado" class="slide level2">
-<h2>Como se lê o resultado</h2>
+<section id="interpretação-do-resultado" class="slide level2">
+<h2>Interpretação do resultado</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -779,46 +781,46 @@ Abrir a resposta
 </colgroup>
 <thead>
 <tr class="header">
-<th>O que o programa mostra</th>
+<th>Resultado do programa</th>
 <th>Valor</th>
-<th>Leitura</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Razão de chances</strong></td>
 <td>0,48</td>
-<td>Com receita <strong>10 vezes maior</strong>, a chance de prejuízo cai a cerca de <strong>metade</strong></td>
+<td>Com receita <strong>10 vezes maior</strong>, a chance de prejuízo é cerca de <strong>metade</strong></td>
 </tr>
 <tr class="even">
 <td><strong>Valor-p</strong></td>
 <td>&lt; 0,001</td>
-<td>Dificilmente é acaso</td>
+<td>O acaso dificilmente explica a relação</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>Chance não é probabilidade.</strong> Com receita de 100 milhões, a probabilidade é 50% e a chance, 50 para 50, ou 1. Com 1 bilhão, 32 para 68, ou 0,47. A <strong>chance</strong> caiu à metade; a <strong>probabilidade</strong>, de 50% para 32%.</p>
+<p><strong>Diferença entre chance e probabilidade:</strong> com receita de R$ 100 milhões, a probabilidade é de 50%, e a chance é 50 ÷ 50 = 1. Com R$ 1 bilhão, a probabilidade é de 32%, e a chance é 32 ÷ 68 = 0,47. A chance cai pela metade, e a probabilidade passa de 50% para 32%.</p>
 </div>
 <div class="destaque decisao">
-<p>No relatório, prefira a <strong>probabilidade prevista</strong> para casos concretos. Todo mundo entende.</p>
+<p><strong>No relatório:</strong> apresente a probabilidade prevista para casos concretos, porque ela é mais fácil de interpretar que a razão de chances.</p>
 </div>
 <div class="fonte">
 <p>Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="da-probabilidade-à-decisão" class="slide level2">
-<h2>Da probabilidade à decisão</h2>
-<p>O modelo diz 35%. Pedir mais garantias? Falta uma <strong>linha de corte</strong>, e a conta não a dá.</p>
+<section id="simulador-limite-de-decisão" class="slide level2">
+<h2>Simulador: limite de decisão</h2>
+<p>O modelo estima 35% de probabilidade de prejuízo para uma empresa. A decisão de pedir mais garantias depende de um limite, definido por quem conhece o custo de cada erro.</p>
 <div class="sim" id="limi-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>Avisar quando a probabilidade passar de: <input type="range" id="limi-c" min="10" max="65" step="1" value="50"> <b id="limi-cv"></b></label>
+    <label>Emitir aviso quando a probabilidade passar de: <input type="range" id="limi-c" min="10" max="65" step="1" value="50"> <b id="limi-cv"></b></label>
   </div>
-  <div class="rolo"><svg id="limi-svg" viewbox="0 0 1100 230" role="img" aria-label="Companhias em ordem de probabilidade de prejuízo, separadas pela linha de corte"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-ok">prejuízos avisados<b id="limi-vp"></b></div><div class="n-risco">prejuízos perdidos<b id="limi-fn"></b></div><div class="n-pessoa">avisos à toa<b id="limi-fp"></b></div></div>
+  <div class="rolo"><svg id="limi-svg" viewbox="0 0 1100 230" role="img" aria-label="Companhias em ordem de probabilidade de prejuízo, separadas pelo limite de decisão"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-ok">prejuízos identificados<b id="limi-vp"></b></div><div class="n-risco">prejuízos não identificados<b id="limi-fn"></b></div><div class="n-pessoa">avisos falsos<b id="limi-fp"></b></div></div>
   <p class="sim-fala" id="limi-fala" aria-live="polite"></p>
 </div>
-<p class="fonte">Cada bolinha é uma companhia: em cima, as 131 que não tiveram lucro; embaixo, as 318 que tiveram. Fonte: CVM (2025). Elaboração própria.</p>
+<p class="fonte">Cada ponto é uma companhia. Na parte superior, as 131 que não tiveram lucro. Na inferior, as 318 que tiveram. Fonte: CVM (2025). Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("limi-sim"), $ = s => raiz.querySelector(s), svg = $("#limi-svg"), { cria, limpar, sorteio } = Sim;
@@ -836,7 +838,7 @@ Abrir a resposta
     cria(svg, "line", { x1: X(c), x2: X(c), y1: 4, y2: 190, stroke: "var(--pessoa)", "stroke-width": 5 });
     [.1, .2, .3, .4, .5, .6, .7, .8].forEach(p => cria(svg, "text", { x: X(p), y: 220, "text-anchor": "middle", "font-size": 22, fill: "var(--fraco)" }, Math.round(p * 100) + "%"));
     $("#limi-cv").textContent = Math.round(c * 100) + "%"; $("#limi-vp").textContent = vp + " de 131"; $("#limi-fn").textContent = fn; $("#limi-fp").textContent = fp;
-    $("#limi-fala").textContent = fn > 2 * vp ? "Linha alta: poucos avisos à toa, e a maioria dos prejuízos passa em silêncio." : fp > 2 * vp ? "Linha baixa: quase nenhum prejuízo passa, mas o analista confere muita empresa saudável." : "No meio: os dois erros aparecem. Qual custa mais ao seu negócio?";
+    $("#limi-fala").textContent = fn > 2 * vp ? "Limite alto, com poucos avisos falsos e a maioria dos prejuízos não identificada." : fp > 2 * vp ? "Limite baixo, com quase todos os prejuízos identificados e muitas empresas saudáveis para conferir." : "Limite intermediário, com os dois tipos de erro. A escolha depende do custo de cada um.";
   }
   $("#limi-c").addEventListener("input", desenhar);
   desenhar();
@@ -846,12 +848,12 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Com corte em 50%, o modelo avisa <strong>16</strong> dos 131 prejuízos. Com 30%, avisa 74, ao custo de 103 avisos à toa. São os <a href="../capitulos/categorias.html#os-nomes-erro-tipo-i-e-erro-tipo-ii">erros tipo I e tipo II</a> com outros nomes.</p>
+<p>Com limite de 50%, o modelo identifica 16 dos 131 prejuízos. Com 30%, identifica 74 e emite 103 avisos falsos. Esses erros correspondem ao <a href="../capitulos/categorias.html#definição-de-erro-tipo-i-e-de-erro-tipo-ii">tipo I e ao tipo II</a>.</p>
 </details>
 </section>
-<section id="quem-vai-pedir-demissão" class="slide level2">
-<h2>Quem vai pedir demissão?</h2>
-<p>Numa base de exercício de recursos humanos, com 8.176 registros distintos:</p>
+<section id="aplicação-hora-extra-e-pedido-de-demissão" class="slide level2">
+<h2>Aplicação: hora extra e pedido de demissão</h2>
+<p>Os dados vêm de uma base de exercício de recursos humanos, com 8.176 registros distintos:</p>
 <div class="numeros">
 <div class="c-risco">
 <p><strong>Fazem hora extra</strong></p>
@@ -859,7 +861,7 @@ O que observar
 <p>saíram</p>
 </div>
 <div>
-<p><strong>Não fazem</strong></p>
+<p><strong>Não fazem hora extra</strong></p>
 <p><span class="numerao">13%</span></p>
 <p>saíram</p>
 </div>
@@ -869,28 +871,28 @@ O que observar
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>Previsão sobre pessoas exige cuidado.</strong> O modelo aprende o que já aconteceu, com as injustiças que houver. “Vai sair” não é motivo para negar promoção. Use para rever a <strong>hora extra</strong>, e não para marcar o <strong>funcionário</strong>.</p>
+<p><strong>Previsão sobre pessoas:</strong> o modelo reproduz os padrões dos dados, inclusive as desigualdades existentes. A probabilidade de saída não justifica negar uma promoção. O resultado pode orientar a revisão da política de hora extra.</p>
 </div>
 <p>O estudo completo está no <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/people-analytics/people_analytics_rotatividade.ipynb">notebook de People Analytics</a>.</p>
 <div class="fonte">
 <p>Fonte: base fictícia de People Analytics, sem as linhas repetidas. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>A pergunta é “quanto o cliente vai gastar?”. Reta ou logística?</li>
-<li>A razão de chances de “pagar em dia” para quem tem emprego fixo é 3. Quem tem emprego paga três vezes mais?</li>
-<li>Perder um cliente inadimplente custa dez vezes mais que recusar um bom. A linha de corte sobe ou desce?</li>
+<li>A pergunta é “quanto o cliente vai gastar?”. O modelo adequado é a regressão linear ou a logística?</li>
+<li>A razão de chances de “pagar em dia” para quem tem emprego fixo é 3. A probabilidade de pagar em dia é três vezes maior?</li>
+<li>Aprovar um cliente inadimplente custa dez vezes mais que recusar um bom pagador. O limite para emitir o aviso deve subir ou descer?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Reta.</strong> É quantidade.</li>
-<li><strong>Não.</strong> A <strong>chance</strong> é três vezes maior; a probabilidade sobe menos.</li>
-<li><strong>Desce</strong>: é melhor avisar mais, mesmo à toa.</li>
+<li><strong>Regressão linear</strong>, porque o gasto é uma quantidade.</li>
+<li><strong>Não.</strong> A <strong>chance</strong> é três vezes maior, e a probabilidade aumenta em proporção menor.</li>
+<li><strong>Descer</strong>, porque o aviso falso custa menos que a inadimplência não identificada.</li>
 </ol>
 </details>
 </section>
@@ -1119,20 +1121,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -1,7 +1,7 @@
 ```{=html}
 <div class="sim" id="caud-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <label>Ponta à esquerda <input type="range" id="caud-k" min="-10" max="10" value="0"> à direita</label>
+    <label>Cauda à esquerda <input type="range" id="caud-k" min="-10" max="10" value="0"> à direita</label>
     <button type="button" id="caud-volta">Simétrica</button>
   </div>
   <div class="rolo"><svg id="caud-svg" viewBox="0 0 1100 300" role="img" aria-label="Histograma e boxplot de duzentos casos"></svg></div>
@@ -11,7 +11,7 @@
     <div>média menos mediana<b id="caud-d"></b></div>
   </div>
 </div>
-<p class="fonte">Duzentos valores fictícios, numa escala de 0 a 100. Elaboração própria.</p>
+<p class="fonte">Duzentos valores fictícios, em escala de 0 a 100. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("caud-sim"), $ = s => raiz.querySelector(s), svg = $("#caud-svg"), { br, cria, limpar, eixo, media, quantil, area } = Sim;

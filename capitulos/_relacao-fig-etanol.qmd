@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: a nuvem sobe junto, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: os dois preços crescem juntos, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="90.0" y1="220.0" x2="1040.0" y2="220.0" stroke="var(--linha)" stroke-width="2" />
 <text x="78.0" y="228.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">4</text>
 <line x1="90.0" y1="115.0" x2="1040.0" y2="115.0" stroke="var(--linha)" stroke-width="2" />

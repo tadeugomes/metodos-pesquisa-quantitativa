@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 2: o tipo decide a conta</title>
+  <title>Atividade 2: tipos de variável e tabela de frequência</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/variaveis.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 2: o tipo decide a conta</h1>
-  <p class="subtitle">Prática do capítulo Variáveis</p>
+  <h1 class="title">Atividade 2: tipos de variável e tabela de frequência</h1>
+  <p class="subtitle">Prática do capítulo Variáveis e tabela de frequência</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,8 +219,8 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -226,14 +228,14 @@ Tadeu Gomes Teixeira
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>O computador soma até o que não se soma</td>
-<td>A coluna de região, em código</td>
+<td>O programa soma códigos sem significado numérico</td>
+<td>A coluna de região, registrada em código</td>
 </tr>
 <tr class="even">
 <td>A tabela de frequência</td>
@@ -241,16 +243,16 @@ Tadeu Gomes Teixeira
 </tr>
 <tr class="odd">
 <td>Ponto percentual e proporção</td>
-<td>Um setor que você escolhe, no Maranhão e no Brasil</td>
+<td>Um setor à sua escolha, no Maranhão e no Brasil</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Em cada teste, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Em cada teste, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="preparar" class="slide level2">
-<h2>Preparar</h2>
+<section id="preparação-do-notebook" class="slide level2">
+<h2>Preparação do notebook</h2>
 <div class="fluxo">
 <div>
 <p><img data-src="../midia/icones/computador.png" alt=""></p>
@@ -264,40 +266,40 @@ Arquivo, Salvar uma cópia no Drive</p>
 </div>
 <div class="c-pessoa">
 <p><img data-src="../midia/icones/folha.png" alt=""></p>
-<p><strong>Preveja</strong><br>
-Preencha “Previ” antes de executar</p>
+<p><strong>Registre a previsão</strong><br>
+Preencha o campo “Previ” antes de executar</p>
 </div>
 <div class="c-ok">
 <p><img data-src="../midia/icones/escudo.png" alt=""></p>
 <p><strong>Confira</strong><br>
-A célula responde <code>[ok]</code> ou diz o que rever</p>
+A célula responde <code>[ok]</code> ou indica o que revisar</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p>O notebook já vem com os resultados salvos. Escreva a previsão <strong>antes</strong> de descer a página.</p>
+<p><strong>Resultados salvos:</strong> o notebook já traz os resultados. Registre a previsão antes de avançar na página.</p>
 </div>
 </section>
-<section id="teste-1-o-computador-soma-tudo" class="slide level2">
-<h2>Teste 1: o computador soma tudo</h2>
-<p>A região foi digitada como 1 (capital) e 2 (interior). Alguém troca os códigos para 10 e 20.</p>
+<section id="teste-1-soma-de-uma-coluna-de-códigos" class="slide level2">
+<h2>Teste 1: soma de uma coluna de códigos</h2>
+<p>A região foi registrada como 1 (capital) e 2 (interior). Em outra versão da base, os códigos são 10 e 20.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a soma da coluna muda? E o número de lojas em cada região?</p>
+<p><strong>Previsão:</strong> a soma da coluna muda com a troca dos códigos? E o número de lojas em cada região?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>A soma vai de <strong>18</strong> para <strong>180</strong>, e as lojas continuam <strong>6 e 6</strong>. Um resultado que muda só porque trocamos o nome não mede nada.</p>
+<p>A soma passa de <strong>18</strong> para <strong>180</strong>, e o número de lojas continua em <strong>6 e 6</strong>. A soma muda apenas por causa do código escolhido, o que mostra que ela não mede nenhuma característica das lojas.</p>
 </details>
 </section>
-<section id="teste-2-até-que-tamanho" class="slide level2">
-<h2>Teste 2: até que tamanho?</h2>
+<section id="teste-2-porcentagem-acumulada-por-faixa-de-tamanho" class="slide level2">
+<h2>Teste 2: porcentagem acumulada por faixa de tamanho</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> das empresas nascidas em 2021, que parte tinha até 49 pessoas?</p>
+<p><strong>Previsão:</strong> que proporção das empresas nascidas em 2021 tinha até 49 pessoas?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
 <table class="caption-top">
 <thead>
@@ -332,17 +334,17 @@ Confira depois de executar
 <p>Fonte: IBGE (2021).</p>
 </details>
 </section>
-<section id="teste-3-pontos-ou-proporção" class="slide level2">
-<h2>Teste 3: pontos ou proporção?</h2>
-<p>Escolha um setor. A célula mostra a porcentagem dele no Maranhão e no Brasil, e as duas formas de comparar.</p>
+<section id="teste-3-diferença-em-pontos-percentuais-e-em-proporção" class="slide level2">
+<h2>Teste 3: diferença em pontos percentuais e em proporção</h2>
+<p>Escolha um setor. A célula mostra a participação dele no Maranhão e no Brasil e as duas formas de comparação.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> qual das duas formas dará o número que mais impressiona?</p>
+<p><strong>Previsão:</strong> qual das duas formas resulta no maior número?</p>
 </div>
 <details>
 <summary>
 O que observar
 </summary>
-<p>Em setor pequeno, a diferença em pontos quase some e a proporção assusta. Extrativas, por exemplo: 0,16% e 0,19%. São 0,03 ponto, ou 15% a menos.</p>
+<p>Em setores pequenos, a diferença em pontos percentuais é mínima, e a diferença em proporção parece grande. Nas indústrias extrativas, as participações são 0,16% e 0,19%. A diferença é de 0,03 ponto percentual, ou 15% a menos.</p>
 </details>
 </section>
 <section id="entrega" class="slide level2">
@@ -352,7 +354,7 @@ O que observar
 <ol type="1">
 <li>As três previsões e os três resultados preenchidos.</li>
 <li>A frase do teste 3, com as duas porcentagens e a diferença em pontos percentuais.</li>
-<li>A <strong>decisão</strong>: qual das duas comparações você mostraria a um sócio, e por quê?</li>
+<li>A decisão de gestão: qual das duas comparações você apresentaria a um sócio? Justifique.</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -588,20 +590,35 @@ O que observar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

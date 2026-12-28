@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Duas quantidades: correlação e reta – Métodos de pesquisa quantitativa</title>
+<title>Correlação e regressão linear simples – Métodos de pesquisa quantitativa</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,7 +75,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
 <script>
 // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
 window.Sim = (function () {
@@ -356,7 +358,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/comparar.html">Comparar, relacionar e comunicar</a></li><li class="breadcrumb-item"><a href="../capitulos/relacao.html"><span class="chapter-title">Duas quantidades: correlação e reta</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/comparar.html">Comparação, relação e comunicação</a></li><li class="breadcrumb-item"><a href="../capitulos/relacao.html"><span class="chapter-title">Correlação e regressão linear simples</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -396,7 +398,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Descrever o que se tem</span></a>
+ <span class="menu-text">Descrição dos dados</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -409,12 +411,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem: de quê?</span></a>
+  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem e denominador</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis: o que cada coluna permite</span></a>
+  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -424,32 +426,32 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O centro: que número representa o grupo?</span></a>
+  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de tendência central</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade do dado</span></a>
+  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade dos dados</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dispersão: o que a média esconde</span></a>
+  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de dispersão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A hipótese e o projeto amarrado</span></a>
+  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hipótese e matriz de amarração</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A forma: como os casos se distribuem</span></a>
+  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forma da distribuição</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O desenho da pesquisa: quando se pode falar em causa</span></a>
+  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delineamentos de pesquisa</span></a>
   </div>
 </li>
       </ul>
@@ -465,27 +467,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></a>
+  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Elaboração do questionário</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O acaso tem forma</span></a>
+  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probabilidade e curva normal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a>
+  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">População e amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></a>
+  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Erro padrão, margem de erro e intervalo de confiança</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">É real ou é acaso?</span></a>
+  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lógica do teste de hipóteses</span></a>
   </div>
 </li>
       </ul>
@@ -493,7 +495,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Comparar, relacionar e comunicar</span></a>
+ <span class="menu-text">Comparação, relação e comunicação</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -501,22 +503,22 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar dois grupos</span></a>
+  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de dois grupos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar contagens e escolher o teste</span></a>
+  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de contagens e escolha do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Duas quantidades: correlação e reta</span></a>
+  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Correlação e regressão linear simples</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do número à decisão</span></a>
+  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comunicação dos resultados</span></a>
   </div>
 </li>
       </ul>
@@ -524,7 +526,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Para ir além</span></a>
+ <span class="menu-text">Aprofundamento</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -532,27 +534,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Outros delineamentos: coorte e caso-controle</span></a>
+  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estudos de coorte e de caso-controle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mais testes: três grupos, pares e pontas longas</span></a>
+  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ANOVA, amostras pareadas e testes não paramétricos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Várias explicações ao mesmo tempo</span></a>
+  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão múltipla</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever um sim ou não</span></a>
+  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão logística</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medir bem: validade e confiabilidade</span></a>
+  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Validade e confiabilidade das medidas</span></a>
   </div>
 </li>
       </ul>
@@ -568,62 +570,62 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: a porcentagem de quê?</span></a>
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: cálculo e redação de porcentagens</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: o tipo decide a conta</span></a>
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: tipos de variável e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: média ou mediana?</span></a>
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: escolha entre média e mediana</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></a>
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: desvio padrão e coeficiente de variação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: ler a forma</span></a>
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></a>
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: delineamento e conclusão permitida</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: raro ou comum?</span></a>
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: probabilidade e escore z</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sortear postos</span></a>
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sorteio de amostras e viés</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: a margem da sua amostra</span></a>
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: margem de erro e tamanho da amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: a bandeira do posto</span></a>
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: teste t e valor-p</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: porte, lucro e cupom</span></a>
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: qui-quadrado e poder do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: gasolina, etanol e Petrobras</span></a>
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: correlação e reta de regressão</span></a>
   </div>
 </li>
       </ul>
@@ -638,23 +640,23 @@ window.Quarto = {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#antes-de-começar" id="toc-antes-de-começar" class="nav-link active" data-scroll-target="#antes-de-começar">Antes de começar</a></li>
-  <li><a href="#relacao-caso" id="toc-relacao-caso" class="nav-link" data-scroll-target="#relacao-caso">Quanto anunciar?</a></li>
-  <li><a href="#aposte-num-número" id="toc-aposte-num-número" class="nav-link" data-scroll-target="#aposte-num-número">Aposte num número</a></li>
-  <li><a href="#o-nome-correlação" id="toc-o-nome-correlação" class="nav-link" data-scroll-target="#o-nome-correlação">O nome: correlação</a></li>
-  <li><a href="#experimente-adivinhe-a-correlação" id="toc-experimente-adivinhe-a-correlação" class="nav-link" data-scroll-target="#experimente-adivinhe-a-correlação">Experimente: adivinhe a correlação</a></li>
-  <li><a href="#a-conta-mesmo-lado-ou-lados-opostos" id="toc-a-conta-mesmo-lado-ou-lados-opostos" class="nav-link" data-scroll-target="#a-conta-mesmo-lado-ou-lados-opostos">A conta: mesmo lado ou lados opostos</a></li>
-  <li><a href="#veja-a-reta-procurar-o-seu-lugar" id="toc-veja-a-reta-procurar-o-seu-lugar" class="nav-link" data-scroll-target="#veja-a-reta-procurar-o-seu-lugar">Veja a reta procurar o seu lugar</a></li>
-  <li><a href="#experimente-ache-a-melhor-reta" id="toc-experimente-ache-a-melhor-reta" class="nav-link" data-scroll-target="#experimente-ache-a-melhor-reta">Experimente: ache a melhor reta</a></li>
-  <li><a href="#o-nome-reta-de-regressão" id="toc-o-nome-reta-de-regressão" class="nav-link" data-scroll-target="#o-nome-reta-de-regressão">O nome: reta de regressão</a></li>
-  <li><a href="#o-nome-r²" id="toc-o-nome-r²" class="nav-link" data-scroll-target="#o-nome-r²">O nome: R²</a></li>
-  <li><a href="#no-mundo-real-gasolina-e-etanol" id="toc-no-mundo-real-gasolina-e-etanol" class="nav-link" data-scroll-target="#no-mundo-real-gasolina-e-etanol">No mundo real: gasolina e etanol</a></li>
-  <li><a href="#atenção-três-jeitos-de-usar-mal-a-reta" id="toc-atenção-três-jeitos-de-usar-mal-a-reta" class="nav-link" data-scroll-target="#atenção-três-jeitos-de-usar-mal-a-reta">Atenção: três jeitos de usar mal a reta</a></li>
-  <li><a href="#para-reconhecer-quando-uma-reta-não-basta" id="toc-para-reconhecer-quando-uma-reta-não-basta" class="nav-link" data-scroll-target="#para-reconhecer-quando-uma-reta-não-basta">Para reconhecer: quando uma reta não basta</a></li>
-  <li><a href="#a-frase-que-vai-para-o-relatório" id="toc-a-frase-que-vai-para-o-relatório" class="nav-link" data-scroll-target="#a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</a></li>
-  <li><a href="#posso-seguir" id="toc-posso-seguir" class="nav-link" data-scroll-target="#posso-seguir">Posso seguir?</a></li>
-  <li><a href="#agora-é-com-você" id="toc-agora-é-com-você" class="nav-link" data-scroll-target="#agora-é-com-você">Agora é com você</a></li>
-  <li><a href="#palavras-deste-capítulo" id="toc-palavras-deste-capítulo" class="nav-link" data-scroll-target="#palavras-deste-capítulo">Palavras deste capítulo</a></li>
+  <li><a href="#verificação-dos-conhecimentos-prévios" id="toc-verificação-dos-conhecimentos-prévios" class="nav-link active" data-scroll-target="#verificação-dos-conhecimentos-prévios">Verificação dos conhecimentos prévios</a></li>
+  <li><a href="#relacao-caso" id="toc-relacao-caso" class="nav-link" data-scroll-target="#relacao-caso">Previsão do faturamento a partir dos anúncios</a></li>
+  <li><a href="#qual-seria-o-faturamento-da-loja-nova" id="toc-qual-seria-o-faturamento-da-loja-nova" class="nav-link" data-scroll-target="#qual-seria-o-faturamento-da-loja-nova">Qual seria o faturamento da loja nova?</a></li>
+  <li><a href="#definição-de-correlação" id="toc-definição-de-correlação" class="nav-link" data-scroll-target="#definição-de-correlação">Definição de correlação</a></li>
+  <li><a href="#simulador-estimativa-da-correlação" id="toc-simulador-estimativa-da-correlação" class="nav-link" data-scroll-target="#simulador-estimativa-da-correlação">Simulador: estimativa da correlação</a></li>
+  <li><a href="#cálculo-da-correlação" id="toc-cálculo-da-correlação" class="nav-link" data-scroll-target="#cálculo-da-correlação">Cálculo da correlação</a></li>
+  <li><a href="#animação-ajuste-da-reta-aos-pontos" id="toc-animação-ajuste-da-reta-aos-pontos" class="nav-link" data-scroll-target="#animação-ajuste-da-reta-aos-pontos">Animação: ajuste da reta aos pontos</a></li>
+  <li><a href="#simulador-soma-dos-quadrados-das-distâncias" id="toc-simulador-soma-dos-quadrados-das-distâncias" class="nav-link" data-scroll-target="#simulador-soma-dos-quadrados-das-distâncias">Simulador: soma dos quadrados das distâncias</a></li>
+  <li><a href="#definição-de-regressão-linear" id="toc-definição-de-regressão-linear" class="nav-link" data-scroll-target="#definição-de-regressão-linear">Definição de regressão linear</a></li>
+  <li><a href="#definição-de-r²" id="toc-definição-de-r²" class="nav-link" data-scroll-target="#definição-de-r²">Definição de R²</a></li>
+  <li><a href="#aplicação-com-dados-reais-gasolina-e-etanol" id="toc-aplicação-com-dados-reais-gasolina-e-etanol" class="nav-link" data-scroll-target="#aplicação-com-dados-reais-gasolina-e-etanol">Aplicação com dados reais: gasolina e etanol</a></li>
+  <li><a href="#atenção-erros-de-uso-da-reta-de-regressão" id="toc-atenção-erros-de-uso-da-reta-de-regressão" class="nav-link" data-scroll-target="#atenção-erros-de-uso-da-reta-de-regressão">Atenção: erros de uso da reta de regressão</a></li>
+  <li><a href="#leitura-complementar-situações-que-exigem-outros-modelos" id="toc-leitura-complementar-situações-que-exigem-outros-modelos" class="nav-link" data-scroll-target="#leitura-complementar-situações-que-exigem-outros-modelos">Leitura complementar: situações que exigem outros modelos</a></li>
+  <li><a href="#redação-do-resultado-no-relatório" id="toc-redação-do-resultado-no-relatório" class="nav-link" data-scroll-target="#redação-do-resultado-no-relatório">Redação do resultado no relatório</a></li>
+  <li><a href="#questões-de-verificação" id="toc-questões-de-verificação" class="nav-link" data-scroll-target="#questões-de-verificação">Questões de verificação</a></li>
+  <li><a href="#atividade-prática-e-aplicação-no-projeto" id="toc-atividade-prática-e-aplicação-no-projeto" class="nav-link" data-scroll-target="#atividade-prática-e-aplicação-no-projeto">Atividade prática e aplicação no projeto</a></li>
+  <li><a href="#glossário-do-capítulo" id="toc-glossário-do-capítulo" class="nav-link" data-scroll-target="#glossário-do-capítulo">Glossário do capítulo</a></li>
   <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
 </nav>
@@ -663,10 +665,10 @@ window.Quarto = {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/comparar.html">Comparar, relacionar e comunicar</a></li><li class="breadcrumb-item"><a href="../capitulos/relacao.html"><span class="chapter-title">Duas quantidades: correlação e reta</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/comparar.html">Comparação, relação e comunicação</a></li><li class="breadcrumb-item"><a href="../capitulos/relacao.html"><span class="chapter-title">Correlação e regressão linear simples</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Duas quantidades: correlação e reta</span></h1>
-<p class="subtitle lead">Quando uma sobe, a outra sobe?</p>
+<h1 class="title"><span class="chapter-title">Correlação e regressão linear simples</span></h1>
+<p class="subtitle lead">Relação entre duas variáveis quantitativas e previsão</p>
 </div>
 
 
@@ -685,28 +687,28 @@ window.Quarto = {
 
 <p><img src="../midia/capas/relacao.jpg" class="capa img-fluid" alt="Pontos ligados por molas a uma reta inclinada."></p>
 <p><a href="../apresentacao/capitulos/relacao.html" class="botao">Apresentar este capítulo</a> <a href="../capitulos/atividade-13.html" class="botao">Atividade prática</a></p>
-<section id="antes-de-começar" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="antes-de-começar">Antes de começar</h2>
-<p>Este capítulo usa a <strong>média</strong> e os <strong>quadrados das distâncias</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="verificação-dos-conhecimentos-prévios">Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a média e os quadrados das distâncias. Responda sem consultar.</p>
 <ol type="1">
-<li>Por que o desvio padrão eleva as distâncias ao quadrado?</li>
-<li>Lojas que anunciam mais vendem mais. O anúncio é a causa?</li>
-<li>Faturamento é categoria ou quantidade?</li>
+<li>Por que o cálculo do desvio padrão eleva as distâncias ao quadrado?</li>
+<li>As lojas que anunciam mais vendem mais. Essa informação permite afirmar que o anúncio é a causa?</li>
+<li>O faturamento é uma categoria ou uma quantidade?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Para que as distâncias para cima e para baixo <strong>não se cancelem</strong>.</li>
-<li><strong>Não se sabe.</strong> Pode ser o contrário, ou uma terceira coisa, como o porte.</li>
-<li><strong>Quantidade.</strong> Anúncio, em reais, também.</li>
+<li>Para que as distâncias acima e abaixo da média <strong>não se anulem</strong>.</li>
+<li><strong>Não.</strong> A relação pode ser inversa ou decorrer de uma terceira variável, como o porte da loja.</li>
+<li><strong>Quantidade.</strong> O valor do anúncio, em reais, também é.</li>
 </ol>
 </details>
 </section>
 <section id="relacao-caso" class="level2">
-<h2 class="anchored" data-anchor-id="relacao-caso">Quanto anunciar?</h2>
-<p>A rede tem 12 lojas. O diretor quer gastar <strong>R$ 8 mil</strong> por mês em anúncios numa loja nova.</p>
+<h2 class="anchored" data-anchor-id="relacao-caso">Previsão do faturamento a partir dos anúncios</h2>
+<p>A rede tem 12 lojas. O diretor pretende gastar R$ 8 mil por mês em anúncios de uma loja nova.</p>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 318" role="img" aria-label="Doze lojas: quanto maior o anúncio, maior o faturamento. A loja nova anunciaria 8 mil." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="90.0" y1="262.0" x2="1060.0" y2="262.0" stroke="var(--linha)" stroke-width="2"></line>
 <text x="78.0" y="270.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">0</text>
@@ -739,42 +741,42 @@ Abrir as respostas
 <circle cx="706.0" cy="108.0" r="11" fill="var(--maquina)"></circle>
 </svg></div>
 <div class="destaque decisao">
-<p><strong>Quanto essa loja deve faturar?</strong> E dá para confiar na previsão?</p>
+<p>Qual é o faturamento esperado para essa loja, e qual é a confiança na previsão?</p>
 </div>
 <div class="fonte">
 <p>Por mês, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="aposte-num-número" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="aposte-num-número">Aposte num número</h2>
-<p>Olhe os pontos. Com R$ 8 mil em anúncios, quanto a loja nova faturaria?</p>
+<section id="qual-seria-o-faturamento-da-loja-nova" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="qual-seria-o-faturamento-da-loja-nova">Qual seria o faturamento da loja nova?</h2>
+<p>Observe os pontos do gráfico e estime o faturamento de uma loja que gasta R$ 8 mil em anúncios.</p>
 <div class="cartoes">
 <div>
 <p><strong>R$ 100 mil</strong></p>
-<p>A média da rede</p>
+<p>Média da rede</p>
 </div>
 <div class="c-ok">
 <p><strong>R$ 125 mil</strong></p>
-<p>Seguindo a subida</p>
+<p>Valor na tendência dos pontos</p>
 </div>
 <div>
 <p><strong>R$ 160 mil</strong></p>
-<p>O maior valor visto</p>
+<p>Maior valor observado</p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>R$ 125 mil.</strong> Você traçou uma linha com os olhos, no meio dos pontos. Este capítulo faz duas perguntas sobre ela: os pontos ficam <strong>perto</strong> da linha? E <strong>onde</strong> ela passa?</p>
+<p><strong>R$ 125 mil.</strong> A estimativa visual equivale a traçar uma linha entre os pontos. Este capítulo mostra como medir a proximidade dos pontos em relação à linha e como calcular a posição dela.</p>
 </details>
 </section>
-<section id="o-nome-correlação" class="level2">
-<h2 class="anchored" data-anchor-id="o-nome-correlação">O nome: correlação</h2>
+<section id="definição-de-correlação" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-correlação">Definição de correlação</h2>
 <div class="destaque">
-<p><strong>Correlação</strong> (<em>r</em>) mede se duas quantidades andam juntas, em linha reta. Vai de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Correlação</strong> (<em>r</em>) mede a direção e a intensidade da relação linear entre duas quantidades. O valor varia de −1 a +1 (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 222" role="img" aria-label="Quatro nuvens de pontos, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 222" role="img" aria-label="Quatro gráficos de dispersão, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="12" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"></rect>
 <circle cx="108.4" cy="122.9" r="6" fill="var(--maquina)"></circle>
 <circle cx="80.5" cy="141.6" r="6" fill="var(--maquina)"></circle>
@@ -928,24 +930,24 @@ Abrir a resposta
 <circle cx="1036.8" cy="28.1" r="6" fill="var(--risco)"></circle>
 <text x="962.0" y="212.0" font-size="26" text-anchor="middle" font-weight="800" fill="var(--risco)">r = 0</text>
 </svg></div>
-<p>O <strong>sinal</strong> diz a direção. O <strong>tamanho</strong> diz quanto os pontos se aproximam de uma linha. Na rede, <em>r</em> = <strong>0,91</strong>.</p>
+<p>O <strong>sinal</strong> indica a direção, e o <strong>valor absoluto</strong>, a proximidade dos pontos a uma reta. Na rede, <em>r</em> = <strong>0,91</strong>.</p>
 <div class="destaque atencao">
-<p>Na quarta há relação, e <em>r</em> é zero: <strong>ele só enxerga linha reta.</strong> Olhe o desenho antes.</p>
+<p><strong>Limite da medida:</strong> no quarto gráfico, a relação é em curva e <em>r</em> é zero, porque a correlação mede somente a relação linear. Examine o gráfico antes do cálculo.</p>
 </div>
 <div class="fonte">
 <p>Dados fictícios. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-adivinhe-a-correlação" class="level2">
-<h2 class="anchored" data-anchor-id="experimente-adivinhe-a-correlação">Experimente: adivinhe a correlação</h2>
+<section id="simulador-estimativa-da-correlação" class="level2">
+<h2 class="anchored" data-anchor-id="simulador-estimativa-da-correlação">Simulador: estimativa da correlação</h2>
 <div class="sim" id="adiv-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>O meu palpite: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
+    <label>Minha estimativa: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
     <button type="button" class="pessoa-b" id="adiv-ok">Conferir</button>
-    <button type="button" id="adiv-nova">Outra nuvem</button>
+    <button type="button" id="adiv-nova">Outros dados</button>
   </div>
-  <div class="rolo"><svg id="adiv-svg" viewbox="0 0 1100 290" role="img" aria-label="Nuvem de quarenta pontos cortada pelas duas médias"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">o meu palpite<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>nuvens perto do alvo<b id="adiv-n"></b></div></div>
+  <div class="rolo"><svg id="adiv-svg" viewbox="0 0 1100 290" role="img" aria-label="Gráfico de quarenta pontos, dividido pelas duas médias"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">minha estimativa<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>estimativas próximas<b id="adiv-n"></b></div></div>
   <p class="sim-fala" id="adiv-fala" aria-live="polite"></p>
 </div>
 <p class="fonte">Traços verdes: as duas médias. Azul: as duas quantidades do mesmo lado da média. Coral: em lados opostos. Dados fictícios. Elaboração própria.</p>
@@ -969,7 +971,7 @@ Abrir a resposta
     cria(svg, "line", { x1: 550, x2: 550, y1: 5, y2: 285, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
     pontos.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 9, fill: x * y >= 0 ? "var(--maquina)" : "var(--risco)", opacity: .8 }));
     $("#adiv-gv").textContent = $("#adiv-a").textContent = br(g, 1); $("#adiv-r").textContent = aberto ? br(r, 1) : "?"; $("#adiv-n").textContent = certas + " de " + vistas;
-    $("#adiv-fala").textContent = !aberto ? "Muito azul puxa para +1; muito coral, para −1; metade a metade, para 0." : Math.abs(g - r) <= .21 ? "Perto do alvo." : "Longe. Compare a quantidade de azul e de coral, e o quanto os pontos se afinam numa linha.";
+    $("#adiv-fala").textContent = !aberto ? "Quando predominam os pontos azuis, a correlação se aproxima de +1. Quando predominam os pontos coral, de −1. Com equilíbrio, de 0." : Math.abs(g - r) <= .21 ? "Estimativa próxima da correlação calculada." : "Estimativa distante. Compare as quantidades de pontos azuis e coral e a proximidade dos pontos em relação a uma reta.";
   }
   $("#adiv-g").addEventListener("input", desenhar);
   $("#adiv-ok").addEventListener("click", () => { if (!aberto) { aberto = true; vistas++; if (Math.abs(+$("#adiv-g").value / 10 - ALVOS[vez % ALVOS.length]) <= .21) certas++; } desenhar(); });
@@ -981,12 +983,12 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Em azul, as duas quantidades estão do <strong>mesmo lado</strong> da sua média: as duas altas, ou as duas baixas. Em coral, uma está alta e a outra, baixa. Se os dois tipos se equilibram, <em>r</em> fica perto de zero.</p>
+<p>Nos pontos azuis, as duas quantidades estão do mesmo lado da média, ambas acima ou ambas abaixo. Nos pontos coral, uma está acima e a outra, abaixo. Quando os dois tipos se equilibram, <em>r</em> fica próximo de zero.</p>
 </details>
 </section>
-<section id="a-conta-mesmo-lado-ou-lados-opostos" class="level2">
-<h2 class="anchored" data-anchor-id="a-conta-mesmo-lado-ou-lados-opostos">A conta: mesmo lado ou lados opostos</h2>
-<p>Cada loja contribui com a sua distância até a média de anúncios (6) vezes a sua distância até a média de faturamento (100):</p>
+<section id="cálculo-da-correlação" class="level2">
+<h2 class="anchored" data-anchor-id="cálculo-da-correlação">Cálculo da correlação</h2>
+<p>Para cada loja, multiplica-se a distância até a média de anúncios (6) pela distância até a média de faturamento (100):</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1017,30 +1019,30 @@ O que observar
 </tr>
 </tbody>
 </table>
-<p>A soma das 12 é 625. Dividida por 687, o máximo que ela poderia ser, dá <strong>0,91</strong>.</p>
+<p>A soma dos 12 produtos é 625. O valor máximo possível para essa soma é 687. A divisão de 625 por 687 resulta em <strong>0,91</strong>.</p>
 <p><span class="math display">\[r = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sqrt{\sum (x - \bar{x})^2 \sum (y - \bar{y})^2}}\]</span></p>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="veja-a-reta-procurar-o-seu-lugar" class="level2 palco" data-background-color="#101a33">
-<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="veja-a-reta-procurar-o-seu-lugar">Veja a reta procurar o seu lugar</h2>
+<section id="animação-ajuste-da-reta-aos-pontos" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="animação-ajuste-da-reta-aos-pontos">Animação: ajuste da reta aos pontos</h2>
 <video class="cena" src="../midia/reta-com-molas.mp4" poster="../midia/reta-com-molas.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Doze pontos azuis ligados por molas violeta a uma haste. A haste gira até parar na posição em que as molas fazem menos força."></video>
-<p>Cada mola puxa a haste para o seu ponto. Quanto mais esticada, mais forte puxa. A haste para onde as molas <strong>se equilibram</strong>: é a reta com a menor soma dos quadrados.</p>
+<p>Cada mola representa a distância entre um ponto e a haste. Quanto maior a distância, maior a força. A haste para na posição de equilíbrio, que corresponde à reta com a menor soma dos quadrados das distâncias.</p>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="experimente-ache-a-melhor-reta" class="level2">
-<h2 class="anchored" data-anchor-id="experimente-ache-a-melhor-reta">Experimente: ache a melhor reta</h2>
+<section id="simulador-soma-dos-quadrados-das-distâncias" class="level2">
+<h2 class="anchored" data-anchor-id="simulador-soma-dos-quadrados-das-distâncias">Simulador: soma dos quadrados das distâncias</h2>
 <div class="sim" id="reta-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <button type="button" class="pessoa-b" id="reta-melhor">Ver a melhor reta</button>
+    <button type="button" class="pessoa-b" id="reta-melhor">Reta de melhor ajuste</button>
     <button type="button" id="reta-volta">Recomeçar</button>
-    <label><input type="checkbox" id="reta-q"> mostrar os quadrados</label>
+    <label><input type="checkbox" id="reta-q"> mostrar os quadrados das distâncias</label>
   </div>
-  <div class="rolo"><svg id="reta-svg" viewbox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças que se arrastam"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">a sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">a menor possível<b>1.638</b></div></div>
+  <div class="rolo"><svg id="reta-svg" viewbox="0 0 1100 330" role="img" aria-label="Doze lojas e uma reta com duas alças móveis"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">sua reta<b id="reta-eq" style="font-size:1.25em"></b></div><div class="n-risco">soma dos quadrados<b id="reta-s"></b></div><div class="n-ok">menor soma possível<b>1.638</b></div></div>
 </div>
 <p class="fonte">Arraste as alças âmbar, ou use as setas do teclado. Horizontal: anúncios, em mil reais. Vertical: faturamento, em mil reais. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 <script>
@@ -1081,13 +1083,13 @@ O que observar
 <summary>
 O que observar
 </summary>
-<p>A reta deitada, na média, soma 9.450. A melhor soma 1.638. Chegar perto a olho é fácil; chegar exatamente lá é trabalho para a conta.</p>
+<p>A reta horizontal, na altura da média, tem soma de 9.450. A reta de melhor ajuste tem soma de 1.638. O ajuste visual se aproxima desse valor, e o cálculo encontra a posição exata.</p>
 </details>
 </section>
-<section id="o-nome-reta-de-regressão" class="level2">
-<h2 class="anchored" data-anchor-id="o-nome-reta-de-regressão">O nome: reta de regressão</h2>
+<section id="definição-de-regressão-linear" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-regressão-linear">Definição de regressão linear</h2>
 <div class="destaque">
-<p><strong>Regressão linear</strong> é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Regressão linear</strong> é a reta que resume a relação entre duas quantidades com a menor soma dos quadrados das distâncias até os pontos (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <p><span class="math display">\[\text{faturamento} = 25 + 12{,}5 \times \text{anúncios}\]</span></p>
 <table class="caption-top table">
@@ -1098,57 +1100,57 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Peça</th>
+<th>Elemento</th>
 <th>Valor</th>
-<th>Leitura</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Inclinação</strong></td>
 <td>12,5</td>
-<td>Cada R$ 1 mil a mais em anúncios <strong>acompanha</strong> R$ 12,5 mil a mais de faturamento</td>
+<td>A cada R$ 1 mil a mais em anúncios, o faturamento é, em média, R$ 12,5 mil maior</td>
 </tr>
 <tr class="even">
-<td><strong>Ponto de partida</strong></td>
+<td><strong>Intercepto</strong></td>
 <td>25</td>
-<td>Onde a reta corta o zero; nenhuma loja anuncia zero</td>
+<td>Valor da reta quando o anúncio é zero, situação que não ocorre em nenhuma loja</td>
 </tr>
 </tbody>
 </table>
-<p><strong>A previsão:</strong> com 8 mil em anúncios, 25 + 12,5 × 8 = <strong>R$ 125 mil</strong>.</p>
+<p><strong>Previsão:</strong> com R$ 8 mil em anúncios, o faturamento estimado é 25 + 12,5 × 8 = <strong>R$ 125 mil</strong>.</p>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-nome-r²" class="level2">
-<h2 class="anchored" data-anchor-id="o-nome-r²">O nome: R²</h2>
-<p>Sem saber nada da loja, o melhor palpite é a média. A reta melhora esse palpite?</p>
+<section id="definição-de-r²" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-r²">Definição de R²</h2>
+<p>Sem informação sobre os anúncios, a melhor estimativa do faturamento é a média. O R² mede quanto a reta reduz o erro dessa estimativa.</p>
 <div class="numeros">
 <div class="c-risco">
-<p><strong>Erro usando a média</strong></p>
+<p><strong>Erro com a média</strong></p>
 <p><span class="numerao">9.450</span></p>
 </div>
 <div>
-<p><strong>Erro usando a reta</strong></p>
+<p><strong>Erro com a reta</strong></p>
 <p><span class="numerao">1.638</span></p>
 </div>
 <div class="c-ok">
-<p><strong>O que a reta tirou</strong></p>
+<p><strong>Redução do erro</strong></p>
 <p><span class="numerao">83%</span></p>
 </div>
 </div>
 <p><span class="math display">\[R^2 = 1 - \frac{1.638}{9.450} = 0{,}83\]</span></p>
 <div class="destaque">
-<p><strong>R²</strong> é a parte da variação que a reta acompanha: de 0 (não ajuda) a 1 (passa por todos os pontos) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é a correlação ao quadrado: 0,91² = 0,83.</p>
+<p><strong>R²</strong> é a proporção da variação associada à reta, entre 0 (nenhuma) e 1 (todos os pontos sobre a reta) (adaptado de FÁVERO; BELFIORE, 2017). Com duas quantidades, é o quadrado da correlação: 0,91² = 0,83.</p>
 </div>
 <div class="fonte">
 <p>Soma dos quadrados das distâncias. Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-gasolina-e-etanol" class="level2">
-<h2 class="anchored" data-anchor-id="no-mundo-real-gasolina-e-etanol">No mundo real: gasolina e etanol</h2>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: a nuvem sobe junto, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="aplicação-com-dados-reais-gasolina-e-etanol" class="level2">
+<h2 class="anchored" data-anchor-id="aplicação-com-dados-reais-gasolina-e-etanol">Aplicação com dados reais: gasolina e etanol</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 298" role="img" aria-label="Preço da gasolina e do etanol em 148 postos: os dois preços crescem juntos, e todos os pontos ficam acima da linha de 70 por cento." style="width:100%;height:auto;display:block" fill="currentColor">
 <line x1="90.0" y1="220.0" x2="1040.0" y2="220.0" stroke="var(--linha)" stroke-width="2"></line>
 <text x="78.0" y="228.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">4</text>
 <line x1="90.0" y1="115.0" x2="1040.0" y2="115.0" stroke="var(--linha)" stroke-width="2"></line>
@@ -1313,16 +1315,16 @@ O que observar
 <text x="90.0" y="24.0" font-size="21" text-anchor="start" font-weight="400" fill="var(--fraco)">etanol (R$ por litro)</text>
 <text x="1080.0" y="252.0" font-size="21" text-anchor="end" font-weight="400" fill="var(--fraco)">gasolina (R$ por litro)</text>
 </svg></div>
-<p><strong>etanol = 0,84 + 0,67 × gasolina</strong> (<em>r</em> = 0,85; R² = 0,72; <em>p</em> &lt; 0,001)</p>
+<p><strong>etanol = 0,84 + 0,67 × gasolina</strong> (<em>r</em> = 0,85, R² = 0,72 e <em>p</em> &lt; 0,001)</p>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> o etanol costuma compensar abaixo de 70% do preço da gasolina, e nenhum dos 148 postos ficou lá na média do ano. Em 2025, a frota flex devia usar <strong>gasolina</strong>.</p>
+<p><strong>Na gestão:</strong> em geral, o etanol é vantajoso quando custa menos de 70% do preço da gasolina. Nenhum dos 148 postos atingiu essa proporção na média de 2025. Para uma frota flex, a <strong>gasolina</strong> teve o menor custo.</p>
 </div>
 <div class="fonte">
-<p>Postos com os dois combustíveis; preço médio de 2025. Fonte: ANP (2025). Elaboração própria.</p>
+<p>Postos com os dois combustíveis. Preço médio de 2025. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-três-jeitos-de-usar-mal-a-reta" class="level2">
-<h2 class="anchored" data-anchor-id="atenção-três-jeitos-de-usar-mal-a-reta">Atenção: três jeitos de usar mal a reta</h2>
+<section id="atenção-erros-de-uso-da-reta-de-regressão" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-erros-de-uso-da-reta-de-regressão">Atenção: erros de uso da reta de regressão</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1333,121 +1335,121 @@ O que observar
 <tr class="header">
 <th>Erro</th>
 <th>Exemplo</th>
-<th>Por que falha</th>
+<th>Mecanismo do erro</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Sair da faixa</strong></td>
-<td>“Com 40 mil em anúncios, faturo 525 mil”</td>
-<td>As lojas anunciam de 2 a 10 mil. Fora disso, ninguém viu</td>
+<td><strong>Previsão fora da faixa observada</strong></td>
+<td>“Com 40 mil em anúncios, o faturamento será de 525 mil”</td>
+<td>As lojas gastam de 2 a 10 mil, sem dados fora dessa faixa</td>
 </tr>
 <tr class="even">
-<td><strong>Um caso puxa</strong></td>
-<td>Receita e lucro na CVM: <em>r</em> = 0,69; sem a Petrobras, 0,57</td>
-<td>Um ponto distante estica a mola mais que todos</td>
+<td><strong>Efeito de um caso extremo</strong></td>
+<td>Receita e lucro na CVM: <em>r</em> = 0,69 e, sem a Petrobras, 0,57</td>
+<td>Um ponto muito distante altera a posição da reta</td>
 </tr>
 <tr class="odd">
-<td><strong>Trocar por causa</strong></td>
+<td><strong>Conclusão de causa</strong></td>
 <td>“Cada mil em anúncios <strong>gera</strong> 12,5 mil”</td>
-<td>Loja maior anuncia mais e vende mais</td>
+<td>Lojas maiores anunciam mais e vendem mais</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p>Na rede, o faturamento também acompanha o <strong>número de funcionários</strong> (<em>r</em> = 0,997). O porte pode explicar os dois. Para saber o efeito do anúncio, <strong>sorteie</strong> as lojas que vão anunciar.</p>
+<p><strong>Terceira variável:</strong> na rede, o faturamento também acompanha o número de funcionários (<em>r</em> = 0,997). O porte pode explicar os dois valores. Para medir o efeito do anúncio, seria necessário sortear as lojas que vão anunciar.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da CVM (2025) e da rede fictícia.</p>
 </div>
 </section>
-<section id="para-reconhecer-quando-uma-reta-não-basta" class="level2">
-<h2 class="anchored" data-anchor-id="para-reconhecer-quando-uma-reta-não-basta">Para reconhecer: quando uma reta não basta</h2>
-<p>Você não precisa calcular estes modelos agora. Precisa saber que <strong>existem</strong> e quando pedir ajuda.</p>
+<section id="leitura-complementar-situações-que-exigem-outros-modelos" class="level2">
+<h2 class="anchored" data-anchor-id="leitura-complementar-situações-que-exigem-outros-modelos">Leitura complementar: situações que exigem outros modelos</h2>
+<p>Os modelos abaixo não serão calculados neste capítulo. O objetivo é reconhecer as situações em que são necessários.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Situação</th>
-<th>O nome</th>
-<th>Uma saída, já lida</th>
+<th>Modelo</th>
+<th>Exemplo de resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Várias explicações juntas</td>
+<td>Várias variáveis explicativas</td>
 <td><a href="../capitulos/varias-explicacoes.html">Regressão múltipla</a></td>
-<td>No mesmo lugar, posto de rede cobra <strong>5 centavos</strong> a mais; estar no interior, <strong>61</strong></td>
+<td>Na mesma região, o posto de rede cobra <strong>5 centavos</strong> a mais. No interior, o preço é <strong>61</strong> centavos maior</td>
 </tr>
 <tr class="even">
-<td>A resposta é sim ou não</td>
+<td>Resposta do tipo sim ou não</td>
 <td><a href="../capitulos/prever-saida.html">Regressão logística</a></td>
 <td>Com receita de R$ 1 bilhão, a probabilidade de prejuízo é de <strong>32%</strong></td>
 </tr>
 <tr class="odd">
 <td>Valores de mil a bilhões</td>
-<td><a href="../capitulos/prever-saida.html#escala-log-contar-em-vezes">Escala log</a></td>
-<td>Cada passo <strong>multiplica por 10</strong></td>
+<td><a href="../capitulos/prever-saida.html#definição-de-escala-logarítmica">Escala logarítmica</a></td>
+<td>Cada unidade da escala equivale a <strong>multiplicar por 10</strong></td>
 </tr>
 <tr class="even">
-<td>Um caso enorme distorce a conta</td>
+<td>Caso extremo que distorce o cálculo</td>
 <td><a href="../capitulos/escolher-teste.html">Correlação de Spearman</a></td>
-<td>Usa a <strong>posição na fila</strong>: receita e lucro, 0,51</td>
+<td>Usa a posição dos casos na ordem crescente. Para receita e lucro, resulta em 0,51</td>
 </tr>
 </tbody>
 </table>
 <div class="fonte">
-<p>Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025); CVM (2025). Elaboração própria.</p>
+<p>Postos: 236, em 2025. Companhias: 449, em 2024. Fontes: ANP (2025) e CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="level2">
-<h2 class="anchored" data-anchor-id="a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="level2">
+<h2 class="anchored" data-anchor-id="redação-do-resultado-no-relatório">Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Promete causa</strong></p>
+<p><strong>Afirmação de causa</strong></p>
 <p>“Investir em anúncios aumenta o faturamento em 1.250%.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Descreve a relação</strong></p>
-<p>“Nas 12 lojas, cada R$ 1 mil a mais em anúncios acompanha R$ 12,5 mil a mais de faturamento (r = 0,91; R² = 0,83), na faixa de 2 a 10 mil.”</p>
+<p><strong>Descrição da relação</strong></p>
+<p>“Nas 12 lojas, cada R$ 1 mil a mais em anúncios acompanha R$ 12,5 mil a mais de faturamento (r = 0,91 e R² = 0,83), na faixa de 2 a 10 mil.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que o anúncio trouxe a venda, nem o que ocorre acima de R$ 10 mil.</p>
+<p><strong>O que a frase não permite concluir:</strong> que o anúncio causou a venda ou que a relação se mantém acima de R$ 10 mil.</p>
 </div>
 <div class="fonte">
 <p>Fonte: rede fictícia de 12 lojas. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="posso-seguir">Posso seguir?</h2>
+<section id="questões-de-verificação" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="questões-de-verificação">Questões de verificação</h2>
 <ol type="1">
-<li>Idade da máquina e peças boas por dia têm <em>r</em> = −0,8. Como se lê?</li>
-<li>A reta é “custo = 200 + 15 × peças”. Quanto custam 40 peças?</li>
-<li>Uma regressão tem R² = 0,10. Ela é inútil?</li>
+<li>A idade da máquina e o número de peças boas por dia têm <em>r</em> = −0,8. Qual é a interpretação?</li>
+<li>A reta é “custo = 200 + 15 × peças”. Qual é o custo estimado de 40 peças?</li>
+<li>Uma regressão tem R² = 0,10. Ela tem alguma utilidade?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li>Máquina <strong>mais velha, menos peças</strong> boas, e os pontos ficam perto de uma linha.</li>
+<li>As máquinas <strong>mais velhas produzem menos peças boas</strong>, e os pontos ficam próximos de uma reta.</li>
 <li>200 + 15 × 40 = <strong>R$ 800</strong>.</li>
-<li><strong>Para prever um caso, ajuda pouco:</strong> 90% da variação fica de fora. Ainda pode mostrar uma relação que existe.</li>
+<li><strong>Para a previsão de um caso, a utilidade é pequena</strong>, porque 90% da variação não está associada à reta. Ela ainda pode indicar que existe relação entre as variáveis.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte à <a href="#o-nome-reta-de-regressão">reta</a>.</p>
+<p>Em caso de erro, retome a <a href="#definição-de-regressão-linear">definição de regressão</a>.</p>
 </section>
-<section id="agora-é-com-você" class="level2">
-<h2 class="anchored" data-anchor-id="agora-é-com-você">Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-13.html">atividade prática</a>, você tira a Petrobras da conta e prevê o preço do etanol.</p>
-<p><strong>No seu projeto:</strong> se há duas quantidades, faça o gráfico de pontos <strong>antes</strong> de calcular <em>r</em>.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="level2">
+<h2 class="anchored" data-anchor-id="atividade-prática-e-aplicação-no-projeto">Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-13.html">atividade prática</a>, você refaz o cálculo sem a Petrobras e estima o preço do etanol.</p>
+<p><strong>Aplicação no projeto:</strong> se a sua base tem duas quantidades, faça o gráfico de pontos antes de calcular <em>r</em>.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase traz a inclinação na unidade certa, <em>r</em> ou R², a faixa em que vale, e nenhum verbo de causa.</p>
+<p><strong>Critério:</strong> a frase informa a inclinação na unidade da variável, <em>r</em> ou R² e a faixa de valores observada, sem verbo de causa.</p>
 </div>
-<p><strong>A seguir:</strong> as contas acabaram. Falta fazer alguém <a href="../capitulos/comunicar.html">decidir com elas</a>.</p>
+<p><strong>Próximo capítulo:</strong> a <a href="../capitulos/comunicar.html">comunicação dos resultados</a>, que mostra como redigir e apresentar o que foi calculado.</p>
 </section>
-<section id="palavras-deste-capítulo" class="level2">
-<h2 class="anchored" data-anchor-id="palavras-deste-capítulo">Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="level2">
+<h2 class="anchored" data-anchor-id="glossário-do-capítulo">Glossário do capítulo</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1455,30 +1457,30 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Correlação (r)</strong></td>
-<td>Se duas quantidades andam juntas em linha reta, de −1 a +1</td>
+<td>Medida da relação linear entre duas quantidades, de −1 a +1</td>
 </tr>
 <tr class="even">
 <td><strong>Regressão linear</strong></td>
-<td>A reta com a menor soma dos quadrados das distâncias</td>
+<td>Reta com a menor soma dos quadrados das distâncias até os pontos</td>
 </tr>
 <tr class="odd">
 <td>Inclinação</td>
-<td>Quanto a segunda quantidade muda quando a primeira sobe uma unidade</td>
+<td>Variação média da segunda quantidade quando a primeira aumenta uma unidade</td>
 </tr>
 <tr class="even">
 <td><strong>R²</strong></td>
-<td>A parte da variação que a reta acompanha</td>
+<td>Proporção da variação associada à reta</td>
 </tr>
 <tr class="odd">
 <td>Resíduo</td>
-<td>A distância de um ponto até a reta</td>
+<td>Distância entre um ponto e a reta</td>
 </tr>
 </tbody>
 </table>
@@ -1497,20 +1499,35 @@ Abrir as respostas
 
 </main> <!-- /main -->
 <script>
+
 // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
 (function () {
+
   const videos = [...document.querySelectorAll("video.cena")];
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     videos.forEach(v => v.removeAttribute("data-autoplay"));
+
     return;
+
   }
+
   if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
   const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
     if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
   }), { threshold: 0.5 });
+
   videos.forEach(v => olho.observe(v));
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1931,13 +1948,13 @@ Abrir as respostas
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../capitulos/categorias.html" class="pagination-link" aria-label="Comparar contagens e escolher o teste">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Comparar contagens e escolher o teste</span></span>
+      <a href="../capitulos/categorias.html" class="pagination-link" aria-label="Comparação de contagens e escolha do teste">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Comparação de contagens e escolha do teste</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../capitulos/comunicar.html" class="pagination-link" aria-label="Do número à decisão">
-        <span class="nav-page-text"><span class="chapter-title">Do número à decisão</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../capitulos/comunicar.html" class="pagination-link" aria-label="Comunicação dos resultados">
+        <span class="nav-page-text"><span class="chapter-title">Comunicação dos resultados</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -4,11 +4,11 @@
     <label>Fecharam, sem apoio: <input type="range" id="risco-a" min="1" max="95" step="1" value="20"> <b id="risco-av"></b></label>
     <label>Fecharam, com apoio: <input type="range" id="risco-b" min="1" max="95" step="1" value="10"> <b id="risco-bv"></b></label>
   </div>
-  <div class="rolo"><svg id="risco-svg" viewBox="0 0 1100 225" role="img" aria-label="Cem empresas em cada grupo; as que fecharam em coral"></svg></div>
+  <div class="rolo"><svg id="risco-svg" viewBox="0 0 1100 225" role="img" aria-label="Cem empresas em cada grupo, com as que fecharam em coral"></svg></div>
   <div class="sim-nums" aria-live="polite"><div>diferença<b id="risco-d"></b></div><div class="n-maquina">risco relativo<b id="risco-rr"></b></div><div class="n-pessoa">razão de chances<b id="risco-or"></b></div></div>
   <p class="sim-fala" id="risco-fala" aria-live="polite"></p>
 </div>
-<p class="fonte">Cem empresas em cada grupo. Coral: fecharam. Dados fictícios. Elaboração própria.</p>
+<p class="fonte">Cem empresas em cada grupo. Coral: empresas que fecharam. Dados fictícios. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("risco-sim"), $ = s => raiz.querySelector(s), svg = $("#risco-svg"), { br, cria, limpar } = Sim;
@@ -20,7 +20,7 @@
       for (let i = 0; i < 100; i++) cria(svg, "rect", { x: x0 + (i % 20) * 22, y: 40 + Math.floor(i / 20) * 36, width: 17, height: 30, rx: 5, fill: i < v ? "var(--risco)" : "var(--maquina)", opacity: i < v ? 1 : .4 });
     });
     $("#risco-av").textContent = a; $("#risco-bv").textContent = b; $("#risco-d").textContent = br(a - b) + " pontos"; $("#risco-rr").textContent = br(rr, 1); $("#risco-or").textContent = br(or, 1);
-    $("#risco-fala").textContent = Math.abs(or - rr) < .3 ? "Quando poucos fecham, as duas medidas quase coincidem." : "Quando muitos fecham, a razão de chances se afasta do risco relativo. Diga qual delas usou.";
+    $("#risco-fala").textContent = Math.abs(or - rr) < .3 ? "Quando poucos fecham, as duas medidas quase coincidem." : "Quando muitos fecham, a razão de chances se afasta do risco relativo. Informe no relatório qual delas foi usada.";
   }
   raiz.querySelectorAll("input").forEach(x => x.addEventListener("input", desenhar));
   desenhar();

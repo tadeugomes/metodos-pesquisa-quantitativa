@@ -1,6 +1,6 @@
 ---
-title: "Outros delineamentos: coorte e caso-controle"
-subtitle: "Quantas vezes mais arriscado?"
+title: "Estudos de coorte e de caso-controle"
+subtitle: "Risco relativo e razão de chances"
 title-slide-attributes:
   data-background-image: ../midia/capas/delineamentos.jpg
   data-background-size: cover
@@ -17,46 +17,46 @@ ideias:
 [Apresentar este capítulo](../apresentacao/capitulos/outros-delineamentos.html){.botao}
 :::
 
-## Para que serve este aprofundamento
+## Objetivo do capítulo
 
-Você já conhece os [quatro delineamentos](delineamentos.qmd). Dois outros aparecem muito em saúde, seguros e gestão de pessoas, e cada um tem a sua conta.
+Este aprofundamento parte dos [quatro delineamentos](delineamentos.qmd). Os estudos de coorte e de caso-controle são comuns em saúde, seguros e gestão de pessoas, e cada um usa uma medida própria.
 
 ::: {.destaque}
-Leia se o seu projeto **acompanha um grupo no tempo** ou **parte de quem já teve o problema**.
+**Quando consultar:** se o seu projeto acompanha um grupo ao longo do tempo ou parte de casos em que o problema já ocorreu.
 :::
 
-## Seguir ou voltar
+## Definição de coorte e de caso-controle
 
 ::: {.versus}
 ::: {}
 **Coorte**
 
-Escolhe o grupo antes e o segue até o resultado.
+Seleciona o grupo no início e o acompanha até o resultado.
 
-*Empresas nascidas em 2018: quantas estavam ativas três anos depois?*
+*Exemplo: das empresas nascidas em 2018, quantas estavam ativas três anos depois?*
 :::
 ::: {.lado-pessoa}
 **Caso-controle**
 
-Escolhe pelo resultado e olha para trás.
+Seleciona os casos pelo resultado e examina o passado.
 
-*50 que pediram demissão e 50 que ficaram: quantos faziam hora extra?*
+*Exemplo: entre 50 pessoas que pediram demissão e 50 que ficaram, quantas faziam hora extra?*
 :::
 :::
 
-| | Coorte | Caso-controle |
+| Aspecto | Coorte | Caso-controle |
 |---|---|---|
-| Boa quando | O resultado é comum | O resultado é **raro** |
-| Custa | Esperar | Pouco: tudo já aconteceu |
-| Cuidado | Gente que some no caminho | Memória e registros incompletos |
+| Situação indicada | Resultado frequente | Resultado **raro** |
+| Custo | Tempo de acompanhamento | Baixo, porque os fatos já ocorreram |
+| Principal limitação | Perda de participantes ao longo do estudo | Memória e registros incompletos |
 
 ::: {.fonte}
 Fonte: adaptado de Gil (2022).
 :::
 
-## O risco relativo
+## Definição de risco relativo
 
-De 100 empresas **sem** apoio técnico, 20 fecharam. De 100 **com** apoio, 10.
+De 100 empresas sem apoio técnico, 20 fecharam. De 100 empresas com apoio, 10 fecharam.
 
 ::: {.numeros}
 ::: {.c-risco}
@@ -79,43 +79,43 @@ vezes
 :::
 
 ::: {.destaque}
-**Risco relativo** é o risco de um grupo dividido pelo do outro: 20% ÷ 10% = 2. Igual a 1: mesmo risco.
+**Risco relativo** é o risco de um grupo dividido pelo risco do outro. No exemplo, 20% ÷ 10% = 2. O valor 1 indica riscos iguais.
 :::
 
 ::: {.destaque .atencao}
-"O dobro do risco" pode ser de 20% contra 10%, ou de 0,2% contra 0,1%. **Mostre sempre os dois riscos**, e não só a divisão.
+**Apresentação do resultado:** "o dobro do risco" pode significar 20% e 10% ou 0,2% e 0,1%. O relatório deve informar os dois riscos ao lado da razão entre eles.
 :::
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## A razão de chances
+## Definição de razão de chances
 
-**Chance** não é o mesmo que risco: é quantos fecham **para cada um que fica**.
+**Chance** é o número de casos em que o evento ocorre dividido pelo número de casos em que ele não ocorre.
 
-| | Fecharam | Ficaram | Chance |
+| Grupo | Fecharam | Ficaram abertas | Chance |
 |---|---|---|---|
 | **Sem apoio** | 20 | 80 | 20 ÷ 80 = 0,25 |
 | **Com apoio** | 10 | 90 | 10 ÷ 90 = 0,11 |
 
 ::: {.destaque}
-**Razão de chances** é a chance de um grupo dividida pela do outro: 0,25 ÷ 0,11 = **2,25**.
+**Razão de chances** é a chance de um grupo dividida pela chance do outro. No exemplo, 0,25 ÷ 0,11 = **2,25**.
 :::
 
-**Por que ela existe?** No caso-controle, quem escolhe quantos casos entram é o pesquisador. O risco calculado ali não quer dizer nada, mas a razão de chances continua valendo.
+**Uso no caso-controle:** o pesquisador define quantos casos e quantos controles participam. O risco calculado nessas condições não representa a população, e a razão de chances continua válida.
 
 ::: {.fonte}
 Fonte: caso fictício. Elaboração própria.
 :::
 
-## Experimente: quando as duas se separam
+## Simulador: risco relativo e razão de chances
 
 {{< include _outros-riscos.qmd >}}
 
-## No mundo real: o porte e o fechamento
+## Aplicação com dados reais: porte e encerramento de empresas
 
-No comércio brasileiro, das empresas nascidas em 2018, não estavam mais ativas três anos depois:
+No comércio brasileiro, entre as empresas nascidas em 2018, não estavam mais ativas três anos depois:
 
 ::: {.numeros}
 ::: {.c-risco}
@@ -136,33 +136,33 @@ No comércio brasileiro, das empresas nascidas em 2018, não estavam mais ativas
 :::
 
 ::: {.destaque .atencao}
-A razão de chances, com os mesmos dados, dá **2,8**. Quem escreve "as pequenas têm 2,8 vezes mais risco" exagera: o risco é **1,9** vezes. As duas contas estão certas; a frase, não.
+**Mecanismo do erro:** com os mesmos dados, a razão de chances é **2,8**. A frase "as pequenas têm 2,8 vezes mais risco" trata essa medida como risco relativo, que é **1,9**, e superestima a diferença.
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** um banco que empresta às menores deve esperar perto do dobro de encerramentos, e cobrar ou apoiar por isso.
+**Na gestão:** um banco que empresta às empresas menores deve esperar quase o dobro de encerramentos e considerar essa diferença no preço do crédito ou no apoio oferecido.
 :::
 
 ::: {.fonte}
 Fonte: IBGE, Demografia das Empresas (2021). Elaboração própria.
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Um plano de saúde acompanha por cinco anos quem fuma e quem não fuma. Que delineamento é?
-2. O risco é de 30% num grupo e 10% no outro. Qual é o risco relativo?
-3. Num caso-controle com 50 casos e 50 controles, dá para dizer que "metade adoece"?
+1. Um plano de saúde acompanha, por cinco anos, pessoas que fumam e que não fumam. Qual é o delineamento?
+2. O risco é de 30% em um grupo e de 10% no outro. Qual é o risco relativo?
+3. Um estudo de caso-controle com 50 casos e 50 controles permite afirmar que metade das pessoas adoece?
 
 <details>
 <summary>Abrir as respostas</summary>
 
 1. **Coorte.**
 2. **3.**
-3. **Não.** A metade foi escolhida pelo pesquisador.
+3. **Não.** Essa proporção foi definida pelo pesquisador.
 
 </details>
 
-Volte aos [delineamentos](delineamentos.qmd) ou siga para [prever um sim ou não](prever-saida.qmd), que usa a razão de chances.
+Retome os [delineamentos](delineamentos.qmd) ou siga para a [regressão logística](prever-saida.qmd), que usa a razão de chances.
 
 ## Referências
 

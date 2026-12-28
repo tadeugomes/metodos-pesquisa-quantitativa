@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Apêndice E — Atividade 5: ler a forma – Métodos de pesquisa quantitativa</title>
+<title>Apêndice E — Atividade 5: histograma, quartis e assimetria – Métodos de pesquisa quantitativa</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,7 +75,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
 <script>
 // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
 window.Sim = (function () {
@@ -327,7 +329,7 @@ window.Sim = (function () {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/atividade-01.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../capitulos/atividade-05.html"><span class="chapter-title">Atividade 5: ler a forma</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/atividade-01.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../capitulos/atividade-05.html"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -367,7 +369,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Descrever o que se tem</span></a>
+ <span class="menu-text">Descrição dos dados</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -380,12 +382,12 @@ window.Sim = (function () {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem: de quê?</span></a>
+  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem e denominador</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis: o que cada coluna permite</span></a>
+  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -395,32 +397,32 @@ window.Sim = (function () {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O centro: que número representa o grupo?</span></a>
+  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de tendência central</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade do dado</span></a>
+  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade dos dados</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dispersão: o que a média esconde</span></a>
+  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de dispersão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A hipótese e o projeto amarrado</span></a>
+  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hipótese e matriz de amarração</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A forma: como os casos se distribuem</span></a>
+  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forma da distribuição</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O desenho da pesquisa: quando se pode falar em causa</span></a>
+  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delineamentos de pesquisa</span></a>
   </div>
 </li>
       </ul>
@@ -436,27 +438,27 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></a>
+  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Elaboração do questionário</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O acaso tem forma</span></a>
+  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probabilidade e curva normal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a>
+  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">População e amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></a>
+  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Erro padrão, margem de erro e intervalo de confiança</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">É real ou é acaso?</span></a>
+  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lógica do teste de hipóteses</span></a>
   </div>
 </li>
       </ul>
@@ -464,7 +466,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Comparar, relacionar e comunicar</span></a>
+ <span class="menu-text">Comparação, relação e comunicação</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -472,22 +474,22 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar dois grupos</span></a>
+  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de dois grupos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar contagens e escolher o teste</span></a>
+  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de contagens e escolha do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Duas quantidades: correlação e reta</span></a>
+  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlação e regressão linear simples</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do número à decisão</span></a>
+  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comunicação dos resultados</span></a>
   </div>
 </li>
       </ul>
@@ -495,7 +497,7 @@ window.Sim = (function () {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Para ir além</span></a>
+ <span class="menu-text">Aprofundamento</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -503,27 +505,27 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Outros delineamentos: coorte e caso-controle</span></a>
+  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estudos de coorte e de caso-controle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mais testes: três grupos, pares e pontas longas</span></a>
+  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ANOVA, amostras pareadas e testes não paramétricos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Várias explicações ao mesmo tempo</span></a>
+  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão múltipla</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever um sim ou não</span></a>
+  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão logística</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medir bem: validade e confiabilidade</span></a>
+  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Validade e confiabilidade das medidas</span></a>
   </div>
 </li>
       </ul>
@@ -539,62 +541,62 @@ window.Sim = (function () {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: a porcentagem de quê?</span></a>
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: cálculo e redação de porcentagens</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: o tipo decide a conta</span></a>
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: tipos de variável e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: média ou mediana?</span></a>
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: escolha entre média e mediana</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></a>
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: desvio padrão e coeficiente de variação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Atividade 5: ler a forma</span></a>
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></a>
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: delineamento e conclusão permitida</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: raro ou comum?</span></a>
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: probabilidade e escore z</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sortear postos</span></a>
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sorteio de amostras e viés</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: a margem da sua amostra</span></a>
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: margem de erro e tamanho da amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: a bandeira do posto</span></a>
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: teste t e valor-p</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: porte, lucro e cupom</span></a>
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: qui-quadrado e poder do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: gasolina, etanol e Petrobras</span></a>
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: correlação e reta de regressão</span></a>
   </div>
 </li>
       </ul>
@@ -609,11 +611,11 @@ window.Sim = (function () {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#o-que-você-vai-testar" id="toc-o-que-você-vai-testar" class="nav-link active" data-scroll-target="#o-que-você-vai-testar">O que você vai testar</a></li>
-  <li><a href="#teste-1-três-larguras" id="toc-teste-1-três-larguras" class="nav-link" data-scroll-target="#teste-1-três-larguras">Teste 1: três larguras</a></li>
-  <li><a href="#teste-2-separar-os-grupos" id="toc-teste-2-separar-os-grupos" class="nav-link" data-scroll-target="#teste-2-separar-os-grupos">Teste 2: separar os grupos</a></li>
-  <li><a href="#teste-3-em-que-quarto-está-a-loja" id="toc-teste-3-em-que-quarto-está-a-loja" class="nav-link" data-scroll-target="#teste-3-em-que-quarto-está-a-loja">Teste 3: em que quarto está a loja?</a></li>
-  <li><a href="#teste-4-a-sua-escolha" id="toc-teste-4-a-sua-escolha" class="nav-link" data-scroll-target="#teste-4-a-sua-escolha">Teste 4: a sua escolha</a></li>
+  <li><a href="#conteúdo-da-atividade" id="toc-conteúdo-da-atividade" class="nav-link active" data-scroll-target="#conteúdo-da-atividade">Conteúdo da atividade</a></li>
+  <li><a href="#teste-1-histograma-com-três-larguras-de-faixa" id="toc-teste-1-histograma-com-três-larguras-de-faixa" class="nav-link" data-scroll-target="#teste-1-histograma-com-três-larguras-de-faixa">Teste 1: histograma com três larguras de faixa</a></li>
+  <li><a href="#teste-2-desvio-padrão-dentro-de-cada-grupo" id="toc-teste-2-desvio-padrão-dentro-de-cada-grupo" class="nav-link" data-scroll-target="#teste-2-desvio-padrão-dentro-de-cada-grupo">Teste 2: desvio padrão dentro de cada grupo</a></li>
+  <li><a href="#teste-3-posição-de-uma-loja-entre-os-quartis" id="toc-teste-3-posição-de-uma-loja-entre-os-quartis" class="nav-link" data-scroll-target="#teste-3-posição-de-uma-loja-entre-os-quartis">Teste 3: posição de uma loja entre os quartis</a></li>
+  <li><a href="#teste-4-distribuição-de-um-setor-à-sua-escolha" id="toc-teste-4-distribuição-de-um-setor-à-sua-escolha" class="nav-link" data-scroll-target="#teste-4-distribuição-de-um-setor-à-sua-escolha">Teste 4: distribuição de um setor à sua escolha</a></li>
   <li><a href="#entrega" id="toc-entrega" class="nav-link" data-scroll-target="#entrega">Entrega</a></li>
   <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
@@ -623,10 +625,10 @@ window.Sim = (function () {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/atividade-01.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../capitulos/atividade-05.html"><span class="chapter-title">Atividade 5: ler a forma</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/atividade-01.html">Apêndices</a></li><li class="breadcrumb-item"><a href="../capitulos/atividade-05.html"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Apêndice E — Atividade 5: ler a forma</h1>
-<p class="subtitle lead">Prática do capítulo A forma</p>
+<h1 class="title">Apêndice E — Atividade 5: histograma, quartis e assimetria</h1>
+<p class="subtitle lead">Prática do capítulo Forma da distribuição</p>
 </div>
 
 
@@ -645,59 +647,63 @@ window.Sim = (function () {
 
 <p><img src="../midia/capas/forma.jpg" class="capa img-fluid" alt="Blocos empilhados em colunas de alturas diferentes."></p>
 <p><a href="../apresentacao/capitulos/atividade-05.html" class="botao">Apresentar esta atividade</a> <a href="../capitulos/forma.html" class="botao">Ler o capítulo</a></p>
-<section id="o-que-você-vai-testar" class="level2">
-<h2 class="anchored" data-anchor-id="o-que-você-vai-testar">O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="level2">
+<h2 class="anchored" data-anchor-id="conteúdo-da-atividade">Conteúdo da atividade</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A largura da faixa muda o desenho</td>
+<td>A largura da faixa altera o histograma</td>
 <td>Os 236 postos com três larguras</td>
 </tr>
 <tr class="even">
-<td>Dois morros, dois grupos</td>
+<td>Dois picos podem indicar dois grupos</td>
 <td>A Ilha de São Luís separada do continente</td>
 </tr>
 <tr class="odd">
-<td>Os quartis localizam um caso</td>
-<td>Onde caem as lojas da rede</td>
+<td>Os quartis localizam um caso no grupo</td>
+<td>A posição de cada loja da rede</td>
 </tr>
 <tr class="even">
-<td>A ponta puxa a média</td>
-<td>Uma cidade ou um setor que você escolhe</td>
+<td>A cauda longa desloca a média</td>
+<td>Uma cidade ou um setor à sua escolha</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-três-larguras" class="level2">
-<h2 class="anchored" data-anchor-id="teste-1-três-larguras">Teste 1: três larguras</h2>
+<section id="teste-1-histograma-com-três-larguras-de-faixa" class="level2">
+<h2 class="anchored" data-anchor-id="teste-1-histograma-com-três-larguras-de-faixa">Teste 1: histograma com três larguras de faixa</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> com faixas de 40 centavos, quantos morros o histograma dos postos terá? E com 10 centavos?</p>
+<p><strong>Previsão:</strong> quantos picos terá o histograma dos postos com faixas de 40 centavos? E com faixas de 10 centavos?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Com 40 centavos, <strong>um</strong>. Com 10 centavos, <strong>dois</strong>. Os dados são os mesmos; mudou a lente.</p>
+<p>Com 40 centavos, <strong>um</strong> pico. Com 10 centavos, <strong>dois</strong> picos. Os dados são os mesmos, e somente a largura das faixas mudou.</p>
 </details>
 </section>
-<section id="teste-2-separar-os-grupos" class="level2">
-<h2 class="anchored" data-anchor-id="teste-2-separar-os-grupos">Teste 2: separar os grupos</h2>
+<section id="teste-2-desvio-padrão-dentro-de-cada-grupo" class="level2">
+<h2 class="anchored" data-anchor-id="teste-2-desvio-padrão-dentro-de-cada-grupo">Teste 2: desvio padrão dentro de cada grupo</h2>
 <p>O desvio padrão dos 236 postos é de R$ 0,37.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> dentro da Ilha, o desvio será maior ou menor que 0,37? E no continente?</p>
+<p><strong>Previsão:</strong> dentro da Ilha, o desvio padrão será maior ou menor que R$ 0,37? E no continente?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
 <table class="caption-top table">
 <thead>
@@ -723,29 +729,29 @@ Confira depois de executar
 </tr>
 </tbody>
 </table>
-<p>Os dois ficam <strong>menores</strong>. Parte do espalhamento era a distância entre os grupos.</p>
+<p>Os dois desvios são <strong>menores</strong> que o do conjunto. Parte da dispersão total decorria da distância entre os grupos.</p>
 </details>
 </section>
-<section id="teste-3-em-que-quarto-está-a-loja" class="level2">
-<h2 class="anchored" data-anchor-id="teste-3-em-que-quarto-está-a-loja">Teste 3: em que quarto está a loja?</h2>
+<section id="teste-3-posição-de-uma-loja-entre-os-quartis" class="level2">
+<h2 class="anchored" data-anchor-id="teste-3-posição-de-uma-loja-entre-os-quartis">Teste 3: posição de uma loja entre os quartis</h2>
 <p>Os quartis do faturamento são 90, 100 e 110 mil reais.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a loja L08 fatura 95 mil. Em que quarto da fila ela está?</p>
+<p><strong>Previsão:</strong> a loja L08 fatura 95 mil reais. Em que quarto da distribuição ela está?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>No <strong>segundo</strong> quarto: entre 90 e 100. Fatura mais que um quarto da rede e menos que a metade de cima.</p>
+<p>No <strong>segundo</strong> quarto, entre 90 e 100 mil reais. Ela fatura mais que o quarto inferior da rede e menos que a metade superior.</p>
 </details>
 </section>
-<section id="teste-4-a-sua-escolha" class="level2">
-<h2 class="anchored" data-anchor-id="teste-4-a-sua-escolha">Teste 4: a sua escolha</h2>
+<section id="teste-4-distribuição-de-um-setor-à-sua-escolha" class="level2">
+<h2 class="anchored" data-anchor-id="teste-4-distribuição-de-um-setor-à-sua-escolha">Teste 4: distribuição de um setor à sua escolha</h2>
 <p>Escolha um setor da CVM. A célula mostra o histograma, os quartis, a média e a mediana.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a ponta se estica para que lado?</p>
+<p><strong>Previsão:</strong> a cauda longa ficará à direita ou à esquerda?</p>
 </div>
-<p>Depois escreva a frase: quantas companhias, qual centro, entre que valores está a metade central.</p>
+<p>Depois, escreva a frase com o número de companhias, a medida de tendência central e os limites da metade central.</p>
 </section>
 <section id="entrega" class="level2">
 <h2 class="anchored" data-anchor-id="entrega">Entrega</h2>
@@ -754,7 +760,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A frase do teste 4.</li>
-<li>A <strong>decisão</strong>: para a transportadora, um preço de referência ou dois? Por quê?</li>
+<li>A decisão de gestão: a transportadora deve usar um ou dois preços de referência? Justifique.</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -777,20 +783,35 @@ Confira depois de executar
 
 </main> <!-- /main -->
 <script>
+
 // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
 (function () {
+
   const videos = [...document.querySelectorAll("video.cena")];
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     videos.forEach(v => v.removeAttribute("data-autoplay"));
+
     return;
+
   }
+
   if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
   const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
     if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
   }), { threshold: 0.5 });
+
   videos.forEach(v => olho.observe(v));
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1211,13 +1232,13 @@ Confira depois de executar
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../capitulos/atividade-04.html" class="pagination-link" aria-label="Atividade 4: medir o que a média esconde">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></span>
+      <a href="../capitulos/atividade-04.html" class="pagination-link" aria-label="Atividade 4: desvio padrão e coeficiente de variação">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Atividade 4: desvio padrão e coeficiente de variação</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../capitulos/atividade-06.html" class="pagination-link" aria-label="Atividade 6: o que a pesquisa autoriza dizer">
-        <span class="nav-page-text"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../capitulos/atividade-06.html" class="pagination-link" aria-label="Atividade 6: delineamento e conclusão permitida">
+        <span class="nav-page-text"><span class="chapter-title">Atividade 6: delineamento e conclusão permitida</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

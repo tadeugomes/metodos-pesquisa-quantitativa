@@ -115,13 +115,13 @@ def capitulo_5():
 
     # quatro desenhos para a aposta
     corpo = []
-    formas = [("1. Um morro no meio", [1, 3, 6, 9, 10, 9, 6, 3, 1]), ("2. Tudo igual", [6] * 9),
-              ("3. Dois morros", [2, 7, 10, 5, 2, 4, 6, 3, 1]), ("4. Uma ladeira", [10, 7, 5, 4, 3, 2, 1.5, 1, .7])]
+    formas = [("1. Um pico central", [1, 3, 6, 9, 10, 9, 6, 3, 1]), ("2. Uniforme", [6] * 9),
+              ("3. Dois picos", [2, 7, 10, 5, 2, 4, 6, 3, 1]), ("4. Decrescente", [10, 7, 5, 4, 3, 2, 1.5, 1, .7])]
     for k, (nome, alturas) in enumerate(formas):
         x0 = 10 + k * 275
         corpo += [ret(x0 + i * 27, 180 - h * 15, 25, h * 15, "maquina", 'rx="2"') for i, h in enumerate(alturas)]
         corpo += [linha(x0 - 4, 180, x0 + 246, 180), texto(x0 + 121, 214, nome, 24, None, "middle", 700)]
-    gravar("forma-fig-aposta", corpo, 226, "Quatro desenhos possíveis: um morro no meio, tudo igual, dois morros e uma ladeira.")
+    gravar("forma-fig-aposta", corpo, 226, "Quatro formas possíveis: um pico central, uniforme, dois picos e decrescente.")
 
     p = postos()
     ilha = p["municipio"].isin(ILHA)
@@ -133,7 +133,7 @@ def capitulo_5():
     corpo += [linha(X(m), 60, X(m), 220, "ok", 4, 'stroke-dasharray="9 6"'), texto(X(m) + 8, 78, f"média {br(m, 2)}", 24, "ok", peso=800),
               texto(330, 40, f"Ilha: {len(a)} postos, média {br(a.mean(), 2)}", 25, "maquina", peso=800),
               texto(620, 130, f"Continente: {len(b)} postos, média {br(b.mean(), 2)}", 25, "pessoa", peso=800)]
-    gravar("forma-fig-ilha", corpo, 258, "Histograma dos 236 postos: um morro perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente.")
+    gravar("forma-fig-ilha", corpo, 258, "Histograma dos 236 postos, com um pico perto de 5,70, formado pela Ilha, e outro perto de 6,25, no continente.")
 
     lojas = sorted(pd.read_csv(DADOS / "rede_12_lojas.csv")["faturamento_mil"])
     q1, q2, q3 = np.quantile(lojas, [.25, .5, .75])
@@ -145,7 +145,7 @@ def capitulo_5():
     for k, (nome, v, cor) in enumerate((("Q1", q1, "distancia"), ("mediana", q2, "ok"), ("Q3", q3, "distancia"))):
         x = 10 + (k + 1) * 264 + k * 12 + 0
         corpo += [linha(x, 24, x, 110, cor, 5), texto(x, 138, f"{nome} = {br(v)}", 26, cor, "middle", 800)]
-    gravar("forma-fig-quartis", corpo, 150, "As doze lojas em ordem de faturamento, cortadas em quatro grupos de três: Q1 90, mediana 100 e Q3 110.")
+    gravar("forma-fig-quartis", corpo, 150, "As doze lojas em ordem de faturamento, divididas em quatro grupos de três: Q1 90, mediana 100 e Q3 110.")
 
     X = lambda v: 60 + (v - 30) / 140 * 980
     corpo = [linha(X(70), 70, X(q1), 70, "distancia", 5), linha(X(q3), 70, X(130), 70, "distancia", 5),
@@ -155,7 +155,7 @@ def capitulo_5():
              texto(X(40), 44, "L01", 22, "risco", "middle", 700), texto(X(160), 44, "L06", 22, "risco", "middle", 700),
              texto(X(q1) - 8, 24, "Q1 90", 22, "distancia", "end", 700), texto(X(q3) + 8, 24, "Q3 110", 22, "distancia", "start", 700),
              texto(X(q2), 24, "mediana", 22, "ok", "middle", 700)] + eixo(X, range(40, 161, 20), 124)
-    gravar("forma-fig-boxplot", corpo, 158, "Boxplot do faturamento: caixa de 90 a 110, mediana 100, hastes de 70 a 130 e pontos soltos em 40 e 160.")
+    gravar("forma-fig-boxplot", corpo, 158, "Boxplot do faturamento: caixa de 90 a 110, mediana 100, hastes de 70 a 130 e pontos isolados em 40 e 160.")
 
     c = pd.read_csv(DADOS / "cvm_receita_2024.csv")["receita_bi"]
     X = lambda v: 60 + v / 52 * 1000
@@ -164,7 +164,7 @@ def capitulo_5():
     for v, nome, cor, y in ((c.median(), "mediana", "distancia", 50), (c.mean(), "média", "ok", 90)):
         corpo += [linha(X(v), 20, X(v), 210, cor, 4, 'stroke-dasharray="9 6"'), texto(X(v) + 10, y, f"{nome} {br(v, 1)}", 25, cor, peso=800)]
     corpo.append(texto(1056, 168, f"{(c > 50).sum()} companhias acima de 50", 22, "fraco", "end"))
-    gravar("forma-fig-cvm", corpo, 246, "Histograma da receita das 449 companhias: quase todas perto de zero e uma ponta longa à direita.")
+    gravar("forma-fig-cvm", corpo, 246, "Histograma da receita das 449 companhias: a maior parte perto de zero e uma cauda longa à direita.")
 
 
 def curva(X, a, b, base, alto, media=0.0, desvio=1.0, fechada=False):
@@ -191,7 +191,7 @@ def capitulo_9():
     n0 = 1.96 ** 2 * .25 / .05 ** 2
     itens = [("Postos da ANP no Maranhão", 236), ("Empresas do Maranhão", 168098), ("Empresas do Brasil", 10607110)]
     barras("margem-fig-populacao", [(f"{n}: {br(N)}", ceil(n0 / (1 + (n0 - 1) / N)), "maquina" if k else "pessoa", "") for k, (n, N) in enumerate(itens)],
-           "Amostra necessária: 147 postos em 236; 384 empresas em 168.098; 385 empresas em 10.607.110.", maximo=400, passo=58, esq=480, unidade=" na amostra", casas=0)
+           "Amostra necessária: 147 postos em 236, 384 empresas em 168.098 e 385 empresas em 10.607.110.", maximo=400, passo=58, esq=480, unidade=" na amostra", casas=0)
 
 
 def bandeira(casos=10000):
@@ -215,9 +215,9 @@ def capitulo_10():
         if k:
             corpo.append(ret(X(a) + 1, 190 - h, 24, h, "risco" if abs(a + .25) >= real * 100 - .25 else "maquina", 'rx="2"'))
     corpo += eixo(X, range(-8, 9, 2), 192, 0, 70, 1030)
-    corpo += [linha(X(real * 100), 60, X(real * 100), 190, "pessoa", 5), texto(X(real * 100) + 10, 78, f"o que se viu: {br(real * 100, 0)}", 24, "pessoa", peso=800),
+    corpo += [linha(X(real * 100), 60, X(real * 100), 190, "pessoa", 5), texto(X(real * 100) + 10, 78, f"diferença observada: {br(real * 100, 0)}", 24, "pessoa", peso=800),
               texto(70, 40, "diferença entre as médias, em centavos", 22, "fraco")]
-    gravar("hipotese-fig-bandeira", corpo, 228, f"Diferenças feitas pelo acaso, de -8 a 8 centavos, com centro em zero. A diferença observada, {br(real * 100, 1)} centavos, está na ponta.")
+    gravar("hipotese-fig-bandeira", corpo, 228, f"Diferenças produzidas pelo acaso, de -8 a 8 centavos, com centro em zero. A diferença observada, {br(real * 100, 1)} centavos, está na cauda direita.")
 
 
 def reta(x, y):
@@ -257,7 +257,7 @@ def capitulo_13():
         corpo += [f'<rect x="{cx - 125}" y="4" width="250" height="176" rx="12" fill="none" stroke="var(--linha)" stroke-width="2"/>']
         corpo += [circulo(cx + a * 44, 92 - b * 31, 6, "risco" if k == 3 else "maquina") for a, b in zip(x, y)]
         corpo.append(texto(cx, 212, rotulo, 26, "risco" if k == 3 else "maquina", "middle", 800))
-    gravar("relacao-fig-nuvens", corpo, 222, "Quatro nuvens de pontos, com correlação de 0,9, 0,4, menos 0,8 e, numa curva em U, zero.")
+    gravar("relacao-fig-nuvens", corpo, 222, "Quatro gráficos de pontos, com correlação de 0,9, 0,4, menos 0,8 e, em uma curva em U, zero.")
 
     d = pd.read_csv(DADOS / "gasolina_etanol_148_postos.csv")
     a, b = reta(d.gasolina, d.etanol)
@@ -271,7 +271,7 @@ def capitulo_13():
               linha(X(5.45), Y(.7 * 5.45), X(7.05), Y(.7 * 7.05), "risco", 4, 'stroke-dasharray="10 7"'),
               texto(X(6.35), Y(4.02), "70% do preço da gasolina", 23, "risco", peso=800),
               texto(90, 24, "etanol (R$ por litro)", 21, "fraco"), texto(1080, 252, "gasolina (R$ por litro)", 21, "fraco", "end")]
-    gravar("relacao-fig-etanol", corpo, 298, "Preço da gasolina e do etanol em 148 postos: a nuvem sobe junto, e todos os pontos ficam acima da linha de 70 por cento.")
+    gravar("relacao-fig-etanol", corpo, 298, "Preço da gasolina e do etanol em 148 postos: os dois preços crescem juntos, e todos os pontos ficam acima da linha de 70 por cento.")
 
 
 def reta_logistica(x, y, passos=30):
@@ -301,7 +301,7 @@ def capitulo_17():
     alvo = RAIZ / "capitulos" / "_prever-limiar.qmd"
     texto_sim = alvo.read_text(encoding="utf-8")
     dados = ",".join(f"[{p(v):.3f},{k}]" for v, k in zip(x, y))
-    alvo.write_text(re.sub(r"const D = \[.*?\]; /\*companhias\*/", f"const D = [{dados}]; /*companhias*/", texto_sim, flags=re.S), encoding="utf-8", newline="\n")
+    alvo.write_text(re.sub(r"const D = \[.*?\]\S /\*companhias\*/", f"const D = [{dados}]; /*companhias*/", texto_sim, flags=re.S), encoding="utf-8", newline="\n")
 
 
 def main():

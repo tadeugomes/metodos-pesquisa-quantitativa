@@ -18,7 +18,7 @@
   <div class="dispe-nums" aria-live="polite">
     <div style="border-color: var(--ok); color: var(--ok)">média<b id="dispe-media"></b></div>
     <div style="border-color: var(--distancia); color: var(--distancia)">espalhamento<b id="dispe-esp"></b></div>
-    <div>a maior menos a menor<b id="dispe-amp"></b></div>
+    <div>amplitude (maior − menor)<b id="dispe-amp"></b></div>
   </div>
 </div>
 <p class="fonte">Com a média travada, mover uma nota move outra na direção contrária. Faixa violeta: um espalhamento para cada lado. Notas fictícias. Elaboração própria.</p>

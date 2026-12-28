@@ -1,12 +1,12 @@
-# Tutorial Básico de Markdown — com exemplos de Pesquisa Quantitativa
+# Tutorial básico de Markdown, com exemplos de Pesquisa Quantitativa
 
-> Este arquivo é ao mesmo tempo **tutorial** e **exemplo vivo**: cada seção mostra o recurso e o código usado para produzi-lo. Abra lado a lado a visualização renderizada e o código-fonte.
+> Este arquivo é um tutorial e também um exemplo. Cada seção mostra o recurso e o código usado para produzi-lo. Recomenda-se abrir lado a lado a visualização renderizada e o código-fonte.
 
 ## 1. O que é Markdown?
 
 Markdown é uma linguagem de marcação leve para escrever textos formatados de forma simples. É usada no GitHub (como neste `README.md` e no `dados/FONTES.md` desta disciplina), nas células de texto do Colab e em relatórios.
 
-**Regra de ouro:** um arquivo Markdown (`.md`) é só texto puro. A formatação aparece quando ele é renderizado (no GitHub, VS Code, Colab).
+Um arquivo Markdown (`.md`) contém somente texto puro. A formatação aparece quando ele é renderizado (no GitHub, VS Code, Colab).
 
 ---
 
@@ -28,7 +28,7 @@ Resultado:
 ### Título de nível 3
 #### Título de nível 4
 
-> Nos notebooks da disciplina, usamos `#` para o encontro, `##` para as seções e `###` para os passos.
+> Nos notebooks da disciplina, `#` indica o encontro, `##` indica as seções e `###` indica as etapas.
 
 ---
 
@@ -120,7 +120,7 @@ Use `>` no início da linha:
 
 Citações aninhadas usam `>>`:
 
-> Nenhum número vai para o relatório sem sair de uma célula executada.
+> Todo número do relatório tem origem em uma célula executada.
 >> Regra válida para AV1, AV2 e AV3.
 
 ---
@@ -211,7 +211,7 @@ Nota de rodapé[^1]:
 ```markdown
 A média é sensível a outliers[^1].
 
-[^1]: Outlier: valor muito distante dos demais, que puxa a média.
+[^1]: Outlier: valor muito distante dos demais, que desloca a média.
 ```
 
 <details>
@@ -232,7 +232,7 @@ Texto escondido aqui.
 </details>
 ```
 
-[^1]: Outlier: valor muito distante dos demais, que puxa a média.
+[^1]: Outlier: valor muito distante dos demais, que desloca a média.
 
 ---
 
@@ -241,7 +241,7 @@ Texto escondido aqui.
 > Copie este modelo para começar um relatório da AV1:
 
 ```markdown
-## Questão 1 — Descrever a receita
+## Questão 1: descrição da receita
 
 **Base:** CEMPRE/IBGE via SIDRA, 2013–2023, n = 1.240 empresas.
 
@@ -251,7 +251,7 @@ Texto escondido aqui.
 df["receita"].describe()
 ```
 
-**Resultado:** média = R$ 4,2 mi; mediana = R$ 3,1 mi; dp = R$ 2,8 mi.
+**Resultado:** média de R$ 4,2 mi, mediana de R$ 3,1 mi e desvio padrão de R$ 2,8 mi.
 
 **Frase de leitura:** Em média, as empresas faturaram R$ 4,2 milhões,
 mas metade faturou até R$ 3,1 milhões, indicando assimetria à direita.
@@ -263,14 +263,14 @@ mas metade faturou até R$ 3,1 milhões, indicando assimetria à direita.
 
 ---
 
-## 12. Como visualizar e próximos passos
+## 12. Como visualizar e prática
 
 1. **No VS Code:** abra este arquivo e pressione `Ctrl+Shift+V` para ver a pré-visualização.
 2. **No GitHub:** faça commit e abra o arquivo no navegador.
 3. **No Colab:** cole trechos em células de texto (começam com `#` ou texto).
 4. **Para praticar:** apague a seção 11 e reescreva com os seus dados.
 
-### Guia rápido (cola)
+### Guia rápido
 
 | Quero... | Escrevo... |
 |---|---|
@@ -287,4 +287,4 @@ mas metade faturou até R$ 3,1 milhões, indicando assimetria à direita.
 | Tarefa | `- [ ] fazer` |
 
 ---
-*Material da disciplina Métodos e Técnicas de Pesquisa Quantitativa — UFMA / Prof. Dr. Tadeu Gomes Teixeira.*
+*Material da disciplina Métodos e Técnicas de Pesquisa Quantitativa, UFMA. Prof. Dr. Tadeu Gomes Teixeira.*

@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 5: ler a forma</title>
+  <title>Atividade 5: histograma, quartis e assimetria</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/forma.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 5: ler a forma</h1>
-  <p class="subtitle">Prática do capítulo A forma</p>
+  <h1 class="title">Atividade 5: histograma, quartis e assimetria</h1>
+  <p class="subtitle">Prática do capítulo Forma da distribuição</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,59 +219,63 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A largura da faixa muda o desenho</td>
+<td>A largura da faixa altera o histograma</td>
 <td>Os 236 postos com três larguras</td>
 </tr>
 <tr class="even">
-<td>Dois morros, dois grupos</td>
+<td>Dois picos podem indicar dois grupos</td>
 <td>A Ilha de São Luís separada do continente</td>
 </tr>
 <tr class="odd">
-<td>Os quartis localizam um caso</td>
-<td>Onde caem as lojas da rede</td>
+<td>Os quartis localizam um caso no grupo</td>
+<td>A posição de cada loja da rede</td>
 </tr>
 <tr class="even">
-<td>A ponta puxa a média</td>
-<td>Uma cidade ou um setor que você escolhe</td>
+<td>A cauda longa desloca a média</td>
+<td>Uma cidade ou um setor à sua escolha</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-05/capitulo05.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-três-larguras" class="slide level2">
-<h2>Teste 1: três larguras</h2>
+<section id="teste-1-histograma-com-três-larguras-de-faixa" class="slide level2">
+<h2>Teste 1: histograma com três larguras de faixa</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> com faixas de 40 centavos, quantos morros o histograma dos postos terá? E com 10 centavos?</p>
+<p><strong>Previsão:</strong> quantos picos terá o histograma dos postos com faixas de 40 centavos? E com faixas de 10 centavos?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Com 40 centavos, <strong>um</strong>. Com 10 centavos, <strong>dois</strong>. Os dados são os mesmos; mudou a lente.</p>
+<p>Com 40 centavos, <strong>um</strong> pico. Com 10 centavos, <strong>dois</strong> picos. Os dados são os mesmos, e somente a largura das faixas mudou.</p>
 </details>
 </section>
-<section id="teste-2-separar-os-grupos" class="slide level2">
-<h2>Teste 2: separar os grupos</h2>
+<section id="teste-2-desvio-padrão-dentro-de-cada-grupo" class="slide level2">
+<h2>Teste 2: desvio padrão dentro de cada grupo</h2>
 <p>O desvio padrão dos 236 postos é de R$ 0,37.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> dentro da Ilha, o desvio será maior ou menor que 0,37? E no continente?</p>
+<p><strong>Previsão:</strong> dentro da Ilha, o desvio padrão será maior ou menor que R$ 0,37? E no continente?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
 <table class="caption-top">
 <thead>
@@ -295,29 +301,29 @@ Confira depois de executar
 </tr>
 </tbody>
 </table>
-<p>Os dois ficam <strong>menores</strong>. Parte do espalhamento era a distância entre os grupos.</p>
+<p>Os dois desvios são <strong>menores</strong> que o do conjunto. Parte da dispersão total decorria da distância entre os grupos.</p>
 </details>
 </section>
-<section id="teste-3-em-que-quarto-está-a-loja" class="slide level2">
-<h2>Teste 3: em que quarto está a loja?</h2>
+<section id="teste-3-posição-de-uma-loja-entre-os-quartis" class="slide level2">
+<h2>Teste 3: posição de uma loja entre os quartis</h2>
 <p>Os quartis do faturamento são 90, 100 e 110 mil reais.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a loja L08 fatura 95 mil. Em que quarto da fila ela está?</p>
+<p><strong>Previsão:</strong> a loja L08 fatura 95 mil reais. Em que quarto da distribuição ela está?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>No <strong>segundo</strong> quarto: entre 90 e 100. Fatura mais que um quarto da rede e menos que a metade de cima.</p>
+<p>No <strong>segundo</strong> quarto, entre 90 e 100 mil reais. Ela fatura mais que o quarto inferior da rede e menos que a metade superior.</p>
 </details>
 </section>
-<section id="teste-4-a-sua-escolha" class="slide level2">
-<h2>Teste 4: a sua escolha</h2>
+<section id="teste-4-distribuição-de-um-setor-à-sua-escolha" class="slide level2">
+<h2>Teste 4: distribuição de um setor à sua escolha</h2>
 <p>Escolha um setor da CVM. A célula mostra o histograma, os quartis, a média e a mediana.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a ponta se estica para que lado?</p>
+<p><strong>Previsão:</strong> a cauda longa ficará à direita ou à esquerda?</p>
 </div>
-<p>Depois escreva a frase: quantas companhias, qual centro, entre que valores está a metade central.</p>
+<p>Depois, escreva a frase com o número de companhias, a medida de tendência central e os limites da metade central.</p>
 </section>
 <section id="entrega" class="slide level2">
 <h2>Entrega</h2>
@@ -326,7 +332,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A frase do teste 4.</li>
-<li>A <strong>decisão</strong>: para a transportadora, um preço de referência ou dois? Por quê?</li>
+<li>A decisão de gestão: a transportadora deve usar um ou dois preços de referência? Justifique.</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -562,20 +568,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

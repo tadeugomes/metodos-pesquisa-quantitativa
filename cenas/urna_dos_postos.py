@@ -35,8 +35,8 @@ for vez, (de, ate) in enumerate(VEZES):
     m = sum(PRECOS[i] for i in quem) / N
     print("sorteio", vez, round(m, 3))
     visivel(rotulo(t, f"média da amostra: {br(m)}", 4.75, -1.75, 0.5, "pessoa"), de + 2.6, ate)
-legenda(t, "a população: todos os postos que interessam", 0, 1.5)
-legenda(t, "o sorteio escolhe 30: é a amostra", 1.5, 4.1)
-legenda(t, "a média da amostra chega perto, mas não é igual", 4.1, 7.2, "pessoa")
-legenda(t, "outro sorteio, outra média", 7.2)
+legenda(t, "população: os 236 postos", 0, 1.5)
+legenda(t, "amostra: os 30 postos sorteados", 1.5, 4.1)
+legenda(t, "a média da amostra é próxima da média da população", 4.1, 7.2, "pessoa")
+legenda(t, "outro sorteio resulta em outra média", 7.2)
 fim()

@@ -1,6 +1,6 @@
 ---
-title: "A forma: como os casos se distribuem"
-subtitle: "Onde este caso está no conjunto?"
+title: "Forma da distribuição"
+subtitle: "Histograma, quartis, boxplot e assimetria"
 title-slide-attributes:
   data-background-image: ../midia/capas/forma.jpg
   data-background-size: cover
@@ -18,63 +18,63 @@ ideias:
 [Atividade prática](atividade-05.qmd){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa a **mediana**, a **média** e o **desvio padrão**. Responda sem consultar.
+Este capítulo usa a mediana, a média e o desvio padrão. Responda sem consultar.
 
 1. O que a mediana divide em duas partes iguais?
-2. Média muito maior que a mediana: o que isso sugere?
-3. Dois grupos têm a mesma média e o mesmo desvio padrão. São iguais?
+2. O que indica uma média muito maior que a mediana?
+3. Dois grupos têm a mesma média e o mesmo desvio padrão. Pode-se afirmar que são iguais?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **O grupo**, com os casos em ordem: metade antes, metade depois.
-2. **Poucos valores muito altos**, que puxam a média.
-3. **Não necessariamente.** O desvio diz *quanto* se espalham, e não *como*.
+1. **O grupo**, com os casos em ordem. Metade fica antes dela e metade, depois.
+2. **A presença de poucos valores muito altos**, que elevam a média.
+3. **Não.** O desvio padrão mede o grau de afastamento, sem informar como os casos se distribuem.
 
 </details>
 
-## R\$ 5,97 é o preço de quem? {#forma-caso}
+## O preço médio da gasolina no Maranhão {#forma-caso}
 
-O preço médio da gasolina nos **236 postos** pesquisados no Maranhão em 2025 foi de **R\$ 5,97**, com desvio padrão de R\$ 0,37.
+O preço médio da gasolina nos 236 postos pesquisados no Maranhão em 2025 foi de R\$ 5,97, com desvio padrão de R\$ 0,37.
 
 Uma transportadora usa esse valor para calcular o custo de todas as suas rotas no estado.
 
 ::: {.destaque .decisao}
-**Há muitos postos cobrando perto de R\$ 5,97?**
+O preço de R\$ 5,97 é comum entre os postos pesquisados?
 :::
 
 ::: {.fonte}
 Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Aposte no desenho  {.pergunta background-color="#101a33"}
+## Qual é a distribuição dos preços?  {.pergunta background-color="#101a33"}
 
-Se você empilhasse os 236 postos por preço, que desenho apareceria?
+Suponha que os 236 postos sejam empilhados por faixa de preço. Escolha o desenho que você espera encontrar.
 
 {{< include _forma-fig-aposta.qmd >}}
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**O desenho 3: dois morros.** Um perto de R\$ 5,70 e outro perto de R\$ 6,25. O preço médio cai no **vale** entre os dois, onde há poucos postos. Você vai ver esse desenho nas próximas telas.
+**O desenho 3, com dois picos.** Um pico está próximo de R\$ 5,70 e o outro, de R\$ 6,25. O preço médio fica entre os dois, em uma faixa com poucos postos. As próximas telas apresentam esse gráfico.
 
 </details>
 
-## Veja os blocos formarem o desenho  {.palco background-color="#101a33"}
+## Animação: construção do histograma  {.palco background-color="#101a33"}
 
 ```{=html}
 <video class="cena" src="../midia/blocos-formam-histograma.mp4" poster="../midia/blocos-formam-histograma.jpg" data-autoplay controls muted playsinline preload="metadata" aria-label="Doze blocos, um por loja, caem em faixas de faturamento de 20 mil reais. As pilhas formam um histograma mais alto no centro."></video>
 ```
 
-Cada bloco é uma loja e cai na faixa do seu faturamento. A altura da pilha mostra **quantas lojas** há em cada faixa.
+Cada bloco representa uma loja e cai na faixa do seu faturamento. A altura da pilha indica o número de lojas em cada faixa.
 
 ::: {.fonte}
 Faixas de R\$ 20 mil. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## O nome: histograma
+## Definição de histograma
 
 ::: {.destaque}
 **Histograma** é o gráfico que divide uma variável quantitativa em faixas iguais e mostra quantos casos há em cada uma (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).
@@ -84,35 +84,35 @@ Faixas de R\$ 20 mil. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 ::: {}
 **Gráfico de barras**
 
-Para categorias: região, porte. As barras ficam separadas e podem trocar de lugar.
+Usado para categorias, como região e porte. As barras ficam separadas e podem mudar de posição.
 :::
 ::: {.lado-violeta}
 **Histograma**
 
-Para quantidades: preço, renda. As colunas se encostam, porque uma faixa começa onde a outra termina.
+Usado para quantidades, como preço e renda. As colunas são contíguas, porque cada faixa começa onde a anterior termina.
 :::
 :::
 
-**Leia nesta ordem:** onde está a parte mais alta? Quantos morros há? Alguma ponta se estica?
+**Ordem de leitura:** a posição da parte mais alta, o número de picos e a existência de uma cauda longa em um dos lados.
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Experimente: mude o tamanho das faixas
+## Simulador: efeito da largura das faixas
 
-São os 236 postos. **Com que largura de faixa os dois morros somem?**
+O gráfico reúne os 236 postos. Identifique a largura de faixa em que os dois picos deixam de aparecer.
 
 {{< include _forma-faixas.qmd >}}
 
 <details>
 <summary>O que observar</summary>
 
-Com faixas de 40 centavos, sobra um morro só: o vale desapareceu dentro de uma coluna. Com faixas de 2 centavos, o desenho vira uma serra de dentes. **Teste pelo menos três larguras** antes de descrever a forma.
+Com faixas de 40 centavos, o gráfico mostra um único pico, porque os dois grupos ficam na mesma coluna. Com faixas de 2 centavos, aparecem muitas oscilações pequenas. A descrição da forma exige testar pelo menos três larguras.
 
 </details>
 
-## Dois morros costumam ser dois grupos
+## Dois picos e a presença de dois grupos
 
 {{< include _forma-fig-ilha.qmd >}}
 
@@ -121,30 +121,30 @@ Postos por faixa de 10 centavos. Ilha: São Luís e São José de Ribamar. Fonte
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** a transportadora precisa de **dois** valores: R\$ 5,70 para as rotas da Ilha de São Luís e R\$ 6,31 para as do continente. Usar R\$ 5,97 erra em quase todas.
+**Na gestão:** a transportadora precisa de dois valores, R\$ 5,70 para as rotas da Ilha de São Luís e R\$ 6,31 para as do continente. O valor de R\$ 5,97 subestima o custo no continente e superestima o custo na Ilha.
 :::
 
-## Onde está cada caso? Corte a fila em quatro
+## Definição de quartis
 
-A mediana corta a fila ao meio. Corte cada metade ao meio outra vez: são os **quartis**. Nas 12 lojas, por faturamento:
+A mediana divide os casos ordenados em duas metades. Os **quartis** dividem os casos em quatro partes iguais. O exemplo usa o faturamento das 12 lojas.
 
 {{< include _forma-fig-quartis.qmd >}}
 
-| Corte | Valor | Leitura |
+| Quartil | Valor | Interpretação |
 |---|---|---|
 | **1º quartil** (Q1) | 90 | Um quarto das lojas fatura até 90 |
-| **2º quartil** | 100 | Metade fatura até 100: é a **mediana** |
-| **3º quartil** (Q3) | 110 | Três quartos faturam até 110 |
+| **2º quartil** | 100 | Metade das lojas fatura até 100, valor da mediana |
+| **3º quartil** (Q3) | 110 | Três quartos das lojas faturam até 110 |
 
 ::: {.destaque}
-A metade central das lojas está entre 90 e 110. Essa distância, **20**, é o **intervalo interquartil** (IQR).
+A metade central das lojas está entre 90 e 110. A distância entre esses valores, igual a **20**, é o **intervalo interquartil** (IQR).
 :::
 
 ::: {.fonte}
 Em mil reais por mês. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 :::
 
-## O boxplot: cinco números num desenho
+## Leitura do boxplot
 
 {{< include _forma-fig-boxplot.qmd >}}
 
@@ -152,138 +152,138 @@ Em mil reais por mês. Fonte: rede fictícia de 12 lojas. Elaboração própria.
 Mesmas 12 lojas, em mil reais. Fonte: rede fictícia. Elaboração própria.
 :::
 
-| Parte | O que mostra |
+| Elemento | O que mostra |
 |---|---|
-| **Caixa** | Do 1º ao 3º quartil: a metade central |
+| **Caixa** | Do 1º ao 3º quartil, que reúnem a metade central dos casos |
 | **Traço na caixa** | A mediana |
-| **Hastes** | Até o último caso a no máximo 1,5 caixa de distância |
-| **Pontos soltos** | Casos distantes: 40 e 160 |
+| **Hastes** | O último caso a uma distância de até 1,5 vez o tamanho da caixa |
+| **Pontos isolados** | Casos distantes, como 40 e 160 |
 
 ::: {.destaque .atencao}
-**Ponto solto não é erro.** É um caso para olhar de perto. L01 é uma loja pequena e L06, uma grande: nenhuma das duas deve ser apagada.
+**Interpretação do ponto isolado:** ele indica um caso que precisa ser verificado. L01 é uma loja pequena e L06 é uma loja grande, ambas com dados corretos, e nenhuma deve ser retirada da base.
 :::
 
-## Experimente: estique a ponta
+## Simulador: efeito da assimetria
 
-Mova o controle. **Veja o histograma, a caixa, a média e a mediana mudarem juntos.**
+Mova o controle e observe a mudança no histograma, no boxplot, na média e na mediana.
 
 {{< include _forma-cauda.qmd >}}
 
-## Assimetria: para que lado o dado se estica
+## Definição de assimetria
 
 ::: {.cartoes}
 ::: {.c-pessoa}
-**Ponta à esquerda**
+**Cauda à esquerda**
 
-A média fica **abaixo** da mediana
+A média é menor que a mediana
 
-*Notas de uma prova fácil*
+*Exemplo: notas de uma prova fácil*
 :::
 ::: {.c-ok}
-**Simétrica**
+**Distribuição simétrica**
 
-As duas ficam **juntas**
+A média e a mediana são próximas
 
-*Peso de pacotes da mesma máquina*
+*Exemplo: peso de pacotes da mesma máquina*
 :::
 ::: {.c-risco}
-**Ponta à direita**
+**Cauda à direita**
 
-A média fica **acima** da mediana
+A média é maior que a mediana
 
-*Renda, receita, tempo de espera*
+*Exemplos: renda, receita, tempo de espera*
 :::
 :::
 
 ::: {.destaque}
-**Assimetria** é a falta de equilíbrio entre os dois lados da distribuição: uma ponta é mais longa que a outra (adaptado de FÁVERO; BELFIORE, 2017).
+**Assimetria** é a falta de equilíbrio entre os dois lados da distribuição, com uma cauda mais longa que a outra (adaptado de FÁVERO; BELFIORE, 2017).
 :::
 
 ::: {.destaque .atencao}
-O nome vem da **ponta**, e não do morro. "Assimetria à direita" tem o morro à esquerda.
+**Convenção:** o nome se refere ao lado da cauda. Na assimetria à direita, a maior parte dos casos está à esquerda.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## No mundo real: as companhias abertas
+## Aplicação com dados reais: receita das companhias abertas
 
 {{< include _forma-fig-cvm.qmd >}}
 
 ::: {.fonte}
-Receita de 2024 de 449 companhias, em bilhões de reais. A última coluna reúne as que passam de 50. Fonte: CVM (2025).
+Receita de 2024 de 449 companhias, em bilhões de reais. A última coluna reúne as que têm mais de 50. Fonte: CVM (2025).
 :::
 
 ::: {.destaque}
-Assimetria forte à direita: metade fatura até **2,1 bilhões**, e a média é de **12,3**. Pelo critério do boxplot, **55** companhias ficam soltas acima de 18,5 bilhões.
+A assimetria à direita é acentuada. Metade das companhias tem receita de até **2,1 bilhões**, e a média é de **12,3 bilhões**. Pelo critério do boxplot, **55** companhias aparecem como pontos isolados, acima de 18,5 bilhões.
 :::
 
 ::: {.destaque .decisao}
-**Na gestão:** para descrever este grupo, use a **mediana** e os **quartis**. Média e desvio padrão descrevem bem quando há um morro só, sem ponta longa.
+**Na gestão:** a descrição desse grupo deve usar a mediana e os quartis. A média e o desvio padrão são adequados a distribuições com um único pico e sem cauda longa.
 :::
 
-## A frase que vai para o relatório
+## Redação do resultado no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Esconde a forma**
+**Somente a média geral**
 
 "O preço médio da gasolina no Maranhão foi de R\$ 5,97."
 :::
 ::: {.lado-ok}
-**Conta o que o desenho mostrou**
+**Descrição da forma**
 
-"Os preços formam dois grupos: na Ilha de São Luís, os 131 postos cobraram em média R\$ 5,70; nos 105 do continente, a média foi de R\$ 6,31 (ANP, 2025)."
+"Os preços formam dois grupos. Na Ilha de São Luís, os 131 postos cobraram em média R\$ 5,70. Nos 105 do continente, a média foi de R\$ 6,31 (ANP, 2025)."
 :::
 :::
 
 ::: {.destaque .atencao}
-**O que a frase não diz:** o motivo da diferença. Frete, imposto e concorrência são explicações possíveis, e nenhuma foi medida aqui.
+**O que a frase não permite concluir:** o motivo da diferença. Frete, imposto e concorrência são explicações possíveis que não foram medidas nesta análise.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Sua loja está no 3º quartil de vendas da rede. Isso é bom?
-2. O histograma dos tempos de entrega tem dois morros. O que investigar?
-3. O boxplot mostra um ponto solto. Você apaga esse caso?
+1. As vendas de uma loja estão no 3º quartil da rede. O que isso informa?
+2. O histograma dos tempos de entrega tem dois picos. O que deve ser investigado?
+3. O boxplot mostra um ponto isolado. O caso deve ser apagado?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Sim, se vender mais é o objetivo.** Três quartos das lojas vendem o mesmo ou menos.
-2. **Se há dois grupos misturados**: dois bairros, dois turnos, duas transportadoras.
-3. **Não.** Primeiro descubra se é erro de digitação ou um caso raro e verdadeiro.
+1. **Três quartos das lojas vendem o mesmo que ela ou menos.**
+2. **A presença de dois grupos misturados**, como dois bairros, dois turnos ou duas transportadoras.
+3. **Não.** Antes é necessário verificar se houve erro de digitação ou se o caso é raro e verdadeiro.
 
 </details>
 
-Errou alguma? Volte aos [quartis](#onde-está-cada-caso-corte-a-fila-em-quatro) ou ao [experimento](#experimente-mude-o-tamanho-das-faixas).
+Em caso de erro, retome os [quartis](#definição-de-quartis) ou o [simulador das faixas](#simulador-efeito-da-largura-das-faixas).
 
-## Agora é com você
+## Atividade prática e aplicação no projeto
 
-Na [atividade prática](atividade-05.qmd), você separa os postos em grupos e lê o histograma de um setor. Depois, a [primeira avaliação](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb) reúne os capítulos 1 a 5 e recebe a primeira entrega do projeto.
+Na [atividade prática](atividade-05.qmd), você separa os postos em grupos e interpreta o histograma de um setor. Em seguida, a [primeira avaliação](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-06/av1.ipynb) reúne os capítulos 1 a 5 e recebe a primeira entrega do projeto.
 
-**No seu projeto:** faça o histograma da sua variável principal com três larguras de faixa e descreva a forma em uma frase.
+**Aplicação no projeto:** faça o histograma da sua variável principal com três larguras de faixa e descreva a forma em uma frase.
 
 ::: {.destaque}
-**Critério:** a frase diz quantos morros há, para que lado a ponta se estica e qual medida de centro você usará por causa disso.
+**Critério:** a frase informa o número de picos, o lado da cauda mais longa e a medida de centro adequada a essa forma.
 :::
 
-**A seguir:** você já sabe descrever. Mas quando se pode dizer que uma coisa **causa** a outra? Depende de como a pesquisa foi [desenhada](delineamentos.qmd).
+**Próximo capítulo:** os [delineamentos de pesquisa](delineamentos.qmd) e as condições para afirmar uma relação de causa.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| **Histograma** | Colunas que mostram quantos casos há em cada faixa de uma quantidade |
-| **Quartis** | Os três valores que cortam a fila em quatro partes iguais |
-| Intervalo interquartil (IQR) | A distância do 1º ao 3º quartil; a largura da metade central |
-| **Boxplot** | O desenho dos quartis, com hastes e pontos soltos |
-| **Assimetria** | Uma ponta mais longa que a outra |
+| **Histograma** | Gráfico de colunas com o número de casos em cada faixa de uma quantidade |
+| **Quartis** | Três valores que dividem os casos ordenados em quatro partes iguais |
+| Intervalo interquartil (IQR) | Distância entre o 1º e o 3º quartil |
+| **Boxplot** | Gráfico dos quartis, com hastes e pontos isolados |
+| **Assimetria** | Diferença de comprimento entre as duas caudas da distribuição |
 
 ## Referências
 

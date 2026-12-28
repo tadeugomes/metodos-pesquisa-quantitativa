@@ -27,8 +27,8 @@
     eixo(svg, X, [5.2, 5.4, 5.6, 5.8, 6, 6.2, 6.4, 6.6, 6.8, 7, 7.2], CHAO, 2);
     cria(svg, "text", { x: 1050, y: 30, "text-anchor": "end", "font-size": 23, fill: "var(--fraco)" }, "coluna mais alta: " + topo + " postos");
     $("#faix-lv").textContent = l + " centavos";
-    $("#faix-fala").innerHTML = (l >= 40 ? "Poucas faixas: <strong>um morro só</strong>. O vale ficou escondido dentro de uma coluna."
-      : l >= 10 ? "<strong>Dois morros</strong>, com um vale perto de 6,00." : "Muitas faixas: os dentes aparecem porque há poucos postos em cada coluna.") + (cores ? " <span class='maquina'>Azul: Ilha.</span> <span class='pessoa'>Âmbar: continente.</span>" : "");
+    $("#faix-fala").innerHTML = (l >= 40 ? "Com poucas faixas, aparece <strong>um único pico</strong>. Os dois grupos ficaram na mesma coluna."
+      : l >= 10 ? "O gráfico mostra <strong>dois picos</strong>, com poucos postos perto de 6,00." : "Com muitas faixas, as oscilações aparecem porque há poucos postos em cada coluna.") + (cores ? " <span class='maquina'>Azul: Ilha.</span> <span class='pessoa'>Âmbar: continente.</span>" : "");
   }
   raiz.querySelectorAll("input").forEach(e => e.addEventListener("input", desenhar));
   $("#faix-volta").addEventListener("click", () => { $("#faix-l").value = 3; $("#faix-g").checked = false; desenhar(); });

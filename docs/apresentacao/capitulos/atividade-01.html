@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 1: a porcentagem de quê?</title>
+  <title>Atividade 1: cálculo e redação de porcentagens</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/porcentagem.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 1: a porcentagem de quê?</h1>
-  <p class="subtitle">Prática do capítulo Porcentagem</p>
+  <h1 class="title">Atividade 1: cálculo e redação de porcentagens</h1>
+  <p class="subtitle">Prática do capítulo Porcentagem e denominador</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,8 +219,8 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -226,32 +228,32 @@ Tadeu Gomes Teixeira
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Cada linha é um caso</td>
-<td>As 12 lojas da rede, contadas por porte e região</td>
+<td>Contagem das 12 lojas da rede por porte e região</td>
 </tr>
 <tr class="even">
-<td>O denominador muda a resposta</td>
+<td>O denominador altera a porcentagem</td>
 <td>A mesma contagem com três totais</td>
 </tr>
 <tr class="odd">
-<td>A frase traz o “de quê”</td>
-<td>Um setor que você escolhe, no Maranhão e no Brasil</td>
+<td>A frase informa o denominador</td>
+<td>Um setor à sua escolha, no Maranhão e no Brasil</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Em cada teste, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Em cada teste, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="o-que-é-um-notebook" class="slide level2">
-<h2>O que é um notebook</h2>
-<p>Um notebook mistura <strong>texto</strong>, que explica, e <strong>células de código</strong>, que calculam. Ele abre no navegador, sem instalar nada.</p>
+<section id="definição-de-notebook" class="slide level2">
+<h2>Definição de notebook</h2>
+<p>Notebook é um documento que reúne textos explicativos e células de código, que fazem os cálculos. Ele abre no navegador, sem instalação.</p>
 <div class="fluxo">
 <div>
 <p><img data-src="../midia/icones/computador.png" alt=""></p>
@@ -271,71 +273,71 @@ Clique na célula e tecle <code>Shift+Enter</code></p>
 <div class="c-ok">
 <p><img data-src="../midia/icones/escudo.png" alt=""></p>
 <p><strong>Confira</strong><br>
-A célula responde <code>[ok]</code> ou diz o que rever</p>
+A célula responde <code>[ok]</code> ou indica o que revisar</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>Travou?</strong> Menu Ambiente de execução, opção “Reiniciar sessão e executar tudo”.</p>
+<p><strong>Em caso de erro na execução:</strong> use o menu Ambiente de execução, opção “Reiniciar sessão e executar tudo”.</p>
 </div>
 </section>
-<section id="teste-1-contar-linhas" class="slide level2">
-<h2>Teste 1: contar linhas</h2>
+<section id="teste-1-contagem-por-porte-e-região" class="slide level2">
+<h2>Teste 1: contagem por porte e região</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> entre as 6 lojas do interior, quantas são de porte médio?</p>
+<p><strong>Previsão:</strong> quantas das 6 lojas do interior são de porte médio?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>As 6.</strong> Todo o interior é de porte médio: 100%. Na capital, são 2 de 6, ou 33,3%.</p>
+<p><strong>As 6.</strong> Todas as lojas do interior são de porte médio (100%). Na capital, são 2 de 6, ou 33,3%.</p>
 </details>
 </section>
-<section id="teste-2-três-denominadores" class="slide level2">
-<h2>Teste 2: três denominadores</h2>
-<p>São 69.518 empresas de comércio no Maranhão.</p>
+<section id="teste-2-a-mesma-contagem-com-três-denominadores" class="slide level2">
+<h2>Teste 2: a mesma contagem com três denominadores</h2>
+<p>O Maranhão tem 69.518 empresas de comércio.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> a maior das três porcentagens usa qual total: as empresas do Maranhão, as de comércio do Brasil ou todas as do Brasil?</p>
+<p><strong>Previsão:</strong> qual total resulta na maior porcentagem: as empresas do Maranhão, as de comércio do Brasil ou todas as do Brasil?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>O total</th>
+<th>Total usado</th>
 <th>Empresas</th>
 <th>Porcentagem</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Do Maranhão</td>
+<td>Empresas do Maranhão</td>
 <td>168.098</td>
 <td><strong>41,4%</strong></td>
 </tr>
 <tr class="even">
-<td>Do comércio no Brasil</td>
+<td>Empresas de comércio do Brasil</td>
 <td>2.908.372</td>
 <td><strong>2,4%</strong></td>
 </tr>
 <tr class="odd">
-<td>Do Brasil</td>
+<td>Empresas do Brasil</td>
 <td>10.607.110</td>
 <td><strong>0,7%</strong></td>
 </tr>
 </tbody>
 </table>
-<p>O menor denominador dá a maior porcentagem. Fonte: IBGE (2024).</p>
+<p>O menor denominador resulta na maior porcentagem. Fonte: IBGE (2024).</p>
 </details>
 </section>
-<section id="teste-3-um-setor-que-você-escolhe" class="slide level2">
-<h2>Teste 3: um setor que você escolhe</h2>
+<section id="teste-3-participação-de-um-setor-à-sua-escolha" class="slide level2">
+<h2>Teste 3: participação de um setor à sua escolha</h2>
 <p>Escolha um setor na lista do notebook. A célula mostra a porcentagem dele no Maranhão e no Brasil.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> o setor pesa mais aqui ou no país?</p>
+<p><strong>Previsão:</strong> a participação do setor é maior no Maranhão ou no Brasil?</p>
 </div>
-<p>Depois escreva a frase do relatório, com a contagem, o total, o lugar, o ano e a fonte.</p>
+<p>Depois, escreva a frase do relatório com a contagem, o total, o local, o ano e a fonte.</p>
 </section>
 <section id="entrega" class="slide level2">
 <h2>Entrega</h2>
@@ -344,7 +346,7 @@ Confira depois de executar
 <ol type="1">
 <li>As três previsões e os três resultados preenchidos.</li>
 <li>A frase do teste 3.</li>
-<li>A <strong>decisão</strong>: o que essa porcentagem ajudaria uma empresa a escolher?</li>
+<li>A decisão de gestão: que escolha de uma empresa essa porcentagem ajudaria a orientar?</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -579,20 +581,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

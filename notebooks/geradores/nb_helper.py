@@ -80,23 +80,23 @@ def _num(valor, unidade="%"):
 
 CODIGO_UTILITARIOS = '''
 # =====================================================================
-#  UTILITARIOS DA DISCIPLINA - nao precisa alterar nada daqui para baixo
-#  estas duas funcoes sao usadas pelas celulas do notebook. Se voce nao
-#  sabe o que elas fazem, tudo bem: nao mexa. Voce so precisa executar.
+#  UTILITÁRIOS DA DISCIPLINA
+#  As duas funções abaixo são usadas pelas células do notebook.
+#  Execute a célula sem alterar o conteúdo.
 # =====================================================================
 
 def conferir(descricao, obtido, esperado, tolerancia=0.005, unidade="%"):
     """Confere o resultado calculado contra o valor publicado no material.
 
-    Chame assim:  conferir("taxa de sobrevivencia do setor X", obtido, 0.412)
+    Exemplo de uso:  conferir("taxa de sobrevivência do setor X", obtido, 0.412)
 
-    O 'esperado' e o numero que esta no livro. Se aparecer [ok], o seu calculo esta certo. Se aparecer
-    [X], confira a base, o filtro e a coluna que voce usou.
+    O 'esperado' é o número publicado no livro. O sinal [ok] indica que os dois valores coincidem.
+    O sinal [X ] indica diferença e exige a revisão da base, do filtro e da coluna usada.
     """
     try:
         dif = abs(float(obtido) - float(esperado))
     except (TypeError, ValueError):
-        print("  [X ] nao deu para comparar: obtido = %r" % (obtido,))
+        print("  [X ] comparação não realizada: obtido = %r" % (obtido,))
         return
     num = lambda v: ("%.*f%s" % (2, v, unidade)) if unidade else ("%.4f" % v)
     if dif <= tolerancia:
@@ -108,26 +108,26 @@ def conferir(descricao, obtido, esperado, tolerancia=0.005, unidade="%"):
 
 
 def cartao(df, coluna, nome_base="base"):
-    """Imprime o contexto que voce precisa colar no assistente de IA.
+    """Imprime a descrição da base para o pedido ao assistente de IA.
 
-    Chame assim:  cartao(dados, "porte")
+    Exemplo de uso:  cartao(dados, "porte")
 
-    Copie a saida inteira e cole no pedido. E isso que impede a IA de
-    inventar numero: ela so pode usar o que esta escrito no cartao.
+    Copie a saída completa no pedido. O cartão informa ao assistente os nomes
+    das colunas e os valores existentes, o que reduz o risco de resposta inventada.
     """
-    print("=== CARTAO DE CONTEXTO (copie tudo daqui para o assistente) ===")
+    print("=== CARTÃO DE CONTEXTO (copie até a linha final) ===")
     print("base: %s" % nome_base)
-    print("linhas x colunas: %d x %d" % df.shape)
+    print("linhas × colunas: %d × %d" % df.shape)
     print("colunas e seu significado:")
     for c in df.columns:
         print("   - %s (%s)" % (c, df[c].dtype))
     if coluna in df.columns:
-        print("valores unicos de '%s': %s"
+        print("valores únicos de '%s': %s"
               % (coluna, sorted(map(str, df[coluna].dropna().unique()))[:25]))
-    print("=== fim do cartao ===")
+    print("=== fim do cartão ===")
 
 
-print("Utilitarios carregados: conferir() e cartao() estao prontas para uso.")
+print("Utilitários carregados: conferir() e cartao().")
 '''
 
 

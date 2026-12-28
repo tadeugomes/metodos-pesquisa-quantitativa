@@ -1,5 +1,5 @@
 ```{=html}
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 226" role="img" aria-label="Quatro desenhos possíveis: um morro no meio, tudo igual, dois morros e uma ladeira." style="width:100%;height:auto;display:block" fill="currentColor">
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewBox="0 0 1100 226" role="img" aria-label="Quatro formas possíveis: um pico central, uniforme, dois picos e decrescente." style="width:100%;height:auto;display:block" fill="currentColor">
 <rect x="10.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"/>
 <rect x="37.0" y="135.0" width="25.0" height="45.0" fill="var(--maquina)" rx="2"/>
 <rect x="64.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"/>
@@ -10,7 +10,7 @@
 <rect x="199.0" y="135.0" width="25.0" height="45.0" fill="var(--maquina)" rx="2"/>
 <rect x="226.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"/>
 <line x1="6.0" y1="180.0" x2="256.0" y2="180.0" stroke="var(--linha)" stroke-width="3" />
-<text x="131.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">1. Um morro no meio</text>
+<text x="131.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">1. Um pico central</text>
 <rect x="285.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"/>
 <rect x="312.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"/>
 <rect x="339.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"/>
@@ -21,7 +21,7 @@
 <rect x="474.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"/>
 <rect x="501.0" y="90.0" width="25.0" height="90.0" fill="var(--maquina)" rx="2"/>
 <line x1="281.0" y1="180.0" x2="531.0" y2="180.0" stroke="var(--linha)" stroke-width="3" />
-<text x="406.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">2. Tudo igual</text>
+<text x="406.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">2. Uniforme</text>
 <rect x="560.0" y="150.0" width="25.0" height="30.0" fill="var(--maquina)" rx="2"/>
 <rect x="587.0" y="75.0" width="25.0" height="105.0" fill="var(--maquina)" rx="2"/>
 <rect x="614.0" y="30.0" width="25.0" height="150.0" fill="var(--maquina)" rx="2"/>
@@ -32,7 +32,7 @@
 <rect x="749.0" y="135.0" width="25.0" height="45.0" fill="var(--maquina)" rx="2"/>
 <rect x="776.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"/>
 <line x1="556.0" y1="180.0" x2="806.0" y2="180.0" stroke="var(--linha)" stroke-width="3" />
-<text x="681.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">3. Dois morros</text>
+<text x="681.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">3. Dois picos</text>
 <rect x="835.0" y="30.0" width="25.0" height="150.0" fill="var(--maquina)" rx="2"/>
 <rect x="862.0" y="75.0" width="25.0" height="105.0" fill="var(--maquina)" rx="2"/>
 <rect x="889.0" y="105.0" width="25.0" height="75.0" fill="var(--maquina)" rx="2"/>
@@ -43,6 +43,6 @@
 <rect x="1024.0" y="165.0" width="25.0" height="15.0" fill="var(--maquina)" rx="2"/>
 <rect x="1051.0" y="169.5" width="25.0" height="10.5" fill="var(--maquina)" rx="2"/>
 <line x1="831.0" y1="180.0" x2="1081.0" y2="180.0" stroke="var(--linha)" stroke-width="3" />
-<text x="956.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">4. Uma ladeira</text>
+<text x="956.0" y="214.0" font-size="24" text-anchor="middle" font-weight="700">4. Decrescente</text>
 </svg></div>
 ```

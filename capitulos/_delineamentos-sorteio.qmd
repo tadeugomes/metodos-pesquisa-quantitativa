@@ -1,7 +1,7 @@
 ```{=html}
 <div class="sim" id="deli-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <button type="button" id="deli-chefe">O chefe escolhe os melhores</button>
+    <button type="button" id="deli-chefe">Escolha dos melhores pelo chefe</button>
     <button type="button" class="pessoa-b" id="deli-sorteio">Sortear os grupos</button>
     <button type="button" class="pessoa-b" id="deli-vinte">Sortear 20 vezes</button>
     <button type="button" id="deli-volta">Recomeçar</button>
@@ -14,7 +14,7 @@
     <div style="flex: 2 1 14em">diferenças dos sorteios<b id="deli-h" style="font-size:1.1em; font-weight:600"></b></div>
   </div>
 </div>
-<p class="fonte">Cada bolinha é um vendedor; a altura é a sua venda, em mil reais. Traço: a média do grupo. Dados fictícios. Elaboração própria.</p>
+<p class="fonte">Cada ponto representa um vendedor, e a altura indica a venda em mil reais. O traço mostra a média do grupo. Dados fictícios. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("deli-sim"), $ = s => raiz.querySelector(s), svg = $("#deli-svg"), { br, cria, limpar, media, embaralhar } = Sim;

@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 3: média ou mediana?</title>
+  <title>Atividade 3: escolha entre média e mediana</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/centro.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 3: média ou mediana?</h1>
-  <p class="subtitle">Prática do capítulo O centro</p>
+  <h1 class="title">Atividade 3: escolha entre média e mediana</h1>
+  <p class="subtitle">Prática do capítulo Medidas de tendência central</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,8 +219,8 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -226,79 +228,79 @@ Tadeu Gomes Teixeira
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>A média anda e a mediana fica</td>
-<td>O diretor sai da conta</td>
+<td>A média é sensível a valores extremos</td>
+<td>Os salários sem o do diretor</td>
 </tr>
 <tr class="even">
-<td>Poucos gigantes puxam a média</td>
+<td>Poucos casos muito altos elevam a média</td>
 <td>As 449 companhias abertas, com e sem as dez maiores</td>
 </tr>
 <tr class="odd">
-<td>Cada valor com o seu peso</td>
-<td>O preço do litro da frota</td>
+<td>Média ponderada</td>
+<td>O preço médio do litro comprado pela frota</td>
 </tr>
 <tr class="even">
-<td>Escolher e justificar</td>
-<td>Um setor da CVM que você escolhe, numa frase</td>
+<td>Escolha e justificativa da medida</td>
+<td>Um setor da CVM à sua escolha, em uma frase</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-03/capitulo03.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-o-diretor-sai-da-conta" class="slide level2">
-<h2>Teste 1: o diretor sai da conta</h2>
-<p>Os nove salários têm média 5,0 e mediana 2,5 mil reais.</p>
+<section id="teste-1-média-e-mediana-sem-o-salário-do-diretor" class="slide level2">
+<h2>Teste 1: média e mediana sem o salário do diretor</h2>
+<p>Os nove salários têm média de 5,0 e mediana de 2,5 mil reais.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> sem o diretor, para quanto vai a média? E a mediana?</p>
+<p><strong>Previsão:</strong> qual será a média sem o salário do diretor? E a mediana?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>A média cai de 5,0 para <strong>2,5</strong>. A mediana continua em <strong>2,5</strong>. Uma pessoa em nove segurava metade da média.</p>
+<p>A média cai de 5,0 para <strong>2,5</strong> mil reais. A mediana continua em <strong>2,5</strong>. Um único salário entre nove respondia por metade do valor da média.</p>
 </details>
 </section>
-<section id="teste-2-sem-as-dez-maiores" class="slide level2">
-<h2>Teste 2: sem as dez maiores</h2>
-<p>A receita média das companhias abertas é de R$ 12,3 bilhões; a mediana, de R$ 2,1 bilhões.</p>
+<section id="teste-2-receita-sem-as-dez-maiores-companhias" class="slide level2">
+<h2>Teste 2: receita sem as dez maiores companhias</h2>
+<p>A receita média das companhias abertas é de R$ 12,3 bilhões, e a mediana é de R$ 2,1 bilhões.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> retiradas as dez maiores, qual das duas cai mais?</p>
+<p><strong>Previsão:</strong> sem as dez maiores companhias, qual das duas medidas cai mais?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>A média cai de <strong>12,3</strong> para <strong>7,1</strong> bilhões. A mediana passa de <strong>2,11</strong> para <strong>2,06</strong>. Dez empresas em 449 somavam <strong>44%</strong> de toda a receita.</p>
+<p>A média cai de <strong>12,3</strong> para <strong>7,1</strong> bilhões. A mediana passa de <strong>2,11</strong> para <strong>2,06</strong> bilhões. As dez maiores, entre 449 companhias, reuniam <strong>44%</strong> de toda a receita.</p>
 </details>
 </section>
-<section id="teste-3-o-preço-do-litro" class="slide level2">
-<h2>Teste 3: o preço do litro</h2>
+<section id="teste-3-preço-médio-ponderado-do-litro" class="slide level2">
+<h2>Teste 3: preço médio ponderado do litro</h2>
 <p>A frota comprou 900 litros a R$ 5,80 e 100 litros a R$ 6,80.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> se a compra mais cara passar para 900 litros também, qual será o preço médio?</p>
+<p><strong>Previsão:</strong> se a compra mais cara também passar para 900 litros, qual será o preço médio?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Vai de R$ 5,90 para <strong>R$ 6,30</strong>. Com pesos iguais, a média ponderada volta a ser a média comum.</p>
+<p>O preço médio passa de R$ 5,90 para <strong>R$ 6,30</strong>. Com pesos iguais, a média ponderada é igual à média simples.</p>
 </details>
 </section>
-<section id="teste-4-um-setor-uma-frase" class="slide level2">
-<h2>Teste 4: um setor, uma frase</h2>
+<section id="teste-4-medida-adequada-a-um-setor" class="slide level2">
+<h2>Teste 4: medida adequada a um setor</h2>
 <p>Escolha um setor. A célula mostra o número de companhias, a média e a mediana da receita.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> as duas medidas ficarão perto ou longe uma da outra?</p>
+<p><strong>Previsão:</strong> as duas medidas terão valores próximos ou distantes?</p>
 </div>
-<p>Depois escreva a frase do relatório e diga qual medida representa melhor o setor.</p>
+<p>Depois, escreva a frase do relatório e informe qual medida representa melhor o setor.</p>
 </section>
 <section id="entrega" class="slide level2">
 <h2>Entrega</h2>
@@ -307,7 +309,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A frase do teste 4, com a medida escolhida e o motivo.</li>
-<li>A <strong>decisão</strong>: que valor você usaria para dizer se uma empresa é grande nesse setor?</li>
+<li>A decisão de gestão: que valor você usaria como referência para classificar uma empresa desse setor como grande?</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -542,20 +544,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

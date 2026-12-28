@@ -15,14 +15,14 @@
 <script>
 (function () {
   const raiz = document.getElementById("ques-sim"), $ = s => raiz.querySelector(s);
-  const T = { s: "Sugere a resposta", d: "Pergunta duas coisas", p: "Não diz o período", o: "Opções se repetem", j: "Usa jargão", n: "Nenhum defeito" };
+  const T = { s: "Resposta sugerida", d: "Pergunta dupla", p: "Falta de período", o: "Opções sobrepostas", j: "Jargão", n: "Nenhum defeito" };
   const Q = [
-    ["“O nosso site é fácil e bonito?”", "d", "Duas perguntas: “É fácil achar o que procura no site?” e “O que acha da aparência do site?”"],
-    ["“Quanto você gasta com delivery?”", "p", "“Nos últimos 30 dias, quanto você gastou com delivery?” Sem o período, um responde por semana e outro, por ano."],
-    ["“Você não acha que merece um desconto?”", "s", "“Que desconto faria você antecipar a compra?” A versão original só aceita “sim”."],
-    ["“Sua idade: 18 a 25, 25 a 35, 35 ou mais.”", "o", "“18 a 24, 25 a 34, 35 ou mais.” Quem tem 25 anos cabia em duas opções."],
+    ["“O nosso site é fácil e bonito?”", "d", "São duas perguntas: “É fácil encontrar o que procura no site?” e “O que você acha da aparência do site?”"],
+    ["“Quanto você gasta com delivery?”", "p", "“Nos últimos 30 dias, quanto você gastou com delivery?” Sem o período, uma pessoa responde por semana e outra, por ano."],
+    ["“Você não acha que merece um desconto?”", "s", "“Que desconto faria você antecipar a compra?” A versão original induz a resposta “sim”."],
+    ["“Sua idade: 18 a 25, 25 a 35, 35 ou mais.”", "o", "“18 a 24, 25 a 34, 35 ou mais.” Na versão original, quem tem 25 anos se enquadra em duas opções."],
     ["“Qual é o seu ticket médio no omnichannel?”", "j", "“Quanto você costuma gastar por compra, somando loja e internet?”"],
-    ["“Na última semana, quantas vezes você almoçou fora de casa?”", "n", "Diz o período, pergunta uma coisa só e não sugere nada."]
+    ["“Na última semana, quantas vezes você almoçou fora de casa?”", "n", "A pergunta informa o período, trata de um único assunto e tem redação neutra."]
   ];
   let i, acertos, respondida;
   function mostrar() {
@@ -37,7 +37,7 @@
         b.className = ok ? "certo" : "errado";
         if (ok && !respondida) acertos++;
         respondida = true; $("#ques-placar").textContent = acertos + " certas de primeira";
-        $("#ques-fala").innerHTML = ok ? "<strong class='ok'>Certo.</strong> " + Q[i][2] : "<strong class='risco'>Ainda não.</strong> Tente responder à pergunta como se fosse um cliente. Onde você hesita?";
+        $("#ques-fala").innerHTML = ok ? "<strong class='ok'>Certo.</strong> " + Q[i][2] : "<strong class='risco'>Resposta incorreta.</strong> Tente responder à pergunta como cliente e observe em que ponto surge a dúvida.";
       });
       $("#ques-op").appendChild(b);
     });

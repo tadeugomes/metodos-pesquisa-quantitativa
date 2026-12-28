@@ -7,7 +7,7 @@
     <button type="button" data-base="capital">da capital</button>
     <button type="button" data-base="porte">desse porte</button>
   </div>
-  <div class="rolo"><svg id="porc-svg" viewBox="0 0 1100 200" role="img" aria-label="Doze lojas; as do grupo de comparação ficam com contorno e as contadas, preenchidas"></svg></div>
+  <div class="rolo"><svg id="porc-svg" viewBox="0 0 1100 200" role="img" aria-label="Doze lojas. As do grupo de comparação têm contorno, e as contadas estão preenchidas."></svg></div>
   <div class="sim-nums" aria-live="polite">
     <div class="n-pessoa">contadas<b id="porc-n"></b></div>
     <div class="n-maquina">grupo de comparação<b id="porc-t"></b></div>

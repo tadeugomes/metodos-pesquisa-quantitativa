@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>O acaso tem forma – Métodos de pesquisa quantitativa</title>
+<title>Probabilidade e curva normal – Métodos de pesquisa quantitativa</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,7 +75,9 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
 <script>
 // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
 window.Sim = (function () {
@@ -356,7 +358,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/acaso.html"><span class="chapter-title">O acaso tem forma</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/acaso.html"><span class="chapter-title">Probabilidade e curva normal</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -396,7 +398,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Descrever o que se tem</span></a>
+ <span class="menu-text">Descrição dos dados</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -409,12 +411,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem: de quê?</span></a>
+  <a href="../capitulos/porcentagem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Porcentagem e denominador</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis: o que cada coluna permite</span></a>
+  <a href="../capitulos/variaveis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Variáveis e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -424,32 +426,32 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O centro: que número representa o grupo?</span></a>
+  <a href="../capitulos/centro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de tendência central</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade do dado</span></a>
+  <a href="../capitulos/fontes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e qualidade dos dados</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dispersão: o que a média esconde</span></a>
+  <a href="../capitulos/dispersao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medidas de dispersão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A hipótese e o projeto amarrado</span></a>
+  <a href="../capitulos/projeto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hipótese e matriz de amarração</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A forma: como os casos se distribuem</span></a>
+  <a href="../capitulos/forma.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forma da distribuição</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O desenho da pesquisa: quando se pode falar em causa</span></a>
+  <a href="../capitulos/delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Delineamentos de pesquisa</span></a>
   </div>
 </li>
       </ul>
@@ -465,27 +467,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></a>
+  <a href="../capitulos/questionario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Elaboração do questionário</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">O acaso tem forma</span></a>
+  <a href="../capitulos/acaso.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Probabilidade e curva normal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></a>
+  <a href="../capitulos/amostra.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">População e amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A margem de erro: quanto a amostra pode errar</span></a>
+  <a href="../capitulos/margem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Erro padrão, margem de erro e intervalo de confiança</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">É real ou é acaso?</span></a>
+  <a href="../capitulos/hipotese.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lógica do teste de hipóteses</span></a>
   </div>
 </li>
       </ul>
@@ -493,7 +495,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Comparar, relacionar e comunicar</span></a>
+ <span class="menu-text">Comparação, relação e comunicação</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -501,22 +503,22 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar dois grupos</span></a>
+  <a href="../capitulos/comparar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de dois grupos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparar contagens e escolher o teste</span></a>
+  <a href="../capitulos/categorias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comparação de contagens e escolha do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Duas quantidades: correlação e reta</span></a>
+  <a href="../capitulos/relacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Correlação e regressão linear simples</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Do número à decisão</span></a>
+  <a href="../capitulos/comunicar.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Comunicação dos resultados</span></a>
   </div>
 </li>
       </ul>
@@ -524,7 +526,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Para ir além</span></a>
+ <span class="menu-text">Aprofundamento</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -532,27 +534,27 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Outros delineamentos: coorte e caso-controle</span></a>
+  <a href="../capitulos/outros-delineamentos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Estudos de coorte e de caso-controle</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mais testes: três grupos, pares e pontas longas</span></a>
+  <a href="../capitulos/escolher-teste.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ANOVA, amostras pareadas e testes não paramétricos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Várias explicações ao mesmo tempo</span></a>
+  <a href="../capitulos/varias-explicacoes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão múltipla</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Prever um sim ou não</span></a>
+  <a href="../capitulos/prever-saida.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Regressão logística</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Medir bem: validade e confiabilidade</span></a>
+  <a href="../capitulos/medir-bem.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Validade e confiabilidade das medidas</span></a>
   </div>
 </li>
       </ul>
@@ -568,62 +570,62 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: a porcentagem de quê?</span></a>
+  <a href="../capitulos/atividade-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 1: cálculo e redação de porcentagens</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: o tipo decide a conta</span></a>
+  <a href="../capitulos/atividade-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 2: tipos de variável e tabela de frequência</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: média ou mediana?</span></a>
+  <a href="../capitulos/atividade-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 3: escolha entre média e mediana</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: medir o que a média esconde</span></a>
+  <a href="../capitulos/atividade-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 4: desvio padrão e coeficiente de variação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: ler a forma</span></a>
+  <a href="../capitulos/atividade-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 5: histograma, quartis e assimetria</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: o que a pesquisa autoriza dizer</span></a>
+  <a href="../capitulos/atividade-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 6: delineamento e conclusão permitida</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: raro ou comum?</span></a>
+  <a href="../capitulos/atividade-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 7: probabilidade e escore z</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sortear postos</span></a>
+  <a href="../capitulos/atividade-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 8: sorteio de amostras e viés</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: a margem da sua amostra</span></a>
+  <a href="../capitulos/atividade-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 9: margem de erro e tamanho da amostra</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: a bandeira do posto</span></a>
+  <a href="../capitulos/atividade-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 11: teste t e valor-p</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: porte, lucro e cupom</span></a>
+  <a href="../capitulos/atividade-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 12: qui-quadrado e poder do teste</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: gasolina, etanol e Petrobras</span></a>
+  <a href="../capitulos/atividade-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Atividade 13: correlação e reta de regressão</span></a>
   </div>
 </li>
       </ul>
@@ -638,22 +640,22 @@ window.Quarto = {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#antes-de-começar" id="toc-antes-de-começar" class="nav-link active" data-scroll-target="#antes-de-começar">Antes de começar</a></li>
-  <li><a href="#acaso-caso" id="toc-acaso-caso" class="nav-link" data-scroll-target="#acaso-caso">O pacote com 30 gramas a menos</a></li>
-  <li><a href="#quantos-pacotes-saem-tão-leves" id="toc-quantos-pacotes-saem-tão-leves" class="nav-link" data-scroll-target="#quantos-pacotes-saem-tão-leves">Quantos pacotes saem tão leves?</a></li>
-  <li><a href="#experimente-o-acaso-no-começo-e-no-fim" id="toc-experimente-o-acaso-no-começo-e-no-fim" class="nav-link" data-scroll-target="#experimente-o-acaso-no-começo-e-no-fim">Experimente: o acaso no começo e no fim</a></li>
-  <li><a href="#o-nome-probabilidade" id="toc-o-nome-probabilidade" class="nav-link" data-scroll-target="#o-nome-probabilidade">O nome: probabilidade</a></li>
-  <li><a href="#veja-o-acaso-formar-um-morro" id="toc-veja-o-acaso-formar-um-morro" class="nav-link" data-scroll-target="#veja-o-acaso-formar-um-morro">Veja o acaso formar um morro</a></li>
-  <li><a href="#o-nome-curva-normal" id="toc-o-nome-curva-normal" class="nav-link" data-scroll-target="#o-nome-curva-normal">O nome: curva normal</a></li>
-  <li><a href="#três-distâncias-para-guardar" id="toc-três-distâncias-para-guardar" class="nav-link" data-scroll-target="#três-distâncias-para-guardar">Três distâncias para guardar</a></li>
-  <li><a href="#experimente-onde-começa-o-estranho" id="toc-experimente-onde-começa-o-estranho" class="nav-link" data-scroll-target="#experimente-onde-começa-o-estranho">Experimente: onde começa o estranho?</a></li>
-  <li><a href="#escore-z-quantos-desvios-de-distância" id="toc-escore-z-quantos-desvios-de-distância" class="nav-link" data-scroll-target="#escore-z-quantos-desvios-de-distância">Escore z: quantos desvios de distância?</a></li>
-  <li><a href="#no-mundo-real-r-595-é-caro" id="toc-no-mundo-real-r-595-é-caro" class="nav-link" data-scroll-target="#no-mundo-real-r-595-é-caro">No mundo real: R$ 5,95 é caro?</a></li>
-  <li><a href="#atenção-nem-tudo-é-normal" id="toc-atenção-nem-tudo-é-normal" class="nav-link" data-scroll-target="#atenção-nem-tudo-é-normal">Atenção: nem tudo é normal</a></li>
-  <li><a href="#a-frase-que-vai-para-o-relatório" id="toc-a-frase-que-vai-para-o-relatório" class="nav-link" data-scroll-target="#a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</a></li>
-  <li><a href="#posso-seguir" id="toc-posso-seguir" class="nav-link" data-scroll-target="#posso-seguir">Posso seguir?</a></li>
-  <li><a href="#agora-é-com-você" id="toc-agora-é-com-você" class="nav-link" data-scroll-target="#agora-é-com-você">Agora é com você</a></li>
-  <li><a href="#palavras-deste-capítulo" id="toc-palavras-deste-capítulo" class="nav-link" data-scroll-target="#palavras-deste-capítulo">Palavras deste capítulo</a></li>
+  <li><a href="#verificação-dos-conhecimentos-prévios" id="toc-verificação-dos-conhecimentos-prévios" class="nav-link active" data-scroll-target="#verificação-dos-conhecimentos-prévios">Verificação dos conhecimentos prévios</a></li>
+  <li><a href="#acaso-caso" id="toc-acaso-caso" class="nav-link" data-scroll-target="#acaso-caso">Um pacote com 30 gramas a menos</a></li>
+  <li><a href="#qual-é-a-frequência-de-pacotes-com-470-g-ou-menos" id="toc-qual-é-a-frequência-de-pacotes-com-470-g-ou-menos" class="nav-link" data-scroll-target="#qual-é-a-frequência-de-pacotes-com-470-g-ou-menos">Qual é a frequência de pacotes com 470 g ou menos?</a></li>
+  <li><a href="#simulador-proporção-de-atrasos-em-muitas-entregas" id="toc-simulador-proporção-de-atrasos-em-muitas-entregas" class="nav-link" data-scroll-target="#simulador-proporção-de-atrasos-em-muitas-entregas">Simulador: proporção de atrasos em muitas entregas</a></li>
+  <li><a href="#definição-de-probabilidade" id="toc-definição-de-probabilidade" class="nav-link" data-scroll-target="#definição-de-probabilidade">Definição de probabilidade</a></li>
+  <li><a href="#animação-formação-da-curva-normal" id="toc-animação-formação-da-curva-normal" class="nav-link" data-scroll-target="#animação-formação-da-curva-normal">Animação: formação da curva normal</a></li>
+  <li><a href="#definição-de-curva-normal" id="toc-definição-de-curva-normal" class="nav-link" data-scroll-target="#definição-de-curva-normal">Definição de curva normal</a></li>
+  <li><a href="#proporção-de-casos-a-um-dois-e-três-desvios-da-média" id="toc-proporção-de-casos-a-um-dois-e-três-desvios-da-média" class="nav-link" data-scroll-target="#proporção-de-casos-a-um-dois-e-três-desvios-da-média">Proporção de casos a um, dois e três desvios da média</a></li>
+  <li><a href="#simulador-probabilidade-de-cada-peso" id="toc-simulador-probabilidade-de-cada-peso" class="nav-link" data-scroll-target="#simulador-probabilidade-de-cada-peso">Simulador: probabilidade de cada peso</a></li>
+  <li><a href="#definição-de-escore-z" id="toc-definição-de-escore-z" class="nav-link" data-scroll-target="#definição-de-escore-z">Definição de escore z</a></li>
+  <li><a href="#aplicação-com-dados-reais-o-mesmo-preço-em-duas-cidades" id="toc-aplicação-com-dados-reais-o-mesmo-preço-em-duas-cidades" class="nav-link" data-scroll-target="#aplicação-com-dados-reais-o-mesmo-preço-em-duas-cidades">Aplicação com dados reais: o mesmo preço em duas cidades</a></li>
+  <li><a href="#atenção-condições-de-uso-da-curva-normal" id="toc-atenção-condições-de-uso-da-curva-normal" class="nav-link" data-scroll-target="#atenção-condições-de-uso-da-curva-normal">Atenção: condições de uso da curva normal</a></li>
+  <li><a href="#redação-do-resultado-no-relatório" id="toc-redação-do-resultado-no-relatório" class="nav-link" data-scroll-target="#redação-do-resultado-no-relatório">Redação do resultado no relatório</a></li>
+  <li><a href="#questões-de-verificação" id="toc-questões-de-verificação" class="nav-link" data-scroll-target="#questões-de-verificação">Questões de verificação</a></li>
+  <li><a href="#atividade-prática-e-aplicação-no-projeto" id="toc-atividade-prática-e-aplicação-no-projeto" class="nav-link" data-scroll-target="#atividade-prática-e-aplicação-no-projeto">Atividade prática e aplicação no projeto</a></li>
+  <li><a href="#glossário-do-capítulo" id="toc-glossário-do-capítulo" class="nav-link" data-scroll-target="#glossário-do-capítulo">Glossário do capítulo</a></li>
   <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
 </nav>
@@ -662,10 +664,10 @@ window.Quarto = {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/acaso.html"><span class="chapter-title">O acaso tem forma</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../capitulos/questionario.html">Da amostra à população</a></li><li class="breadcrumb-item"><a href="../capitulos/acaso.html"><span class="chapter-title">Probabilidade e curva normal</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">O acaso tem forma</span></h1>
-<p class="subtitle lead">Isto é estranho ou é comum?</p>
+<h1 class="title"><span class="chapter-title">Probabilidade e curva normal</span></h1>
+<p class="subtitle lead">Frequência a longo prazo, regra dos desvios e escore z</p>
 </div>
 
 
@@ -682,47 +684,47 @@ window.Quarto = {
 </header>
 
 
-<p><img src="../midia/capas/acaso.jpg" class="capa img-fluid" alt="Bolas caem por um tabuleiro de pinos e formam um morro."></p>
+<p><img src="../midia/capas/acaso.jpg" class="capa img-fluid" alt="Bolas caem por um tabuleiro de pinos e formam uma distribuição com um pico central."></p>
 <p><a href="../apresentacao/capitulos/acaso.html" class="botao">Apresentar este capítulo</a> <a href="../capitulos/atividade-07.html" class="botao">Atividade prática</a></p>
-<section id="antes-de-começar" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="antes-de-começar">Antes de começar</h2>
-<p>Este capítulo usa o <strong>histograma</strong>, a <strong>média</strong> e o <strong>desvio padrão</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="verificação-dos-conhecimentos-prévios">Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa o histograma, a média e o desvio padrão. Responda sem consultar.</p>
 <ol type="1">
-<li>O que a altura de cada coluna do histograma mostra?</li>
+<li>O que indica a altura de cada coluna do histograma?</li>
 <li>O que o desvio padrão mede?</li>
-<li>Num grupo com média 500 e desvio 10, o valor 505 está longe do centro?</li>
+<li>Em um grupo com média 500 e desvio padrão 10, o valor 505 está distante do centro?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Quantos casos</strong> caíram naquela faixa.</li>
-<li><strong>Quanto os casos costumam se afastar da média.</strong></li>
-<li><strong>Não.</strong> Está a 5 do centro, metade de uma distância típica.</li>
+<li><strong>O número de casos</strong> em cada faixa.</li>
+<li><strong>O quanto os casos costumam se afastar da média.</strong></li>
+<li><strong>Não.</strong> Ele está a 5 unidades da média, o que corresponde a meio desvio padrão.</li>
 </ol>
 </details>
 </section>
 <section id="acaso-caso" class="level2">
-<h2 class="anchored" data-anchor-id="acaso-caso">O pacote com 30 gramas a menos</h2>
-<p>Uma torrefação vende café em pacotes de 500 g. A máquina não é perfeita: a média é de <strong>500 g</strong>, com desvio padrão de <strong>10 g</strong>.</p>
-<p>Um cliente pesou o seu pacote: <strong>470 g</strong>. Ele diz que a máquina está desregulada. O encarregado responde que é azar.</p>
+<h2 class="anchored" data-anchor-id="acaso-caso">Um pacote com 30 gramas a menos</h2>
+<p>Uma torrefação vende café em pacotes de 500 g. O peso varia de um pacote para outro, com média de 500 g e desvio padrão de 10 g.</p>
+<p>Um cliente pesou o seu pacote e obteve 470 g. Ele afirma que a máquina está desregulada. O encarregado atribui o resultado ao acaso.</p>
 <div class="destaque decisao">
-<p>Parar a produção custa R$ 20 mil. <strong>Você para?</strong></p>
+<p>Parar a produção custa R$ 20 mil. Um único pacote de 470 g justifica a parada?</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="quantos-pacotes-saem-tão-leves" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="quantos-pacotes-saem-tão-leves">Quantos pacotes saem tão leves?</h2>
-<p>Com a máquina bem regulada, de cada <strong>1.000</strong> pacotes, quantos teriam 470 g ou menos?</p>
+<section id="qual-é-a-frequência-de-pacotes-com-470-g-ou-menos" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="qual-é-a-frequência-de-pacotes-com-470-g-ou-menos">Qual é a frequência de pacotes com 470 g ou menos?</h2>
+<p>Suponha que a máquina esteja regulada. Em cada 1.000 pacotes, quantos teriam 470 g ou menos?</p>
 <div class="cartoes">
 <div>
-<p><strong>Uns 160</strong></p>
+<p><strong>Cerca de 160</strong></p>
 </div>
 <div>
-<p><strong>Uns 20</strong></p>
+<p><strong>Cerca de 20</strong></p>
 </div>
 <div class="c-ok">
 <p><strong>Um ou dois</strong></p>
@@ -732,23 +734,23 @@ Abrir as respostas
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>Um ou dois.</strong> É raro, mas não impossível. Este capítulo mostra de onde vem esse número e como ele ajuda a decidir.</p>
+<p><strong>Um ou dois.</strong> O resultado é raro, mas possível. Este capítulo apresenta o cálculo dessa frequência e o seu uso na decisão.</p>
 </details>
 </section>
-<section id="experimente-o-acaso-no-começo-e-no-fim" class="level2">
-<h2 class="anchored" data-anchor-id="experimente-o-acaso-no-começo-e-no-fim">Experimente: o acaso no começo e no fim</h2>
-<p>Uma transportadora atrasa <strong>2 em cada 10</strong> entregas, ao acaso. <strong>A parte de atrasos se firma?</strong></p>
+<section id="simulador-proporção-de-atrasos-em-muitas-entregas" class="level2">
+<h2 class="anchored" data-anchor-id="simulador-proporção-de-atrasos-em-muitas-entregas">Simulador: proporção de atrasos em muitas entregas</h2>
+<p>Uma transportadora atrasa, ao acaso, 2 em cada 10 entregas. Aumente o número de entregas e observe a proporção de atrasos.</p>
 <div class="sim" id="freq-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <button type="button" id="freq-1">1 entrega</button>
     <button type="button" id="freq-10">10 entregas</button>
     <button type="button" class="pessoa-b" id="freq-1000">Ir até 1.000</button>
-    <button type="button" id="freq-volta">Outra transportadora igual</button>
+    <button type="button" id="freq-volta">Repetir a simulação</button>
   </div>
-  <div class="rolo"><svg id="freq-svg" viewbox="0 0 1100 270" role="img" aria-label="Parte de entregas atrasadas, conforme as entregas se acumulam"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">parte de atrasos<b id="freq-p"></b></div></div>
+  <div class="rolo"><svg id="freq-svg" viewbox="0 0 1100 270" role="img" aria-label="Proporção de entregas atrasadas, conforme o número de entregas aumenta"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>entregas<b id="freq-n"></b></div><div class="n-risco">atrasos<b id="freq-a"></b></div><div class="n-pessoa">proporção de atrasos<b id="freq-p"></b></div></div>
 </div>
-<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas se abre no começo e se fecha no fim. Simulação. Elaboração própria.</p>
+<p class="fonte">Linha verde: 20%. Linhas claras: tentativas anteriores. A escala das entregas é ampliada no início do gráfico. Simulação. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("freq-sim"), $ = s => raiz.querySelector(s), svg = $("#freq-svg"), { br, cria, limpar } = Sim;
@@ -782,13 +784,13 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Com 10 entregas, a parte de atrasos pula: pode dar 0%, 40%. Com 1.000, ela fica perto de <strong>20%</strong> toda vez. O próximo atraso continua imprevisível; o conjunto, não.</p>
+<p>Com 10 entregas, a proporção de atrasos oscila bastante e pode ser de 0% ou de 40%. Com 1.000 entregas, ela fica próxima de 20% em todas as tentativas. Não é possível prever se a próxima entrega vai atrasar, mas é possível prever a proporção do conjunto.</p>
 </details>
 </section>
-<section id="o-nome-probabilidade" class="level2">
-<h2 class="anchored" data-anchor-id="o-nome-probabilidade">O nome: probabilidade</h2>
+<section id="definição-de-probabilidade" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-probabilidade">Definição de probabilidade</h2>
 <div class="destaque">
-<p><strong>Probabilidade</strong> é a parte das vezes em que um resultado aparece quando a situação se repete muitas vezes. Vai de 0 (nunca) a 1 (sempre) (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Probabilidade</strong> é a proporção de vezes em que um resultado ocorre quando a situação se repete muitas vezes. O valor varia de 0 (nunca ocorre) a 1 (sempre ocorre) (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <table class="caption-top table">
 <colgroup>
@@ -797,8 +799,8 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>O que se diz</th>
-<th>O que quer dizer</th>
+<th>Enunciado</th>
+<th>Interpretação</th>
 </tr>
 </thead>
 <tbody>
@@ -807,34 +809,34 @@ O que observar
 <td>Em muitas entregas, 20% atrasam</td>
 </tr>
 <tr class="even">
-<td>Probabilidade <strong>1/6</strong> no dado</td>
-<td>Em muitos lances, um sexto dá a face 4</td>
+<td>Probabilidade de <strong>1/6</strong> no dado</td>
+<td>Em muitos lançamentos, um sexto resulta na face 4</td>
 </tr>
 <tr class="odd">
-<td>Probabilidade <strong>0,001</strong></td>
-<td>Uma vez em mil</td>
+<td>Probabilidade de <strong>0,001</strong></td>
+<td>O resultado ocorre uma vez em mil</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque atencao">
-<p><strong>O acaso não compensa.</strong> Depois de cinco entregas no prazo, a sexta não está “devendo” um atraso: a chance continua 20%.</p>
+<p><strong>Independência entre os resultados:</strong> cinco entregas seguidas no prazo não alteram a probabilidade de atraso da sexta, que continua em 20%.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="veja-o-acaso-formar-um-morro" class="level2 palco" data-background-color="#101a33">
-<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="veja-o-acaso-formar-um-morro">Veja o acaso formar um morro</h2>
-<video class="cena" src="../midia/tabuleiro-do-acaso.mp4" poster="../midia/tabuleiro-do-acaso.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Bolas caem por dez fileiras de pinos e desviam ao acaso para a esquerda ou para a direita. Acumuladas, formam um morro simétrico, coberto pela curva normal."></video>
-<p>O peso de um pacote é assim: a vibração, a umidade, o tamanho do grão. Muitos empurrões pequenos, para um lado e para o outro. Quase todos se cancelam, e poucos casos vão longe.</p>
+<section id="animação-formação-da-curva-normal" class="level2 palco" data-background-color="#101a33">
+<h2 class="palco anchored" data-background-color="#101a33" data-anchor-id="animação-formação-da-curva-normal">Animação: formação da curva normal</h2>
+<video class="cena" src="../midia/tabuleiro-do-acaso.mp4" poster="../midia/tabuleiro-do-acaso.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Bolas caem por dez fileiras de pinos e desviam ao acaso para a esquerda ou para a direita. Acumuladas, formam uma distribuição simétrica, com um único pico, coberta pela curva normal."></video>
+<p>O peso de um pacote sofre o efeito de várias causas pequenas, como a vibração, a umidade e o tamanho do grão. Cada uma aumenta ou diminui um pouco o peso. A maior parte desses efeitos se cancela, e poucos pacotes ficam distantes da média.</p>
 <div class="fonte">
 <p>Dez fileiras e 160 bolas. Elaboração própria.</p>
 </div>
 </section>
-<section id="o-nome-curva-normal" class="level2">
-<h2 class="anchored" data-anchor-id="o-nome-curva-normal">O nome: curva normal</h2>
+<section id="definição-de-curva-normal" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-curva-normal">Definição de curva normal</h2>
 <div class="destaque">
-<p><strong>Curva normal</strong> é o desenho de um morro só, simétrico, em que os casos rareiam conforme se afastam da média (adaptado de FÁVERO; BELFIORE, 2017).</p>
+<p><strong>Curva normal</strong> é uma distribuição simétrica, com um único pico, em que a frequência dos casos diminui com a distância até a média (adaptado de FÁVERO; BELFIORE, 2017).</p>
 </div>
 <div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 348" role="img" aria-label="Curva normal do peso dos pacotes: 68% entre 490 e 510 g, 95% entre 480 e 520 g e 99,7% entre 470 e 530 g." style="width:100%;height:auto;display:block" fill="currentColor">
 <path d="M410.0 90.8 L412.4 89.0 L414.7 87.2 L417.1 85.3 L419.4 83.5 L421.8 81.7 L424.1 79.9 L426.5 78.0 L428.8 76.2 L431.2 74.4 L433.5 72.7 L435.9 70.9 L438.2 69.1 L440.6 67.4 L442.9 65.6 L445.3 63.9 L447.6 62.2 L450.0 60.5 L452.4 58.9 L454.7 57.2 L457.1 55.6 L459.4 54.0 L461.8 52.4 L464.1 50.9 L466.5 49.3 L468.8 47.9 L471.2 46.4 L473.5 44.9 L475.9 43.5 L478.2 42.2 L480.6 40.8 L482.9 39.5 L485.3 38.2 L487.6 37.0 L490.0 35.8 L492.4 34.6 L494.7 33.5 L497.1 32.4 L499.4 31.4 L501.8 30.4 L504.1 29.4 L506.5 28.5 L508.8 27.6 L511.2 26.8 L513.5 26.0 L515.9 25.3 L518.2 24.6 L520.6 23.9 L522.9 23.3 L525.3 22.8 L527.6 22.3 L530.0 21.8 L532.4 21.4 L534.7 21.1 L537.1 20.8 L539.4 20.5 L541.8 20.3 L544.1 20.2 L546.5 20.1 L548.8 20.0 L551.2 20.0 L553.5 20.1 L555.9 20.2 L558.2 20.3 L560.6 20.5 L562.9 20.8 L565.3 21.1 L567.6 21.4 L570.0 21.8 L572.4 22.3 L574.7 22.8 L577.1 23.3 L579.4 23.9 L581.8 24.6 L584.1 25.3 L586.5 26.0 L588.8 26.8 L591.2 27.6 L593.5 28.5 L595.9 29.4 L598.2 30.4 L600.6 31.4 L602.9 32.4 L605.3 33.5 L607.6 34.6 L610.0 35.8 L612.4 37.0 L614.7 38.2 L617.1 39.5 L619.4 40.8 L621.8 42.2 L624.1 43.5 L626.5 44.9 L628.8 46.4 L631.2 47.9 L633.5 49.3 L635.9 50.9 L638.2 52.4 L640.6 54.0 L642.9 55.6 L645.3 57.2 L647.6 58.9 L650.0 60.5 L652.4 62.2 L654.7 63.9 L657.1 65.6 L659.4 67.4 L661.8 69.1 L664.1 70.9 L666.5 72.7 L668.8 74.4 L671.2 76.2 L673.5 78.0 L675.9 79.9 L678.2 81.7 L680.6 83.5 L682.9 85.3 L685.3 87.2 L687.6 89.0 L690.0 90.8 L690.0 200 L410.0 200 Z" fill="var(--maquina)" fill-opacity="0.75"></path>
@@ -871,8 +873,8 @@ O que observar
 <p>Pacotes de café: média 500 g e desvio padrão 10 g. Dados fictícios. Elaboração própria.</p>
 </div>
 </section>
-<section id="três-distâncias-para-guardar" class="level2">
-<h2 class="anchored" data-anchor-id="três-distâncias-para-guardar">Três distâncias para guardar</h2>
+<section id="proporção-de-casos-a-um-dois-e-três-desvios-da-média" class="level2">
+<h2 class="anchored" data-anchor-id="proporção-de-casos-a-um-dois-e-três-desvios-da-média">Proporção de casos a um, dois e três desvios da média</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -881,9 +883,9 @@ O que observar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Distância da média</th>
-<th>Quantos pacotes ficam dentro</th>
-<th>Quantos ficam fora</th>
+<th>Distância até a média</th>
+<th>Pacotes dentro do intervalo</th>
+<th>Pacotes fora do intervalo</th>
 </tr>
 </thead>
 <tbody>
@@ -905,26 +907,26 @@ O que observar
 </tbody>
 </table>
 <div class="destaque">
-<p>As partes de fora se dividem entre os dois lados. Se 5 em cada 100 passam de dois desvios, cerca de 2,5 são leves demais e 2,5, pesados demais.</p>
+<p>Os casos fora do intervalo se dividem entre os dois lados. Dos 5 em cada 100 que passam de dois desvios, cerca de 2,5 têm peso muito baixo e 2,5, peso muito alto.</p>
 </div>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> muitas fábricas param para verificar a máquina quando um item passa de <strong>três</strong> desvios. Um alarme falso a cada 370 itens sai mais barato que um lote ruim.</p>
+<p><strong>Na gestão:</strong> muitas fábricas verificam a máquina quando um item passa de três desvios. Esse critério produz cerca de um alarme falso a cada 370 itens, custo menor que o de um lote defeituoso.</p>
 </div>
 <div class="fonte">
 <p>Fonte: adaptado de Anderson, Sweeney e Williams (2013). Dados fictícios.</p>
 </div>
 </section>
-<section id="experimente-onde-começa-o-estranho" class="level2">
-<h2 class="anchored" data-anchor-id="experimente-onde-começa-o-estranho">Experimente: onde começa o estranho?</h2>
-<p>Mova o peso do pacote. <strong>A parte colorida é a probabilidade de um pacote tão leve, ou mais.</strong></p>
+<section id="simulador-probabilidade-de-cada-peso" class="level2">
+<h2 class="anchored" data-anchor-id="simulador-probabilidade-de-cada-peso">Simulador: probabilidade de cada peso</h2>
+<p>Mova o peso do pacote. A área colorida indica a probabilidade de um pacote com esse peso ou menos.</p>
 <div class="sim" id="norm-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Peso do pacote: <input type="range" id="norm-x" min="465" max="535" step="1" value="490"> <b id="norm-xv"></b></label>
-    <button type="button" data-x="470">O pacote do cliente</button>
+    <button type="button" data-x="470">Pacote do cliente</button>
     <button type="button" data-x="500">A média</button>
   </div>
   <div class="rolo"><svg id="norm-svg" viewbox="0 0 1100 280" role="img" aria-label="Curva normal do peso dos pacotes, com a parte à esquerda do peso escolhido colorida"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade de pesar isso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-violeta">desvios até a média<b id="norm-z"></b></div><div class="n-risco">probabilidade desse peso ou menos<b id="norm-p"></b></div><div>em 1.000 pacotes<b id="norm-m"></b></div></div>
 </div>
 <p class="fonte">Média de 500 g e desvio padrão de 10 g. Dados fictícios. Elaboração própria.</p>
 <script>
@@ -956,48 +958,53 @@ O que observar
 })();
 </script>
 </section>
-<section id="escore-z-quantos-desvios-de-distância" class="level2">
-<h2 class="anchored" data-anchor-id="escore-z-quantos-desvios-de-distância">Escore z: quantos desvios de distância?</h2>
+<section id="definição-de-escore-z" class="level2">
+<h2 class="anchored" data-anchor-id="definição-de-escore-z">Definição de escore z</h2>
 <div class="destaque">
-<p><strong>Escore z</strong> é a distância entre um valor e a média, contada em desvios padrão (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Escore z</strong> é a distância entre um valor e a média, medida em desvios padrão (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Passo</th>
+<th>Etapa</th>
 <th>O pacote do cliente</th>
 <th>Na fórmula</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Distância até a média</td>
+<td>1. Calcular a distância até a média</td>
 <td>470 − 500 = −30 g</td>
 <td><span class="math inline">\(x - \mu\)</span></td>
 </tr>
 <tr class="even">
-<td>2. Divida pelo desvio padrão</td>
+<td>2. Dividir pelo desvio padrão</td>
 <td>−30 ÷ 10 = <strong>−3</strong></td>
 <td><span class="math inline">\(\div\, \sigma\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><span class="math display">\[z = \frac{x - \mu}{\sigma}\]</span></p>
-<p><span class="math inline">\(x\)</span> é o valor, <span class="math inline">\(\mu\)</span> (mi), a média, e <span class="math inline">\(\sigma\)</span> (sigma), o desvio padrão. Tão leve assim, só <strong>1 em cada 740</strong>.</p>
+<p><span class="math inline">\(x\)</span>: valor. <span class="math inline">\(\mu\)</span> (mi): média. <span class="math inline">\(\sigma\)</span> (sigma): desvio padrão. Esse peso ou menos ocorre uma vez em cada <strong>740</strong>.</p>
 <div class="destaque decisao">
-<p><strong>A decisão:</strong> um assim pode acontecer. Pese mais dez; se aparecer outro, pare a máquina.</p>
+<p><strong>Na gestão:</strong> um único caso pode decorrer do acaso. A empresa pode pesar mais dez pacotes e parar a máquina se encontrar outro com peso semelhante.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="no-mundo-real-r-595-é-caro" class="level2">
-<h2 class="anchored" data-anchor-id="no-mundo-real-r-595-é-caro">No mundo real: R$ 5,95 é caro?</h2>
-<p>Dois postos cobram o <strong>mesmo preço</strong> pela gasolina. Um fica em São Luís e o outro, em Imperatriz.</p>
+<section id="aplicação-com-dados-reais-o-mesmo-preço-em-duas-cidades" class="level2">
+<h2 class="anchored" data-anchor-id="aplicação-com-dados-reais-o-mesmo-preço-em-duas-cidades">Aplicação com dados reais: o mesmo preço em duas cidades</h2>
+<p>Dois postos cobram R$ 5,95 pela gasolina. Um fica em São Luís e o outro, em Imperatriz.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th></th>
+<th>Medida</th>
 <th>São Luís</th>
 <th>Imperatriz</th>
 </tr>
@@ -1019,88 +1026,88 @@ O que observar
 <td><strong>−1,2</strong></td>
 </tr>
 <tr class="even">
-<td><strong>Leitura</strong></td>
-<td>Dos mais caros da cidade</td>
-<td>Abaixo do comum na cidade</td>
+<td><strong>Interpretação</strong></td>
+<td>Entre os mais caros da cidade</td>
+<td>Abaixo da média da cidade</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque decisao">
-<p><strong>Na gestão:</strong> o escore z compara cada caso <strong>com o seu grupo</strong>. Serve para vendedores de regiões diferentes e notas de provas diferentes.</p>
+<p><strong>Na gestão:</strong> o escore z compara cada caso com o seu próprio grupo. Ele permite comparar vendedores de regiões diferentes ou notas de provas diferentes.</p>
 </div>
 <div class="fonte">
 <p>Média de 2025 em cada posto: 101 em São Luís e 27 em Imperatriz. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="atenção-nem-tudo-é-normal" class="level2">
-<h2 class="anchored" data-anchor-id="atenção-nem-tudo-é-normal">Atenção: nem tudo é normal</h2>
+<section id="atenção-condições-de-uso-da-curva-normal" class="level2">
+<h2 class="anchored" data-anchor-id="atenção-condições-de-uso-da-curva-normal">Atenção: condições de uso da curva normal</h2>
 <div class="versus">
 <div>
-<p><strong>O que sempre vale</strong></p>
-<p>O escore z diz a quantos desvios da média um caso está, em <strong>qualquer</strong> forma.</p>
+<p><strong>Válido para qualquer distribuição</strong></p>
+<p>O escore z informa a quantos desvios da média um caso está.</p>
 </div>
 <div class="lado-risco">
-<p><strong>O que só vale na curva normal</strong></p>
-<p>As partes 68%, 95% e 99,7%. Elas dependem do morro único e simétrico.</p>
+<p><strong>Válido somente para a curva normal</strong></p>
+<p>As proporções de 68%, 95% e 99,7% dependem de uma distribuição simétrica com um único pico.</p>
 </div>
 </div>
-<p>A receita das companhias abertas tem uma ponta longa à direita. O desvio (R$ 41 bi) é maior que a média (R$ 12 bi): “um desvio abaixo da média” daria uma receita <strong>negativa</strong>.</p>
+<p>A receita das companhias abertas tem uma cauda longa à direita. O desvio padrão (R$ 41 bi) é maior que a média (R$ 12 bi), e um desvio abaixo da média corresponderia a uma receita negativa, que não existe nesses dados.</p>
 <div class="destaque decisao">
-<p><strong>Olhe o histograma antes</strong> de usar a regra dos 68% e 95%.</p>
+<p><strong>Antes do cálculo:</strong> consulte o histograma para verificar se a regra dos 68% e 95% se aplica.</p>
 </div>
 <div class="fonte">
 <p>Fonte: CVM (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="level2">
-<h2 class="anchored" data-anchor-id="a-frase-que-vai-para-o-relatório">A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="level2">
+<h2 class="anchored" data-anchor-id="redação-do-resultado-no-relatório">Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Assusta sem medir</strong></p>
+<p><strong>Descrição sem medida</strong></p>
 <p>“Foi encontrado um pacote com peso muito abaixo do normal.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Mede o quanto é raro</strong></p>
+<p><strong>Descrição com medida</strong></p>
 <p>“O pacote de 470 g está três desvios padrão abaixo da média. Com a máquina regulada, isso ocorre em cerca de 1 a cada 740 pacotes.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que a máquina quebrou. O raro acontece: em 740 pacotes, espera-se um assim.</p>
+<p><strong>O que a frase não permite concluir:</strong> que a máquina está desregulada. Em 740 pacotes, espera-se um com esse peso ou menos.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="posso-seguir" class="level2 pergunta" data-background-color="#101a33">
-<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="posso-seguir">Posso seguir?</h2>
+<section id="questões-de-verificação" class="level2 pergunta" data-background-color="#101a33">
+<h2 class="pergunta anchored" data-background-color="#101a33" data-anchor-id="questões-de-verificação">Questões de verificação</h2>
 <ol type="1">
-<li>A chance de um cliente comprar é 0,10. Depois de 20 clientes sem compra, a chance do próximo aumenta?</li>
-<li>O tempo de atendimento tem média 8 e desvio 2. Um atendimento de 12 está a quantos desvios?</li>
-<li>Uma vendedora tem z = +2 na região dela. O que isso diz?</li>
+<li>A probabilidade de um cliente comprar é 0,10. Depois de 20 clientes sem compra, a probabilidade do próximo aumenta?</li>
+<li>O tempo de atendimento tem média 8 e desvio padrão 2. Um atendimento com tempo 12 está a quantos desvios da média?</li>
+<li>O escore z de uma vendedora é +2 em relação à sua região. O que isso informa?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Não.</strong> O acaso não compensa. Continua 0,10.</li>
-<li><strong>Dois acima</strong>: (12 − 8) ÷ 2 = 2. Se a forma for normal, cerca de 2 em 100 passam disso.</li>
-<li>Ela vende <strong>bem acima</strong> do comum na região, dois desvios acima da média.</li>
+<li><strong>Não.</strong> Os resultados são independentes, e a probabilidade continua em 0,10.</li>
+<li><strong>Dois desvios acima</strong>, porque (12 − 8) ÷ 2 = 2. Se a distribuição for normal, cerca de 2 em cada 100 atendimentos passam desse valor.</li>
+<li>As vendas dela estão <strong>dois desvios acima da média</strong> da região.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte ao <a href="#experimente-onde-começa-o-estranho">experimento da curva</a>.</p>
+<p>Em caso de erro, retome o <a href="#simulador-probabilidade-de-cada-peso">simulador da curva normal</a>.</p>
 </section>
-<section id="agora-é-com-você" class="level2">
-<h2 class="anchored" data-anchor-id="agora-é-com-você">Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-07.html">atividade prática</a>, você simula mil pacotes e procura os postos mais fora do comum.</p>
-<p><strong>No seu projeto:</strong> calcule o escore z do caso que mais chama a atenção na sua base.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="level2">
+<h2 class="anchored" data-anchor-id="atividade-prática-e-aplicação-no-projeto">Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-07.html">atividade prática</a>, você simula mil pacotes e identifica os postos com preços mais distantes da média.</p>
+<p><strong>Aplicação no projeto:</strong> calcule o escore z do caso mais distante da média na sua base.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> a frase diz a que grupo o caso foi comparado, a quantos desvios está e se a forma do grupo permite usar a regra dos 95%.</p>
+<p><strong>Critério:</strong> a frase informa o grupo de comparação, o número de desvios e se a forma da distribuição permite usar a regra dos 95%.</p>
 </div>
-<p><strong>A seguir:</strong> até aqui você olhou todos os casos. E quando só dá para ver uma <a href="../capitulos/amostra.html">parte deles</a>?</p>
+<p><strong>Próximo capítulo:</strong> o <a href="../capitulos/amostra.html">sorteio de casos</a>, para as situações em que só é possível observar uma parte da população.</p>
 </section>
-<section id="palavras-deste-capítulo" class="level2">
-<h2 class="anchored" data-anchor-id="palavras-deste-capítulo">Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="level2">
+<h2 class="anchored" data-anchor-id="glossário-do-capítulo">Glossário do capítulo</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1108,26 +1115,26 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Probabilidade</strong></td>
-<td>A parte das vezes em que algo acontece, com muitas repetições</td>
+<td>Proporção de vezes em que um resultado ocorre em muitas repetições</td>
 </tr>
 <tr class="even">
 <td><strong>Curva normal</strong></td>
-<td>O morro único e simétrico, formado por muitos empurrões pequenos</td>
+<td>Distribuição simétrica, com um único pico, resultante da soma de muitos efeitos pequenos</td>
 </tr>
 <tr class="odd">
 <td><strong>Escore z</strong></td>
-<td>A distância até a média, contada em desvios padrão</td>
+<td>Distância até a média, medida em desvios padrão</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\mu\)</span> e <span class="math inline">\(\sigma\)</span></td>
-<td>A média e o desvio padrão do grupo inteiro</td>
+<td>Média e desvio padrão do grupo inteiro</td>
 </tr>
 </tbody>
 </table>
@@ -1146,20 +1153,35 @@ Abrir as respostas
 
 </main> <!-- /main -->
 <script>
+
 // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
 (function () {
+
   const videos = [...document.querySelectorAll("video.cena")];
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
     videos.forEach(v => v.removeAttribute("data-autoplay"));
+
     return;
+
   }
+
   if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
   const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
     if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
   }), { threshold: 0.5 });
+
   videos.forEach(v => olho.observe(v));
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1580,13 +1602,13 @@ Abrir as respostas
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../capitulos/questionario.html" class="pagination-link" aria-label="O questionário: perguntar sem empurrar a resposta">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">O questionário: perguntar sem empurrar a resposta</span></span>
+      <a href="../capitulos/questionario.html" class="pagination-link" aria-label="Elaboração do questionário">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Elaboração do questionário</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../capitulos/amostra.html" class="pagination-link" aria-label="A amostra: ver uma parte e falar do todo">
-        <span class="nav-page-text"><span class="chapter-title">A amostra: ver uma parte e falar do todo</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../capitulos/amostra.html" class="pagination-link" aria-label="População e amostra">
+        <span class="nav-page-text"><span class="chapter-title">População e amostra</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

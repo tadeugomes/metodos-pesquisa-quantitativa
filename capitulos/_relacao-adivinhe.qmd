@@ -1,12 +1,12 @@
 ```{=html}
 <div class="sim" id="adiv-sim" data-prevent-swipe>
   <div class="sim-modos">
-    <label>O meu palpite: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
+    <label>Minha estimativa: <input type="range" id="adiv-g" min="-10" max="10" step="1" value="0"> <b id="adiv-gv"></b></label>
     <button type="button" class="pessoa-b" id="adiv-ok">Conferir</button>
-    <button type="button" id="adiv-nova">Outra nuvem</button>
+    <button type="button" id="adiv-nova">Outros dados</button>
   </div>
-  <div class="rolo"><svg id="adiv-svg" viewBox="0 0 1100 290" role="img" aria-label="Nuvem de quarenta pontos cortada pelas duas médias"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">o meu palpite<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>nuvens perto do alvo<b id="adiv-n"></b></div></div>
+  <div class="rolo"><svg id="adiv-svg" viewBox="0 0 1100 290" role="img" aria-label="Gráfico de quarenta pontos, dividido pelas duas médias"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">minha estimativa<b id="adiv-a"></b></div><div class="n-maquina">correlação<b id="adiv-r"></b></div><div>estimativas próximas<b id="adiv-n"></b></div></div>
   <p class="sim-fala" id="adiv-fala" aria-live="polite"></p>
 </div>
 <p class="fonte">Traços verdes: as duas médias. Azul: as duas quantidades do mesmo lado da média. Coral: em lados opostos. Dados fictícios. Elaboração própria.</p>
@@ -30,7 +30,7 @@
     cria(svg, "line", { x1: 550, x2: 550, y1: 5, y2: 285, stroke: "var(--ok)", "stroke-width": 3, "stroke-dasharray": "9 6" });
     pontos.forEach(([x, y]) => cria(svg, "circle", { cx: X(x), cy: Y(y), r: 9, fill: x * y >= 0 ? "var(--maquina)" : "var(--risco)", opacity: .8 }));
     $("#adiv-gv").textContent = $("#adiv-a").textContent = br(g, 1); $("#adiv-r").textContent = aberto ? br(r, 1) : "?"; $("#adiv-n").textContent = certas + " de " + vistas;
-    $("#adiv-fala").textContent = !aberto ? "Muito azul puxa para +1; muito coral, para −1; metade a metade, para 0." : Math.abs(g - r) <= .21 ? "Perto do alvo." : "Longe. Compare a quantidade de azul e de coral, e o quanto os pontos se afinam numa linha.";
+    $("#adiv-fala").textContent = !aberto ? "Quando predominam os pontos azuis, a correlação se aproxima de +1. Quando predominam os pontos coral, de −1. Com equilíbrio, de 0." : Math.abs(g - r) <= .21 ? "Estimativa próxima da correlação calculada." : "Estimativa distante. Compare as quantidades de pontos azuis e coral e a proximidade dos pontos em relação a uma reta.";
   }
   $("#adiv-g").addEventListener("input", desenhar);
   $("#adiv-ok").addEventListener("click", () => { if (!aberto) { aberto = true; vistas++; if (Math.abs(+$("#adiv-g").value / 10 - ALVOS[vez % ALVOS.length]) <= .21) certas++; } desenhar(); });

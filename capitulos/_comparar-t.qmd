@@ -5,7 +5,7 @@
     <label>Desvio padrão: <input type="range" id="tt-s" min="2" max="12" step="1" value="6"> <b id="tt-sv"></b></label>
     <label>Lojas por grupo: <select id="tt-n"><option>6</option><option selected>12</option><option>25</option><option>50</option></select></label>
   </div>
-  <div class="rolo"><svg id="tt-svg" viewBox="0 0 1100 200" role="img" aria-label="Dois grupos de lojas, cada bolinha uma loja, com a média de cada grupo"></svg></div>
+  <div class="rolo"><svg id="tt-svg" viewBox="0 0 1100 200" role="img" aria-label="Dois grupos de lojas, com um ponto para cada loja e com a média de cada grupo"></svg></div>
   <div class="sim-nums" aria-live="polite"><div class="n-ok">diferença<b id="tt-num"></b></div><div class="n-distancia">erro padrão<b id="tt-ep"></b></div><div class="n-maquina">t<b id="tt-t"></b></div><div class="n-risco">valor-p<b id="tt-p"></b></div></div>
   <p class="sim-fala" id="tt-fala" aria-live="polite"></p>
 </div>
@@ -30,7 +30,7 @@
     cria(svg, "line", { x1: X(20), x2: X(20 + d), y1: 95, y2: 95, stroke: "var(--ok)", "stroke-width": 5 });
     $("#tt-dv").textContent = br(d); $("#tt-sv").textContent = br(s); $("#tt-num").textContent = br(d); $("#tt-ep").textContent = br(ep, 1); $("#tt-t").textContent = br(t, 1);
     $("#tt-p").textContent = p < .001 ? "< 0,001" : br(p, 3);
-    $("#tt-fala").innerHTML = p < .05 ? "<strong class='ok'>Rejeita-se H0 a 5%.</strong> A diferença é grande perto do que a amostra costuma errar." : "<strong>Não se rejeita H0 a 5%.</strong> Uma diferença assim cabe no erro da amostra.";
+    $("#tt-fala").innerHTML = p < .05 ? "<strong class='ok'>Rejeita-se H0 a 5%.</strong> A diferença é grande em relação ao erro padrão." : "<strong>Não se rejeita H0 a 5%.</strong> A diferença é compatível com o erro amostral.";
   }
   raiz.querySelectorAll("input, select").forEach(x => x.addEventListener("input", desenhar));
   desenhar();

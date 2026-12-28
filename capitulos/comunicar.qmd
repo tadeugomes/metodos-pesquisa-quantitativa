@@ -1,14 +1,14 @@
 ---
-title: "Do número à decisão"
-subtitle: "Quem lê consegue decidir?"
+title: "Comunicação dos resultados"
+subtitle: "Redação da frase, seção de resultados e apresentação"
 title-slide-attributes:
   data-background-image: ../midia/capas/comunicar.jpg
   data-background-size: cover
 capitulo: 14
 ideias:
-  - a frase completa
-  - a seção de resultados
-  - a apresentação
+  - frase completa
+  - seção de resultados
+  - apresentação
 ---
 
 ::: {.content-visible unless-format="revealjs"}
@@ -17,142 +17,142 @@ ideias:
 [Apresentar este capítulo](../apresentacao/capitulos/comunicar.html){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa **tudo o que veio antes**. Responda sem consultar.
+Este capítulo reúne os conteúdos dos anteriores. Responda sem consultar.
 
-1. "O valor-p foi 0,02." O que falta para decidir?
-2. Quando se pode escrever "aumentou" em vez de "é maior"?
-3. O que se põe embaixo de todo gráfico?
+1. "O valor-p foi 0,02." Que informação falta para a decisão?
+2. Em que condição o relatório pode usar o verbo "aumentou" no lugar de "é maior"?
+3. Que informações acompanham todo gráfico?
 
 <details>
 <summary>Abrir as respostas</summary>
 
 1. **O tamanho da diferença**, na unidade do problema.
-2. Quando houve **sorteio** dos grupos.
+2. Quando os grupos foram formados por **sorteio**.
 3. **A fonte**, a unidade e o número de casos.
 
 </details>
 
-## A resposta certa que ninguém usou {#comunicar-caso}
+## Um resultado correto que não orientou a decisão {#comunicar-caso}
 
-Uma analista estudou o preço da gasolina para o gestor de uma frota. Escreveu:
+Uma analista estudou o preço da gasolina para o gestor de uma frota e escreveu no relatório:
 
-> "O teste de Welch rejeita H0 (t = 19,44; gl = 129; p < 0,001)."
+> "O teste de Welch rejeita H0 (t = 19,44, gl = 129 e p < 0,001)."
 
-O gestor agradeceu, guardou o relatório e continuou abastecendo no lugar de sempre.
+O gestor recebeu o relatório e manteve os mesmos locais de abastecimento.
 
 ::: {.destaque .decisao}
-A conta estava certa. **O que o gestor precisava ler?**
+O cálculo estava correto. Que informação permitiria ao gestor decidir onde abastecer?
 :::
 
 ::: {.fonte}
 Fonte: caso fictício, com dados da ANP (2025). Elaboração própria.
 :::
 
-## Qual frase muda a compra?  {.pergunta background-color="#101a33"}
+## Que frase orienta a decisão de compra?  {.pergunta background-color="#101a33"}
 
 ::: {.cartoes}
 ::: {}
-**1**
+**Frase 1**
 
 "Há diferença significativa entre as regiões."
 :::
 ::: {}
-**2**
+**Frase 2**
 
 "A gasolina no interior é muito mais cara."
 :::
 ::: {.c-ok}
-**3**
+**Frase 3**
 
-"No interior, o litro custa 61 centavos a mais: R\$ 30,50 num tanque de 50 litros."
+"No interior, o litro custa 61 centavos a mais, ou R\$ 30,50 em um tanque de 50 litros."
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**A terceira.** A primeira diz que existe, mas não quanto. A segunda usa um adjetivo no lugar do número. A terceira dá o número, a unidade e o que ele custa: "encha o tanque na Ilha antes de viajar".
+**A frase 3.** A primeira informa que há diferença e omite o tamanho. A segunda usa um adjetivo no lugar do número. A terceira traz o valor, a unidade e o custo para a frota, o que permite decidir abastecer na Ilha antes da viagem.
 
 </details>
 
-## A frase completa responde a quatro perguntas
+## Elementos da frase completa
 
 ::: {.fluxo}
 ::: {}
-**1. Quanto?**
+**1. Tamanho**
 
 O número, com a unidade
 :::
 ::: {}
-**2. Em quem?**
+**2. Casos**
 
-Os casos, o lugar e o período
+Quantidade, local e período
 :::
 ::: {.c-pessoa}
-**3. Com que incerteza?**
+**3. Incerteza**
 
 Margem, intervalo ou *p*
 :::
 ::: {.c-ok}
-**4. O que não autoriza?**
+**4. Limite**
 
-Causa, ou quem ficou fora
+O que não se pode concluir
 :::
 :::
 
 ::: {.destaque}
-"O preço médio da gasolina é **R\$ 0,61 maior no interior** que na Ilha de São Luís, nos **236 postos** pesquisados pela ANP em 2025 (**p < 0,001**). O dado **não separa** frete, concorrência e escala."
+"O preço médio da gasolina é R\$ 0,61 maior no interior que na Ilha de São Luís, nos 236 postos pesquisados pela ANP em 2025 (p < 0,001). O dado não separa os efeitos de frete, concorrência e escala."
 :::
 
-Se faltar uma das quatro, reescreva.
+A frase deve ser reescrita quando algum dos quatro elementos estiver ausente.
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Experimente: o que falta nesta frase?
+## Simulador: identificação do elemento ausente
 
 {{< include _comunicar-frase.qmd >}}
 
-## Da pergunta à frase
+## Redação conforme o tipo de pergunta
 
-| A pergunta | O número | A frase |
+| Pergunta | Resultado calculado | Modelo de frase |
 |---|---|---|
 | Quantos são? | Porcentagem | "x% dos n casos" |
-| Qual o valor típico? | Média ou mediana, com a dispersão | "Mediana de m; metade entre Q1 e Q3" |
-| Quanto vale para todos? | Estimativa e margem | "x, margem de m, a 95%" |
-| Dois grupos diferem? | Diferença e teste t | "d a mais em A (t e p)" |
-| Categorias se associam? | Duas porcentagens e χ² | "x% contra y% (χ² e p)" |
-| Duas quantidades andam juntas? | Inclinação e R² | "Cada unidade de x acompanha b de y (com o R²)" |
+| Qual é o valor típico? | Média ou mediana, com a dispersão | "Mediana de m, com metade dos casos entre Q1 e Q3" |
+| Qual é o valor na população? | Estimativa e margem | "x, com margem de m e 95% de confiança" |
+| Os dois grupos diferem? | Diferença e teste t | "d a mais em A (t e p)" |
+| As categorias se associam? | Duas porcentagens e χ² | "x% em A e y% em B (χ² e p)" |
+| As duas quantidades se relacionam? | Inclinação e R² | "Cada unidade de x acompanha b de y (com o R²)" |
 
 ::: {.destaque}
-Ache a linha da sua pergunta. Se ela não está aqui, volte ao [problema](problema.qmd): ele ainda não está pronto.
+**Uso do quadro:** localize a linha que corresponde à sua pergunta. Se nenhuma corresponder, revise o [problema de pesquisa](problema.qmd).
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## A seção de resultados tem quatro peças
+## Estrutura da seção de resultados
 
-| Peça | O que responde | No exemplo |
+| Elemento | Pergunta respondida | No exemplo |
 |---|---|---|
-| **Tabela 1** | Quem são os casos? | 131 postos na Ilha e 105 no interior |
-| **Figura 1** | Como se distribuem? | Dois morros: um em 5,70, outro em 6,31 |
-| **O teste** | A diferença é acaso? | 61 centavos; t = 19,4; p < 0,001 |
-| **O limite** | O que não dá para dizer? | Não separa frete e concorrência |
+| **Tabela 1** | Quais são os casos? | 131 postos na Ilha e 105 no interior |
+| **Figura 1** | Como os valores se distribuem? | Dois picos, um em 5,70 e outro em 6,31 |
+| **Teste** | O acaso explica a diferença? | 61 centavos, com t = 19,4 e p < 0,001 |
+| **Limite** | O que não se pode concluir? | Os efeitos de frete e concorrência não foram separados |
 
 ::: {.destaque .atencao}
-**Mecanismo do erro:** quem começa pelo teste obriga o leitor a acreditar. Quem começa pela tabela e pela figura deixa o leitor **ver** a diferença antes.
+**Mecanismo do erro:** quando a seção começa pelo teste, o leitor ainda não conhece os dados e não consegue avaliar o resultado. A tabela e a figura devem vir antes, para que a diferença seja observada diretamente.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Uma figura que se explica sozinha
+## Elementos obrigatórios de uma figura
 
 {{< include _forma-fig-ilha.qmd >}}
 
@@ -163,32 +163,32 @@ Fonte: ANP (2025). Elaboração própria.
 :::
 
 ::: {.destaque}
-Toda figura e toda tabela têm **número, título, unidade, casos e fonte**, e são citadas no texto. Se o texto não fala dela, ela não devia estar ali.
+Toda figura e toda tabela têm **número, título, unidade, casos e fonte** e são citadas no texto. O que não é comentado no texto deve ser retirado ou transferido para um apêndice.
 :::
 
-## A apresentação em cinco blocos
+## Estrutura da apresentação
 
-| Bloco | O que dizer | No exemplo |
+| Bloco | Conteúdo | No exemplo |
 |---|---|---|
-| 1. **A pergunta** | O problema de gestão, numa frase | "Onde a frota deve abastecer?" |
-| 2. **O dado** | Fonte, lugar, ano e casos | "ANP, 236 postos, 2025" |
-| 3. **O achado** | Um número só | "61 centavos a mais no interior" |
-| 4. **O limite** | O que não autoriza | "Não sei o motivo da diferença" |
-| 5. **A decisão** | O que fazer com isso | "Sair da Ilha de tanque cheio" |
+| 1. **Pergunta** | O problema de gestão, em uma frase | "Onde a frota deve abastecer?" |
+| 2. **Dados** | Fonte, local, ano e casos | "ANP, 236 postos, 2025" |
+| 3. **Resultado** | Um único número principal | "61 centavos a mais no interior" |
+| 4. **Limite** | O que não se pode concluir | "Os dados não informam o motivo da diferença" |
+| 5. **Decisão** | A ação recomendada | "Abastecer na Ilha antes da viagem" |
 
 ::: {.destaque .atencao}
-**Ler o slide não é apresentar.** Um slide, uma figura, números grandes. O resto é fala.
+**Slide e fala:** o slide traz uma figura e poucos números, em tamanho legível. A explicação fica na fala do apresentador, sem leitura do slide.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Atenção: o que fazer com a IA
+## Atenção: uso de inteligência artificial
 
 ::: {.versus}
 ::: {.lado-ok}
-**Ela ajuda a**
+**Usos admitidos**
 
 Explicar um conceito
 
@@ -197,41 +197,41 @@ Adaptar o código do gráfico
 Revisar a gramática da sua frase
 :::
 ::: {.lado-risco}
-**Ela não faz por você**
+**Responsabilidades do aluno**
 
-Decidir que análise cabe
+Escolher a análise adequada
 
-Conferir se o número está certo
+Conferir se o número está correto
 
 Responder pela conclusão
 :::
 :::
 
-**O registro:** o que você pediu, como conferiu e o que mudou.
+**Registro de uso:** informe o que foi pedido, como o resultado foi conferido e o que foi alterado.
 
 ::: {.destaque .atencao}
-Um assistente escreve "p = 0,03" com a mesma segurança, tenha ou não feito a conta. **Todo número do relatório sai de uma célula executada.**
+**Mecanismo do erro:** um assistente pode escrever "p = 0,03" sem ter feito o cálculo, e o texto não indica essa ausência. Todo número do relatório deve vir de uma célula executada no notebook.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## A terceira avaliação: o seu projeto
+## Terceira avaliação: o projeto de pesquisa
 
-| Peça | O que se avalia | Pontos |
+| Componente | O que se avalia | Pontos |
 |---|---|---|
-| **Relatório** | Introdução, método, as quatro peças dos resultados, limites | 50 |
-| **Notebook** | Executa do início ao fim, sem erro, com a sua base | 25 |
-| **Apresentação** | Os cinco blocos, num slide | 25 |
+| **Relatório** | Introdução, método, os quatro elementos dos resultados e limites | 50 |
+| **Notebook** | Execução do início ao fim, sem erro, com a sua base | 25 |
+| **Apresentação** | Os cinco blocos, em um slide | 25 |
 
-Abra o [notebook-modelo](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/av3.ipynb). Ele já é um relatório pronto, sobre os postos. **Troque a base e mantenha a estrutura.**
+O [notebook-modelo](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/av3.ipynb) contém um relatório completo sobre os postos. Substitua a base e mantenha a estrutura.
 
 ::: {.destaque}
-**Critério:** outra pessoa abre o seu notebook, executa tudo e chega aos mesmos números do relatório.
+**Critério:** outra pessoa abre o seu notebook, executa todas as células e obtém os mesmos números do relatório.
 :::
 
-## A prova final
+## Prova final
 
 ::: {.versus}
 ::: {}
@@ -239,57 +239,57 @@ Abra o [notebook-modelo](https://colab.research.google.com/github/tadeugomes/met
 
 40 pontos. Sem consulta e sem IA.
 
-Dez questões curtas, uma ou mais de cada parte do livro. Nenhuma exige conta.
+Dez questões curtas, distribuídas entre as partes do livro. Nenhuma exige cálculo.
 :::
 ::: {.lado-pessoa}
 **Parte B: prática**
 
 60 pontos. Com consulta e com registro do uso de IA.
 
-Seis questões sobre as companhias abertas: decidir, executar, conferir e escrever a frase.
+Seis questões sobre as companhias abertas, com escolha da análise, execução, conferência e redação da frase.
 :::
 :::
 
 ::: {.destaque}
-**Para estudar:** refaça, sem consultar, o "Posso seguir?" de cada capítulo. O que você errar diz para onde voltar.
+**Orientação de estudo:** refaça, sem consultar, as "Questões de verificação" de cada capítulo. Os erros indicam os capítulos que precisam de revisão.
 :::
 
-O notebook da Parte B está [aqui](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/prova-final.ipynb).
+O [notebook da Parte B](https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-14/prova-final.ipynb) está disponível no Colab.
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. "As vendas cresceram bastante depois do treinamento." Que perguntas a frase deixa sem resposta?
-2. O relatório tem seis gráficos e o texto cita dois. O que fazer?
-3. O teste não achou diferença. O trabalho fracassou?
+1. "As vendas cresceram bastante depois do treinamento." Que elementos faltam nessa frase?
+2. O relatório tem seis gráficos, e o texto cita dois. Como corrigir?
+3. O teste não rejeitou H0. O trabalho perde o valor?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **As quatro:** quanto, em quem, com que incerteza, e se foi mesmo o treinamento.
-2. **Tirar quatro**, ou dizer no texto o que cada um mostra.
-3. **Não.** Diga o que foi medido, em quantos casos, e que diferença a pesquisa conseguiria perceber.
+1. **Os quatro.** Faltam o tamanho do crescimento, os casos, a incerteza e o limite da conclusão sobre o treinamento.
+2. **Retirar quatro gráficos** ou comentar cada um deles no texto.
+3. **Não.** O relatório informa o que foi medido, em quantos casos, e que diferença a pesquisa seria capaz de detectar.
 
 </details>
 
-## O que você sabe fazer agora
+## Síntese do livro
 
-| Parte | A pergunta | Você responde com |
+| Parte | Pergunta | Capítulos |
 |---|---|---|
-| **Descrever** | O que há nos dados? | [Porcentagem](porcentagem.qmd), [centro](centro.qmd), [dispersão](dispersao.qmd), [forma](forma.qmd) |
-| **Da amostra à população** | Posso falar de todos? | [Sorteio](amostra.qmd), [margem](margem.qmd), [teste](hipotese.qmd) |
-| **Comparar e relacionar** | Isso muda com aquilo? | [*t*](comparar.qmd), [χ²](categorias.qmd), [reta](relacao.qmd) |
+| **Descrever** | O que os dados mostram? | [Porcentagem](porcentagem.qmd), [tendência central](centro.qmd), [dispersão](dispersao.qmd) e [forma](forma.qmd) |
+| **Da amostra à população** | O resultado se aplica à população? | [Amostragem](amostra.qmd), [margem de erro](margem.qmd) e [teste de hipóteses](hipotese.qmd) |
+| **Comparar e relacionar** | As variáveis estão associadas? | [Teste t](comparar.qmd), [qui-quadrado](categorias.qmd) e [regressão](relacao.qmd) |
 
-Para ir além: [outros delineamentos](outros-delineamentos.qmd), [mais testes](escolher-teste.qmd), [várias explicações](varias-explicacoes.qmd), [prever um sim ou não](prever-saida.qmd) e [medir bem](medir-bem.qmd).
+**Capítulos de aprofundamento:** [coorte e caso-controle](outros-delineamentos.qmd), [ANOVA e testes não paramétricos](escolher-teste.qmd), [regressão múltipla](varias-explicacoes.qmd), [regressão logística](prever-saida.qmd) e [validade e confiabilidade](medir-bem.qmd).
 
-[A conta responde se há diferença. Quem decide o que fazer com ela é você.]{.frase}
+O teste estatístico indica se há evidência de diferença. A decisão de gestão considera também o tamanho dessa diferença, o custo e os limites do estudo.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| **Frase completa** | Quanto, em quem, com que incerteza e o que não autoriza |
-| Reprodutível | Outra pessoa executa e chega ao mesmo número |
-| Registro de IA | O pedido, a conferência e o que você mudou |
+| **Frase completa** | Frase com tamanho, casos, incerteza e limite da conclusão |
+| Reprodutível | Análise que outra pessoa executa e obtém os mesmos números |
+| Registro de uso de IA | Descrição do pedido, da conferência e das alterações feitas |
 
 ## Referências
 

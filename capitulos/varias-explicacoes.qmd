@@ -1,12 +1,12 @@
 ---
-title: "Várias explicações ao mesmo tempo"
-subtitle: "É a bandeira ou é o lugar?"
+title: "Regressão múltipla"
+subtitle: "Efeito de cada variável, com as demais mantidas constantes"
 title-slide-attributes:
   data-background-image: ../midia/capas/varias-explicacoes.jpg
   data-background-size: cover
 capitulo: 17
 ideias:
-  - comparar dentro do mesmo grupo
+  - comparação dentro do mesmo grupo
   - regressão múltipla
 ---
 
@@ -16,115 +16,115 @@ ideias:
 [Apresentar este capítulo](../apresentacao/capitulos/varias-explicacoes.html){.botao}
 :::
 
-## Para que serve este aprofundamento
+## Objetivo do capítulo
 
-A [reta](relacao.qmd) explica um resultado com **uma** variável. Mas o preço de um posto depende da bandeira, da cidade, da estrada...
+A [regressão simples](relacao.qmd) relaciona um resultado a uma única variável. O preço de um posto pode depender da bandeira, da cidade e da distância até o terminal, entre outros fatores.
 
 ::: {.destaque}
-Leia se o seu projeto tem **mais de uma explicação possível** para o mesmo resultado.
+**Quando consultar:** se o seu projeto tem mais de uma explicação possível para o mesmo resultado.
 :::
 
-## Posto de rede cobra mais?  {.pergunta background-color="#101a33"}
+## O preço dos postos de rede é maior?  {.pergunta background-color="#101a33"}
 
-Nos 236 postos do Maranhão, os de rede cobram, em média, **1 centavo** a mais que os de bandeira branca. Então a marca não muda o preço?
+Nos 236 postos do Maranhão, os de rede cobram, em média, 1 centavo a mais que os de bandeira branca. Esse resultado permite concluir que a bandeira não tem relação com o preço?
 
 <details>
 <summary>Abrir a resposta</summary>
 
-Ainda não dá para dizer. Os dois tipos de posto não ficam nos **mesmos lugares**, e o lugar muda muito o preço.
+**Não.** Os dois tipos de posto se distribuem de forma diferente entre a Ilha e o interior, e a localização tem forte relação com o preço.
 
 </details>
 
-## Compare dentro do mesmo lugar
+## Comparação dentro da mesma região
 
 | Preço médio | Bandeira branca | De rede | Diferença |
 |---|---|---|---|
 | **Na Ilha** | R\$ 5,68 | R\$ 5,73 | **5 centavos** |
 | **No interior** | R\$ 6,29 | R\$ 6,34 | **5 centavos** |
-| **Tudo junto** | R\$ 5,97 | R\$ 5,98 | **1 centavo** |
+| **Todos os postos** | R\$ 5,97 | R\$ 5,98 | **1 centavo** |
 
-Em cada lugar, a rede cobra 5 centavos a mais. Ao juntar, quase tudo some: 59% dos postos de rede estão na Ilha, onde é mais barato, contra 52% dos de bandeira branca.
+Em cada região, os postos de rede cobram 5 centavos a mais. No conjunto, a diferença quase desaparece, porque 59% dos postos de rede estão na Ilha, onde o preço é menor, e 52% dos de bandeira branca estão nela.
 
 ::: {.fonte}
 236 postos, 2025. Ilha: São Luís e São José de Ribamar. Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Experimente: mude só o lugar
+## Simulador: efeito da localização sobre a diferença média
 
-Dentro de cada lugar, a rede cobra **sempre 5 centavos a mais**. Mude apenas onde os postos de rede ficam.
+Em cada região, os postos de rede cobram 5 centavos a mais. Altere a proporção de postos de rede no interior e observe a diferença no conjunto.
 
 {{< include _varias-lugar.qmd >}}
 
-## O nome: regressão múltipla
+## Definição de regressão múltipla
 
 ::: {.destaque}
-**Regressão múltipla** explica um resultado com duas ou mais variáveis. Cada número diz quanto o resultado muda com **aquela** variável, entre casos **iguais nas outras** (adaptado de FÁVERO; BELFIORE, 2017).
+**Regressão múltipla** relaciona um resultado a duas ou mais variáveis. Cada coeficiente indica quanto o resultado varia com uma delas, entre casos iguais nas demais (adaptado de FÁVERO; BELFIORE, 2017).
 :::
 
 $$\text{preço} = 5{,}68 + 0{,}05 \times \text{rede} + 0{,}61 \times \text{interior}$$
 
-"Rede" e "interior" valem 1 para sim e 0 para não. Um posto **de rede no interior**: 5,68 + 0,05 + 0,61 = **R\$ 6,34**.
+As variáveis "rede" e "interior" valem 1 para sim e 0 para não. Para um posto de rede no interior, o preço estimado é 5,68 + 0,05 + 0,61 = **R\$ 6,34**.
 
 ::: {.fonte}
 236 postos, 2025. Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Como se lê o resultado
+## Interpretação dos coeficientes
 
-| Variável | Quanto muda | Valor-p | Leitura |
+| Variável | Coeficiente | Valor-p | Interpretação |
 |---|---|---|---|
-| **Rede** | + 5 centavos | 0,08 | Entre postos do mesmo lugar, a diferença ainda pode ser acaso |
-| **Interior** | + 61 centavos | < 0,001 | Entre postos do mesmo tipo, o lugar pesa muito |
+| **Rede** | + 5 centavos | 0,08 | Entre postos da mesma região, a diferença pode decorrer do acaso, ao nível de 5% |
+| **Interior** | + 61 centavos | < 0,001 | Entre postos do mesmo tipo, o preço é maior no interior |
 
-**R² = 0,66:** as duas juntas explicam 66% da variação dos preços.
+O modelo tem **R² = 0,66**, ou seja, as duas variáveis estão associadas a 66% da variação dos preços.
 
 ::: {.destaque .decisao}
-**Na gestão:** para abastecer mais barato, escolha primeiro **onde**, e só depois a bandeira.
+**Na gestão:** para reduzir o custo de abastecimento, a escolha da região tem mais efeito que a escolha da bandeira.
 :::
 
 ::: {.fonte}
 Fonte: ANP (2025). Elaboração própria.
 :::
 
-## Atenção: "iguais nas outras" só vale para o que entrou
+## Atenção: variáveis que ficaram fora do modelo
 
 ::: {.versus}
 ::: {.lado-ok}
-**O que se pode dizer**
+**Conclusão permitida**
 
-"Entre postos do mesmo lugar, os de rede cobram 5 centavos a mais (*p* = 0,08)."
+"Entre postos da mesma região, os de rede cobram 5 centavos a mais (*p* = 0,08)."
 :::
 ::: {.lado-risco}
-**O que não se pode dizer**
+**Conclusão não permitida**
 
-"A marca **causa** 5 centavos." O aluguel do ponto e o movimento da avenida ficaram de fora da conta.
+"A bandeira **causa** um aumento de 5 centavos." O aluguel do ponto e o movimento da avenida não foram incluídos no modelo.
 :::
 :::
 
 ::: {.destaque .atencao}
-**Não coloque tudo.** Variáveis demais em poucos casos acham padrão no acaso. Uma regra prática é ter ao menos 10 a 20 casos para cada variável, e escolher cada uma por um motivo.
+**Mecanismo do erro:** com muitas variáveis e poucos casos, o modelo se ajusta a variações do acaso. Como regra prática, use de 10 a 20 casos para cada variável e justifique a inclusão de cada uma.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Quem faz hora extra ganha mais e também tem mais tempo de casa. Como separar as duas explicações?
-2. salário = 1.800 + 90 × anos de casa + 400 × chefia. Quanto ganha um chefe com 10 anos de casa?
-3. Com 30 empresas, cabem 12 variáveis no modelo?
+1. Quem faz hora extra ganha mais e tem mais tempo de casa. Como separar as duas explicações?
+2. O modelo é salário = 1.800 + 90 × anos de casa + 400 × chefia. Qual é o salário estimado de um chefe com 10 anos de casa?
+3. Uma base com 30 empresas permite incluir 12 variáveis no modelo?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. Compare pessoas com o **mesmo tempo de casa**. É o que a regressão múltipla faz.
+1. Com a comparação de pessoas que têm o **mesmo tempo de casa**, como faz a regressão múltipla.
 2. 1.800 + 900 + 400 = **R\$ 3.100**.
-3. **Não.** Com 30 casos, fique em duas ou três, escolhidas pelo seu problema.
+3. **Não.** Com 30 casos, o modelo comporta duas ou três variáveis, escolhidas conforme o problema de pesquisa.
 
 </details>
 
-Quando o resultado é de sim ou não, use a [regressão logística](prever-saida.qmd).
+Quando o resultado é do tipo sim ou não, usa-se a [regressão logística](prever-saida.qmd).
 
 ## Referências
 

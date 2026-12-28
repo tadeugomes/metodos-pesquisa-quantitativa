@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>Atividade 7: raro ou comum?</title>
+  <title>Atividade 7: probabilidade e escore z</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/acaso.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">Atividade 7: raro ou comum?</h1>
-  <p class="subtitle">Prática do capítulo O acaso tem forma</p>
+  <h1 class="title">Atividade 7: probabilidade e escore z</h1>
+  <p class="subtitle">Prática do capítulo Probabilidade e curva normal</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,83 +219,87 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="o-que-você-vai-testar" class="slide level2">
-<h2>O que você vai testar</h2>
+<section id="conteúdo-da-atividade" class="slide level2">
+<h2>Conteúdo da atividade</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Ideia do capítulo</th>
-<th>O que verá no Colab</th>
+<th>Conteúdo do capítulo</th>
+<th>Teste no Colab</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Poucas repetições enganam</td>
+<td>Com poucas repetições, a proporção oscila</td>
 <td>10, 100 e 10.000 entregas</td>
 </tr>
 <tr class="even">
-<td>A regra dos 68% e 95%</td>
+<td>Regra dos 68% e 95%</td>
 <td>Mil pacotes de café</td>
 </tr>
 <tr class="odd">
-<td>O escore z compara com o grupo</td>
+<td>O escore z compara o caso com o seu grupo</td>
 <td>O mesmo preço em duas cidades</td>
 </tr>
 <tr class="even">
-<td>Casos fora do comum</td>
-<td>Os postos mais distantes da sua cidade</td>
+<td>Casos distantes da média</td>
+<td>Os postos com preços mais distantes da média da cidade</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Você <strong>não escreve código</strong>. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que viu.</p>
+<p>A atividade não exige programação. Abra o <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-07/capitulo07.ipynb">notebook no Colab</a>, salve a sua cópia, registre a previsão, execute a célula e escreva o que observou.</p>
 </div>
 </section>
-<section id="teste-1-quando-a-parte-se-firma" class="slide level2">
-<h2>Teste 1: quando a parte se firma</h2>
-<p>Cada entrega tem 20% de chance de atrasar.</p>
+<section id="teste-1-proporção-de-atrasos-e-número-de-entregas" class="slide level2">
+<h2>Teste 1: proporção de atrasos e número de entregas</h2>
+<p>Cada entrega tem probabilidade de 20% de atrasar.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> com 10 entregas, a parte de atrasos ficará perto de 20%? E com 10.000?</p>
+<p><strong>Previsão:</strong> com 10 entregas, a proporção de atrasos ficará próxima de 20%? E com 10.000?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Com 10, o resultado muda muito de uma vez para outra. Com 10.000, fica entre 19% e 21% em quase todas.</p>
+<p>Com 10 entregas, a proporção varia muito de uma simulação para outra. Com 10.000, fica entre 19% e 21% em quase todas.</p>
 </details>
 </section>
-<section id="teste-2-mil-pacotes" class="slide level2">
-<h2>Teste 2: mil pacotes</h2>
-<p>A máquina enche com média de 500 g e desvio de 10 g.</p>
+<section id="teste-2-pacotes-a-até-dois-desvios-da-média" class="slide level2">
+<h2>Teste 2: pacotes a até dois desvios da média</h2>
+<p>A máquina enche os pacotes com média de 500 g e desvio padrão de 10 g.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> quantos dos mil pacotes ficarão entre 480 g e 520 g?</p>
+<p><strong>Previsão:</strong> quantos dos mil pacotes ficarão entre 480 g e 520 g?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p>Perto de <strong>950</strong>: é a faixa de dois desvios para cada lado. Os outros 50 não são defeito; são o acaso de uma máquina regulada.</p>
+<p>Cerca de <strong>950</strong>, porque a faixa corresponde a dois desvios padrão para cada lado da média. Os outros 50 pacotes também são esperados em uma máquina regulada.</p>
 </details>
 </section>
-<section id="teste-3-o-mesmo-preço-em-duas-cidades" class="slide level2">
-<h2>Teste 3: o mesmo preço em duas cidades</h2>
+<section id="teste-3-escore-z-do-mesmo-preço-em-duas-cidades" class="slide level2">
+<h2>Teste 3: escore z do mesmo preço em duas cidades</h2>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> R$ 5,95 tem escore z positivo ou negativo em São Luís? E em Imperatriz?</p>
+<p><strong>Previsão:</strong> o preço de R$ 5,95 tem escore z positivo ou negativo em São Luís? E em Imperatriz?</p>
 </div>
 <details>
 <summary>
-Confira depois de executar
+Abrir o resultado após a execução
 </summary>
-<p><strong>+1,9</strong> em São Luís e <strong>−1,2</strong> em Imperatriz. O preço é o mesmo; muda o grupo.</p>
+<p><strong>+1,9</strong> em São Luís e <strong>−1,2</strong> em Imperatriz. O preço é o mesmo, e o grupo de comparação é diferente.</p>
 </details>
 </section>
-<section id="teste-4-a-sua-cidade" class="slide level2">
-<h2>Teste 4: a sua cidade</h2>
+<section id="teste-4-postos-mais-distantes-da-média-de-uma-cidade" class="slide level2">
+<h2>Teste 4: postos mais distantes da média de uma cidade</h2>
 <p>Escolha uma cidade. A célula lista os três postos mais distantes da média dela.</p>
 <div class="destaque decisao">
-<p><strong>Preveja:</strong> haverá algum posto a mais de dois desvios?</p>
+<p><strong>Previsão:</strong> algum posto ficará a mais de dois desvios padrão da média?</p>
 </div>
-<p>Depois escreva a frase: a cidade, o preço do posto, o escore z e o que você verificaria antes de chamar o preço de abusivo.</p>
+<p>Depois, escreva a frase com a cidade, o preço do posto, o escore z e o que deve ser verificado antes de classificar o preço como abusivo.</p>
 </section>
 <section id="entrega" class="slide level2">
 <h2>Entrega</h2>
@@ -302,7 +308,7 @@ Confira depois de executar
 <ol type="1">
 <li>As quatro previsões e os quatro resultados preenchidos.</li>
 <li>A frase do teste 4.</li>
-<li>A <strong>decisão</strong>: parar a máquina por causa de um pacote com z = −3? Por quê?</li>
+<li>A decisão de gestão: um pacote com z = −3 justifica parar a máquina? Explique.</li>
 </ol>
 <div class="destaque conferido">
 <p><strong>Critério:</strong> a última célula responde <code>Registro completo</code>, e todas as conferências mostram <code>[ok]</code>.</p>
@@ -537,20 +543,35 @@ Confira depois de executar
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

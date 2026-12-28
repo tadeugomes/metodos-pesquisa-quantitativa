@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.25">
 
   <meta name="author" content="Tadeu Gomes Teixeira">
-  <title>A margem de erro: quanto a amostra pode errar</title>
+  <title>Erro padrão, margem de erro e intervalo de confiança</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-0b47871bd7d6dbfa3d741d3fc827f86d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7bf0d926e437bd615e28f8b06419770e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,7 +122,9 @@
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <script>
   // Peças comuns aos simuladores do livro. Cada simulador fica num .sim e desenha em SVG.
   window.Sim = (function () {
@@ -205,8 +207,8 @@
     <div class="slides">
 
 <section id="title-slide" data-background-image="../midia/capas/margem.jpg" data-background-size="cover" class="quarto-title-block center">
-  <h1 class="title">A margem de erro: quanto a amostra pode errar</h1>
-  <p class="subtitle">Em que faixa está o valor verdadeiro?</p>
+  <h1 class="title">Erro padrão, margem de erro e intervalo de confiança</h1>
+  <p class="subtitle">Precisão da estimativa e tamanho da amostra</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -217,28 +219,28 @@ Tadeu Gomes Teixeira
 </div>
 
 </section>
-<section id="antes-de-começar" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Antes de começar</h2>
-<p>Este capítulo usa a <strong>estimativa</strong>, o <strong>desvio padrão</strong> e a <strong>curva normal</strong>. Responda sem consultar.</p>
+<section id="verificação-dos-conhecimentos-prévios" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Verificação dos conhecimentos prévios</h2>
+<p>Este capítulo usa a estimativa, o desvio padrão e a curva normal. Responda sem consultar.</p>
 <ol type="1">
-<li>A média de uma amostra é o parâmetro ou uma estimativa?</li>
-<li>Na curva normal, quantos casos ficam a até 2 desvios da média?</li>
-<li>O que acontece com a distância entre a estimativa e o valor verdadeiro quando a amostra cresce?</li>
+<li>A média de uma amostra é um parâmetro ou uma estimativa?</li>
+<li>Na curva normal, qual é a proporção de casos a até 2 desvios da média?</li>
+<li>O que ocorre com o erro amostral quando a amostra aumenta?</li>
 </ol>
 <details>
 <summary>
 Abrir as respostas
 </summary>
 <ol type="1">
-<li><strong>Uma estimativa.</strong> O parâmetro é da população.</li>
+<li><strong>Uma estimativa.</strong> O parâmetro se refere à população.</li>
 <li><strong>95 em cada 100.</strong></li>
-<li><strong>Diminui</strong>, se houve sorteio.</li>
+<li><strong>Diminui</strong>, desde que a amostra tenha sido sorteada.</li>
 </ol>
 </details>
 </section>
 <section id="margem-caso" class="slide level2">
-<h2>52% preferem a embalagem nova</h2>
-<p>Uma fábrica de biscoitos sorteou <strong>100 clientes</strong> e mostrou duas embalagens.</p>
+<h2>Preferência de 52% pela embalagem nova</h2>
+<p>Uma fábrica de biscoitos sorteou 100 clientes e apresentou duas embalagens.</p>
 <div class="numeros">
 <div>
 <p><strong>Nova</strong></p>
@@ -250,109 +252,114 @@ Abrir as respostas
 </div>
 </div>
 <div class="destaque decisao">
-<p>Trocar a embalagem custa R$ 300 mil. O diretor diz: “a maioria quer a nova”. <strong>Você assina?</strong></p>
+<p>A troca da embalagem custa R$ 300 mil. O diretor afirma que a maioria dos clientes prefere a nova. Os dados sustentam essa afirmação?</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="e-se-outros-100-fossem-sorteados" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>E se outros 100 fossem sorteados?</h2>
-<p>Que resultado seria possível para a embalagem nova, vindo da <strong>mesma</strong> população de clientes?</p>
+<section id="que-resultado-outra-amostra-de-100-clientes-poderia-dar" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Que resultado outra amostra de 100 clientes poderia dar?</h2>
+<p>Suponha outro sorteio, na mesma população de clientes. Que valores seriam comuns para a embalagem nova?</p>
 <div class="cartoes">
 <div>
-<p><strong>52% de novo</strong></p>
-<p>O número é esse</p>
+<p><strong>Exatamente 52%</strong></p>
+<p>O resultado se repetiria</p>
 </div>
 <div>
 <p><strong>De 51% a 53%</strong></p>
-<p>Muda pouco</p>
+<p>A variação seria pequena</p>
 </div>
 <div class="c-ok">
 <p><strong>De 42% a 62%</strong></p>
-<p>Muda bastante</p>
+<p>A variação seria grande</p>
 </div>
 </div>
 <details>
 <summary>
 Abrir a resposta
 </summary>
-<p><strong>De 42% a 62%.</strong> Com 100 pessoas, a estimativa balança cerca de 10 pontos para cada lado. A maioria pode preferir a embalagem nova ou a atual: esta amostra não decide.</p>
+<p><strong>De 42% a 62%.</strong> Com 100 pessoas, a estimativa varia cerca de 10 pontos para mais ou para menos. A maioria dos clientes pode preferir a embalagem nova ou a atual, e esta amostra não permite saber qual.</p>
 </details>
 </section>
-<section id="veja-as-médias-se-empilharem" class="slide level2 palco" data-background-color="#101a33">
-<h2>Veja as médias se empilharem</h2>
-<video class="cena" src="../midia/medias-se-empilham.mp4" poster="../midia/medias-se-empilham.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Os 236 preços se espalham de 5,39 a 7,01. As médias de 120 amostras de 30 postos se empilham num morro estreito em torno de 5,97."></video>
-<p>Os preços têm dois morros. As <strong>médias das amostras</strong> formam um morro só, estreito, em volta do valor verdadeiro.</p>
+<section id="animação-distribuição-das-médias-de-120-amostras" class="slide level2 palco" data-background-color="#101a33">
+<h2>Animação: distribuição das médias de 120 amostras</h2>
+<video class="cena" src="../midia/medias-se-empilham.mp4" poster="../midia/medias-se-empilham.jpg" data-autoplay="" controls="" muted="" playsinline="" preload="metadata" aria-label="Os 236 preços variam de 5,39 a 7,01. As médias de 120 amostras de 30 postos formam uma distribuição estreita em torno de 5,97."></video>
+<p>A distribuição dos preços tem dois picos. As médias das amostras formam um único pico, estreito, em torno da média da população.</p>
 <div class="fonte">
 <p>Preço médio da gasolina por posto. Fonte: ANP (2025). Elaboração própria.</p>
 </div>
 </section>
-<section id="o-nome-erro-padrão" class="slide level2">
-<h2>O nome: erro padrão</h2>
+<section id="definição-de-erro-padrão" class="slide level2">
+<h2>Definição de erro padrão</h2>
 <div class="destaque">
-<p><strong>Erro padrão</strong> é o desvio padrão das estimativas: a distância típica entre a média de uma amostra e a média da população (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Erro padrão</strong> é o desvio padrão das estimativas. Ele mede a distância típica entre a média de uma amostra e a média da população (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
 <div class="versus">
 <div>
 <p><strong>Desvio padrão</strong></p>
-<p>Quanto os <strong>postos</strong> diferem entre si.</p>
+<p>Mede quanto os postos diferem entre si.</p>
 <p>R$ 0,37</p>
 </div>
 <div class="lado-pessoa">
 <p><strong>Erro padrão</strong></p>
-<p>Quanto a <strong>média da amostra</strong> varia de um sorteio para outro.</p>
+<p>Mede quanto a média da amostra varia de um sorteio para outro.</p>
 <p>R$ 0,07</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p>Os dois nomes se parecem e medem coisas diferentes. O desvio descreve os casos; o erro padrão descreve a <strong>precisão da sua média</strong>.</p>
+<p><strong>Diferença entre as medidas:</strong> o desvio padrão descreve a variação dos casos, e o erro padrão descreve a precisão da média.</p>
 </div>
 <div class="fonte">
 <p>Amostras de 30 postos. Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="a-conta-uma-amostra-basta" class="slide level2">
-<h2>A conta: uma amostra basta</h2>
-<p>Não é preciso sortear mil vezes. A sua amostra de 30 postos deu média de R$ 5,93 e desvio de R$ 0,37:</p>
+<section id="cálculo-do-erro-padrão-com-uma-única-amostra" class="slide level2">
+<h2>Cálculo do erro padrão com uma única amostra</h2>
+<p>O erro padrão pode ser calculado com uma só amostra. Os 30 postos sorteados tiveram média de R$ 5,93 e desvio padrão de R$ 0,37:</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Passo</th>
+<th>Etapa</th>
 <th>Nos postos</th>
 <th>Na fórmula</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Desvio padrão da amostra</td>
+<td>1. Calcular o desvio padrão da amostra</td>
 <td>0,37</td>
 <td><span class="math inline">\(s\)</span></td>
 </tr>
 <tr class="even">
-<td>2. Raiz do número de casos</td>
+<td>2. Tirar a raiz do número de casos</td>
 <td>√30 = 5,48</td>
 <td><span class="math inline">\(\sqrt{n}\)</span></td>
 </tr>
 <tr class="odd">
-<td>3. Divida</td>
+<td>3. Dividir o desvio pela raiz</td>
 <td>0,37 ÷ 5,48 = <strong>0,07</strong></td>
 <td><span class="math inline">\(s \div \sqrt{n}\)</span></td>
 </tr>
 </tbody>
 </table>
 <p><span class="math display">\[EP = \frac{s}{\sqrt{n}}\]</span></p>
-<p><strong>Leia a fórmula:</strong> se os casos são muito diferentes (<span class="math inline">\(s\)</span> grande), a média erra mais. Se há mais casos (<span class="math inline">\(n\)</span> grande), erra menos.</p>
+<p><strong>Leitura da fórmula:</strong> o erro padrão aumenta com a dispersão (<span class="math inline">\(s\)</span>) e diminui com o número de casos (<span class="math inline">\(n\)</span>).</p>
 <div class="destaque decisao">
-<p><strong>O preço da raiz:</strong> para cortar o erro pela <strong>metade</strong>, é preciso uma amostra <strong>quatro vezes</strong> maior.</p>
+<p><strong>Na gestão:</strong> como o cálculo usa a raiz de <span class="math inline">\(n\)</span>, reduzir o erro pela metade exige uma amostra quatro vezes maior, o que afeta o custo da pesquisa.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="do-erro-padrão-à-margem" class="slide level2">
-<h2>Do erro padrão à margem</h2>
-<p>As médias das amostras formam uma curva normal. Então, em 95 de cada 100 sorteios, a estimativa fica a até <strong>2 erros padrão</strong> do valor verdadeiro.</p>
+<section id="definição-de-margem-de-erro-e-de-intervalo-de-confiança" class="slide level2">
+<h2>Definição de margem de erro e de intervalo de confiança</h2>
+<p>As médias das amostras seguem aproximadamente a curva normal. Por isso, em 95 de cada 100 sorteios, a estimativa fica a até 2 erros padrão da média da população.</p>
 <div class="fluxo">
 <div>
 <p><strong>Estimativa</strong></p>
@@ -372,16 +379,16 @@ Abrir a resposta
 </div>
 </div>
 <div class="destaque">
-<p><strong>Margem de erro</strong> é o quanto a estimativa pode se afastar do valor verdadeiro, no nível de confiança escolhido. <strong>Intervalo de confiança</strong> é a faixa que vai da estimativa menos a margem até a estimativa mais a margem (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
+<p><strong>Margem de erro</strong> é a distância máxima esperada entre a estimativa e o parâmetro, no nível de confiança escolhido. <strong>Intervalo de confiança</strong> é a faixa entre a estimativa menos a margem e a estimativa mais a margem (adaptado de ANDERSON; SWEENEY; WILLIAMS, 2013).</p>
 </div>
-<p>A média dos 236 postos é <strong>5,97</strong>. Desta vez, o intervalo a contém.</p>
+<p>A média dos 236 postos é R$ 5,97 e está dentro do intervalo calculado.</p>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="experimente-cem-intervalos" class="slide level2">
-<h2>Experimente: cem intervalos</h2>
-<p>Cada traço é o intervalo de uma amostra. <strong>Quantos, em cem, não tocam a linha verde?</strong></p>
+<section id="simulador-intervalos-de-confiança-de-cem-amostras" class="slide level2">
+<h2>Simulador: intervalos de confiança de cem amostras</h2>
+<p>Cada traço representa o intervalo de uma amostra. Conte quantos, em cem, não contêm a média da população, indicada pela linha verde.</p>
 <div class="sim" id="cemi-sim" data-prevent-swipe="">
   <div class="sim-modos">
     <label>Postos por amostra: <select id="cemi-n"><option>10</option><option selected="">30</option><option>90</option></select></label>
@@ -389,10 +396,10 @@ Abrir a resposta
     <button type="button" class="pessoa-b" id="cemi-100">Cem amostras</button>
     <button type="button" id="cemi-volta">Limpar</button>
   </div>
-  <div class="rolo"><svg id="cemi-svg" viewbox="0 0 1100 330" role="img" aria-label="Intervalos de confiança de até cem amostras e a média verdadeira"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div>amostras<b id="cemi-t"></b></div><div class="n-ok">contêm o valor verdadeiro<b id="cemi-a"></b></div><div class="n-risco">erram o alvo<b id="cemi-e"></b></div><div class="n-pessoa">margem típica<b id="cemi-m"></b></div></div>
+  <div class="rolo"><svg id="cemi-svg" viewbox="0 0 1100 330" role="img" aria-label="Intervalos de confiança de até cem amostras e a média da população"></svg></div>
+  <div class="sim-nums" aria-live="polite"><div>amostras<b id="cemi-t"></b></div><div class="n-ok">contêm a média da população<b id="cemi-a"></b></div><div class="n-risco">não contêm a média<b id="cemi-e"></b></div><div class="n-pessoa">margem típica<b id="cemi-m"></b></div></div>
 </div>
-<p class="fonte">Verde: média da população. O posto sorteado volta à urna. Fonte: ANP (2025). Elaboração própria.</p>
+<p class="fonte">Verde: média da população. O sorteio é feito com reposição. Fonte: ANP (2025). Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("cemi-sim"), $ = s => raiz.querySelector(s), svg = $("#cemi-svg"), { br, cria, limpar, media, desvio, soma, eixo, POSTOS } = Sim;
@@ -432,11 +439,11 @@ Abrir a resposta
 <summary>
 O que observar
 </summary>
-<p>Perto de <strong>5 em cada 100</strong> erram o alvo. Quem fez a pesquisa não sabe se o seu intervalo é um dos 95 ou um dos 5. Com amostras maiores, os traços encurtam, mas a parte que erra continua perto de 5%.</p>
+<p>Cerca de 5 em cada 100 intervalos não contêm a média da população. Em uma pesquisa real, não é possível saber se o intervalo obtido é um dos 95 ou um dos 5. Com amostras maiores, os intervalos ficam mais curtos, e a proporção de erros continua próxima de 5%.</p>
 </details>
 </section>
-<section id="o-que-95-de-confiança-quer-dizer" class="slide level2">
-<h2>O que “95% de confiança” quer dizer</h2>
+<section id="interpretação-dos-95-de-confiança" class="slide level2">
+<h2>Interpretação dos “95% de confiança”</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -445,85 +452,85 @@ O que observar
 <thead>
 <tr class="header">
 <th>Frase</th>
-<th>Está certa?</th>
+<th>Avaliação</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>“O <strong>método</strong> acerta em 95 de cada 100 amostras”</td>
-<td><strong>Sim</strong></td>
+<td><strong>Correta</strong></td>
 </tr>
 <tr class="even">
 <td>“95% dos postos cobram entre 5,79 e 6,07”</td>
-<td>Não: o intervalo é sobre a <strong>média</strong>, e não sobre os postos</td>
+<td>Incorreta, porque o intervalo se refere à média dos postos</td>
 </tr>
 <tr class="odd">
-<td>“Se eu repetir a pesquisa, 95% das vezes a média será 5,93”</td>
-<td>Não: a média da amostra muda</td>
+<td>“Se a pesquisa for repetida, em 95% das vezes a média será 5,93”</td>
+<td>Incorreta, porque a média da amostra varia</td>
 </tr>
 </tbody>
 </table>
 <div class="destaque">
-<p>Pense numa rede de pesca que pega o peixe em 95 de cada 100 lançamentos. A confiança é <strong>na rede</strong>. Num lançamento já feito, o peixe está nela ou não está.</p>
+<p>O nível de confiança descreve o desempenho do método em muitas amostras. Depois do cálculo, um intervalo específico contém ou não contém o parâmetro.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria.</p>
 </div>
 </section>
-<section id="a-margem-de-uma-porcentagem" class="slide level2">
-<h2>A margem de uma porcentagem</h2>
-<p>Na embalagem nova: 52% de 100 clientes.</p>
+<section id="margem-de-erro-de-uma-porcentagem" class="slide level2">
+<h2>Margem de erro de uma porcentagem</h2>
+<p>Na pesquisa da embalagem, 52% dos 100 clientes preferiram a nova.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Passo</th>
+<th>Etapa</th>
 <th>Na embalagem</th>
 <th>Na fórmula</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Multiplique as duas partes</td>
+<td>1. Multiplicar as duas proporções</td>
 <td>0,52 × 0,48 = 0,25</td>
 <td><span class="math inline">\(p(1-p)\)</span></td>
 </tr>
 <tr class="even">
-<td>2. Divida pelo número de casos</td>
+<td>2. Dividir pelo número de casos</td>
 <td>0,25 ÷ 100 = 0,0025</td>
 <td><span class="math inline">\(\div\, n\)</span></td>
 </tr>
 <tr class="odd">
-<td>3. Tire a raiz</td>
+<td>3. Tirar a raiz</td>
 <td>√0,0025 = 0,05</td>
 <td><span class="math inline">\(\sqrt{\ \ }\)</span></td>
 </tr>
 <tr class="even">
-<td>4. Multiplique por 2</td>
+<td>4. Multiplicar por 2</td>
 <td>0,10, ou <strong>10 pontos</strong></td>
 <td><span class="math inline">\(2 \times EP\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>O intervalo vai de <strong>42% a 62%</strong>. Ele contém 50%: a amostra não diz qual embalagem a maioria prefere.</p>
+<p>O intervalo vai de 42% a 62% e contém 50%. A amostra não permite afirmar qual embalagem a maioria dos clientes prefere.</p>
 <div class="destaque decisao">
-<p><strong>A decisão:</strong> não assine ainda. Ou se aumenta a amostra, ou se aceita que as duas agradam parecido e se poupam os R$ 300 mil.</p>
+<p><strong>Na gestão:</strong> os dados não justificam a troca neste momento. A empresa pode aumentar a amostra ou manter a embalagem atual e economizar os R$ 300 mil.</p>
 </div>
 <div class="fonte">
 <p>Fonte: caso fictício. Elaboração própria.</p>
 </div>
 </section>
-<section id="quantas-pessoas-ouvir" class="slide level2">
-<h2>Quantas pessoas ouvir?</h2>
-<p>É a mesma conta, ao contrário: você escolhe a margem e descobre o <span class="math inline">\(n\)</span>.</p>
+<section id="simulador-cálculo-do-tamanho-da-amostra" class="slide level2">
+<h2>Simulador: cálculo do tamanho da amostra</h2>
+<p>O cálculo usa a mesma fórmula em sentido inverso. Escolha a margem de erro e obtenha o número de casos.</p>
 <div class="sim" id="tama-sim" data-prevent-swipe="">
   <div class="sim-modos">
-    <label>Margem que aceito: <input type="range" id="tama-e" min="2" max="10" step="1" value="5"> <b id="tama-ev"></b></label>
+    <label>Margem de erro aceita: <input type="range" id="tama-e" min="2" max="10" step="1" value="5"> <b id="tama-ev"></b></label>
     <label>Tamanho da população: <select id="tama-g"><option value="236">236 postos</option><option value="5000">5 mil</option><option value="168098">168.098 empresas do MA</option><option value="1000000" selected="">1 milhão</option><option value="10000000">10 milhões</option></select></label>
   </div>
   <div class="rolo"><svg id="tama-svg" viewbox="0 0 1100 230" role="img" aria-label="Tamanho da amostra para cada margem de erro"></svg></div>
-  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">pessoas a sortear<b id="tama-n"></b></div><div>parte da população<b id="tama-p"></b></div><div class="n-risco">custo a R$ 15 por entrevista<b id="tama-c"></b></div></div>
+  <div class="sim-nums" aria-live="polite"><div class="n-pessoa">pessoas a sortear<b id="tama-n"></b></div><div>proporção da população<b id="tama-p"></b></div><div class="n-risco">custo a R$ 15 por entrevista<b id="tama-c"></b></div></div>
 </div>
-<p class="fonte">Para estimar uma porcentagem, com 95% de confiança e no pior caso, 50% (z = 1,96), com correção para o tamanho da população. Elaboração própria.</p>
+<p class="fonte">Para estimar uma porcentagem, com 95% de confiança (z = 1,96), proporção de 50%, que exige a maior amostra, e correção para o tamanho da população. Elaboração própria.</p>
 <script>
 (function () {
   const raiz = document.getElementById("tama-sim"), $ = s => raiz.querySelector(s), svg = $("#tama-svg"), { br, cria, limpar } = Sim;
@@ -548,15 +555,15 @@ O que observar
 O que observar
 </summary>
 <ol type="1">
-<li>De 10 para 5 pontos de margem, a amostra passa de 97 para <strong>385</strong>: quase quatro vezes mais.</li>
-<li>De 1 milhão para 10 milhões de clientes, a amostra <strong>quase não muda</strong>.</li>
-<li>Só quando a população é pequena a amostra encolhe. A conta está em <a href="../capitulos/medir-bem.html#para-sortear-quando-a-população-é-pequena">medir bem</a>.</li>
+<li>Quando a margem passa de 10 para 5 pontos, a amostra passa de 97 para <strong>385</strong>, quase quatro vezes maior.</li>
+<li>Quando a população passa de 1 milhão para 10 milhões de clientes, a amostra <strong>quase não muda</strong>.</li>
+<li>Quando a população é pequena, a amostra diminui. O cálculo está no capítulo sobre <a href="../capitulos/medir-bem.html#cálculo-da-amostra-em-populações-pequenas">validade e confiabilidade</a>.</li>
 </ol>
 </details>
 </section>
-<section id="atenção-não-existe-10-da-população" class="slide level2">
-<h2>Atenção: não existe “10% da população”</h2>
-<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 186" role="img" aria-label="Amostra necessária: 147 postos em 236; 384 empresas em 168.098; 385 empresas em 10.607.110." style="width:100%;height:auto;display:block" fill="currentColor">
+<section id="atenção-a-amostra-não-é-uma-porcentagem-da-população" class="slide level2">
+<h2>Atenção: a amostra não é uma porcentagem da população</h2>
+<div class="rolo" tabindex="0" role="region" aria-label="Gráfico"><svg viewbox="0 0 1100 186" role="img" aria-label="Amostra necessária: 147 postos em 236, 384 empresas em 168.098 e 385 empresas em 10.607.110." style="width:100%;height:auto;display:block" fill="currentColor">
 <text x="466.0" y="41.6" font-size="23" text-anchor="end" font-weight="400">Postos da ANP no Maranhão: 236</text>
 <rect x="480.0" y="12.0" width="150.7" height="44.0" fill="var(--pessoa)" rx="4"></rect>
 <text x="640.7" y="42.8" font-size="23" text-anchor="start" font-weight="700" fill="var(--pessoa)">147 na amostra</text>
@@ -568,37 +575,37 @@ O que observar
 <text x="884.6" y="158.8" font-size="23" text-anchor="start" font-weight="700" fill="var(--maquina)">385 na amostra</text>
 </svg></div>
 <div class="fonte">
-<p>Pessoas a ouvir para uma margem de 5 pontos, com 95% de confiança. Fonte: Elaboração própria; número de empresas do IBGE (2024) e de postos da ANP (2025).</p>
+<p>Pessoas a ouvir para uma margem de 5 pontos, com 95% de confiança. Fonte: Elaboração própria, com o número de empresas do IBGE (2024) e o de postos da ANP (2025).</p>
 </div>
 <div class="destaque atencao">
-<p>Uma colher basta para provar o sal de uma panela pequena ou de um caldeirão, <strong>se a sopa foi mexida</strong>. O tamanho da colher importa. O do caldeirão, quase nada. Mexer a sopa é sortear.</p>
+<p><strong>Mecanismo do erro:</strong> a regra de “10% da população” supõe que populações maiores exigem amostras proporcionalmente maiores. A precisão depende do número de casos sorteados e quase não depende do tamanho da população.</p>
 </div>
 </section>
-<section id="a-frase-que-vai-para-o-relatório" class="slide level2">
-<h2>A frase que vai para o relatório</h2>
+<section id="redação-do-resultado-no-relatório" class="slide level2">
+<h2>Redação do resultado no relatório</h2>
 <div class="versus">
 <div class="lado-risco">
-<p><strong>Finge certeza</strong></p>
+<p><strong>Sem a margem de erro</strong></p>
 <p>“O preço médio da gasolina é de R$ 5,93.”</p>
 </div>
 <div class="lado-ok">
-<p><strong>Diz até onde vai a certeza</strong></p>
+<p><strong>Com a margem de erro</strong></p>
 <p>“Em amostra aleatória de 30 dos 236 postos pesquisados pela ANP no Maranhão, o preço médio de 2025 foi de R$ 5,93, com margem de erro de R$ 0,14 e 95% de confiança.”</p>
 </div>
 </div>
 <div class="destaque atencao">
-<p><strong>O que a frase não diz:</strong> que a lista era boa. A margem mede <strong>só o acaso</strong> do sorteio. Se a pergunta ou a lista forem enviesadas, a margem não avisa.</p>
+<p><strong>O que a frase não permite concluir:</strong> que a pesquisa está livre de viés. A margem mede somente o erro amostral. Os erros causados pela lista ou pela pergunta não aparecem nela.</p>
 </div>
 <div class="fonte">
 <p>Fonte: Elaboração própria, com dados da ANP (2025).</p>
 </div>
 </section>
-<section id="posso-seguir" class="slide level2 pergunta" data-background-color="#101a33">
-<h2>Posso seguir?</h2>
+<section id="questões-de-verificação" class="slide level2 pergunta" data-background-color="#101a33">
+<h2>Questões de verificação</h2>
 <ol type="1">
-<li>Uma pesquisa mediu 40% com margem de 3 pontos. Qual é o intervalo?</li>
-<li>Você quer a metade da margem. A amostra dobra?</li>
-<li>Mil pessoas responderam a uma enquete aberta num site. Qual é a margem de erro?</li>
+<li>Uma pesquisa obteve 40%, com margem de 3 pontos. Qual é o intervalo?</li>
+<li>Para reduzir a margem pela metade, a amostra precisa dobrar?</li>
+<li>Mil pessoas responderam a uma enquete aberta em um site. Qual é a margem de erro?</li>
 </ol>
 <details>
 <summary>
@@ -606,23 +613,23 @@ Abrir as respostas
 </summary>
 <ol type="1">
 <li><strong>De 37% a 43%.</strong></li>
-<li><strong>Não: quadruplica.</strong></li>
-<li><strong>Não há.</strong> Sem sorteio, a margem não tem sentido. Ninguém sabe a chance de cada pessoa ter entrado.</li>
+<li><strong>Não.</strong> Ela precisa quadruplicar.</li>
+<li><strong>O cálculo não se aplica.</strong> Sem sorteio, a probabilidade de cada pessoa participar é desconhecida.</li>
 </ol>
 </details>
-<p>Errou alguma? Volte aos <a href="#/experimente-cem-intervalos">cem intervalos</a>.</p>
+<p>Em caso de erro, retome o <a href="#/simulador-intervalos-de-confiança-de-cem-amostras">simulador dos intervalos</a>.</p>
 </section>
-<section id="agora-é-com-você" class="slide level2">
-<h2>Agora é com você</h2>
-<p>Na <a href="../capitulos/atividade-09.html">atividade prática</a>, você calcula a margem da sua amostra e planeja uma pesquisa com o orçamento contado. Depois, a <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb">segunda avaliação</a> reúne os capítulos 1 a 9: descrever, planejar a amostra e dar a margem.</p>
-<p><strong>No seu projeto:</strong> se a sua base é uma amostra, dê a margem da estimativa principal. Se é um censo, calcule quantos casos bastariam para uma margem de 5 pontos.</p>
+<section id="atividade-prática-e-aplicação-no-projeto" class="slide level2">
+<h2>Atividade prática e aplicação no projeto</h2>
+<p>Na <a href="../capitulos/atividade-09.html">atividade prática</a>, você calcula a margem da sua amostra e planeja uma pesquisa com orçamento limitado. Depois, a <a href="https://colab.research.google.com/github/tadeugomes/metodos-pesquisa-quantitativa/blob/main/notebooks/capitulo-10/av2.ipynb">segunda avaliação</a> reúne os capítulos 1 a 9, com descrição de dados, planejamento da amostra e cálculo da margem.</p>
+<p><strong>Aplicação no projeto:</strong> se a sua base é uma amostra, informe a margem da estimativa principal. Se é um censo, calcule o número de casos necessário para uma margem de 5 pontos.</p>
 <div class="destaque">
-<p><strong>Critério:</strong> o resultado traz a estimativa, a margem, o nível de confiança e o número de casos.</p>
+<p><strong>Critério:</strong> o resultado informa a estimativa, a margem, o nível de confiança e o número de casos.</p>
 </div>
-<p><strong>A seguir:</strong> a margem diz a faixa. Falta decidir se uma diferença entre dois grupos <a href="../capitulos/hipotese.html">é real ou é acaso</a>.</p>
+<p><strong>Próximo capítulo:</strong> a <a href="../capitulos/hipotese.html">lógica do teste de hipóteses</a>, usada para avaliar se uma diferença entre dois grupos pode ser atribuída ao acaso.</p>
 </section>
-<section id="palavras-deste-capítulo" class="slide level2">
-<h2>Palavras deste capítulo</h2>
+<section id="glossário-do-capítulo" class="slide level2">
+<h2>Glossário do capítulo</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -630,26 +637,26 @@ Abrir as respostas
 </colgroup>
 <thead>
 <tr class="header">
-<th>Palavra</th>
-<th>Significado</th>
+<th>Termo</th>
+<th>Definição</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Erro padrão</strong></td>
-<td>O quanto a estimativa varia de um sorteio para outro</td>
+<td>Variação típica da estimativa de um sorteio para outro</td>
 </tr>
 <tr class="even">
 <td><strong>Margem de erro</strong></td>
-<td>O quanto a estimativa pode errar, no nível de confiança escolhido</td>
+<td>Distância máxima esperada entre a estimativa e o parâmetro, no nível de confiança escolhido</td>
 </tr>
 <tr class="odd">
 <td><strong>Intervalo de confiança</strong></td>
-<td>A estimativa menos a margem até a estimativa mais a margem</td>
+<td>Faixa entre a estimativa menos a margem e a estimativa mais a margem</td>
 </tr>
 <tr class="even">
 <td>Nível de confiança</td>
-<td>Em quantas de cada 100 amostras o método acerta</td>
+<td>Proporção de amostras em que o intervalo contém o parâmetro</td>
 </tr>
 </tbody>
 </table>
@@ -880,20 +887,35 @@ Abrir as respostas
       });
     </script>
     <script>
+
     // Com "reduzir movimento" ativo, as cenas ficam paradas no quadro inicial até o leitor tocar.
+
     (function () {
+
       const videos = [...document.querySelectorAll("video.cena")];
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
         videos.forEach(v => v.removeAttribute("data-autoplay"));
+
         return;
+
       }
+
       if (document.querySelector(".reveal")) return; // na apresentação o Reveal toca pelo data-autoplay
+
       const olho = new IntersectionObserver(itens => itens.forEach(i => {
+
         if (i.isIntersecting) i.target.play().catch(() => {}); else i.target.pause();
+
       }), { threshold: 0.5 });
+
       videos.forEach(v => olho.observe(v));
+
     })();
+
     </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

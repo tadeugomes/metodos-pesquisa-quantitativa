@@ -1,6 +1,6 @@
 ---
-title: "Fontes e qualidade do dado"
-subtitle: "Posso confiar neste número?"
+title: "Fontes e qualidade dos dados"
+subtitle: "Dados primários, dados secundários e verificação da base"
 title-slide-attributes:
   data-background-image: ../midia/capas/fontes.jpg
   data-background-size: cover
@@ -13,245 +13,245 @@ capitulo: 4
 [Apresentar este capítulo](../apresentacao/capitulos/fontes.html){.botao}
 :::
 
-## Antes de começar  {.pergunta background-color="#101a33"}
+## Verificação dos conhecimentos prévios  {.pergunta background-color="#101a33"}
 
-Este capítulo usa o **problema de pesquisa** e a **mediana**. Responda sem consultar.
+Este capítulo usa o problema de pesquisa e a mediana. Responda sem consultar.
 
-1. Qual é o teste mais rápido para saber se um problema está pronto?
-2. Poucos valores muito altos puxam a média ou a mediana?
+1. Por qual critério começa a avaliação de um problema de pesquisa?
+2. Poucos valores muito altos deslocam a média ou a mediana?
 3. O que é uma definição operacional?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. Dizer **que tabela responderia** à pergunta. É dela que este capítulo trata.
+1. Pela existência de uma base que responda à pergunta. Este capítulo trata dessa base.
 2. **A média.**
-3. A que diz **como o conceito é medido**.
+3. A informação sobre como o conceito será medido.
 
 </details>
 
-## A joalheria maior que a Petrobras {#fontes-caso}
+## Uma ordenação incorreta das companhias abertas {#fontes-caso}
 
-Um analista juntou os balanços de 2024 das companhias abertas e fez a lista das maiores receitas:
+Um analista reuniu os balanços de 2024 das companhias abertas e ordenou as maiores receitas:
 
 | Posição | Companhia | Receita na planilha |
 |---|---|---|
-| **1ª** | Vivara, uma rede de joalherias | 2.577.113.000 |
-| 2ª | Pettenati, uma indústria têxtil | 746.450.300 |
-| 3ª | Metisa, uma metalúrgica | 506.964.300 |
-| 4ª | **Petrobras** | 490.829.000 |
+| 1ª | Vivara, rede de joalherias | 2.577.113.000 |
+| 2ª | Pettenati, indústria têxtil | 746.450.300 |
+| 3ª | Metisa, indústria metalúrgica | 506.964.300 |
+| 4ª | Petrobras | 490.829.000 |
 
 ::: {.destaque .decisao}
-A planilha não deu erro nenhum. **O que está errado aqui?**
+A planilha não apresentou mensagem de erro. Por que uma rede de joalherias aparece com receita maior que a da Petrobras?
 :::
 
 ::: {.fonte}
 Valores da tabela arredondados na centena. Fonte: CVM (2025).
 :::
 
-## Onde está o defeito?  {.pergunta background-color="#101a33"}
+## Qual é a origem do erro?  {.pergunta background-color="#101a33"}
 
 ::: {.cartoes}
 ::: {}
 ![](../midia/icones/grafico.png){alt=""}
 
-**Na conta**
+**O cálculo**
 
 A ordenação falhou
 :::
 ::: {.c-ok}
 ![](../midia/icones/balanca.png){alt=""}
 
-**Na unidade**
+**A unidade de medida**
 
-Os números não estão na mesma medida
+Os valores não estão na mesma unidade
 :::
 ::: {}
 ![](../midia/icones/folha.png){alt=""}
 
-**No balanço**
+**O balanço**
 
-As empresas informaram errado
+As empresas informaram valores incorretos
 :::
 :::
 
 <details>
 <summary>Abrir a resposta</summary>
 
-**Na unidade.** Das 451 companhias, 444 publicam em **milhares** de reais e 7, em **reais**. A receita da Petrobras é de R\$ 491 **bilhões**; a da Vivara, de R\$ 2,6 bilhões. A informação está na própria base, numa coluna que o analista não leu.
+**A unidade de medida.** Das 451 companhias, 444 publicam os valores em milhares de reais e 7, em reais. A receita da Petrobras é de R\$ 491 bilhões, e a da Vivara, de R\$ 2,6 bilhões. A própria base informa a unidade em uma coluna que o analista não consultou.
 
 </details>
 
-## De onde vêm os dados
+## Dados primários e dados secundários
 
 ::: {.versus}
 ::: {}
 **Dado primário**
 
-Você coleta, para a sua pergunta: questionário, experimento, observação.
+O pesquisador coleta os dados para a sua pergunta, por questionário, experimento ou observação.
 
-**Ganha:** mede exatamente o que você quer.\
-**Paga:** tempo, dinheiro e acesso às pessoas.
+**Vantagem:** a medida corresponde à pergunta.\
+**Custo:** tempo, dinheiro e acesso às pessoas.
 :::
 ::: {.lado-violeta}
 **Dado secundário**
 
-Outra instituição coletou, para outro fim: IBGE, Banco Central, ANP, CVM.
+Outra instituição coletou os dados com outra finalidade, como IBGE, Banco Central, ANP e CVM.
 
-**Ganha:** cobre o país inteiro, de graça, e qualquer um confere.\
-**Paga:** aceita as definições dos outros.
+**Vantagem:** cobertura nacional, acesso gratuito e possibilidade de conferência.\
+**Custo:** as definições são as da instituição.
 :::
 :::
 
 ::: {.destaque}
-O projeto deste livro usa **dados secundários**. Você terá material suficiente sem depender de ninguém responder.
+O projeto deste livro usa dados secundários, que estão disponíveis sem depender da resposta de participantes.
 :::
 
 ::: {.fonte}
 Fonte: adaptado de Hair Jr. *et al.* (2005).
 :::
 
-## A origem decide o que dá para concluir
+## Relação entre a origem do dado e a conclusão
 
-Uma rede de supermercados perde funcionários demais e quer saber o que fazer.
+Uma rede de supermercados tem alta rotatividade de funcionários e precisa decidir o que fazer.
 
-| | Secundário: registro oficial de admissões e desligamentos | Primário: questionário com os funcionários |
+| Aspecto | Secundário: registro oficial de admissões e desligamentos | Primário: questionário com os funcionários |
 |---|---|---|
-| **Mede** | Quantos entram e saem no varejo da cidade | O que cada um pensa e se pretende sair |
+| **Medida** | Entradas e saídas no varejo da cidade | Opinião e intenção de sair de cada pessoa |
 | **Custo** | Nenhum | Semanas de trabalho |
-| **Responde** | A rede perde **mais que as outras**? | **Por que** eles saem? |
+| **Pergunta respondida** | A rotatividade da rede é maior que a das outras? | Por que os funcionários saem? |
 
 ::: {.destaque .decisao}
-**Na gestão:** comece pelo secundário. Se a rede perde tanto quanto as outras, o problema é do mercado de trabalho. Se perde mais, o problema está nas lojas, e aí vale perguntar aos funcionários.
+**Na gestão:** a análise começa pelo dado secundário. Se a rotatividade for igual à das outras redes, a causa provável está no mercado de trabalho. Se for maior, a causa provável está nas lojas, e o questionário se justifica.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Quem publica o quê
+## Principais fontes públicas de dados
 
-| Fonte | O que oferece | Cada linha é |
+| Fonte | Conteúdo | Unidade registrada em cada linha |
 |---|---|---|
-| **IBGE, CEMPRE** | Empresas por setor, porte e lugar | Um setor num lugar |
-| **IBGE, Demografia das Empresas** | Nascimento e sobrevivência | Um grupo de empresas num ano |
+| **IBGE, CEMPRE** | Empresas por setor, porte e lugar | Um setor em um lugar |
+| **IBGE, Demografia das Empresas** | Nascimento e sobrevivência | Um grupo de empresas em um ano |
 | **Banco Central, SGS** | Juros, crédito, atraso, inflação | Um mês |
-| **ANP** | Preço de combustíveis | Uma coleta num posto |
-| **CVM** | Balanços das companhias abertas | Uma companhia num ano |
+| **ANP** | Preço de combustíveis | Uma coleta em um posto |
+| **CVM** | Balanços das companhias abertas | Uma companhia em um ano |
 
 ::: {.destaque .atencao}
-**Leia a última coluna antes de contar.** Na ANP, um posto aparece até 53 vezes no ano. Contar linhas dá 4.816 coletas de gasolina, e não 4.816 postos: são **236**.
+**Atenção à unidade de cada linha:** na base da ANP, um posto aparece até 53 vezes no ano. A contagem de linhas resulta em 4.816 coletas de gasolina, feitas em **236** postos.
 :::
 
 ::: {.fonte}
 Coletas e postos de gasolina comum no Maranhão, em 2025. Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Seis perguntas para escolher uma fonte
+## Seis critérios para escolher uma fonte
 
-| Pergunte | No exemplo do preço da gasolina |
+| Critério | Exemplo: preço da gasolina |
 |---|---|
-| 1. **Tempo:** de quanto em quanto é atualizada? | Toda semana |
-| 2. **Detalhe:** o que é cada linha? | Uma coleta num posto |
-| 3. **Cobertura:** que lugares e anos existem? | 11 cidades do Maranhão, e não as 217 |
-| 4. **Manual:** quem produz e como? | ANP, com o método publicado |
-| 5. **Uso:** posso publicar? Como cito? | Dado aberto, com citação da fonte |
-| 6. **Acesso:** como se baixa? | Arquivo aberto |
+| 1. **Atualização:** com que frequência é publicada? | Semanal |
+| 2. **Detalhe:** o que cada linha representa? | Uma coleta em um posto |
+| 3. **Cobertura:** que lugares e anos existem? | 11 das 217 cidades do Maranhão |
+| 4. **Metadados:** quem produz e com que método? | ANP, com método publicado |
+| 5. **Licença:** o uso é permitido e como se cita? | Dado aberto, com citação da fonte |
+| 6. **Acesso:** como se obtém? | Arquivo aberto |
 
 ::: {.destaque .atencao}
-**O mais esquecido é o 4.** Número sem origem não entra em relatório.
+**Critério mais omitido:** o quarto. Um número sem origem conhecida não pode ser usado em um relatório.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025).
 :::
 
-## Baixar o arquivo ou pedir a uma API
+## Acesso por arquivo e acesso por API
 
 ::: {.versus}
 ::: {}
-**Baixar o arquivo**
+**Arquivo**
 
-Você entra no site, baixa e abre. O arquivo fica como estava **naquele dia**.
+O usuário baixa o arquivo no site do órgão. O conteúdo permanece como estava na data em que foi baixado.
 :::
 ::: {}
-**Pedir a uma API**
+**API**
 
-O programa consulta um endereço e recebe os dados **na hora**, já em tabela.
+Um programa consulta um endereço e recebe os dados atualizados, em formato de tabela.
 :::
 :::
 
 ::: {.destaque}
-**API** é um endereço feito para programas: você diz o que quer (série, período, lugar) e ele devolve os dados. IBGE, Banco Central e IPEA têm APIs abertas, sem senha.
+**API** (interface de programação de aplicações) é um endereço de consulta destinado a programas. O pedido informa a série, o período e o lugar, e a resposta traz os dados. IBGE, Banco Central e IPEA oferecem APIs abertas, sem senha.
 :::
 
 ::: {.destaque .atencao}
-**Guarde uma cópia com a data.** A API pode cair, e o órgão pode corrigir a série. Sem a cópia, ninguém repete a sua conta.
+**Guarde uma cópia com a data da consulta.** A API pode ficar indisponível e o órgão pode revisar a série. Sem a cópia, não é possível repetir o cálculo.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria.
 :::
 
-## Quatro defeitos que não dão aviso
+## Quatro defeitos comuns em bases de dados
 
 ::: {.cartoes .quatro}
 ::: {.c-risco}
-**Vazio**
+**Valor ausente**
 
 35 das 451 companhias não têm setor
 
-*Conte e declare; não invente*
+*Contar e declarar, sem preencher*
 :::
 ::: {.c-risco}
-**Unidade misturada**
+**Unidades misturadas**
 
 444 em milhares, 7 em reais
 
-*Converta antes da conta*
+*Converter antes do cálculo*
 :::
 ::: {.c-risco}
 **Repetição**
 
 O mesmo posto em várias linhas
 
-*Decida o que é um caso*
+*Definir o que é um caso*
 :::
 ::: {.c-risco}
-**Número que virou texto**
+**Número gravado como texto**
 
-"6,29" com vírgula onde se esperava ponto
+"6,29" com vírgula em lugar de ponto
 
-*Confira se a soma funciona*
+*Verificar se a soma funciona*
 :::
 :::
 
 ::: {.destaque .decisao}
-**O teste do absurdo:** o computador calcula com qualquer um deles. Antes de usar uma base, olhe o maior valor, o menor e a contagem de casos. Faz sentido?
+**Verificação inicial:** o computador calcula mesmo com esses defeitos. Antes de usar uma base, consulte o maior valor, o menor valor e o número de casos, e avalie se são plausíveis.
 :::
 
 ::: {.fonte}
 Fonte: Elaboração própria, com dados da ANP (2025) e da CVM (2025).
 :::
 
-## Experimente: ache o que está errado
+## Simulador: identificação de defeitos em uma planilha
 
-São seis linhas de uma planilha de lojas. **Clique nas que você investigaria antes de calcular a média.**
+A planilha tem seis linhas, uma por loja. Clique nas linhas que você verificaria antes de calcular a média.
 
 {{< include _fontes-defeitos.qmd >}}
 
-## Defeito declarado não estraga a pesquisa
+## Declaração dos defeitos no relatório
 
 ::: {.versus}
 ::: {.lado-risco}
-**Escondido**
+**Defeito omitido**
 
 "Analisamos as companhias por setor."
 
-Quem refizer a conta não chega ao mesmo número e desconfia de tudo.
+Quem repetir o cálculo chegará a outro número, sem saber a causa da diferença.
 :::
 ::: {.lado-ok}
-**Declarado**
+**Defeito declarado**
 
 "Das 451 companhias, 35 não informam o setor e ficaram fora desta tabela. Sete valores foram convertidos de reais para milhares."
 :::
@@ -261,57 +261,57 @@ Quem refizer a conta não chega ao mesmo número e desconfia de tudo.
 Fonte: Elaboração própria, com dados da CVM (2025).
 :::
 
-## Retirar o nome pode não bastar
+## Risco de identificação em dados sem nome
 
-Uma tabela pública mostra: *cidade pequena, setor de hotelaria, 5 a 9 funcionários, salário de R\$ 3.200*.
+Uma tabela pública informa: *cidade pequena, setor de hotelaria, 5 a 9 funcionários, salário de R\$ 3.200*.
 
 ::: {.destaque .decisao}
-**Se só há um hotel na cidade, de quem é esse salário?**
+Se a cidade tem um único hotel, a tabela permite saber em que empresa esse salário é pago.
 :::
 
-| O que fazer | Por quê |
+| Medida de proteção | Justificativa |
 |---|---|
-| Juntar categorias quando a contagem é muito pequena | O caso raro se identifica sozinho |
-| Não cruzar bases para "completar" um registro | O cruzamento devolve o nome que foi tirado |
-| Guardar só o que a pergunta exige | O que não foi guardado não vaza |
+| Juntar categorias com contagem muito pequena | Um caso raro pode ser identificado pela própria descrição |
+| Evitar o cruzamento de bases para completar um registro | O cruzamento pode recuperar o nome retirado |
+| Guardar somente os dados exigidos pela pergunta | O dado não armazenado não pode vazar |
 
 ::: {.fonte}
 Fonte: Elaboração própria, a partir da Lei nº 13.709 (BRASIL, 2018).
 :::
 
-## Posso seguir?  {.pergunta background-color="#101a33"}
+## Questões de verificação  {.pergunta background-color="#101a33"}
 
-1. Para saber **por que** os clientes deixaram a loja, o dado secundário basta?
-2. Numa base de vendas, a média de idade dos clientes deu 214 anos. O que você faz?
-3. Faltam 8 de 300 respostas. Você preenche com a média?
+1. O dado secundário é suficiente para explicar por que os clientes deixaram a loja?
+2. Em uma base de vendas, a média de idade dos clientes foi de 214 anos. Que providência você toma?
+3. Faltam 8 de 300 respostas. O correto é preencher com a média?
 
 <details>
 <summary>Abrir as respostas</summary>
 
-1. **Em geral, não.** O registro mostra quem saiu e quando. O motivo pede uma pergunta à pessoa.
-2. **Procura o valor absurdo**: talvez um ano de nascimento digitado no lugar da idade.
-3. **Não, neste curso.** Calcule com as 292 e escreva que faltaram 8.
+1. **Em geral, não.** O registro mostra quem saiu e quando. O motivo exige perguntar à pessoa.
+2. **Localizar o valor implausível.** Uma causa possível é um ano de nascimento digitado no campo da idade.
+3. **Não, neste curso.** O cálculo usa as 292 respostas, e o relatório informa que faltaram 8.
 
 </details>
 
-**No seu projeto:** escolha a base e responda às seis perguntas sobre ela.
+**Aplicação no projeto:** escolha a base e avalie-a pelos seis critérios.
 
 ::: {.destaque}
-**Critério:** está escrito o que é cada linha, quantos casos há e que defeito você encontrou.
+**Critério:** o texto informa o que é cada linha, quantos casos há e que defeito foi encontrado.
 :::
 
-**A seguir:** com um dado confiável e o seu centro, falta saber se os casos são [parecidos entre si](dispersao.qmd).
+**Próximo capítulo:** as [medidas de dispersão](dispersao.qmd), que mostram se os casos são parecidos entre si.
 
-## Palavras deste capítulo
+## Glossário do capítulo
 
-| Palavra | Significado |
+| Termo | Definição |
 |---|---|
-| Dado primário | O que você coleta para a sua pergunta |
-| Dado secundário | O que outra instituição coletou e publicou |
-| Manual da base | O documento que diz quem produziu o dado e como; também se chama metadado |
-| API | Endereço que um programa consulta para receber os dados na hora |
-| Valor ausente | Uma célula sem informação |
-| Reidentificar | Descobrir de quem é um registro sem nome |
+| Dado primário | Dado coletado pelo pesquisador para a sua pergunta |
+| Dado secundário | Dado coletado e publicado por outra instituição |
+| Metadados | Documentação que informa quem produziu o dado e com que método |
+| API | Endereço que um programa consulta para receber dados atualizados |
+| Valor ausente | Célula sem informação |
+| Reidentificação | Descoberta da pessoa ou empresa a que se refere um registro sem nome |
 
 ## Referências
 

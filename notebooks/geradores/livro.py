@@ -23,11 +23,11 @@ def campos(titulo, itens):
 
 
 def previsao(n, pergunta):
-    return campos(f"Teste {n}: a sua previsão", [(f"previ_{n}", f"{pergunta} **Escreva antes de executar o teste.**")])
+    return campos(f"Teste {n}: previsão", [(f"previ_{n}", f"{pergunta} **Registre a resposta antes de executar o teste.**")])
 
 
 def visto(n, pedido):
-    return campos(f"Teste {n}: o que você viu", [(f"vi_{n}", pedido)])
+    return campos(f"Teste {n}: resultado observado", [(f"vi_{n}", pedido)])
 
 
 def preparar(arquivos, extra=""):
@@ -38,7 +38,7 @@ def preparar(arquivos, extra=""):
 import numpy as np
 import pandas as pd
 
-# os arquivos vêm do repositório do livro; se já estiverem na pasta, são lidos dali
+# os arquivos vêm do repositório do livro ou da pasta dados/, quando ela existe
 ORIGEM = "dados/" if os.path.exists("dados/{primeiro}") else (
     "https://raw.githubusercontent.com/tadeugomes/metodos-pesquisa-quantitativa/main/dados/")
 {leitura}
@@ -59,28 +59,28 @@ print({", ".join(f'"{var}:", len({var}), "linhas"' for var in arquivos)}, sep=" 
 
 def abertura(numero, titulo, testes, palavras):
     tabela = "\n".join(f"| {a} | {b} |" for a, b in palavras)
-    return [md(f"""# Capítulo {numero}. {titulo}
+    return [md(f"""# Atividade {numero}: {titulo}
 
-**Atividade prática.** Você não vai escrever código. Em cada um dos {testes} testes:
+A atividade não exige programação. Em cada um dos {testes} testes, siga estas etapas:
 
-1. escreva a sua **previsão** no campo e execute a célula;
-2. **execute** o teste e leia o resultado;
-3. escreva **o que viu**, com o número.
+1. Registre a previsão no campo e execute a célula.
+2. Execute o teste e leia o resultado.
+3. Escreva o resultado observado, com o número.
 
-Execute de cima para baixo (`Shift+Enter`). Os resultados já vêm salvos: faça a previsão antes de olhar.
+Execute as células na ordem em que aparecem (`Shift+Enter`). O notebook já contém os resultados salvos. Por isso, registre a previsão antes de consultar a saída de cada teste.
 
-| Palavra | O que quer dizer |
+| Termo | Definição |
 |---|---|
-{tabela}"""), md("## Preparação\n\nExecute as duas células. Não é preciso mudar nada nelas."), UTIL]
+{tabela}"""), md("## Preparação\n\nExecute as duas células, sem alterar o conteúdo."), UTIL]
 
 
 def fecho(modelo, pergunta, testes):
     nomes = [f"{p}_{i}" for i in range(1, testes + 1) for p in ("previ", "vi")] + ["frase", "decisao"]
-    return [md(f"## A frase e a decisão\n\nModelo:\n\n> {modelo}\n\nEscreva a sua, com um dos resultados que você viu."),
-            campos("A frase e a decisão", [("frase", "Escreva a frase do relatório."), ("decisao", pergunta)]),
-            md("## Conferência final\n\nQuando tudo estiver preenchido, a célula responde `Registro completo.`"),
+    return [md(f"## Frase do relatório e decisão de gestão\n\nModelo:\n\n> {modelo}\n\nEscreva a frase com um dos resultados observados nos testes."),
+            campos("Frase do relatório e decisão de gestão", [("frase", "Escreva a frase do relatório."), ("decisao", pergunta)]),
+            md("## Conferência final\n\nCom todos os campos preenchidos, a célula responde `Registro completo.`"),
             code("conferir_registro(" + ", ".join(f'"{n}"' for n in nomes) + ")"),
-            md("**Usou um assistente de IA?** Registre abaixo o pedido que você fez e como conferiu a resposta.\n\n*(escreva aqui)*")]
+            md("**Registro do uso de IA.** Se você usou um assistente de IA, registre o pedido enviado e o procedimento de verificação da resposta.\n\n*(escreva aqui)*")]
 
 
 def gerar(numero, celulas, nome=None):
